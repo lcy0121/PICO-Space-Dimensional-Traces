@@ -126,6 +126,8 @@ tools/                             需要时增加小型验证／清单工具
 
 模拟器有有限交互模拟，但不能证明真实输入、佩戴体验和真机性能。真机记录设备、OS、刷新率及条件，再据其帧预算确定优化目标。[Emulator 指南](https://developer.picoxr.com/document/pico-cli/emulator-guide/)
 
+2026-11-09 真机渠道核对：[赛事 FAQ](https://spaceprogram-cn.picoxr.com/#faq)允许先用模拟器开发，提到入围后可申请真机调试；北京／上海／广州工区预约[当前公开状态](https://spaceprogram-cn.picoxr.com/api/booking)为未开放。具体机型、OS 构建、SDK 配套、可安装 APK 的权限与费用均待实际渠道确认，不把普通 PICO 设备或消费体验机会等同于兼容 OS 6 的开发调试条件。P14 保持未验收；详细渠道和下一步集中在 history。
+
 ## 8. 验证与交付
 
 先过原生能力验证，再完成数学、状态与存档、两个专题、叙事及美术；APK 经过离线、稳定性、试用和真机验证。网页截图不能替代原生或真机证据。
