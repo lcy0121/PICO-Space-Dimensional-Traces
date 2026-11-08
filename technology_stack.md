@@ -1,0 +1,135 @@
+# 技术栈与开发工具
+
+更新：2026-11-09。产品内容见 [design.md](design.md)，任务见 [plan.md](plan.md)。本文区分“选型”“已安装”“已验证”，不把计划当作现状。
+
+项目暂定名为“维迹 / Dimensional Traces”，副标题“机器学习的几何之旅”；用户已创建私有仓库 [PICO-Space-Dimensional-Traces](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)，项目采用 [MIT License](LICENSE)。展示名称与仓库名称不要求和代码包名一致，当前规划的 namespace／applicationId 维持下文约定。
+
+## 1. 总体路线
+
+原生 Kotlin／Compose／PICO Spatial SDK 应用，由 AI 辅助编写，通过 PICO CLI 和 Gradle 构建、运行与调试。正式交付 APK，主要运行目标为兼容 PICO OS 6 的设备。
+
+应用本身完全离线，无账号、无自建后端、无在线推理服务。开发时下载依赖和访问文档需要网络，与产品运行时联网是两回事。HTML／CSS／JavaScript 只用于用户需要的临时讨论原型，不作为正式产品实现。
+
+## 2. 全流程技术选择
+
+| 流程 | 选择 | 用途与边界 |
+| --- | --- | --- |
+| 产品和内容维护 | 根目录 Markdown、结构化内容资源 | 设计、技术、计划、历史分别维护；教材内容重新编写 |
+| 开发辅助 | 当前 AI Agent＋PICO 插件／知识库 | 查询真实 API、编辑、执行和验证；接入尚需实际检查 |
+| 开发编排 | PICO CLI、Node.js／npm、Git | 创建工程、管理工具链、安装、日志、截图和性能采集 |
+| 应用语言 | Kotlin | 数学、状态、练习、叙事、存储；不嵌入 Python／PyTorch |
+| 界面 | Jetpack Compose＋PICO SpatialUI | 讲解、导航、精确控件、反馈和空间窗口 |
+| 三维世界 | PICO Spatial SDK、Stage／Full Space | 实体、数据对象、材质、灯光和输入 |
+| 状态 | Kotlin 不可变状态＋协程／Flow | 单一实验状态驱动图形和解释；计算不阻塞界面 |
+| 数学 | 独立 Kotlin/JVM 模块 | 小规模向量、投影、PCA、特征映射、距离与判定 |
+| 内容 | APK 内 JSON 与本地数据生成器 | 精选案例、题目、提示、线索；固定随机种子 |
+| 存档 | 优先单个带版本的 DataStore 状态 | 设置、进度、线索和最近参数；避免跨多个文件双写不一致 |
+| 场景资源 | PICO Spatial Editor、适用的模型／材质格式 | 真正三维资源的编排和打包；需要建模时再评估免费工具 |
+| 音频 | 本地资源与平台适用播放接口 | 环境音、反馈音、可关闭旁白，不依赖在线 TTS |
+| 构建 | JDK、Android SDK、Gradle Wrapper／AGP | 与官方原生模板版本配套；不靠全局 Gradle 碰版本 |
+| 验证 | JVM 数学测试、Android 测试、Emulator、真机 | 各自只证明可覆盖的层次 |
+| 版本交付 | Git、私有 GitHub、APK＋Commit ID | commit 自主；远端写入、push、merge 按 AGENTS.md 授权 |
+
+[官方原生快速开始](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/)给出 Kotlin／Compose、Gradle 构建、模拟器安装运行的工作流。[DataStore](https://developer.android.com/topic/libraries/architecture/datastore)用于小规模状态，实际序列化、损坏恢复与迁移在 P05 固定。
+
+## 3. 哪些需要安装
+
+| 组件 | 本地要求 | 准备方式 |
+| --- | --- | --- |
+| PICO CLI | 本路线必需 | npm 安装后执行 setup、doctor；命令先核对当前版本 help |
+| Node.js／npm、Git | 必需 | 复用兼容的已安装版本，不重复安装 |
+| PICO Spatial SDK | 构建必需 | 通过实际工程依赖／官方工具链获取，不是每日打开的软件 |
+| Kotlin、Compose、协程、DataStore | 工程依赖 | 由构建配置解析与锁定，不逐个安装桌面应用 |
+| JDK、Android SDK、ADB | 构建／运行必需 | P02 按官方模板和 doctor 结果准备 |
+| PICO Emulator | 无真机时必需 | 可由 CLI 下载和管理，不要求手工重复安装 |
+| PICO Spatial Editor | 三维资源阶段使用 | 按 CLI／官方兼容路线下载、打包 |
+| Android Studio | 可选 | CLI 路线不强制安装；需要插件集成时选官方支持版本 |
+| PICO Spatial Plugin | Studio 路线按需 | 不是 CLI 路线手动安装的前置要求 |
+| PICO Developer Center（PDC） | 按需 | 独立桌面工具，需要设备管理／预览时再评估 |
+| 开发者网页平台／GitHub 网页 | 无需本地安装 | 账号、仓库、提交和发布操作使用；不替代 SDK |
+| 免费建模／音频工具 | 按需 | 确有资源制作任务时引入，并记录版本与授权 |
+
+CLI setup 配置 Agent 插件、知识库及相关工具，**不表示 Spatial SDK、Editor 和 Emulator 全部已经安装**。桌面 AI 的插件／MCP 注册也需单独确认。[初始化说明](https://developer.picoxr.com/document/pico-cli/quickstart-common/)
+
+setup 可能修改项目 AGENTS 上下文；执行前保留并核对现有规则，优先采用适合本项目的作用域，把必要 SDK 入口合并进当前 AGENTS.md，不覆盖用户规范。不要把官方生成模板当作对本项目规则的替代。
+
+PDC 是本地桌面软件，不是开发者网页；CLI 原生快速开始未把它列为默认前置，因此本项目不预先安装。[PDC 说明](https://developer-cn.picoxr.com/document/pico-unity-quickstart/pdc-basic-info/)
+
+## 4. 版本与安装状态
+
+截至本轮仅有文档，未创建 Android 工程，没有锁定的应用依赖版本，也没有执行安装。
+
+| 项 | 当前记录 | 版本固定规则 |
+| --- | --- | --- |
+| Node.js／npm／Git | 先前只读检查可用，P02 重新确认 | CLI 文档要求 Node.js 20 或更高；最低要求不等于所有组合已验证 |
+| PICO CLI、SDK、知识库 | 尚未安装／锁定 | 选择互相兼容的 SDK 线，记录实际版本、来源、doctor 和 smoke 结果 |
+| JDK／Android SDK／ADB | 先前 PATH 或常见位置未就绪 | 按模板、AGP 与 doctor 固定，不根据旧记录推定 |
+| Emulator／Editor | 尚未安装／验证 | 与 SDK 和目标 OS 兼容，不默认工具版本号相同 |
+| Android Studio | 先前常见位置未发现 | 若采用 Spatial Plugin，当前官方要求 2025.1.x，安装时再核实 |
+| Kotlin／Compose／Gradle／AGP 等 | 尚无工程清单 | 采用可构建模板的配套版本，集中管理，禁止动态版本 |
+
+P02 完成后补入实际版本、位置、官方来源、验证日期及兼容结论；长日志只在 history.md 记录摘要及证据位置。升级先检查兼容链，再运行必要回归。[CLI 配置](https://developer.picoxr.com/document/pico-cli/config/)、[Studio 插件要求](https://developer.picoxr.com/document/spatial-toolkit/install-spatial-plugin/)
+
+## 5. 代码结构与边界
+
+以下是未来布局，不表示文件已经存在。先保留官方模板所需文件，再按职责组织；SDK 专用入口和资源模块名以实际模板为准。
+
+```text
+根目录七份文档
+gradle/libs.versions.toml            版本与依赖坐标
+core/                              纯 Kotlin/JVM，不依赖 Android／PICO
+  src/main/kotlin/com/lcy/spatiallearning/core/
+    math/                          数值算法与类型
+    lesson/                        题目判定与进度规则
+  src/test/...                     数学／规则测试
+app/
+  src/main/kotlin/com/lcy/spatiallearning/
+    content/                       内容加载与校验
+    state/                         学习状态与动作
+    data/                          本地存档
+    spatial/                       SDK 适配、实体和输入
+    feature/hub/                   中枢
+    feature/projection/            投影专题
+    feature/mapping/               特征映射专题
+    feature/distance/              较短 KNN 体验
+    feature/archive/               档案与线索
+    ui/                            共享界面与主题
+    audio/                         离线声音
+  src/main/assets/content/         原创讲解、数据、练习、档案
+  src/main/res/                    图片、音频及模板资源
+  src/test/                       状态、内容和存储转换测试
+  src/androidTest/                设备／模拟器集成测试
+tools/                             需要时增加小型验证／清单工具
+```
+
+默认 namespace／本地 applicationId 为 `com.lcy.spatiallearning`；商店登记前确认是否需要调整。具体文件和接口在 plan.md 对应任务中定义，不为空目录预建大量抽象。
+
+数学模块以 Double 计算，渲染适配最后转换到 SDK 所需类型；数据坐标与世界位姿分开。练习判定直接使用领域数据，不能从截图反推答案。
+
+## 6. 数学与状态约定
+
+- 固定种子、有限数值和有界精选数据；拒绝 NaN／Infinity，不将退化情形静默算成成功。
+- PCA 使用中心化总体协方差 `C = Σ(x-μ)(x-μ)ᵀ / N`，参考结果采用同一约定。主方向按特征值降序，比较子空间而非向量符号。
+- 基础数值测试默认绝对／相对容差 `1e-9 / 1e-8`；退化阈值和题目通过阈值独立配置，不能把机器误差当作操作精度。
+- 手动投影使用经过数据均值的正交平面，只调整方向；保留方差为 `trace(BᵀCB)`，重构误差来自实际残差。全零方差时比例显示“不适用”，不除以零。移动世界中的显示对象不改变数学平面的定义。
+- 映射 `φₜ(x₁,x₂)=(x₁,x₂,t(x₁²+x₂²))`，`t∈[0,1]`；完全映射时平面 `z=h` 对应 `x₁²+x₂²=h`，中间状态不称为训练进度。
+- 一个学习状态驱动三维与二维结果；观察不修改数学参数；重置实验不清除线索或其他专题进度。映射公式的第三坐标在 SDK 中怎样对应世界竖直轴，由渲染适配层统一转换并保证标签一致。
+- 设置和进度采用带版本的存储，优先单次事务；提供损坏、迁移和无效参数恢复。检查合并 Manifest，禁用不必要的联网及云备份能力，实际验收离线启动。
+
+上述是工程选择，不是已实测的 SDK 能力。变更时同步相关测试、计划和历史。
+
+## 7. 场景与输入的证据边界
+
+官方提供 Stage／Full Space、拖动、旋转、缩放及手部／控制器输入入口。[Welcome Space](https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-WelcomeSpace)、[手势 API](https://developer.picoxr.com/spatial-api/6.1.9/spatialui/foundation/com.pico.spatial.ui.foundation.gesture/index.html)
+
+暗环境与聚光灯有 API 支持；体积光、雾散射、反射和暗部层次尚未验证。先验证简单几何、材质与照明，不用概念图冒充可交互世界。[SpotLightComponent](https://developer.picoxr.com/spatial-api/6.1.9/spatialpack/core/com.pico.spatial.core.ecs/-spot-light-component/index.html)
+
+模拟器有有限交互模拟，但不能证明真实输入、佩戴体验和真机性能。真机记录设备、OS、刷新率及条件，再据其帧预算确定优化目标。[Emulator 指南](https://developer.picoxr.com/document/pico-cli/emulator-guide/)
+
+## 8. 验证与交付
+
+先过原生能力验证，再完成数学、状态与存档、两个专题、叙事及美术；APK 经过离线、稳定性、试用和真机验证。网页截图不能替代原生或真机证据。
+
+数学用解析案例和独立参考验证，发布包不携带开发期 Python。交付时检查实际解析的依赖和传递依赖、权限、资源授权及对应 Commit ID。
+
+第三方软件、工具链、示例和资源分开登记到 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。参考不等于引入，开发工具不等于随 APK 分发。
