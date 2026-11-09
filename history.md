@@ -321,6 +321,16 @@ design第4.1.1节新增8步主线：入口45秒，发现重叠90秒，均值平�
 
 最终核查：数学／内容引用脚本53项断言通过，49个完整T项的编号和勾选状态与起点一致；仅第2节P05准备条目及两项准备汇总标为完成，P05、完整P05-T01及正式步骤仍未完成。根目录仍为7份长期Markdown，文件链接可解析，没有app／core或新增依赖；仅修改design、plan、history，`git diff --check`通过。计划第2节、P05摘要及首末状态摘要同步，已排定的两项SDK无关准备均完成；后续关键路径仍是A00-T03澄清后恢复P02／P03，不自动追加特征映射脚本或其他准备。本轮仅在phase/p05-learning-state本地提交，不push或merge。
 
+## 2026-11-09：全部分支汇入main及整库分支同步
+
+用户本轮明确要求“把所有分支全部merge到main上面，然后把整个仓库push到远程”。两句分别授权一条合并命令和随后的一条推送命令，不把本次授权扩展为第二次push／merge、重试、强推或删分支。起点phase/p05-learning-state为01d3003，工作区干净，共7个本地分支，无tag。
+
+远端检查：`git fetch --prune origin`因github.com:443连接超时退出128，未产生合并或远端写入。随后通过GitHub API只读列举实际heads，确认远端5个分支与现有跟踪引用完全一致，所有对应提交均已在本地。短时HTTPS探测恢复HTTP200；本次不以fetch失败推断存在缺失提交，也不以旧跟踪引用单独充当远端证据。
+
+逐个祖先检查确认所有本地和已核对远端tip都包含于01d3003。切到main后，执行唯一合并命令：`git merge --ff-only issue/a00-t01 issue/a00-t03 phase/p01-foundation phase/p02-toolchain phase/p04-math phase/p05-learning-state origin/main origin/issue/a00-t01 origin/issue/a00-t03 origin/phase/p01-foundation origin/phase/p02-toolchain`。命令退出0，main从b09c5a5快进至01d3003，无冲突、无历史重写，全部7个本地分支保留。
+
+仅在main补记此次仓库汇总并同步plan第2节的当前位置；产品、任务勾选及许可阻碍不变，不新增P项或分支。推送授权的具体命令为 `git push --atomic --set-upstream --all origin`：一次原子同步全部本地heads并设置同名上游，含首次上传P04／P05，不删除远端引用；仓库无tag需另推。先检查并提交本条记录，再执行这一条push。此段随待推提交写入，仅记录已完成合并和已获推送授权；推送成功必须由随后实际命令及GitHub API／跟踪引用回读证明，不以预记作成功证明。为避免推送后又留一条未上传日志提交，最终远端结果在本次对话执行回执中报告，不再据此自动追加push。
+
 ## 后续记录方式
 
 每条围绕任务 ID 记录：日期、阶段与实际分支、解决的问题、关键方法／取舍、修改文件、执行的检查及结果、证据位置、提交（如有）和下一步。外部命令授权及执行结果简明记录；失败、未验证和已通过分开写。长日志留在临时或构建输出目录，文档保留必要摘要和可定位证据。
