@@ -6,7 +6,7 @@
 
 GitHub 仓库：[PICO-Space-Dimensional-Traces](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)，当前保持私有。
 
-**当前状态：设计与开发规划阶段。尚无可安装版本、产品实机截图或已验证的设备效果。**
+**当前状态：工具链准备进行中。尚无通过设备验收的 APK、产品实机截图或已验证的设备效果。**
 
 ## 适合谁
 
@@ -60,10 +60,10 @@ GitHub 仓库：[PICO-Space-Dimensional-Traces](https://github.com/lcy0121/PICO-
 
 - [产品设计](design.md)：用户、内容、世界与交互。
 - [技术栈](technology_stack.md)：架构、工具和版本状态。
-- [开发计划](plan.md)：阶段、下一批任务和验收标准。
+- [开发计划](plan.md)：P项、T项、下一批待办和验收标准。
 - [第三方告知](THIRD_PARTY_NOTICES.md)：依赖与资源来源及许可。
 
-工程尚未建立，暂不提供虚假的构建命令。可复现的构建、运行和测试方法将在实际工程通过验证后补充。
+本机基础构建工具已准备；官方原生模板仅做过待确认的草稿尝试，尚未入库或通过构建／设备闭环。可复现的构建、运行和测试方法将在正式工程通过验证后补充。
 
 ## 项目与许可状态
 

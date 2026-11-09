@@ -24,6 +24,10 @@
 
 已本机安装 PICO CLI0.6.1 与 Homebrew OpenJDK21.0.13，均为开发工具，不是 APK 运行时组件。CLI 来源为官方 npm 包，版权 PICO Immersive Pte. Ltd.，LICENSE 引用 [PICO SDK License Terms](https://developer.picoxr.com/document/distribute/sdk-license-terms/)，包内另有 ThirdPartyNoticeText.txt，随本机包保留；OpenJDK 来源 Homebrew openjdk@21，遵循其发行包所附 GPLv2 with Classpath Exception 等告知，不把其许可扩展到应用代码。尚未引入项目运行时依赖或打包资源。Editor6.1.9／Emulator6.1.0 元数据引用含 NDA 前置条件的 `pico-spatial-tools-license`，适用性仍待 A00-T03 明确，不视为用户已接受或签署。实际采用前确认对应包许可，不把整个 SDK 当作 MIT 项目的一部分。
 
+已安装的 Google Android 开发组件：Command-line Tools23.0（含Android CLI1.1.16717390）、platform-tools37.0.1、Android API35 r2、Sources35 r1、Build Tools35.0.0。来源为 [Google官方工具目录](https://dl.google.com/android/repository/repository2-1.xml)，均在本机 `~/Library/Android/sdk`，遵循 [Android SDK License](https://developer.android.com/studio/terms) 及各包随附的 NOTICE／许可；`licenses/android-sdk-license` 已由官方安装流程保存，不随本项目当作APK组件分发。
+
+公共 PICO 插件spatial0.6.1／general0.1.1已注册到本机Codex，来自 [PICO-Intelligent-Plugins](https://github.com/Pico-Developer/PICO-Intelligent-Plugins)，按各文件／插件随附许可使用；它们的公共许可不扩展到工具下载数据包。agent-vault6.1.2和templates6.1.0已由官方流程下载到本机，实际package.xml同样引用含NDA前置的许可；已停止查询／构建，待A00-T03澄清，不能标成已核对可分发。模板生成草稿及图标未纳入本仓库提交，未据其他示例的Apache／CC许可替它们指定许可证。Gradle8.13仅作为本机开发工具缓存，遵循其发行包随附许可；本项目尚无已分发APK依赖清单。
+
 ## 5. 参考或改编的代码
 
 当前没有导入代码。拟参考的 PICO 官方示例仅作为候选：

@@ -57,21 +57,23 @@ PDC 是本地桌面软件，不是开发者网页；CLI 原生快速开始未把
 
 ## 4. 版本与安装状态
 
-2026-11-09 P02-T01 已完成只读预检与选型。尚未创建 Android 工程或安装工具；下列“选定”不是已安装或实测兼容。来源与方法见 history。
+2026-11-09 P02-T01 已完成预检，T02的本机基础工具已安装验证；插件部分注册。模板草稿已生成但因A00-T03扩展而停止使用、未入库，未产出APK，未安装／启动Editor或Emulator。选型、下载与实际验收分开记录。
 
 | 项 | 当前记录 | 版本固定规则 |
 | --- | --- | --- |
 | 宿主 | macOS 26.6（25G72）、arm64、Apple M5、24 GiB RAM；磁盘可用约 817 GiB | 满足官方列出的 ARM／内存／磁盘基本要求；不是模拟器已运行的证明，启动前应留至少 12 GB 可用内存 |
 | Node.js／npm／Git | 已有 v26.13.0／11.20.0／2.56.0，均来自 `/opt/homebrew/bin` | 复用；CLI 包 engines 为 Node >=20，P02-T02 再做实际运行验证 |
 | PICO CLI | 已本机全局安装 `@picoxr/pico-cli@0.6.1`，入口 `/opt/homebrew/bin/pico-cli` | `--version` 实测 public／darwin-arm64；包位于 `/opt/homebrew/lib/node_modules/@picoxr/pico-cli`，不是临时或 Agent 环境 |
-| Spatial SDK／知识库 | 未引入；选定 SDK BOM 6.1.9，知识库匹配 6.1 major.minor 线 | 6.1.9 官方示例与 SDK 6.1 文档配套；agent-vault 与检索引擎各有版本，P02-T02 解析后记实际版本，不能虚构为同号 |
+| Spatial SDK／知识库 | 正式工程未入库；草稿BOM6.1.9。agent-vault6.1.2已下载至本机6.1目录，但其NDA条件同待确认，未查询验证 | 全局环境记录version6.1／platform spatial；graphify安装未完成，不能以数据目录存在或环境记录当作MCP可用 |
 | Editor／Emulator | 未安装；选定中国区稳定包 Editor 6.1.9、Emulator 6.1.0，均 macOS aarch64、OS 6 线 | 来自 CLI 使用的官方 `sdk_config` 元数据；许可前置条件见 A00-T03，版本数字不要求相同 |
-| JDK | 已本机 Homebrew 安装 ARM64 OpenJDK21.0.13，包版本21.0.13.0.3，位于 `/opt/homebrew/Cellar/openjdk@21/21.0.13.0.3` | 为继续独立准备采用本机共享 JDK，避免在 CLI 专用位置再下载一套；CLI Primer要求>=21，AGP最低17，Gradle8.10.2支持21；环境注册与 doctor 继续核验 |
-| Android SDK／ADB | PATH、环境变量与默认位置均未就绪 | 选 API35、Build Tools35.0.0、platform-tools；计划根目录 `~/Library/Android/sdk`，实际以工具解析结果对齐，不重复下载 |
-| Kotlin／Gradle／AGP | 尚无工程；选官方示例的 Kotlin 2.0.0、Wrapper 8.10.2、AGP 8.8.0 | compileSdk／targetSdk35、minSdk26、arm64-v8a；保留示例 JVM 字节码目标11，运行 Gradle 的 JDK21 是另一回事；Compose 依赖按 Spatial BOM 与模板，不另拼版本 |
+| JDK | 已本机 Homebrew 安装 ARM64 OpenJDK21.0.13.0.3，位于 `/opt/homebrew/Cellar/openjdk@21/21.0.13.0.3` | 用户标准 JVM 目录已注册，新登录 shell 的 java、java_home 与 Primer Java 检查通过；不在CLI专用目录重复安装 |
+| Android SDK／ADB | 已安装到 `~/Library/Android/sdk`：命令行工具23.0、platform-tools37.0.1、API35 r2、Sources35 r1、Build Tools35.0.0 | 新登录 shell 可找到 sdkmanager／adb；adb version与Primer底层Android检查通过。23.0把 sdkmanager 转接到 Android CLI1.1.16717390，已用真实 help 核对实际安装命令；未将此变化当作PICO模拟器已兼容 |
+| Kotlin／Gradle／AGP | T01初选为示例组合；T03真实模板改为Kotlin2.1.20、Wrapper8.13、AGP8.13.2，尚未完成编译 | 官方Stage6.1.0草稿为compile／target／minSdk35、arm64-v8a、JVM目标11；[AGP8.13配套要求](https://developer.android.com/build/releases/agp-8-13-0-release-notes)支持Gradle8.13／Build Tools35.0.0／JDK最低17。保留官方模板组合而不回退旧示例；BOM仍6.1.9。Gradle8.13已下载到本机 `~/.gradle/wrapper/dists`，不是构建通过 |
 | Android Studio／PDC | `/Applications` 未发现；不选为本次必装 | CLI 原生路线无需它们；将来若改用 Studio 插件再按官方 2025.1.x 条件确认 |
 
-计划位置：`npm prefix -g` 实际为 `/opt/homebrew`（安装前核对写权限）；`PICO_HOME=~/Library/PICO/sdk`；CLI 配置 `~/.pico/config.json`，缓存 `~/.pico-cli/`；Primer 便携 JDK 位于 `~/.pico/primer-cli/jdk`。这些 PICO 路径本次均未创建，安装时通过实际配置与 doctor 核对。Emulator 的 PICO 工具目录和 Android SDK 根目录是不同概念，不混用。
+本机实际位置：CLI全局前缀 `/opt/homebrew`；Android SDK为 `~/Library/Android/sdk`，命令行工具实际目录 `cmdline-tools/23.0`，`latest` 为指向它的链接；JDK注册链接 `~/Library/Java/JavaVirtualMachines/openjdk-21.jdk` 指向 Homebrew JDK。`~/.zprofile` 已以独立标记块持久配置 JAVA_HOME／ANDROID_HOME／PICO_HOME及PATH，原内容保留；新登录shell验证通过，不依赖Agent进程环境。`~/.pico/config.json` 的picoHome为 `~/Library/PICO/sdk`（目录已创建，Editor／Emulator未装；模板与知识包已取得但待条件明确）；CLI公共插件源码缓存位于 `~/.pico-cli/cache`。没有把工具装入Agent专用虚拟环境或 `/private/tmp`，临时目录只留下载元数据、校验／规则备份及未入库的模板审查草稿。
+
+setup审阅页显示默认SDK6.0，但真实项目BOM明确后拉取的是6.1数据，全局记录也为6.1；不把审阅页默认值当作实际项目版本。spatial插件0.6.1、general插件0.1.1已注册在用户本机Codex全局配置（公共插件本身的正常集成位置，不是工具的隔离运行环境）。在发现agent-vault与模板也有NDA前置后，已停止setup与构建，graphify未装成，不运行知识查询。工具生成的额外根目录指南随未提交草稿移到临时审查目录，原AGENTS正文保留，并补充本机安装与隐式下载的经验规则。底层Java／Android检查通过，完整doctor、MCP查询、模拟器均未通过。
 
 本次依据：[PICO 官方 CLI 包](https://www.npmjs.com/package/@picoxr/pico-cli/v/0.6.1)、[官方配置说明](https://developer.picoxr.com/document/pico-cli/config/)、[官方示例固定提交](https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-WelcomeSpace/tree/28e389f5b3a1a5022f5bfda873728f37899327a5)、[AGP 8.8 兼容表](https://developer.android.com/build/releases/agp-8-8-0-release-notes)、[Gradle Java 兼容表](https://docs.gradle.org/current/userguide/compatibility.html)。版本线已选，安装／构建验证分别属于 P02-T02／T03；模板生成结果若与此基线不同，先解释差异并同步版本，不静默升级。
 

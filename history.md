@@ -192,6 +192,42 @@ P02-T01 三条验收已满足：当前状态经实际查询，选择有官方包
 
 首次 `pico-cli doctor --format json` 返回退出码3：Node／npm通过；platform、Agent与知识库未配置、PICO_HOME／AndroidSDK未准备，Java探测当时未就绪；Emulator检查skip，性能工具warn。只记录实际失败，不宣称 P02-T02 已完成。独立准备后仍需实际诊断；Editor／Emulator与原生构建受 A00-T03 影响，不用模拟结果或静态工程代替验收。
 
+## 2026-11-09：P02-T02／T03 本机准备、官方咨询与中断边界
+
+从 A00累计提交 `e38b0cb` 创建 `phase/p02-toolchain-r2`，继续用户已授权且不依赖未明确条件的准备。本轮不是整体完成记录：A00-T03、P02-T02、P02-T03 均保持未完成，不能因已花时间或工具自动接受而勾选。
+
+### 本机安装与独立验证
+
+- 将 Homebrew JDK 注册到 `~/Library/Java/JavaVirtualMachines/openjdk-21.jdk`，指向 `/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk`。`java_home -v21` 与新登录shell的 `java -version` 均实际返回本机21.0.13.0.3。
+- 从 [Google官方工具目录](https://dl.google.com/android/repository/repository2-1.xml)选择稳定Command-line Tools23.0，下载包校验SHA-1与目录提供的 `112cf9618794a997ff273537d55bee02c22abffe` 一致。实际工具装在 `~/Library/Android/sdk/cmdline-tools/23.0`，`latest` 是指向该目录的链接；下载归档在同一本机SDK下的 `.downloads`，不是Agent专用环境。
+- 该版本 `sdkmanager` 转接到 Android CLI1.1.16717390；先读实际help，再以 `android --sdk=... sdk install` 依次安装platform-tools37.0.1、platforms/android-35 r2、build-tools/35.0.0与sources/android-35 r1。官方安装命令均成功，实际source.properties与安装清单对应；手工展开的命令行工具在清单中显示unknown版本，但source.properties与实际CLI输出可核对，未把清单unknown说成全面诊断通过。
+- 持久配置 `~/.pico/config.json` 的picoHome为 `~/Library/PICO/sdk`，并在 `~/.zprofile` 以独立标记块添加 JAVA_HOME、ANDROID_HOME、PICO_HOME及工具PATH，保留原内容。用 `zsh -n` 检查语法，并通过新的 `zsh -lc` 验证 pico-cli、java、sdkmanager、adb可发现；ADB返回37.0.1与本机安装路径。当前Agent进程一度找不到新增PATH，不等于本机安装失败；以绝对路径和新登录shell分别核验，没有改写HOME或使用Agent的skill-envs。
+- Primer底层 `env doctor --format=json` 确认Java、AndroidSDK平台与Sources、M5／24GB／系统和磁盘要求通过；SDK Tools当时尚未装，CLI包装诊断仍返回退出码4和 `PICO_HOME_PROBE_FAILED`，不把已创建目录替代完整工具链验收。
+
+### 已获授权发送的咨询
+
+用户先表示不理解NDA；已解释为保密协议，未推定其已签署。随后展示了给官方 `pico_devsupport@bytedance.com` 的完整咨询正文，用户明确回复“授权发送这封咨询”。通过已连接Gmail仅发送这一封，主题“PICO Space Program 2026：Spatial Editor／Emulator 的 NDA 要求咨询”，获得SENT回执，线程ID `1a1bfb95ca0c1b45`。正文询问Editor6.1.9／Emulator6.1.0是否另需NDA，分别请求公开授权说明或官方签署入口；没有发送作品、密钥、身份材料，未报名或代签。
+
+曾对已连接邮箱作与PICO／NDA／赛事直接有关的窄范围查询，未检到既有记录；该结果不证明用户从未在其他渠道获得授权。本轮结束前没有查到官方答复。发送成功不等于收到答复或条件已满足；没有擅自追加第二封邮件或创建自动监控。
+
+### setup、模板和实际发现的条件扩展
+
+第一次交互setup只作审阅并取消：审阅页默认SDK6.0，需核对实际项目线；列明动作只有插件／知识库／运行时，没有提示将要安装Editor或Emulator。后续独立尝试 `pico-cli project create --sdk-type spatial --sdk 6.1.9 --template stage --name DimensionalTraces --package com.lcy.spatiallearning --dir $TMPDIR/dt-stage-template-review`，从官方中国区源取到templates6.1.0，缓存实际位于本机 `~/Library/PICO/sdk/6.1/templates`，成功生成审查草稿。临时目录用于计划要求的工程审查，不作为工具安装位置。
+
+实际模板为BOM6.1.9、AGP8.13.2／Gradle8.13／Kotlin2.1.20、API35／minSdk35、arm64-v8a，与T01参考的Welcome Space示例不同。核对[AGP8.13兼容表](https://developer.android.com/build/releases/agp-8-13-0-release-notes)后，决定若继续采用该模板应保留其官方配套组合，不回退旧示例版本。曾将草稿谨慎导入工作目录，补独立core构建模块、对齐src/main/kotlin，移除未用box.usdz及模板示例测试，并在Manifest禁用备份／移除联网权限；没有实现学习功能。尝试 `:core:build :app:assembleDebug :app:lintDebug`，只观察到Gradle8.13下载完成并启动单次daemon，未观察到编译成功。
+
+公共插件setup的首次非交互尝试卡在Git源同步，定位本轮进程后中断，以仅作用于该次子进程的GIT_CONFIG代理重试，未改永久Git设置。公共Codex插件spatial0.6.1、general0.1.1随后注册成功，位于本机用户正常的 `~/.codex/plugins/cache/pico-xr` 配置中；这不是把CLI／JDK／Android SDK安装到Agent隔离环境。实际setup依据项目BOM拉取了agent-vault6.1.2到本机6.1目录，全局 `.pico/.pico-env.json` 也记录version6.1／platform spatial，说明审阅页6.0显示不是实际项目解析结果。graphify准备开始，uv下载了其Python运行时，但graphify没有安装完成。
+
+**需要纠正的检查范围：**检查已下载agent-vault的package.xml时发现它也引用同一NDA文本，setup日志还显示自动传入 `--accept-license`；进一步核对templates的package.xml同样如此。此前仅把Editor／Emulator列为受影响包，范围不够；公开模板／知识包也必须在A00-T03中澄清。工具自动接受不代表用户已经签署单独NDA，不能据此关闭问题。
+
+发现后立即定位并停止本轮setup与Gradle进程，两者退出130，随后检查没有本轮setup／构建／graphify安装进程继续运行。不再查询知识数据或运行相关生成草稿；Editor／Emulator从未下载或启动，也没有APK或设备安装回执。未提交草稿与额外根目录插件指南完整移回 `$TMPDIR/dt-p02-stage-pending-license`，没有把这些模板材料提交或上传；正式根目录仍只维护七份长期Markdown。临时草稿可能被系统清理，后续可在条件明确后由官方模板重新生成，不能依赖它作为交付版本。AGENTS恢复原正文后，只补充用户要求的本机安装规则及此次隐式下载经验，未让SDK上下文覆盖用户规范。
+
+本机已取得的templates／agent-vault及公开插件部分配置保留原状态、停止使用，记录在技术文档和notices中；不是声称尚未下载它们，也不是声称已获准使用。A00-T03沿原编号扩大到同一许可条件的实际覆盖范围，等待官方当期说明；当前邮件已问Editor／Emulator，若答复未覆盖其他包，需在用户另行授权后补问，不能自动追加通信。
+
+本轮无Git push／merge，无可运行产品／模拟器验收结论。准备成果、实际中断点与下一步均维护于plan／technology_stack；README明确暂无通过设备验收的APK。
+
+最终检查：七份根目录长期Markdown保留，正式目录无app或构建入口，三个T项均未勾选，46个P系列T项及3个A00编号未变，本地文档链接与LICENSE检查通过。主Agent实际检查相关setup／构建／graphify进程及Gradle8.13daemon均已停止；独立只读复核核对文档与日志，未独立执行进程检查，发现的旧状态措辞已修正。`git diff --check`通过；只提交规则、忽略配置和实际状态记录，未提交模板草稿或临时日志，不以取消构建充当测试成功。
+
 ## 后续记录方式
 
 每条围绕任务 ID 记录：日期、阶段与实际分支、解决的问题、关键方法／取舍、修改文件、执行的检查及结果、证据位置、提交（如有）和下一步。外部命令授权及执行结果简明记录；失败、未验证和已通过分开写。长日志留在临时或构建输出目录，文档保留必要摘要和可定位证据。
