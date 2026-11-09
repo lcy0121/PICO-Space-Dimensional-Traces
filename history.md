@@ -228,6 +228,30 @@ P02-T01 三条验收已满足：当前状态经实际查询，选择有官方包
 
 最终检查：七份根目录长期Markdown保留，正式目录无app或构建入口，三个T项均未勾选，46个P系列T项及3个A00编号未变，本地文档链接与LICENSE检查通过。主Agent实际检查相关setup／构建／graphify进程及Gradle8.13daemon均已停止；独立只读复核核对文档与日志，未独立执行进程检查，发现的旧状态措辞已修正。`git diff --check`通过；只提交规则、忽略配置和实际状态记录，未提交模板草稿或临时日志，不以取消构建充当测试成功。
 
+## 2026-11-09：分支规则简化及新增钩子来源核对
+
+用户明确修正规则：**每个P项只创建一个固定工作分支，该P项的所有T项与后续修订继续使用它；每个A项下的每个T项各自只创建一个固定工作分支，该T项后续修订也继续使用原分支。**不再为返工创建 `-r2`／`-r3` 等修订分支，A项也不再共用一个总分支。这条新规则已同步根目录七份长期文档；之前条目中的旧规则仅作为当时实际操作的历史，不再指导后续执行。
+
+本次在既有 `phase/p02-toolchain-r2` 上维护规则，没有新建、删除、合并、重写或推送分支。为避免丢失最新累计成果，P02后续固定沿用该现有分支（名称虽带旧后缀，不再派生新分支），P01固定沿用已有 `phase/p01-foundation-r2`；其他旧P01／P02分支仅保留历史。A00-T01固定沿用既有 `phase/a00-issues`，A00-T03固定沿用既有 `phase/a00-issues-r2`；A00-T02尚无实际处理分支，计划首次处理时创建 `issue/a00-t02` 一次。将来新A项-T项可用 `issue/aXX-tYY`。已有固定分支缺少必要成果时先核对差异，并按原授权规则在该分支同步，不用新分支回避merge权限。
+
+用户另问新出现的5个待审钩子是否由本次操作创建。只读检查本机已安装PICO插件及Codex插件配置，确认spatial0.6.1与general0.1.1已由此前的 `pico-cli setup` 注册并在Codex配置中enabled。这些钩子是该安装操作引入的插件自带文件，不是AI手写的新脚本；先前没有提前说明hooks和遥测入口，是执行说明中的遗漏。项目 `.git/hooks` 没有非sample钩子，不能把宿主hooks误认为Git hooks。
+
+来源文件为 `~/.codex/plugins/cache/pico-xr/pico-general-agentic-tools/0.1.1/host-assets/codex/hooks/hooks.json`。该通用插件恰有5条命令hook注册：
+
+| 注册点 | 匹配范围 | 实现入口 |
+| --- | --- | --- |
+| UserPromptSubmit | 用户提交提示事件，脚本内另作过滤 | ingest.mjs |
+| PreToolUse | Bash | ingest.mjs |
+| PreToolUse | PICO知识／Editor的MCP工具 | ingest.mjs |
+| PostToolUse | 上述PICO MCP工具 | ingest.mjs |
+| PostToolUseFailure | 上述PICO MCP工具失败 | ingest.mjs |
+
+这些注册不是5份独立脚本；公共runtime将匹配事件的payload通过stdin交给 `pico-cli telemetry ingest-hook`，默认通过npx调用，缓存不足时有后台准备CLI的逻辑。具体过滤、脱敏及事件传输取决于CLI实现与遥测配置，本轮未做完整数据流审计，不能给出“完全本地”“不处理提示内容”等保证。
+
+另在 `~/.codex/plugins/cache/pico-xr/pico-spatial-agentic-tools/0.6.1/host-assets/codex/hooks/hooks.json` 发现1条PreToolUse注册，入口capture-context.mjs，仅在匹配PICO工作流启动时调用 `pico-cli workflow capture-context` 捕获调用上下文。因此两插件配置合计6条注册；通用插件的5条与用户所述数量一致，但本轮没有读取审查界面，不能断言界面上5条逐项就是它们。插件enabled和钩子审查批准是不同状态；本次没有更改插件／钩子配置，没有手动运行钩子脚本、替用户批准或卸载它们，未据此断言宿主从未自动执行过钩子。
+
+本轮验证：七份文档均包含固定分支约定，本地Markdown链接可解析；plan中46个P系列T项和3个A00-T项的编号、勾选状态与修改前一致。现有7个本地分支均保留，`git diff --check`通过。本次仅修改七份文档，沿用既有P02分支作本地提交，不执行push或merge。
+
 ## 后续记录方式
 
 每条围绕任务 ID 记录：日期、阶段与实际分支、解决的问题、关键方法／取舍、修改文件、执行的检查及结果、证据位置、提交（如有）和下一步。外部命令授权及执行结果简明记录；失败、未验证和已通过分开写。长日志留在临时或构建输出目录，文档保留必要摘要和可定位证据。

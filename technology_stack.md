@@ -30,6 +30,8 @@
 | 验证 | JVM 数学测试、Android 测试、Emulator、真机 | 各自只证明可覆盖的层次 |
 | 版本交付 | Git、私有 GitHub、APK＋Commit ID | commit 自主；远端写入、push、merge 按 AGENTS.md 授权 |
 
+分支组织：每个P项只有一个固定工作分支，覆盖其所有T项和后续修订；每个A项下的每个T项各自只有一个固定工作分支，后续修订复用原分支，不再创建修订分支。已有固定分支同步必要成果时仍遵守merge等操作的授权规则，实际映射以plan为准。
+
 [官方原生快速开始](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/)给出 Kotlin／Compose、Gradle 构建、模拟器安装运行的工作流。[DataStore](https://developer.android.com/topic/libraries/architecture/datastore)用于小规模状态，实际序列化、损坏恢复与迁移在 P05 固定。
 
 ## 3. 哪些需要安装
@@ -74,6 +76,8 @@ PDC 是本地桌面软件，不是开发者网页；CLI 原生快速开始未把
 本机实际位置：CLI全局前缀 `/opt/homebrew`；Android SDK为 `~/Library/Android/sdk`，命令行工具实际目录 `cmdline-tools/23.0`，`latest` 为指向它的链接；JDK注册链接 `~/Library/Java/JavaVirtualMachines/openjdk-21.jdk` 指向 Homebrew JDK。`~/.zprofile` 已以独立标记块持久配置 JAVA_HOME／ANDROID_HOME／PICO_HOME及PATH，原内容保留；新登录shell验证通过，不依赖Agent进程环境。`~/.pico/config.json` 的picoHome为 `~/Library/PICO/sdk`（目录已创建，Editor／Emulator未装；模板与知识包已取得但待条件明确）；CLI公共插件源码缓存位于 `~/.pico-cli/cache`。没有把工具装入Agent专用虚拟环境或 `/private/tmp`，临时目录只留下载元数据、校验／规则备份及未入库的模板审查草稿。
 
 setup审阅页显示默认SDK6.0，但真实项目BOM明确后拉取的是6.1数据，全局记录也为6.1；不把审阅页默认值当作实际项目版本。spatial插件0.6.1、general插件0.1.1已注册在用户本机Codex全局配置（公共插件本身的正常集成位置，不是工具的隔离运行环境）。在发现agent-vault与模板也有NDA前置后，已停止setup与构建，graphify未装成，不运行知识查询。工具生成的额外根目录指南随未提交草稿移到临时审查目录，原AGENTS正文保留，并补充本机安装与隐式下载的经验规则。底层Java／Android检查通过，完整doctor、MCP查询、模拟器均未通过。
+
+此次setup也带入Codex宿主hooks：general0.1.1配置有5条注册（提示提交1、工具前2、工具后1、工具失败后1），交给CLI的 `telemetry ingest-hook` 处理；spatial0.6.1另有1条工作流上下文注册。它们来自插件安装，不是本仓库Git hooks；是否经用户界面批准、是否实际执行需分别核对，插件注册不等于钩子已获批准。本次仅查来源，不修改或审批钩子；源文件位置与具体注册点见history。
 
 本次依据：[PICO 官方 CLI 包](https://www.npmjs.com/package/@picoxr/pico-cli/v/0.6.1)、[官方配置说明](https://developer.picoxr.com/document/pico-cli/config/)、[官方示例固定提交](https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-WelcomeSpace/tree/28e389f5b3a1a5022f5bfda873728f37899327a5)、[AGP 8.8 兼容表](https://developer.android.com/build/releases/agp-8-8-0-release-notes)、[Gradle Java 兼容表](https://docs.gradle.org/current/userguide/compatibility.html)。版本线已选，安装／构建验证分别属于 P02-T02／T03；模板生成结果若与此基线不同，先解释差异并同步版本，不静默升级。
 
