@@ -266,6 +266,10 @@ P02-T01 三条验收已满足：当前状态经实际查询，选择有官方包
 
 验证：46个P系列T项与3个A00-T项的编号及勾选状态不变，根目录文档链接有效；提交祖先检查确认P01的9270701／fe5c4bf及P02的733e0f2／e38b0cb／599db96／677d40e均由各自固定分支保留。main仍为b09c5a5，A项两个分支的提交不变，本地分支恰为上述5个；清除A00-T01对旧远端总分支名称的上游绑定。`git diff --check`通过，仅修改AGENTS、plan、history。通过GitHub API只读核对，远端此时仍是main、phase/a00-issues、phase/p01-foundation及其-r2共4个，尚未整理；不把本地完成说成远端完成。
 
+用户随后明确授权一条远端命令：`git push --atomic --set-upstream origin phase/p01-foundation phase/p02-toolchain issue/a00-t01 issue/a00-t03 :phase/p01-foundation-r2 :phase/a00-issues`。命令退出0；P01远端快进至b09c5a5，P02上传至本轮文档提交375425c，两个A项-T项分支分别上传83e25e2／e38b0cb，删除两个旧远端名称，并设置四个固定分支的同名上游。未改变main，未执行第二次push或重试；先前“远端未改动”是本次授权前状态，不再代表当前结果。事后将结果同步本文件及plan，仅作本地记录提交，远端仍停在已授权上传的375425c。
+
+远端验收：push后通过GitHub API重新列举heads，确认仅有main、phase/p01-foundation、phase/p02-toolchain、issue/a00-t01、issue/a00-t03，提交与本地对应；两个旧远端名称已消失，main仍为b09c5a5。Git本地跟踪引用和上游设置与API一致。
+
 ## 后续记录方式
 
 每条围绕任务 ID 记录：日期、阶段与实际分支、解决的问题、关键方法／取舍、修改文件、执行的检查及结果、证据位置、提交（如有）和下一步。外部命令授权及执行结果简明记录；失败、未验证和已通过分开写。长日志留在临时或构建输出目录，文档保留必要摘要和可定位证据。
