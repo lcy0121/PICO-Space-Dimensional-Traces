@@ -22,7 +22,7 @@
 
 ## 4. 开发与构建工具
 
-尚未为本项目安装专用工具链。Node.js、Git 等本机预存工具不因此成为 APK 组件。P02-T01 只读核对了 PICO CLI 0.6.1 npm 包与官方工具目录，选型见 technology_stack；尚未引入运行时依赖或打包资源。Editor 6.1.9 与 Emulator 6.1.0 的官方元数据引用 `pico-spatial-tools-license`，文本包含 NDA 前置条件；其对当前公开赛事路线的适用性尚待确认，登记为 A00-T03，不视为用户已接受或已签署。实际采用前确认对应包许可，再登记版权、版本与必要告知，不把整个 SDK 当作 MIT 项目的一部分。
+已本机安装 PICO CLI0.6.1 与 Homebrew OpenJDK21.0.13，均为开发工具，不是 APK 运行时组件。CLI 来源为官方 npm 包，版权 PICO Immersive Pte. Ltd.，LICENSE 引用 [PICO SDK License Terms](https://developer.picoxr.com/document/distribute/sdk-license-terms/)，包内另有 ThirdPartyNoticeText.txt，随本机包保留；OpenJDK 来源 Homebrew openjdk@21，遵循其发行包所附 GPLv2 with Classpath Exception 等告知，不把其许可扩展到应用代码。尚未引入项目运行时依赖或打包资源。Editor6.1.9／Emulator6.1.0 元数据引用含 NDA 前置条件的 `pico-spatial-tools-license`，适用性仍待 A00-T03 明确，不视为用户已接受或签署。实际采用前确认对应包许可，不把整个 SDK 当作 MIT 项目的一部分。
 
 ## 5. 参考或改编的代码
 

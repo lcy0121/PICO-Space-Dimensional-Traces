@@ -180,6 +180,18 @@ P02-T01 三条验收已满足：当前状态经实际查询，选择有官方包
 
 文档检查通过：46 个 P系列 T项编号未变，A00-T01／T02／T03 连续保留，问题计数与勾选一致，本地链接有效、LICENSE 未变；官方工具版本／架构与 Primer Java要求有原件对应，CLI tarball 完整性通过。独立只读复核确认兼容与验收边界，发现并修正 plan 第1节“P02尚未开始”的过期表述。`git diff --check` 通过；结果在本分支本地提交，不上传或合并。
 
+## 2026-11-09：A00-T03 进一步核对与本机工具安装启动
+
+用户授权按第二节推进 A00-T03、P02-T02、P02-T03，明确所有工具必须安装到其 Mac 的持久目录，不以 Agent／沙箱环境代替。在干净的 `733e0f2` 基线上创建 `phase/a00-issues-r2` 先核对前置条件。按计划执行技能推进；历史与临时证据替代技能默认的额外文档层级，遵守本项目七文档规则。
+
+实际读取 [SDK公开条款](https://developer.picoxr.com/document/distribute/sdk-license-terms/)正文及 CLI0.6.1 包的 LICENSE：SDK 条款允许为 PICO 平台开发测试，CLI LICENSE 仅引用该公开条款；未发现 CLI 包自身要求预先签署 NDA。该网页条款没有解释 Editor／Emulator 配置中 NDA 文本是否已被替代，因此不把“网页未提 NDA”当作具体工具包条件自动失效。已向用户解释 NDA 为保密协议；用户表示不清楚含义，不能据此登记为已签署或已获得例外。未发送邮件、工单或代签协议。A00-T03 继续保留未完成，安装相关工具包的验收不提前勾选。
+
+在不依赖该条件的范围内完成本机准备：`npm install --global @picoxr/pico-cli@0.6.1` 成功，npm 前缀实测 `/opt/homebrew`，`/opt/homebrew/bin/pico-cli --version` 返回0.6.1(public)、darwin-arm64、node26.13.0。不是 npx／临时 tarball 运行，实际包路径为 `/opt/homebrew/lib/node_modules/@picoxr/pico-cli`。核对其真实 setup 与 doctor help，未运行可能取得相关受限工具的 setup／fix。
+
+`brew install openjdk@21` 成功，将 ARM64 OpenJDK21.0.13（Homebrew21.0.13.0.3）装入本机 `/opt/homebrew/Cellar/openjdk@21/21.0.13.0.3`。这是对 T01 优先复用便携 JDK 的常规实现调整：本机之前没有 JDK，采用共享且可直接验证的发行版，不再为 CLI 专门重复下载；不会改变选定 Java21 主版本。
+
+首次 `pico-cli doctor --format json` 返回退出码3：Node／npm通过；platform、Agent与知识库未配置、PICO_HOME／AndroidSDK未准备，Java探测当时未就绪；Emulator检查skip，性能工具warn。只记录实际失败，不宣称 P02-T02 已完成。独立准备后仍需实际诊断；Editor／Emulator与原生构建受 A00-T03 影响，不用模拟结果或静态工程代替验收。
+
 ## 后续记录方式
 
 每条围绕任务 ID 记录：日期、阶段与实际分支、解决的问题、关键方法／取舍、修改文件、执行的检查及结果、证据位置、提交（如有）和下一步。外部命令授权及执行结果简明记录；失败、未验证和已通过分开写。长日志留在临时或构建输出目录，文档保留必要摘要和可定位证据。

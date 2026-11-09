@@ -63,10 +63,10 @@ PDC 是本地桌面软件，不是开发者网页；CLI 原生快速开始未把
 | --- | --- | --- |
 | 宿主 | macOS 26.6（25G72）、arm64、Apple M5、24 GiB RAM；磁盘可用约 817 GiB | 满足官方列出的 ARM／内存／磁盘基本要求；不是模拟器已运行的证明，启动前应留至少 12 GB 可用内存 |
 | Node.js／npm／Git | 已有 v26.13.0／11.20.0／2.56.0，均来自 `/opt/homebrew/bin` | 复用；CLI 包 engines 为 Node >=20，P02-T02 再做实际运行验证 |
-| PICO CLI | 未安装；选定 `@picoxr/pico-cli@0.6.1` | 官方 npm 包元数据及完整性已核对；不运行本次下载的临时包 |
+| PICO CLI | 已本机全局安装 `@picoxr/pico-cli@0.6.1`，入口 `/opt/homebrew/bin/pico-cli` | `--version` 实测 public／darwin-arm64；包位于 `/opt/homebrew/lib/node_modules/@picoxr/pico-cli`，不是临时或 Agent 环境 |
 | Spatial SDK／知识库 | 未引入；选定 SDK BOM 6.1.9，知识库匹配 6.1 major.minor 线 | 6.1.9 官方示例与 SDK 6.1 文档配套；agent-vault 与检索引擎各有版本，P02-T02 解析后记实际版本，不能虚构为同号 |
 | Editor／Emulator | 未安装；选定中国区稳定包 Editor 6.1.9、Emulator 6.1.0，均 macOS aarch64、OS 6 线 | 来自 CLI 使用的官方 `sdk_config` 元数据；许可前置条件见 A00-T03，版本数字不要求相同 |
-| JDK | `/usr/bin/java` 仅占位器，`java_home -V` 无运行时；选定 ARM64 JDK 21 | CLI 0.6.1 Primer 要求 >=21；AGP 8.8.0 最低17，Gradle 8.10.2 可运行于21；优先复用 CLI 的便携 JDK，具体补丁随实际安装记录 |
+| JDK | 已本机 Homebrew 安装 ARM64 OpenJDK21.0.13，包版本21.0.13.0.3，位于 `/opt/homebrew/Cellar/openjdk@21/21.0.13.0.3` | 为继续独立准备采用本机共享 JDK，避免在 CLI 专用位置再下载一套；CLI Primer要求>=21，AGP最低17，Gradle8.10.2支持21；环境注册与 doctor 继续核验 |
 | Android SDK／ADB | PATH、环境变量与默认位置均未就绪 | 选 API35、Build Tools35.0.0、platform-tools；计划根目录 `~/Library/Android/sdk`，实际以工具解析结果对齐，不重复下载 |
 | Kotlin／Gradle／AGP | 尚无工程；选官方示例的 Kotlin 2.0.0、Wrapper 8.10.2、AGP 8.8.0 | compileSdk／targetSdk35、minSdk26、arm64-v8a；保留示例 JVM 字节码目标11，运行 Gradle 的 JDK21 是另一回事；Compose 依赖按 Spatial BOM 与模板，不另拼版本 |
 | Android Studio／PDC | `/Applications` 未发现；不选为本次必装 | CLI 原生路线无需它们；将来若改用 Studio 插件再按官方 2025.1.x 条件确认 |
