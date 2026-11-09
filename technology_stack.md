@@ -57,6 +57,23 @@ setup 可能修改项目 AGENTS 上下文；执行前保留并核对现有规则
 
 PDC 是本地桌面软件，不是开发者网页；CLI 原生快速开始未把它列为默认前置，因此本项目不预先安装。[PDC 说明](https://developer-cn.picoxr.com/document/pico-unity-quickstart/pdc-basic-info/)
 
+### 3.1 赛事群公告中的资源入口与使用状态
+
+来源：用户于2026-11-09提供的比赛交流群公告原文；不把用户转录与本轮直接读取群消息混为一谈。公告推荐 `npm install -g @picoxr/pico-cli`、`pico-cli setup`，覆盖初始化、项目创建、运行、调试和打包。本项目继续使用已选Kotlin／Spatial路线及固定版本，不因公告重复安装、升级或切换引擎。
+
+| 用途 | 公告提供的入口 | 本项目定位 |
+| --- | --- | --- |
+| CLI安装与初始化 | [Quick Start](https://developer.picoxr.com/document/pico-cli/quickstart-common/) | 主要开发入口；执行仍受版本核对和A00-T03许可条件约束 |
+| Spatial项目 | [Spatial项目指南](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/) | 当前选定路线 |
+| Unity空间应用 | [Unity项目指南](https://developer.picoxr.com/document/pico-cli/quickstart-unity/)、[Unity文档](https://developer.picoxr.com/document/?platform=unity) | 其他赛道参考；公告提到Full Space／Shared Space及OpenXR，不纳入当前工具安装清单 |
+| OpenXR相关路线 | [SDK路线说明](https://developer.picoxr.com/document/discover/pico-sdks/)、[Unreal资源](https://developer.picoxr.com/resources/?platform=unreal) | 公告中分别作为Unity OpenXR／Unreal入口，不改变当前路线 |
+| 赛事及交流 | [赛事主页](https://spaceprogram-cn.picoxr.com/) | 用户已加入比赛交流群，可自行向官方人员询问开发问题；不代表AI获准代发消息 |
+| Tripo活动积分 | [积分发放教程](https://my.feishu.cn/docx/A6mPdVeUeo7VR2xCCs9c9SS6nPb?from=from_copylink) | 公告称每队5000积分、足够生成200个3D模型；数量按公告口径记录，本项目尚无额度到账／使用记录 |
+
+Tripo仅为P10-T01的零现金预算素材候选，不是核心运行时服务。教程正文本轮未能访问：浏览工具无法读取，公开HTTP请求发生重定向循环；领取条件、到账／有效期、实际可生成数量及输出模型使用／随APK分发许可尚未核实。若采用，下载、整理并核对实际模型资源后按本地资源打包，产品核心仍离线；是否注册／申请额度或调用服务在对应任务另按用户指令执行。第三方状态见notices，资源获取不替代几何精度与性能验证。
+
+群公告本身未说明是否另签NDA，不能据推荐setup流程关闭A00-T03。需官方针对 `pico-spatial-tools-license` 确认：赛事／开发者现有保密条款是否覆盖其所称Mutual NDA，还是需要另外签署，以及对应获取路线。
+
 ## 4. 版本与安装状态
 
 2026-11-09 P02-T01 已完成预检，T02的本机基础工具已安装验证；插件部分注册。模板草稿已生成但因A00-T03扩展而停止使用、未入库，未产出APK，未安装／启动Editor或Emulator。选型、下载与实际验收分开记录。

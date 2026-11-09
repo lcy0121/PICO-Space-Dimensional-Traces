@@ -331,6 +331,22 @@ design第4.1.1节新增8步主线：入口45秒，发现重叠90秒，均值平�
 
 仅在main补记此次仓库汇总并同步plan第2节的当前位置；产品、任务勾选及许可阻碍不变，不新增P项或分支。推送授权的具体命令为 `git push --atomic --set-upstream --all origin`：一次原子同步全部本地heads并设置同名上游，含首次上传P04／P05，不删除远端引用；仓库无tag需另推。先检查并提交本条记录，再执行这一条push。此段随待推提交写入，仅记录已完成合并和已获推送授权；推送成功必须由随后实际命令及GitHub API／跟踪引用回读证明，不以预记作成功证明。为避免推送后又留一条未上传日志提交，最终远端结果在本次对话执行回执中报告，不再据此自动追加push。
 
+## 2026-11-09：赛事群公告、报名名称与NDA群内咨询准备
+
+用户确认报名名称为“维迹空间团队”，并已加入比赛交流群，提供群公告原文，要求将关键信息纳入根目录文档及拟定NDA提问。design和README补记报名名称，不改变按用户一个人开发的安排；本轮在当前main作统一资料记录，未进入A00修复或P项实现，不创建新分支、不merge／push、不继续安装。
+
+公告来源为用户转录，未由Agent直接读取群消息。关键信息：赛事已启动，鼓励Spatial／Unity／Unreal路线；推荐npm安装CLI并执行setup，提供通用、Unity、Spatial快速开始、Unity文档及OpenXR／Unreal资源入口，开发问题可在群内交流。技术文档第3.1节集中保存链接并标明本项目只选Kotlin／Spatial；其他路线是参考，不据此安装额外引擎或升级已固定版本。
+
+Tripo公告口径为每队5000积分、足够生成200个3D模型，教程为用户给出的飞书链接。本轮浏览工具无法读取正文；对公开URL的HTTP请求出现重定向循环，未登录或尝试绕过权限。故只登记额度和数量的公告说法，领取细则／到账／有效期及实际模型使用许可未核实；本轮没有领取或调用／下载，项目也未登记额度已到账，不推断用户其他账号状态。design保留零现金预算，technology_stack登记P10-T01素材候选，notices明确未实际引入；不把候选服务改为产品在线依赖，不因有额度扩大内容体量。
+
+NDA证据补充：本会话此前只读核对中国区开发文档和赛事页面，公开的环境准备、Emulator安装和CLI快速开始未列另签NDA前置；SDK公开许可正文亦未发现该前置。开发者服务协议第8节列非公开版本／技术及商业信息的保密义务及例外；赛事官网链接的规则PDF第7页“保密义务”要求保护参赛中知悉的非公开信息，未写安装前必须另签双向NDA。公开文档与具体包文本的适用关系仍待确认，不把“未查到”写成全面豁免。本地直接可读证据是agent-vault和templates的package.xml第5行，license id为pico-spatial-tools-license；第7行引用SDK条款，第9行规定冲突时Agreement优先。
+
+公开依据：[中国区环境准备](https://developer-cn.picoxr.com/document/spatial-sdk/set-up-development-environment/)、[模拟器安装](https://developer-cn.picoxr.com/document/spatial-toolkit/install-pico-emulator/)、[SDK许可](https://developer-cn.picoxr.com/document/distribute/sdk-license-terms/)、[开发者服务协议第8节](https://developer-cn.picoxr.com/terms/)、[赛事规则PDF第7页](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf#page=7)。当时公开页面和PDF的临时审查副本在$TMPDIR/dt-pico-official-nda-review；正文采用网站返回的文章数据及PDF文本读取，不把仅含页脚的抓取结果当作正文无条款的证据。
+
+群内提问草案将由用户自行发送：说明按公告配置Spatial环境，列CLI取得的Agent Vault6.1.2／Templates6.1.0和许可id，询问普通参赛者是否另需签NDA、现有赛事／开发者协议是否已覆盖、需要时从何签署、不需要时该包内条款对公开参赛开发是否适用。可附第5行截图，请官方针对具体包版本确认；不预设条款已过时、不把一般“直接使用”推定为解决所有版本许可。没有代发群消息、追加咨询邮件或接受协议。
+
+验证：仅修改design、technology_stack、plan、history、README、THIRD_PARTY_NOTICES六份文档；根目录7份长期Markdown保留，链接文件目标有效，全部公告入口已登记。49个完整T项的编号／勾选与起点一致，A00-T03仍未完成；没有新分支、正式代码或依赖，原有7个本地分支均保留，`git diff --check`通过。AGENTS现有规则足以覆盖来源与授权边界，不为复制公告重复新增规则。本次仅作本地提交，不沿用上轮已用完的merge／push授权。
+
 ## 后续记录方式
 
 每条围绕任务 ID 记录：日期、阶段与实际分支、解决的问题、关键方法／取舍、修改文件、执行的检查及结果、证据位置、提交（如有）和下一步。外部命令授权及执行结果简明记录；失败、未验证和已通过分开写。长日志留在临时或构建输出目录，文档保留必要摘要和可定位证据。

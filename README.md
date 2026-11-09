@@ -6,6 +6,8 @@
 
 GitHub 仓库：[PICO-Space-Dimensional-Traces](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)，当前保持私有。
 
+参赛开发者／团队名称：**维迹空间团队**。项目按独立开发、AI辅助执行推进。
+
 **当前状态：工具链准备进行中。尚无通过设备验收的 APK、产品实机截图或已验证的设备效果。**
 
 ## 适合谁
