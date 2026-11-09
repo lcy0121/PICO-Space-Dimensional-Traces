@@ -147,6 +147,39 @@ P01-T03 的三条调研验收均已满足：时间、时区、候选渠道、条
 
 随后仅维护 plan 的当前 main 状态及本段操作记录，完成本地 merge commit。按既有“每次授权只执行一条明确命令”的规则，本次 merge 授权用于上述一条合并；远程 main 的同步作为后续一条 push 展示具体命令获取授权，不自动复用上一轮已用完的 push 授权。
 
+## 2026-11-09：P02-T01 宿主预检与兼容版本选择
+
+用户明确以后以“P项／T项”代称一级开发项与其下任务，已写入 AGENTS，并统一当前 plan 的措辞；历史原文不追改，所有原编号保留。开始时 main 与 origin/main 同为 `b09c5a5`、工作区干净，从该累计提交创建 `phase/p02-toolchain`。上次用户授权的 `git -c http.proxy=http://127.0.0.1:7897 push origin main` 已成功，远端 API 核对一致；本轮无 push／merge 授权或动作。
+
+### 实际环境
+
+执行 `sw_vers`、`uname -m`、`sysctl`、`df -h .`、Node／npm／Git 版本查询、`java_home -V`、PATH 解析和默认位置检查。硬件 sysctl 在受限环境被拒绝后仅为只读查询提权重试，得到 Apple M5 与 25769803776 字节（24 GiB）内存。macOS26.6／25G72，arm64，工作盘可用约817GiB。磁盘与总内存满足官方列出的基本门槛；没有测量运行模拟器时的可用内存，不能据此声明启动已通过。
+
+Node26.13.0、npm11.20.0、Git2.56.0 位于 `/opt/homebrew/bin`，复用而不降级或重复安装。`/usr/bin/java`、`javac` 是系统入口，`java_home -V` 找不到 Java Runtime；系统 JDK 目录为空，常见 Homebrew JDK17／21 路径不存在。`adb`、`sdkmanager`、`pico-cli` 不在 PATH；`/usr/bin/pico` 是系统文本编辑器，不能算 PICO CLI。
+
+未设置 JAVA_HOME／ANDROID_HOME／ANDROID_SDK_ROOT；`~/Library/Android`、`~/.android`、`~/Library/PICO`、`~/.pico`、`~/.pico-cli`、全局 `@picoxr` 包目录均未发现。`/Applications` 未见 PICO／Android／Java 相关应用。结论限于 PATH、环境变量和本次列明的默认位置，不声称遍历了整块磁盘；没有 SDK、工具或应用的安装动作。
+
+### 官方证据与版本决策
+
+1. [CLI 初始化](https://developer.picoxr.com/document/pico-cli/quickstart-common/)与[配置说明](https://developer.picoxr.com/document/pico-cli/config/)：Node >=20，CLI／Agent 插件／知识库解耦，知识库按 SDK major.minor 匹配；setup 不等于 SDK／Editor／Emulator 已全部安装。网页正文在 RSC 数据中，使用 JSON 解码提取 insert 文本核对，没有执行网页脚本。
+2. [官方 npm 元数据](https://registry.npmjs.org/@picoxr%2fpico-cli)核对到0.6.1（engines Node>=20）。仅把发布包下载到 `$TMPDIR/dt-pico-cli-0.6.1.tgz`，SHA-512 与 npm dist.integrity 一致；静态读取 package.json 与 dist 源码，没有 npm install、npx 或执行包。包内 Primer 的 `PRIMER_REQUIRED_JAVA_MAJOR=21`，便携 JDK 解析为 Adoptium21；因此选 ARM64 JDK21，而非仅按 AGP 最低值选17。
+3. [官方 Welcome Space 固定提交](https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-WelcomeSpace/tree/28e389f5b3a1a5022f5bfda873728f37899327a5)的 versions.toml／Wrapper／app 配置给出 SDK BOM6.1.9、AGP8.8.0、Kotlin2.0.0、Gradle8.10.2、compileSdk／targetSdk35、minSdk26 与 arm64-v8a。示例 JVM 字节码目标11，不能与构建进程 JDK 混淆；P02-T03 生成模板后再核对，不把本次参考视为已引入示例代码或依赖。
+4. [AGP8.8 兼容表](https://developer.android.com/build/releases/agp-8-8-0-release-notes)确认 Gradle8.10.2、Build Tools35.0.0、JDK最低17；[Gradle兼容表](https://docs.gradle.org/current/userguide/compatibility.html)确认从8.5起可以运行于Java21。选 JDK21 同时满足 CLI 的要求，实际编译仍待 T03。
+5. CLI0.6.1 内置的[公开工具配置接口](https://is.snssdk.com/service/settings/v3/?app=1&aid=13&caller_name=spatial_plugin)在中国区 `sdk_config` 提供 macOS aarch64 的 Editor6.1.9、Emulator6.1.0；国际 `sdk_config_global` 的 Editor 为6.1.7，不混用。选择中国区稳定6.1线和SDK6.1.9、知识库6.1线；工具间不要求版本号相等。知识库补丁、插件和引擎具体发布版本待 T02 的实际解析记录；这是选定兼容线，不是已经锁定并运行的整套工具。
+6. [Emulator 宿主要求](https://developer.picoxr.com/document/spatial-toolkit/install-pico-emulator/)列 macOS14、16GB RAM、32GB磁盘与 Apple Silicon；[CLI Emulator 指南](https://developer.picoxr.com/document/pico-cli/emulator-guide/)建议至少12GB可用内存，单实例约6GB／6vCPU。只准备一个实例，不通过已满足最低参数推定 M5／macOS26.6 组合已经官方实测。
+
+选择的缺失组件、安装位置及依据已集中写 technology_stack 第4节。优先由兼容的 CLI 工作流准备 JDK21 与 Android工具；JDK21 补丁版本、platform-tools 发布版本及实际工具路径在 T02 安装后记录，不在本次捏造。计划 PICO_HOME 为 `~/Library/PICO/sdk`、Android SDK 为 `~/Library/Android/sdk`，当前均不存在；知识库及工具子目录按实际解析布局填写，不手工编造。Android Studio／PDC 保持可选，未扩展必装清单。
+
+### 新问题 A00-T03 与验收边界
+
+同一公开配置的6.1 Editor／Emulator 包均通过 uses-license 引用 `pico-spatial-tools-license`，其原文要求开发者已与 PICO 签署 Mutual Non-Disclosure Agreement，并引用 [SDK条款](https://developer.picoxr.com/document/distribute/sdk-license-terms/)。本项目尚无用户已签署记录，元数据是否沿用旧文本、公开赛事是否有适用授权说明亦未确认。此次只检查元数据，没有下载这些工具包或接受协议；不能把公开下载地址当作前置条件已满足。
+
+该跨 T项问题登记 A00-T03，影响 P02-T02 相关工具下载与后续原生验证，细节与依赖已写 plan；不替用户接受未知条件或发送咨询。它不妨碍完成本次技术预检及选型，但未厘清前不能宣称相关工具已获准使用。notices 同步候选工具的许可核对状态，无新增实际运行时依赖。
+
+P02-T01 三条验收已满足：当前状态经实际查询，选择有官方包／源码／文档依据，缺失组件和计划位置明确；T02／T03 保持未完成。本次只读取得临时证据并编辑五份根目录文档，无工具安装、引擎运行、工程生成、设备启动或付费行为。
+
+文档检查通过：46 个 P系列 T项编号未变，A00-T01／T02／T03 连续保留，问题计数与勾选一致，本地链接有效、LICENSE 未变；官方工具版本／架构与 Primer Java要求有原件对应，CLI tarball 完整性通过。独立只读复核确认兼容与验收边界，发现并修正 plan 第1节“P02尚未开始”的过期表述。`git diff --check` 通过；结果在本分支本地提交，不上传或合并。
+
 ## 后续记录方式
 
 每条围绕任务 ID 记录：日期、阶段与实际分支、解决的问题、关键方法／取舍、修改文件、执行的检查及结果、证据位置、提交（如有）和下一步。外部命令授权及执行结果简明记录；失败、未验证和已通过分开写。长日志留在临时或构建输出目录，文档保留必要摘要和可定位证据。

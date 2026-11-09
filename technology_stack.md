@@ -57,16 +57,23 @@ PDC 是本地桌面软件，不是开发者网页；CLI 原生快速开始未把
 
 ## 4. 版本与安装状态
 
-截至本轮仅有文档，未创建 Android 工程，没有锁定的应用依赖版本，也没有执行安装。
+2026-11-09 P02-T01 已完成只读预检与选型。尚未创建 Android 工程或安装工具；下列“选定”不是已安装或实测兼容。来源与方法见 history。
 
 | 项 | 当前记录 | 版本固定规则 |
 | --- | --- | --- |
-| Node.js／npm／Git | 先前只读检查可用，P02 重新确认 | CLI 文档要求 Node.js 20 或更高；最低要求不等于所有组合已验证 |
-| PICO CLI、SDK、知识库 | 尚未安装／锁定 | 选择互相兼容的 SDK 线，记录实际版本、来源、doctor 和 smoke 结果 |
-| JDK／Android SDK／ADB | 先前 PATH 或常见位置未就绪 | 按模板、AGP 与 doctor 固定，不根据旧记录推定 |
-| Emulator／Editor | 尚未安装／验证 | 与 SDK 和目标 OS 兼容，不默认工具版本号相同 |
-| Android Studio | 先前常见位置未发现 | 若采用 Spatial Plugin，当前官方要求 2025.1.x，安装时再核实 |
-| Kotlin／Compose／Gradle／AGP 等 | 尚无工程清单 | 采用可构建模板的配套版本，集中管理，禁止动态版本 |
+| 宿主 | macOS 26.6（25G72）、arm64、Apple M5、24 GiB RAM；磁盘可用约 817 GiB | 满足官方列出的 ARM／内存／磁盘基本要求；不是模拟器已运行的证明，启动前应留至少 12 GB 可用内存 |
+| Node.js／npm／Git | 已有 v26.13.0／11.20.0／2.56.0，均来自 `/opt/homebrew/bin` | 复用；CLI 包 engines 为 Node >=20，P02-T02 再做实际运行验证 |
+| PICO CLI | 未安装；选定 `@picoxr/pico-cli@0.6.1` | 官方 npm 包元数据及完整性已核对；不运行本次下载的临时包 |
+| Spatial SDK／知识库 | 未引入；选定 SDK BOM 6.1.9，知识库匹配 6.1 major.minor 线 | 6.1.9 官方示例与 SDK 6.1 文档配套；agent-vault 与检索引擎各有版本，P02-T02 解析后记实际版本，不能虚构为同号 |
+| Editor／Emulator | 未安装；选定中国区稳定包 Editor 6.1.9、Emulator 6.1.0，均 macOS aarch64、OS 6 线 | 来自 CLI 使用的官方 `sdk_config` 元数据；许可前置条件见 A00-T03，版本数字不要求相同 |
+| JDK | `/usr/bin/java` 仅占位器，`java_home -V` 无运行时；选定 ARM64 JDK 21 | CLI 0.6.1 Primer 要求 >=21；AGP 8.8.0 最低17，Gradle 8.10.2 可运行于21；优先复用 CLI 的便携 JDK，具体补丁随实际安装记录 |
+| Android SDK／ADB | PATH、环境变量与默认位置均未就绪 | 选 API35、Build Tools35.0.0、platform-tools；计划根目录 `~/Library/Android/sdk`，实际以工具解析结果对齐，不重复下载 |
+| Kotlin／Gradle／AGP | 尚无工程；选官方示例的 Kotlin 2.0.0、Wrapper 8.10.2、AGP 8.8.0 | compileSdk／targetSdk35、minSdk26、arm64-v8a；保留示例 JVM 字节码目标11，运行 Gradle 的 JDK21 是另一回事；Compose 依赖按 Spatial BOM 与模板，不另拼版本 |
+| Android Studio／PDC | `/Applications` 未发现；不选为本次必装 | CLI 原生路线无需它们；将来若改用 Studio 插件再按官方 2025.1.x 条件确认 |
+
+计划位置：`npm prefix -g` 实际为 `/opt/homebrew`（安装前核对写权限）；`PICO_HOME=~/Library/PICO/sdk`；CLI 配置 `~/.pico/config.json`，缓存 `~/.pico-cli/`；Primer 便携 JDK 位于 `~/.pico/primer-cli/jdk`。这些 PICO 路径本次均未创建，安装时通过实际配置与 doctor 核对。Emulator 的 PICO 工具目录和 Android SDK 根目录是不同概念，不混用。
+
+本次依据：[PICO 官方 CLI 包](https://www.npmjs.com/package/@picoxr/pico-cli/v/0.6.1)、[官方配置说明](https://developer.picoxr.com/document/pico-cli/config/)、[官方示例固定提交](https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-WelcomeSpace/tree/28e389f5b3a1a5022f5bfda873728f37899327a5)、[AGP 8.8 兼容表](https://developer.android.com/build/releases/agp-8-8-0-release-notes)、[Gradle Java 兼容表](https://docs.gradle.org/current/userguide/compatibility.html)。版本线已选，安装／构建验证分别属于 P02-T02／T03；模板生成结果若与此基线不同，先解释差异并同步版本，不静默升级。
 
 P02 完成后补入实际版本、位置、官方来源、验证日期及兼容结论；长日志只在 history.md 记录摘要及证据位置。升级先检查兼容链，再运行必要回归。[CLI 配置](https://developer.picoxr.com/document/pico-cli/config/)、[Studio 插件要求](https://developer.picoxr.com/document/spatial-toolkit/install-spatial-plugin/)
 
