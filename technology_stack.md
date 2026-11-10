@@ -85,33 +85,41 @@ Codex配套仅安装 `lark-shared`（技能版本1.1.0）与 `lark-im`（1.0.0�
 
 ## 4. 版本与安装状态
 
-2026-11-09 P02-T01 已完成预检，T02的本机基础工具已安装验证；插件部分注册。模板草稿已生成但因A00-T03扩展而停止使用、未入库，未产出APK，未安装／启动Editor或Emulator。选型、下载与实际验收分开记录。
+2026-11-10完成P02-T02／T03：工具安装在用户本机持久目录，原生Stage调试APK已构建、安装、启动、停止和重启。当前为工程验证入口，课程与最终视觉尚未实现；真机未测。
 
-| 项 | 当前记录 | 版本固定规则 |
+| 项 | 实际版本与位置 | 已验证范围 |
 | --- | --- | --- |
-| 宿主 | macOS 26.6（25G72）、arm64、Apple M5、24 GiB RAM；磁盘可用约 817 GiB | 满足官方列出的 ARM／内存／磁盘基本要求；不是模拟器已运行的证明，启动前应留至少 12 GB 可用内存 |
-| Node.js／npm／Git | 已有 v26.13.0／11.20.0／2.56.0，均来自 `/opt/homebrew/bin` | 复用；CLI 包 engines 为 Node >=20，P02-T02 再做实际运行验证 |
-| PICO CLI | 已本机全局安装 `@picoxr/pico-cli@0.6.1`，入口 `/opt/homebrew/bin/pico-cli` | `--version` 实测 public／darwin-arm64；包位于 `/opt/homebrew/lib/node_modules/@picoxr/pico-cli`，不是临时或 Agent 环境 |
-| Spatial SDK／知识库 | 正式工程未入库；草稿BOM6.1.9。agent-vault6.1.2已下载至本机6.1目录，NDA疑问已由官方澄清，尚未查询验证 | 全局环境记录version6.1／platform spatial；graphify安装未完成，不能以数据目录存在或环境记录当作MCP可用 |
-| Editor／Emulator | 未安装；选定中国区稳定包 Editor 6.1.9、Emulator 6.1.0，均 macOS aarch64、OS 6 线 | 来自 CLI 使用的官方 `sdk_config` 元数据；NDA澄清依据见 A00-T03，版本数字不要求相同 |
-| JDK | 已本机 Homebrew 安装 ARM64 OpenJDK21.0.13.0.3，位于 `/opt/homebrew/Cellar/openjdk@21/21.0.13.0.3` | 用户标准 JVM 目录已注册，新登录 shell 的 java、java_home 与 Primer Java 检查通过；不在CLI专用目录重复安装 |
-| Android SDK／ADB | 已安装到 `~/Library/Android/sdk`：命令行工具23.0、platform-tools37.0.1、API35 r2、Sources35 r1、Build Tools35.0.0 | 新登录 shell 可找到 sdkmanager／adb；adb version与Primer底层Android检查通过。23.0把 sdkmanager 转接到 Android CLI1.1.16717390，已用真实 help 核对实际安装命令；未将此变化当作PICO模拟器已兼容 |
-| Kotlin／Gradle／AGP | T01初选为示例组合；T03真实模板改为Kotlin2.1.20、Wrapper8.13、AGP8.13.2，尚未完成编译 | 官方Stage6.1.0草稿为compile／target／minSdk35、arm64-v8a、JVM目标11；[AGP8.13配套要求](https://developer.android.com/build/releases/agp-8-13-0-release-notes)支持Gradle8.13／Build Tools35.0.0／JDK最低17。保留官方模板组合而不回退旧示例；BOM仍6.1.9。Gradle8.13已下载到本机 `~/.gradle/wrapper/dists`，不是构建通过 |
-| Android Studio／PDC | `/Applications` 未发现；不选为本次必装 | CLI 原生路线无需它们；将来若改用 Studio 插件再按官方 2025.1.x 条件确认 |
+| 宿主 | macOS26.6（25G72）、arm64、Apple M5、24 GiB RAM | 单个模拟器实际启动；不推定真机性能 |
+| Node／npm／Git | v26.13.0／11.20.0／2.56.0，`/opt/homebrew/bin` | 复用已有安装 |
+| PICO CLI | public0.6.1，`/opt/homebrew/bin/pico-cli` | 官方更新检查返回当前即最新；未升级 |
+| Spatial SDK | `com.pico.spatial:bom:6.1.9`，工程 `gradle/libs.versions.toml` | app实际编译并运行；SDK由Gradle解析，缓存位于用户 `~/.gradle` |
+| PICO知识库 | agent-vault6.1.2，`~/Library/PICO/sdk/6.1/agent-vault/spatial` | knowledge doctor通过；真实MCP initialize／tools/list／graph_stats／query_graph成功，返回DefaultStage等6.1本地文档 |
+| 知识查询运行时 | Graphify0.6.2，`~/.local/bin/graphify`；uv工具环境 `~/.local/share/uv/tools/graphify-vault` | 非Agent临时环境；运行时doctor及MCP服务探测通过 |
+| Agent插件 | spatial0.6.1、general0.1.1，用户 `~/.codex/plugins/cache/pico-xr/` | 官方plugin install修复成功；限定pico-xr列表确认installed／enabled。当前会话未冒称已加载知识工具，直接stdio协议探测已通过；新会话／MCP刷新用于加载工具列表 |
+| Spatial Editor | 6.1.9，`~/Library/PICO/sdk/6.1/editor/Spatial Editor.app` | editor doctor通过；托管headless实例ready，backendConnected／mcpConnected／backendToolCallable均true。临时验证项目不导入产品，结束后status确认无运行实例 |
+| Emulator | 6.1.0，`~/Library/PICO/sdk/6.1/emulator` | 唯一AVD `Dimensional_Traces_6_1` 位于 `~/.pico/avd`；ADB为emulator-5554，bootCompleted=true；实际Android16／API36镜像，应用仍按API35编译及target |
+| JDK | Homebrew OpenJDK21.0.13.0.3，已注册用户JVM目录 | 新登录shell与Gradle实际构建通过 |
+| Android SDK／ADB | `~/Library/Android/sdk`；命令行工具23.0（Android CLI1.1.16717390）、platform-tools37.0.1、API35 r2、Sources35 r1、Build Tools35.0.0 | 构建、ADB、签名核验、APK元数据读取通过 |
+| 模板／构建 | Stage templates6.1.0；AGP8.13.2、Kotlin2.1.20、Gradle Wrapper8.13 | 使用实际模板配套，替代T01参考示例的AGP8.8／Gradle8.10；compile／target／minSdk35、arm64-v8a、JVM目标11。Wrapper由本机Gradle生成，配置官方分发SHA-256 |
+| Android Studio／PDC | 未安装 | 本次CLI闭环不需要 |
 
-本机实际位置：CLI全局前缀 `/opt/homebrew`；Android SDK为 `~/Library/Android/sdk`，命令行工具实际目录 `cmdline-tools/23.0`，`latest` 为指向它的链接；JDK注册链接 `~/Library/Java/JavaVirtualMachines/openjdk-21.jdk` 指向 Homebrew JDK。`~/.zprofile` 已以独立标记块持久配置 JAVA_HOME／ANDROID_HOME／PICO_HOME及PATH，原内容保留；新登录shell验证通过，不依赖Agent进程环境。`~/.pico/config.json` 的picoHome为 `~/Library/PICO/sdk`（目录已创建，Editor／Emulator未装；模板与知识包已取得，NDA疑问已澄清）；CLI公共插件源码缓存位于 `~/.pico-cli/cache`。没有把工具装入Agent专用虚拟环境或 `/private/tmp`，临时目录只留下载元数据、校验／规则备份及未入库的模板审查草稿。
+本机路径由新 `/bin/zsh -lc` 验证：JAVA_HOME、ANDROID_HOME、PICO_HOME与PATH均持久有效；`~/.pico/config.json` 的picoHome为 `~/Library/PICO/sdk`。PICO Editor／Emulator来自CLI中国区官方 `sdk_config`，不是从隔离环境复制的工具。
 
-setup审阅页显示默认SDK6.0，但真实项目BOM明确后拉取的是6.1数据，全局记录也为6.1；不把审阅页默认值当作实际项目版本。spatial插件0.6.1、general插件0.1.1已注册在用户本机Codex全局配置（公共插件本身的正常集成位置，不是工具的隔离运行环境）。此前因许可疑问停止setup与构建；2026-11-10官方已澄清并恢复执行，graphify与知识查询仍待验收。工具生成的额外根目录指南随未提交草稿移到临时审查目录，原AGENTS正文保留，并补充本机安装与隐式下载的经验规则。底层Java／Android检查通过，完整doctor、MCP查询、模拟器均未通过。
+**诊断边界：**完整doctor为PARTIAL，未报告阻断error；警告为未安装的性能分析依赖，以及项目未保留CLI要求的额外根目录指南。前者留P13性能工作按需准备；后者按用户七文档约束，将SDK入口整合在现有AGENTS中，移除生成指南，不伪造context doctor通过。知识、Editor、Java／Android及插件实际检查均通过。Editor动态工具和知识MCP的宿主重新加载仍需新会话／刷新；已通过的后端及直接MCP调用分别记录，不混称。
 
-此次setup也带入Codex宿主hooks：general0.1.1配置有5条注册（提示提交1、工具前2、工具后1、工具失败后1），交给CLI的 `telemetry ingest-hook` 处理；spatial0.6.1另有1条工作流上下文注册。它们来自插件安装，不是本仓库Git hooks；是否经用户界面批准、是否实际执行需分别核对，插件注册不等于钩子已获批准。本次仅查来源，不修改或审批钩子；源文件位置与具体注册点见history。
+首次setup遇到Git网络超时及Codex全市场列表久候，未完整提交Host状态；限定 `pico-xr` 的列表成功，后续官方plugin install已成功完成修复。Git仅在该修复命令使用本机既有代理，不修改全局代理配置。setup刷新原有插件hook配置，不替用户审批hook，不能以注册成功推定其已获批准；原general5条、spatial1条来源见history。
 
-本次依据：[PICO 官方 CLI 包](https://www.npmjs.com/package/@picoxr/pico-cli/v/0.6.1)、[官方配置说明](https://developer.picoxr.com/document/pico-cli/config/)、[官方示例固定提交](https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-WelcomeSpace/tree/28e389f5b3a1a5022f5bfda873728f37899327a5)、[AGP 8.8 兼容表](https://developer.android.com/build/releases/agp-8-8-0-release-notes)、[Gradle Java 兼容表](https://docs.gradle.org/current/userguide/compatibility.html)。版本线已选，安装／构建验证分别属于 P02-T02／T03；模板生成结果若与此基线不同，先解释差异并同步版本，不静默升级。
+**原生工程入口：**`app/src/main/kotlin/com/lcy/spatiallearning/platform/SpatialApplication.kt` 调用 `launch(::mainApp)`，`Main.kt` 声明 `DefaultStage`，`HomeStage.kt` 通过 `SpatialView` 的AttachmentPanel创建启动标记。保留官方Stage Mixed启动样式；没有把该调试画面宣称为最终黑石世界。`core`尚未建立，按P04首次领域实现时添加，当前无空模块或模板占位测试。
 
-P02 完成后补入实际版本、位置、官方来源、验证日期及兼容结论；长日志只在 history.md 记录摘要及证据位置。升级先检查兼容链，再运行必要回归。[CLI 配置](https://developer.picoxr.com/document/pico-cli/config/)、[Studio 插件要求](https://developer.picoxr.com/document/spatial-toolkit/install-spatial-plugin/)
+**本批验证：**`./gradlew :app:assembleDebug :app:lintDebug`成功，lint零error，保留兼容版本／系统启动主题的警告；实际APK路径 `app/build/outputs/apk/debug/app-debug.apk`，包名 `com.lcy.spatiallearning`，versionCode1／versionName0.1.0-dev，debug签名核验通过。模拟器安装、前台Activity、画面、停止后PID消失、重启及crash缓冲区均已检查。`--spatial`截图参数在此镜像不支持，使用标准截图实际看到启动面板；图像见本机 `app/build/reports/bootstrap-emulator.png`（构建产物不提交）。Vulkan/MoltenVK启动警告仍保留，不据画面可见推定所有GPU路径通过。
+
+实际解析的debug及release运行时各94个物理依赖组件，坐标／哈希／包内许可映射保存在 `app/src/main/assets/legal/dependencies.json`，原始license／notice文本随资源保存；分发告知见THIRD_PARTY_NOTICES。当前不是发布候选，发布前仍按实际release APK复核完整许可和资源。
+
+来源：[官方CLI0.6.1](https://www.npmjs.com/package/@picoxr/pico-cli/v/0.6.1)、[官方Stage模板包](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)、[CLI原生路线](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/)、[AGP8.13兼容要求](https://developer.android.com/build/releases/agp-8-13-0-release-notes)、[Gradle8.13分发校验和](https://services.gradle.org/distributions/gradle-8.13-bin.zip.sha256)。详细命令、失败与恢复证据归入history。
 
 ## 5. 代码结构与边界
 
-以下是未来布局，不表示文件已经存在。先保留官方模板所需文件，再按职责组织；SDK 专用入口和资源模块名以实际模板为准。
+以下为目标布局；当前已存在app原生入口、构建配置与Wrapper，其余领域／课程目录仍待对应P项实现。SDK入口以第4节实际模板为准。
 
 ```text
 根目录七份文档

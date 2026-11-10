@@ -1,0 +1,11 @@
+Terms and Conditions
+
+Copyright © PICO Immersive Pte. Ltd. and its affiliates. All rights reserved.
+
+This SDK or tool is confidential and only available for and licensed to developers having entered into Mutual Non-Disclosure Agreement ("Agreement") with PICO. If you have not entered into the Agreement, please immediately stop all access or use of this SDK or tool.
+
+Your use of this SDK or tool is subject to the Agreement, and also PICO SDK License Terms, available at https://developer.picoxr.com/document/distribute/sdk-license-terms/.
+
+To the extent any terms of the PICO SDK License Terms conflict with the Agreement, the Agreement shall prevail.
+
+THIS SDK OR TOOL IS LICENSED AND DISTRIBUTED "AS-IS", WITHOUT ANY EXPRESS OR IMPLIED WARRANTIES, GUARANTEES OR CONDITIONS OF ANY KIND.

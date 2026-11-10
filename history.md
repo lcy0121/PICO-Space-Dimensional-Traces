@@ -377,3 +377,45 @@ technology_stack记录实际位置、来源、验证和账号边界，notices登
 针对原问题的正式答复足以解除A00-T03的工具使用阻碍，无需继续等待先前邮件。本地agent-vault／templates的package.xml第5行旧文本不改写；其他SDK条款、各资源使用／分发条款继续逐项核对。已更新七份根目录文档，飞书账号与指定外部群只读验证也同步为实际状态。P02-T02／T03仍待各自实际验收。
 
 Git：用户单独授权后，在原issue/a00-t03执行git merge --ff-only main，从e38b0cb快进至21d697c；未改动远端。
+
+
+## 2026-11-10：P02-T02／T03本机工具链恢复与原生闭环
+
+### 分支及执行边界
+
+用户另行授权后，切回既有phase/p02-toolchain并只执行一次 `git merge --ff-only issue/a00-t03`，从f00355c快进到21cadf4。后续修订继续该分支，未新建修订分支，未merge到main、未push。本轮只完成P02启动工程，没有开始P03黑石／点云或P04数学实现；先前P04／P05准备内容完整保留。
+
+### 本机安装与修复证据
+
+- CLI public0.6.1更新查询返回最新仍为0.6.1，未按群聊提及臆测0.7.0可用或升级。Editor以 `pico-cli editor install --editor-version 6.1.9 --yes` 安装，约805MB归档校验通过，落在用户 `~/Library/PICO/sdk/6.1/editor/Spatial Editor.app`。Emulator以 `pico-cli emulator install 6.1.0 --source cn --format json --yes` 安装在同一持久PICO_HOME；没有装入临时目录或Agent专属环境。
+- 执行setup前将AGENTS复制至系统临时目录。首次setup先遇GitHub连接超时，重试取到官方插件；其 `codex plugin list` 全市场枚举久候约3分钟，停止本次子检查后setup继续安装运行时，但Host状态未完整提交，最终报插件验证失败。没有把这个退出结果写成setup成功。限定 `codex plugin list --marketplace pico-xr --json` 实测两插件installed／enabled；完整doctor随后也完成插件检查。短暂启动的doctor --fix在发现setup已进入同一运行时安装后停止，未让重叠安装继续。
+- setup通过本机uv取得Graphify0.6.2，环境 `~/.local/share/uv/tools/graphify-vault`，入口 `~/.local/bin/graphify`，Python3.11.13；其doctor4项通过。knowledge doctor确认6.1工作区、graph.json及serve探测全部通过。
+- 后续官方 `pico-cli plugin install --scope global --agent-tool codex --platform spatial --project . --format json --yes` 再次遇Git网络超时。确认macOS既有系统代理为本机127.0.0.1:7897且只读ls-remote通过后，仅在该命令注入 `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.proxy GIT_CONFIG_VALUE_0=http://127.0.0.1:7897`，官方修复返回SUCCESS，Host ensured，spatial0.6.1／general0.1.1，restartRequired=true。没有修改全局代理、Git配置或私有项目远端。
+- setup／修复只刷新既有插件版本，没有替用户批准hooks。生成的两份根目录指南移至系统临时目录，AGENTS的自动链接块改为已安装插件及知识库路径入口，保留用户规则与七文档约束。该选择会让context doctor继续警告，不能宣称该特定检查通过。
+- 新 `/bin/zsh -lc` 实测CLI、Java、ADB路径及PICO_HOME／ANDROID_HOME持久有效。完整doctor返回PARTIAL、无阻断error：CLI0.6.1、插件0.6.1、SDK6.1.9、知识6.1、Emulator6.1.0、Editor6.1.9；保留性能工具依赖警告与项目context警告。性能工具待真正性能采集时按需准备。
+
+### 真实知识查询与Editor连接
+
+当前Codex已加载的工具列表没有知识工具，未声称同会话完成Host工具重新加载。使用本机Graphify环境中的MCP客户端，经 `pico-cli knowledge server` 的标准stdio协议实际initialize、tools/list，发现query_graph／graph_stats／switch_workspace；stats返回7549节点、128201边。以DefaultStage、SpatialView、SpatialAppScope为查询，返回6.1工作区中声明Stage和附件面板的文档路径。随后阅读命中的真实文档与模板源代码，未只凭图中INFERRED关系生成API。直接MCP协议链已通过；插件重载需新会话／刷新，作为Host加载边界保留。
+
+通过已连接Editor托管工具指定version6.1.9、临时验证项目，返回phase=ready、headless、editorRunning=true、backendConnected=true、mcpConnected=true、backendToolCallable=true。提示宿主应刷新动态schema，未因此声称已加载全部新工具。验证项目在 `$TMPDIR/dt-p02-editor-readiness`，不导入产品。后续插件修复后gateway stop提示无托管实例；CLI editor status交叉确认无运行Editor／MCP实例，无遗留临时场景进程。
+
+### Stage工程与资源
+
+在 `$TMPDIR/dt-p02-stage-fresh-20261110` 用真实project create生成stage、包名com.lcy.spatiallearning、SDK6.1.9；实际下载源为cn，templates6.1.0已安装且匹配。审查后只导入app、Gradle配置与Wrapper必要文件；源码迁到约定的src/main/kotlin，未覆盖根目录文档。模板入口为SpatialLaunchActivity、Application.launch(::mainApp)、DefaultStage和SpatialView附件面板，位置Vector3(0,1.5,-1.5)，文字明确为工具链验证、课程未开放。没有新增课程数学或空core模块。
+
+保留实际模板AGP8.13.2／Kotlin2.1.20，使用本机官方Gradle8.13在临时空工程生成Wrapper并加入官方分发SHA-256。移除模板box.usdz、全部模板PNG／3D图标和无意义占位测试，使用项目原创XML矢量图标；清理未用颜色、默认备份规则并关闭系统云备份。应用versionCode1、versionName0.1.0-dev、compile／target／minSdk35、arm64-v8a、JVM目标11。local.properties仅本机使用，不入Git。
+
+实际debug／release运行时各解析94个物理组件；POM与AAR/JAR嵌入声明核对后，assets/legal保存逐组件坐标、artifact SHA-256、POM许可、内嵌license／notice映射及原始文本，重复内容按哈希去重。Guava许可取父POM，4个PICO Compose衍生AAR同时保留Apache和PICO声明；不能只看POM。部分AAR的PICO声明也仍含旧NDA文字，属于同一A00-T03已澄清问题，保留原文，不重新虚构未签NDA阻断。本次并非发布许可审查完成，P15仍复核实际发布包及原生组件。
+
+### 构建、安装与观察证据
+
+首次 `./gradlew :app:assembleDebug :app:lintDebug` 在本机完成（9m55s，47项任务）；清理后再次通过。lint无error，警告为较新可用版本、target35及模板要求的系统启动主题，不为清除警告升级已配套工具。没有执行不存在的core测试，也没有将已删除的模板算术占位测试当作产品测试。
+
+Emulator创建前列表为空，仅创建Dimensional_Traces_6_1。直接使用本机签名QEMU启动，pid17494，ADB emulator-5554，bootCompleted=true／getprop=1；镜像实际Android16／API36、build.display.id=6.1.0。启动日志存在Vulkan/MoltenVK警告，保留证据；实际应用画面可见，不由此推定其他GPU效果通过。
+
+APK安装Success，前台Activity为com.lcy.spatiallearning/.platform.LaunchActivity，取得实际画面。`--spatial --size`截图被该镜像screencap拒绝，改用标准截图成功，画面可见原生启动文字面板及模拟器默认房间；不称其为最终产品美术。app stop后pidof为空，重新launch成功并再次取得PID；检查crash缓冲区无启动崩溃记录。apksigner验证debug APK的v2签名通过，aapt核对包名、版本及API35。APK在app/build/outputs/apk/debug/app-debug.apk，截图在app/build/reports/bootstrap-emulator.png，均为忽略的本机构建产物。真机、输入、舒适度、最终视觉和课程学习效果未测。
+
+主要原始日志保存在系统临时目录：dt-p02-setup.log、dt-p02-plugin-repair-proxy.log、dt-p02-doctor-after.json、dt-p02-knowledge-doctor.json、dt-p02-knowledge-query.json、dt-p02-editor-doctor.json、dt-p02-emulator-start.json、dt-p02-build*.log、dt-p02-crash-*.log；临时日志不入Git。
+
+最终资源合入后的构建／lint再次通过（28s）；7份根目录文档及全部本地文档链接有效，49个T项编号保持不变，本批仅A00-T03／P02-T02／P02-T03从未完成转为完成。94项运行时ledger及notice路径与APK assets一致。当前APK31,320,809字节，SHA-256 `c8e486f1b4ea4cd4c02ab7f687a63be87641fcf1555506482bff31af7adde902`。

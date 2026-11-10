@@ -1,6 +1,6 @@
 # 维迹 / Dimensional Traces：产品设计稿
 
-更新：2026-11-10。本文维护产品内容与讨论确定的设计细节，尚未进入正式实现。
+更新：2026-11-10。本文维护产品内容与讨论确定的设计细节；原生工程已完成启动闭环，学习专题及最终场景尚待实现。
 
 完整技术路线见 [technology_stack.md](technology_stack.md)，实施任务与验收见 [plan.md](plan.md)，过程记录见 [history.md](history.md)，开发规则见 [AGENTS.md](AGENTS.md)。七份长期文档统一放在工作目录根目录。
 
@@ -10,7 +10,7 @@
 
 GitHub 仓库：[PICO-Space-Dimensional-Traces](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)，用户已创建为私有仓库，并添加 [MIT License](LICENSE)。“看见分类”和“维度之外”为早期工作名称，不再作为当前产品名称。
 
-开发前置：官方已澄清公开PICO工具链无需另签NDA，恢复原生工程准备；不改变已确认的产品范围。版本与证据统一见technology_stack和history。
+开发前置：官方已澄清公开PICO工具链无需另签NDA，原生工程准备已完成P02验收；不改变已确认的产品范围。版本与证据统一见technology_stack和history。
 
 ## 1. 产品目的与用户
 

@@ -8,7 +8,7 @@ GitHub 仓库：[PICO-Space-Dimensional-Traces](https://github.com/lcy0121/PICO-
 
 参赛开发者／团队名称：**维迹空间团队**。项目按独立开发、AI辅助执行推进。
 
-**当前状态：官方已澄清公开工具链无需另签NDA，工具链准备恢复进行中。尚无通过设备验收的 APK、产品实机截图或已验证的设备效果。**
+**当前状态：P02工程闭环已完成。开发版可在Emulator6.1.0启动原生空间提示面板，课程内容与最终视觉仍在开发，真机尚未测试。**
 
 ## 适合谁
 
@@ -50,11 +50,33 @@ GitHub 仓库：[PICO-Space-Dimensional-Traces](https://github.com/lcy0121/PICO-
 
 核心学习无需网络或账号，进度保存在本机。重新安装或清除应用数据可能移除本地进度；最终恢复行为以交付版本说明为准。
 
-目前没有 APK，不能把上述流程当作已经可用的安装教程。PICO Emulator 用于开发期运行验证，不代表真机输入、舒适度和性能已通过测试。
+上述是正式产品的目标流程，当前调试APK只显示工程验证入口。PICO Emulator 用于开发期运行验证，不代表真机输入、舒适度和性能已通过测试。
+
+## 开发版构建与启动
+
+环境：Node.js≥20、PICO CLI0.6.1、JDK21、Android SDK35及Build Tools35.0.0；Gradle8.13由仓库Wrapper提供。Android Studio／PDC不是当前CLI路线的必装项。具体已验证版本和路径见[技术栈](technology_stack.md)。PICO官方已澄清公开工具链无需另签NDA，来源见[历史记录](history.md)。
+
+在已按官方路线配置好工具的本机终端，从仓库根目录执行：
+
+```sh
+./gradlew :app:assembleDebug :app:lintDebug
+pico-cli emulator start --avd Dimensional_Traces_6_1 --bundle-version 6.1.0 --source cn --yes
+pico-cli device list --format json
+```
+
+首次使用、尚无该AVD时，先执行 `pico-cli emulator create --avd Dimensional_Traces_6_1 --bundle-version 6.1.0 --source cn --yes`。从设备列表确认目标ID后安装、启动；将下例 `emulator-5554` 替换为实际ID：
+
+```sh
+pico-cli app install app/build/outputs/apk/debug/app-debug.apk --replace --device emulator-5554
+pico-cli app launch com.lcy.spatiallearning --device emulator-5554
+pico-cli app stop com.lcy.spatiallearning --device emulator-5554
+```
+
+开发版versionName为 `0.1.0-dev`，最低Android API35，使用本机debug签名；不提供发布下载链接。初次构建需要联网取得依赖。当前不要求建立core模块或运行尚不存在的课程测试；数学模块在对应任务加入。第三方组件与包内告知见[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ## 产品效果
 
-当前没有可展示的真实运行截图或演示录像。后续将在原生版本完成后补充，并注明设备或模拟器、版本和演示内容；概念图不会冒充产品实机效果。
+2026-11-10在PICO Emulator6.1.0实测：原生Stage中的“维迹 / Dimensional Traces”面板可见，安装、启动、停止和重启通过，观察期间crash缓冲区未报告启动崩溃。该结果只验证工程启动；黑石、点云、课程、习题及学习效果尚未实现或验收。
 
 ## 面向开发者
 

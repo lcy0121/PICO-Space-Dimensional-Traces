@@ -97,3 +97,7 @@ setup／project create 可能隐式下载 agent-vault 或模板，且 setup 会�
 对于工具包遗留前置条件，记录针对具体版本／原问题的官方澄清及来源后按明确答复执行，不反复等待同一已解除条件；保留原始包文本，不自行改写上游许可。2026-11-10官方确认PICO CLI、Spatial SDK及工具链正式外发，无需签署NDA，来源见history的A00-T03关闭记录。
 
 npm全局安装若提示生命周期脚本未获放行，不能以包已列出就认定工具可用；检查实际二进制，必要时仅执行已审阅的该包安装脚本，再用新登录shell验证路径、架构和版本，不为单次安装放开所有全局脚本。
+
+### SDK上下文入口
+
+本项目按七份根目录文档约束维护规则，不保留setup另生成的根目录指南。SDK开发时读取本机已安装插件的 `~/.codex/plugins/cache/pico-xr/pico-spatial-agentic-tools/0.6.1/AGENTS.md` 及所选技能；真实API来源为 `~/Library/PICO/sdk/6.1/agent-vault/spatial/`。通用知识检索规则见general0.1.1的AGENTS.md。插件指南不覆盖本文件的任务、分支、预算或授权规则。版本改变时同步technology_stack。
