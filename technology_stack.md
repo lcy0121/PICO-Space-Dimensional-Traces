@@ -96,7 +96,7 @@ Codex配套仅安装 `lark-shared`（技能版本1.1.0）与 `lark-im`（1.0.0�
 | PICO知识库 | agent-vault6.1.2，`~/Library/PICO/sdk/6.1/agent-vault/spatial` | knowledge doctor通过；真实MCP initialize／tools/list／graph_stats／query_graph成功，返回DefaultStage等6.1本地文档 |
 | 知识查询运行时 | Graphify0.6.2，`~/.local/bin/graphify`；uv工具环境 `~/.local/share/uv/tools/graphify-vault` | 非Agent临时环境；运行时doctor及MCP服务探测通过 |
 | Agent插件 | spatial0.6.1、general0.1.1，用户 `~/.codex/plugins/cache/pico-xr/` | 官方plugin install修复成功；限定pico-xr列表确认installed／enabled。当前会话未冒称已加载知识工具，直接stdio协议探测已通过；新会话／MCP刷新用于加载工具列表 |
-| Spatial Editor | 6.1.9，`~/Library/PICO/sdk/6.1/editor/Spatial Editor.app` | editor doctor通过；托管headless实例ready，backendConnected／mcpConnected／backendToolCallable均true。临时验证项目不导入产品，结束后status确认无运行实例 |
+| Spatial Editor | 6.1.9，`~/Library/PICO/sdk/6.1/editor/Spatial Editor.app` | editor doctor通过；托管headless实例ready，backendConnected／mcpConnected／backendToolCallable均true。临时验证项目不导入产品；首轮结束后status确认无运行实例。用户反馈窗口不可见后，已另用GUI模式打开ToolchainReadiness，MCP确认gui／headless=false，原生UI读取确认窗口及编辑控件可见 |
 | Emulator | 6.1.0，`~/Library/PICO/sdk/6.1/emulator` | 唯一AVD `Dimensional_Traces_6_1` 位于 `~/.pico/avd`；ADB为emulator-5554，bootCompleted=true；实际Android16／API36镜像，应用仍按API35编译及target |
 | JDK | Homebrew OpenJDK21.0.13.0.3，已注册用户JVM目录 | 新登录shell与Gradle实际构建通过 |
 | Android SDK／ADB | `~/Library/Android/sdk`；命令行工具23.0（Android CLI1.1.16717390）、platform-tools37.0.1、API35 r2、Sources35 r1、Build Tools35.0.0 | 构建、ADB、签名核验、APK元数据读取通过 |
@@ -111,7 +111,7 @@ Codex配套仅安装 `lark-shared`（技能版本1.1.0）与 `lark-im`（1.0.0�
 
 **原生工程入口：**`app/src/main/kotlin/com/lcy/spatiallearning/platform/SpatialApplication.kt` 调用 `launch(::mainApp)`，`Main.kt` 声明 `DefaultStage`，`HomeStage.kt` 通过 `SpatialView` 的AttachmentPanel创建启动标记。保留官方Stage Mixed启动样式；没有把该调试画面宣称为最终黑石世界。`core`尚未建立，按P04首次领域实现时添加，当前无空模块或模板占位测试。
 
-**本批验证：**`./gradlew :app:assembleDebug :app:lintDebug`成功，lint零error，保留兼容版本／系统启动主题的警告；实际APK路径 `app/build/outputs/apk/debug/app-debug.apk`，包名 `com.lcy.spatiallearning`，versionCode1／versionName0.1.0-dev，debug签名核验通过。模拟器安装、前台Activity、画面、停止后PID消失、重启及crash缓冲区均已检查。`--spatial`截图参数在此镜像不支持，使用标准截图实际看到启动面板；图像见本机 `app/build/reports/bootstrap-emulator.png`（构建产物不提交）。Vulkan/MoltenVK启动警告仍保留，不据画面可见推定所有GPU路径通过。
+**本批验证：**`./gradlew :app:assembleDebug :app:lintDebug`成功，lint零error，保留兼容版本／系统启动主题的警告；实际APK路径 `app/build/outputs/apk/debug/app-debug.apk`，包名 `com.lcy.spatiallearning`，versionCode1／versionName0.1.0-dev，debug签名核验通过。模拟器安装、前台Activity、画面、停止后PID消失、重启及crash缓冲区均已检查。最终APK重装后立即launch曾未生成进程；退出记录仅为PACKAGE UPDATED、无crash，显式stop再launch恢复，README已采用这一实测顺序。`--spatial`截图参数在此镜像不支持，使用标准截图实际看到启动面板；图像见本机 `app/build/reports/bootstrap-emulator.png`（构建产物不提交）。Vulkan/MoltenVK启动警告仍保留，不据画面可见推定所有GPU路径通过。
 
 实际解析的debug及release运行时各94个物理依赖组件，坐标／哈希／包内许可映射保存在 `app/src/main/assets/legal/dependencies.json`，原始license／notice文本随资源保存；分发告知见THIRD_PARTY_NOTICES。当前不是发布候选，发布前仍按实际release APK复核完整许可和资源。
 

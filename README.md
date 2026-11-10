@@ -68,9 +68,11 @@ pico-cli device list --format json
 
 ```sh
 pico-cli app install app/build/outputs/apk/debug/app-debug.apk --replace --device emulator-5554
-pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 pico-cli app stop com.lcy.spatiallearning --device emulator-5554
+pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 ```
+
+结束体验时执行 `pico-cli app stop com.lcy.spatiallearning --device emulator-5554`。
 
 开发版versionName为 `0.1.0-dev`，最低Android API35，使用本机debug签名；不提供发布下载链接。初次构建需要联网取得依赖。当前不要求建立core模块或运行尚不存在的课程测试；数学模块在对应任务加入。第三方组件与包内告知见[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
@@ -89,7 +91,7 @@ pico-cli app stop com.lcy.spatiallearning --device emulator-5554
 
 开发分支约定：每个P项只使用一个固定分支，其全部T项和后续修订都在该分支继续；每个A项下的每个T项各用一个固定分支，修订也继续原分支。不为修订另开分支，当前分支映射见开发计划。
 
-本机基础构建工具已准备；官方原生模板仅做过待确认的草稿尝试，尚未入库或通过构建／设备闭环。可复现的构建、运行和测试方法将在正式工程通过验证后补充。
+官方Stage模板和构建配置已入库，本机模拟器启动闭环已验证。重装开发APK后先停止应用再启动，可避免本轮遇到的更新后旧任务状态；具体构建及运行命令见上文。
 
 ## 项目与许可状态
 

@@ -419,3 +419,15 @@ APK安装Success，前台Activity为com.lcy.spatiallearning/.platform.LaunchActi
 主要原始日志保存在系统临时目录：dt-p02-setup.log、dt-p02-plugin-repair-proxy.log、dt-p02-doctor-after.json、dt-p02-knowledge-doctor.json、dt-p02-knowledge-query.json、dt-p02-editor-doctor.json、dt-p02-emulator-start.json、dt-p02-build*.log、dt-p02-crash-*.log；临时日志不入Git。
 
 最终资源合入后的构建／lint再次通过（28s）；7份根目录文档及全部本地文档链接有效，49个T项编号保持不变，本批仅A00-T03／P02-T02／P02-T03从未完成转为完成。94项运行时ledger及notice路径与APK assets一致。当前APK31,320,809字节，SHA-256 `c8e486f1b4ea4cd4c02ab7f687a63be87641fcf1555506482bff31af7adde902`。
+
+### 最终复核修正及用户可见窗口
+
+独立只读复核（gpt-6-astra）核对21d697c..b08959a：94项依赖哈希与本机实际AAR/JAR一致，APK31,320,809字节及SHA-256正确，所有legal资源与APK逐字节匹配；确认构建成功、lint0 error／11 warning、原生截图可见。发现README末尾残留“模板未入库”的旧段落，本轮已修正，并同步notices的未来时措辞。lint警告还包含DataExtractionRules（显式allowBackup=false的本地开发版），不改为已实现存档迁移。
+
+最终哈希APK重装后的立即启动曾返回“ADB start activity did not create a running process”。检查crash缓冲区为空、exit-info只记录上一进程因PACKAGE UPDATED正常终止；显式app stop后再launch恢复，PID10886，并在后续观察仍存活。属于当前T03当即解决的问题，保持编号；未据此认定确定的SDK内部故障原因。README安装顺序已补入stop。后续对同一最终APK再次采集停止后PID为空、重启后PID及画面／crash结果，见dt-p02-accepted-*日志。
+
+用户问模拟器Dock名称与Editor无窗口：实测模拟器主进程为PICO_HOME内qemu/darwin-aarch64/qemu-system-aarch64，运行同一Dimensional_Traces_6_1，名称为底层ARM64模拟器可执行文件。Editor首轮验证使用headless，故不展示窗口；用户反馈后调用官方show_editor_window指定同一临时验证工程，返回GUI ready、headless=false且后端可调用。原生UI只读核对存在标题ToolchainReadiness的标准窗口、Hierarchy、Project Browser等控件，未改变用户编辑内容，保留该GUI供查看。该临时工程不是产品场景。
+
+最终复核Ruling：真机输入／性能、黑石及课程属于P03以后，发布变体完整许可审计留P15，不扩大本批；当前宿主知识MCP重新加载不冒称通过，已通过直接stdio查询。普通跨提交diff --check会提示原始Windows Wrapper CRLF、上游许可与模板尾部空行；原文保留，不能无条件声称该完整命令零提示。原生代码未因文档修正改变，已通过的构建结果继续适用。
+
+最终验收补记：同一哈希APK执行stop成功，停止后pidof输出0字节，再launch成功、PID6388；crash缓冲区为空，标准截图重新采集到app/build/reports/bootstrap-emulator.png。再次核对APK哈希仍为c8e486f1b4ea4cd4c02ab7f687a63be87641fcf1555506482bff31af7adde902。最终doctor为PARTIAL、无error，插件context和项目context警告同属七文档约束的已知取舍，性能依赖另按需准备；独立复核指出的README旧状态及notices未来时已修正。
