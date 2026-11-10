@@ -489,3 +489,5 @@ APK安装Success，前台Activity为com.lcy.spatiallearning/.platform.LaunchActi
 本轮一条日志读取曾因自动审批服务额度未能完成审核而未执行，并非安全性否决；用户再次要求继续后重新申请并成功执行，未绕过审批。所有Git元数据写入走获准本机通道；本轮仅本地提交，未使用此前已耗尽的merge／push授权。
 
 最终正常停止／重启复验：卸载本轮临时`com.lcy.spatiallearning.test`测试包，app stop后pidof退出1且没有PID，再launch成功、PID8166；等待后采集`p03-final/p03-restarted.png`，最终进程crash缓冲区为空，lastanr仍为本次开机后无ANR。保留应用与模拟器供用户查看。七文档校验通过、49个T项ID与顺序不变，仅P03-T01／T02／T03改为完成；`git diff --check`通过。无额外根目录文档、没有生成图片充当场景或修改上游许可；新增tools的Python缓存忽略，缓存不提交。
+
+Git结果：P03源码、测试与七文档已在`phase/p03-native-proof`本地提交`70a421b`（feat: complete P03 native scene and control proof）；本补记仅记录该实际回执，不改变已验收代码或APK。未merge／push，固定分支保留。
