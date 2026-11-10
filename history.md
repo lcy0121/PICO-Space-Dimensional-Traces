@@ -366,3 +366,14 @@ technology_stack记录实际位置、来源、验证和账号边界，notices登
 ## 后续记录方式
 
 每条围绕任务 ID 记录：日期、阶段与实际分支、解决的问题、关键方法／取舍、修改文件、执行的检查及结果、证据位置、提交（如有）和下一步。外部命令授权及执行结果简明记录；失败、未验证和已通过分开写。长日志留在临时或构建输出目录，文档保留必要摘要和可定位证据。
+
+
+## 2026-11-10：A00-T03官方澄清、关闭与恢复工具链
+
+在用户授权下使用本机飞书CLI、显式user身份读取“PICO 开发者大赛问题反馈群”（外部群），定位13:20原问题，随后按thread读取全部3条回复，分页complete=true／has_more=false。只读取与NDA有关的话题，未发送消息。沙箱钥匙串访问失败后，本机授权读取成功，未降级存储或重新配置凭据。
+
+[原话题](https://applink.feishu.cn/client/thread/open?open_chat_id=oc_5e41befe5c910b51230a7fe336532d25&open_thread_id=omt_1997217e728e1ba2)：用户问题message_id=om_x100b601ed5b8c4b0c0e2532bf78dfa0，列明CLI0.6.1、Agent Vault6.1.2／Templates6.1.0及package.xml中的NDA文字。北京时间15:20，付龙（Dragon Fu）回复：“PICO CLI, Spatial SDK及其工具链都已正式外发, 不需要签署NDA”（om_x100b601813ebbca8cefcd871fe72616）；15:21询问是否遗留内容及0.7.0状态（om_x100b601810096c80b0eaec21ae585e8）；15:22娄帅（Shuai Lou）确认“这个是才识别到的，目前还没去掉”，正跟进修改（om_x100b60182ccd6cb8b3252faf5842941）。未据此推定0.7.0已修复。
+
+针对原问题的正式答复足以解除A00-T03的工具使用阻碍，无需继续等待先前邮件。本地agent-vault／templates的package.xml第5行旧文本不改写；其他SDK条款、各资源使用／分发条款继续逐项核对。已更新七份根目录文档，飞书账号与指定外部群只读验证也同步为实际状态。P02-T02／T03仍待各自实际验收。
+
+Git：用户单独授权后，在原issue/a00-t03执行git merge --ff-only main，从e38b0cb快进至21d697c；未改动远端。

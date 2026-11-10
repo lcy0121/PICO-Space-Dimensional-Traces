@@ -63,7 +63,7 @@ PDC 是本地桌面软件，不是开发者网页；CLI 原生快速开始未把
 
 | 用途 | 公告提供的入口 | 本项目定位 |
 | --- | --- | --- |
-| CLI安装与初始化 | [Quick Start](https://developer.picoxr.com/document/pico-cli/quickstart-common/) | 主要开发入口；执行仍受版本核对和A00-T03许可条件约束 |
+| CLI安装与初始化 | [Quick Start](https://developer.picoxr.com/document/pico-cli/quickstart-common/) | 主要开发入口；执行仍按兼容版本与实际包条款核对；A00-T03已澄清 |
 | Spatial项目 | [Spatial项目指南](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/) | 当前选定路线 |
 | Unity空间应用 | [Unity项目指南](https://developer.picoxr.com/document/pico-cli/quickstart-unity/)、[Unity文档](https://developer.picoxr.com/document/?platform=unity) | 其他赛道参考；公告提到Full Space／Shared Space及OpenXR，不纳入当前工具安装清单 |
 | OpenXR相关路线 | [SDK路线说明](https://developer.picoxr.com/document/discover/pico-sdks/)、[Unreal资源](https://developer.picoxr.com/resources/?platform=unreal) | 公告中分别作为Unity OpenXR／Unreal入口，不改变当前路线 |
@@ -72,15 +72,16 @@ PDC 是本地桌面软件，不是开发者网页；CLI 原生快速开始未把
 
 Tripo仅为P10-T01的零现金预算素材候选，不是核心运行时服务。教程正文本轮未能访问：浏览工具无法读取，公开HTTP请求发生重定向循环；领取条件、到账／有效期、实际可生成数量及输出模型使用／随APK分发许可尚未核实。若采用，下载、整理并核对实际模型资源后按本地资源打包，产品核心仍离线；是否注册／申请额度或调用服务在对应任务另按用户指令执行。第三方状态见notices，资源获取不替代几何精度与性能验证。
 
-群公告本身未说明是否另签NDA，不能据推荐setup流程关闭A00-T03。需官方针对 `pico-spatial-tools-license` 确认：赛事／开发者现有保密条款是否覆盖其所称Mutual NDA，还是需要另外签署，以及对应获取路线。
+2026-11-10已直接读取官方针对具体包版本的[原话题](https://applink.feishu.cn/client/thread/open?open_chat_id=oc_5e41befe5c910b51230a7fe336532d25&open_thread_id=omt_1997217e728e1ba2)。付龙15:20明确“PICO CLI, Spatial SDK及其工具链都已正式外发, 不需要签署NDA”；娄帅15:22确认遗留内容尚未移除。A00-T03关闭，继续使用已选官方CLI路线；不修改本地许可文本，不等待另一封邮件或臆测0.7.0已修复。一般SDK及各资源条款仍分别适用。
 
-### 3.2 飞书比赛群上下文工具：已安装，尚未授权接入
+### 3.2 飞书比赛群上下文工具：已安装并验证目标话题读取
 
 2026-11-10按用户明确安装授权，在其Mac本机安装官方 `@larksuite/cli@1.0.99`，复用 `/opt/homebrew/bin/node` v26.13.0、npm11.20.0。全局前缀为 `/opt/homebrew`，入口 `/opt/homebrew/bin/lark-cli` 指向全局包 `scripts/run.js`；实际原生程序为 `/opt/homebrew/lib/node_modules/@larksuite/cli/bin/lark-cli`，Mach-O arm64。新的 `/bin/zsh -lc` 登录shell已实测找到该入口并返回1.0.99，不依赖Agent环境或临时目录。
 
 Codex配套仅安装 `lark-shared`（技能版本1.1.0）与 `lark-im`（1.0.0），位于 `~/.codex/skills/` 下同名目录。这是用户级Codex技能集成位置，CLI本体仍在本机Homebrew前缀。技能固定来源于[官方仓库v1.0.99对应提交](https://github.com/larksuite/cli/tree/8d8357d39dd15ac5e9aa815d4ab2639d56bd3239/skills)，使用Codex技能安装器复制完整参考文件，并保留MIT LICENSE；未运行官方交互安装向导或注册额外hook配置。新增技能供后续对话加载，必要时重启Codex刷新。
 
-安装验证与账号接入分开：`lark-cli --version`及帮助可用；`auth status --json`返回退出码3、`config/not_configured`。本轮没有运行config init或auth login，没有创建飞书应用、申请权限、读取群聊或发送消息。用户为个人账号，目标比赛群带“外部”标记；后续须由用户完成应用配置和必要的群聊只读授权，再对指定比赛群实测近期消息及话题回复，不能以CLI安装成功声称外部群可读。具体权限以匹配版本的官方技能、API说明和真实错误为准；不是PICO应用运行时依赖，不解除A00-T03许可阻碍。
+用户已自行完成配置与账号授权；本轮显式使用user身份实测读取目标外部群、13:20问题及全部3条话题回复，分页complete=true。读取不等于授权代发消息；实际账号scope包含写权限，任务执行仍限只读。沙箱读钥匙串失败时，改用本机授权执行读取成功，未降级密钥存储。
+
 
 ## 4. 版本与安装状态
 
@@ -91,16 +92,16 @@ Codex配套仅安装 `lark-shared`（技能版本1.1.0）与 `lark-im`（1.0.0�
 | 宿主 | macOS 26.6（25G72）、arm64、Apple M5、24 GiB RAM；磁盘可用约 817 GiB | 满足官方列出的 ARM／内存／磁盘基本要求；不是模拟器已运行的证明，启动前应留至少 12 GB 可用内存 |
 | Node.js／npm／Git | 已有 v26.13.0／11.20.0／2.56.0，均来自 `/opt/homebrew/bin` | 复用；CLI 包 engines 为 Node >=20，P02-T02 再做实际运行验证 |
 | PICO CLI | 已本机全局安装 `@picoxr/pico-cli@0.6.1`，入口 `/opt/homebrew/bin/pico-cli` | `--version` 实测 public／darwin-arm64；包位于 `/opt/homebrew/lib/node_modules/@picoxr/pico-cli`，不是临时或 Agent 环境 |
-| Spatial SDK／知识库 | 正式工程未入库；草稿BOM6.1.9。agent-vault6.1.2已下载至本机6.1目录，但其NDA条件同待确认，未查询验证 | 全局环境记录version6.1／platform spatial；graphify安装未完成，不能以数据目录存在或环境记录当作MCP可用 |
-| Editor／Emulator | 未安装；选定中国区稳定包 Editor 6.1.9、Emulator 6.1.0，均 macOS aarch64、OS 6 线 | 来自 CLI 使用的官方 `sdk_config` 元数据；许可前置条件见 A00-T03，版本数字不要求相同 |
+| Spatial SDK／知识库 | 正式工程未入库；草稿BOM6.1.9。agent-vault6.1.2已下载至本机6.1目录，NDA疑问已由官方澄清，尚未查询验证 | 全局环境记录version6.1／platform spatial；graphify安装未完成，不能以数据目录存在或环境记录当作MCP可用 |
+| Editor／Emulator | 未安装；选定中国区稳定包 Editor 6.1.9、Emulator 6.1.0，均 macOS aarch64、OS 6 线 | 来自 CLI 使用的官方 `sdk_config` 元数据；NDA澄清依据见 A00-T03，版本数字不要求相同 |
 | JDK | 已本机 Homebrew 安装 ARM64 OpenJDK21.0.13.0.3，位于 `/opt/homebrew/Cellar/openjdk@21/21.0.13.0.3` | 用户标准 JVM 目录已注册，新登录 shell 的 java、java_home 与 Primer Java 检查通过；不在CLI专用目录重复安装 |
 | Android SDK／ADB | 已安装到 `~/Library/Android/sdk`：命令行工具23.0、platform-tools37.0.1、API35 r2、Sources35 r1、Build Tools35.0.0 | 新登录 shell 可找到 sdkmanager／adb；adb version与Primer底层Android检查通过。23.0把 sdkmanager 转接到 Android CLI1.1.16717390，已用真实 help 核对实际安装命令；未将此变化当作PICO模拟器已兼容 |
 | Kotlin／Gradle／AGP | T01初选为示例组合；T03真实模板改为Kotlin2.1.20、Wrapper8.13、AGP8.13.2，尚未完成编译 | 官方Stage6.1.0草稿为compile／target／minSdk35、arm64-v8a、JVM目标11；[AGP8.13配套要求](https://developer.android.com/build/releases/agp-8-13-0-release-notes)支持Gradle8.13／Build Tools35.0.0／JDK最低17。保留官方模板组合而不回退旧示例；BOM仍6.1.9。Gradle8.13已下载到本机 `~/.gradle/wrapper/dists`，不是构建通过 |
 | Android Studio／PDC | `/Applications` 未发现；不选为本次必装 | CLI 原生路线无需它们；将来若改用 Studio 插件再按官方 2025.1.x 条件确认 |
 
-本机实际位置：CLI全局前缀 `/opt/homebrew`；Android SDK为 `~/Library/Android/sdk`，命令行工具实际目录 `cmdline-tools/23.0`，`latest` 为指向它的链接；JDK注册链接 `~/Library/Java/JavaVirtualMachines/openjdk-21.jdk` 指向 Homebrew JDK。`~/.zprofile` 已以独立标记块持久配置 JAVA_HOME／ANDROID_HOME／PICO_HOME及PATH，原内容保留；新登录shell验证通过，不依赖Agent进程环境。`~/.pico/config.json` 的picoHome为 `~/Library/PICO/sdk`（目录已创建，Editor／Emulator未装；模板与知识包已取得但待条件明确）；CLI公共插件源码缓存位于 `~/.pico-cli/cache`。没有把工具装入Agent专用虚拟环境或 `/private/tmp`，临时目录只留下载元数据、校验／规则备份及未入库的模板审查草稿。
+本机实际位置：CLI全局前缀 `/opt/homebrew`；Android SDK为 `~/Library/Android/sdk`，命令行工具实际目录 `cmdline-tools/23.0`，`latest` 为指向它的链接；JDK注册链接 `~/Library/Java/JavaVirtualMachines/openjdk-21.jdk` 指向 Homebrew JDK。`~/.zprofile` 已以独立标记块持久配置 JAVA_HOME／ANDROID_HOME／PICO_HOME及PATH，原内容保留；新登录shell验证通过，不依赖Agent进程环境。`~/.pico/config.json` 的picoHome为 `~/Library/PICO/sdk`（目录已创建，Editor／Emulator未装；模板与知识包已取得，NDA疑问已澄清）；CLI公共插件源码缓存位于 `~/.pico-cli/cache`。没有把工具装入Agent专用虚拟环境或 `/private/tmp`，临时目录只留下载元数据、校验／规则备份及未入库的模板审查草稿。
 
-setup审阅页显示默认SDK6.0，但真实项目BOM明确后拉取的是6.1数据，全局记录也为6.1；不把审阅页默认值当作实际项目版本。spatial插件0.6.1、general插件0.1.1已注册在用户本机Codex全局配置（公共插件本身的正常集成位置，不是工具的隔离运行环境）。在发现agent-vault与模板也有NDA前置后，已停止setup与构建，graphify未装成，不运行知识查询。工具生成的额外根目录指南随未提交草稿移到临时审查目录，原AGENTS正文保留，并补充本机安装与隐式下载的经验规则。底层Java／Android检查通过，完整doctor、MCP查询、模拟器均未通过。
+setup审阅页显示默认SDK6.0，但真实项目BOM明确后拉取的是6.1数据，全局记录也为6.1；不把审阅页默认值当作实际项目版本。spatial插件0.6.1、general插件0.1.1已注册在用户本机Codex全局配置（公共插件本身的正常集成位置，不是工具的隔离运行环境）。此前因许可疑问停止setup与构建；2026-11-10官方已澄清并恢复执行，graphify与知识查询仍待验收。工具生成的额外根目录指南随未提交草稿移到临时审查目录，原AGENTS正文保留，并补充本机安装与隐式下载的经验规则。底层Java／Android检查通过，完整doctor、MCP查询、模拟器均未通过。
 
 此次setup也带入Codex宿主hooks：general0.1.1配置有5条注册（提示提交1、工具前2、工具后1、工具失败后1），交给CLI的 `telemetry ingest-hook` 处理；spatial0.6.1另有1条工作流上下文注册。它们来自插件安装，不是本仓库Git hooks；是否经用户界面批准、是否实际执行需分别核对，插件注册不等于钩子已获批准。本次仅查来源，不修改或审批钩子；源文件位置与具体注册点见history。
 
