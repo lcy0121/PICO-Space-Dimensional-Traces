@@ -442,3 +442,50 @@ APK安装Success，前台Activity为com.lcy.spatiallearning/.platform.LaunchActi
 文档压缩提交为 `6453d85`。随后在main执行本轮唯一 `git merge --ff-only phase/p02-toolchain`，从21d697c快进至6453d85；合并前独立头检查证明其已累计全部其他本地／远端分支，合并后 `git branch --no-merged main`、`git branch -r --no-merged main`、`git log --all --not main --oneline` 均空。未删除或重写分支；仅补本条及plan当前main状态。
 
 本轮唯一推送命令为 `git -c http.proxy=http://127.0.0.1:7897 push --atomic --set-upstream origin --all`，同步全部7个本地分支（无tag待推），代理仅作用此命令。推送后只读核对全部远端引用与私有性；实际结果在对话回执报告，不为追加上传日志再消耗另一条push。
+
+
+## 2026-11-10：P03-T01／T02／T03原生能力验证
+
+### 范围、分支与实施
+
+用户授权开发整个P03。起点main=43e8bbb、工作区干净；首次创建唯一`phase/p03-native-proof`，未新建修订分支、merge或push。只实现原生可行性实验台；保留既有P04／P05准备，不实现投影／PCA、课程、存档或P10最终美术。A00复核：T01／T03已关闭，T02外部参与条件仍等待；不阻断P03。全部七份根目录文档同步，没有新增根目录指南或草图目录。
+
+使用executing-plans及PICO场景／运行技能。项目规则优先：不建立`.superpowers/`工作目录、不另写计划；临时ledger、失败日志与审查数据在`$TMPDIR/dt-p03-*`。按固定P03分支直接在当前工作目录实施。环境doctor的沙箱检查因Editor状态锁EPERM不完整，本机通道重新检查为PARTIAL且errors为空：CLI0.6.1、插件0.6.1、SDK6.1.9、知识6.1、Editor6.1.9、Emulator6.1.0；保留性能依赖和七文档context警告，未升级或安装额外工具。
+
+知识MCP已在本会话直接查询；随后阅读真实6.1 mesh／material／model／dynamic-lighting／SpatialView／gesture／WindowContainer文档。对Gesture说明和样例的命名差异核对安装AAR的公开签名，没有根据编译报错猜SDK符号。Scene Builder托管Workflow入口先拒绝文档所述契约，后返回Unsupported Editor Workflow input contract；裁定采用已证实SDK和本机Wrapper构建，不伪造托管成功。Editor readiness临时项目位于`$TMPDIR/dt-p03-workflow-editor`；结束调用stop_editor，实际回执stopped=true、发现的pid21779已停止。临时项目不是产品资源。
+
+### 原生场景与操作
+
+新增`SceneHost`／`SceneObjects`及`PrototypeState`／`PrototypeController`，`HomeStage`改为场景入口；Main DSL增加两个原生Planar WindowContainer。非有界Stage中的观察根与平面子节点分离，所有实体使用米和SDK坐标；Double角度仅在渲染适配时转Float。观察旋转点云和平面，不改变平面参数或固定样本。32／64／128为确定性格点前缀，预分配128实例，共享球网格、点材质和碰撞球；切换只改enabled，不宣称测得独立分配32／64／128的成本。
+
+黑石为PBR盒体与底座，单暖色点光源、原创暖线；不引入外部模型、图片或声音。最初全暗背景下主体接近黑，实际截图不能满足轮廓门槛，补低亮度emissive底色后最终截图中主体和边界可辨。Unlit数据、透明双面平面和边框用于检查遮挡与方向；深度测试保留、透明面不写深度。无空气可见光束或体积光，不扩展课程以掩盖未确认视觉能力。
+
+基础通路包含原生按钮点选、Slider实际拖动、5°步进、独立观察与平面重置、两个可分别开关的原生窗口。共享Controller在应用DSL创建；窗口关闭／重开不重建实验状态，但进程退出恢复初始值，不冒称学习存档。减少动态两档在本版本均无自动动画与镜头移动，没有虚构动画降级验证。增强Spatial Tap／Drag接入碰撞与交互组件，直接3D操作／真实手柄和手势仍未实测，未作为核心唯一入口。
+
+### ANR定位与修复
+
+首个版本真实出现ANR：21:34:22等待LaunchActivity FocusEvent超过5001ms；`/data/anr/anr_2026-11-10-21-34-22-696`主线程栈落在`ModelEntity`构造及SceneObjects点循环。原始栈保存`dt-p03-anr-trace.txt`，不是仅凭截图猜原因。改为主线程每4点暂停16ms、分批创建；网格和材质继续复用，不将Entity操作移到SDK禁止的后台线程。后续启动日志及画面对应新构建。
+
+旧系统ANR提示曾跨应用重装残留，lastanr时间仍是21:34；本轮通过同一模拟器普通重启恢复验收基线，未wipe-data、卸载应用或改系统设置。重启后的最终APK与正常重启复验未产生新ANR，crash缓冲区对最终进程为空。不能以重启本身代替源码修复。保留SDK／模拟器的BoostFramework缺少高通类、渲染IPC等警告，不将这些平台日志误报为应用Fatal，也不声称所有底层警告已修复。
+
+### 自动化与实测证据
+
+先为P03角度／状态写期望测试，最小未实现版本5项中4项按预期失败；实现后5/5通过，覆盖观察不改实验、有限／非法输入、角度界限、独立重置及点数配置。最终执行`./gradlew :app:testDebugUnitTest :app:assembleDebug :app:lintDebug`成功；lint 0 error／14 warning，保留兼容版本／模板主题等警告。没有建立空core模块或冒称P04测试通过。Junit4.13.2及Hamcrest1.3仅testImplementation，运行时版本不变。
+
+普通FOV点击不适用于空间容器，本轮未用其返回码验收；GUI接管也不能绑定qemu应用。试验用原生Accessibility ACTION_CLICK返回true却不改变64点状态，测试明确失败，临时测试APK探针源码已移除，不留生产测试钩子。随后发现并读取镜像`input`的真实帮助，实证`tap/swipe ... --layerid ID`能定向到原生面板；按uiautomator返回的当时局部bounds和layer-id输入后，真实state与applied日志变为64。该特定镜像能力不是通用空间射线／手势模拟。
+
+正式验证脚本`tools/verify_p03.py`每次重新读取控件节点再执行定向输入，检查实际文本变化，输出JSON、PNG和meminfo。最终APK完整运行有16项文本状态检查、实际Slider由0°拖到29°、说明和控制窗口分别开关／重开、减少动态开关及恢复初始状态，result=PASS。观察配套日志为`view=15.0,0.0 plane=5.0,0.0`，重置观察后view=0而plane仍5，之后重置平面为0；对应`p03-observe.png`，不只靠平面文本不变推定观察生效。独立窗口截图文字清楚；未声称脚本完整证明两个同时存在窗口的隔离性。
+
+最终证据目录为`app/build/reports/p03-final/`，包括32／64／128、observe、info、controls、final实际2160×2158 PNG及验证JSON。镜像明确拒绝`--spatial`，采用标准合成截图，不称其为空间FOV API已通过。布局与暗部已按最终截图实际核对；截图不证明佩戴舒适、立体透明排序在真机的效果或GPU帧率。
+
+同一最终进程6056的PSS单次观察：32点129445KB、64点127274KB、128点127306KB；128实例始终已分配，读数包含GC、窗口／缓存等影响，不能推导点数越多内存越低。128点分批populate约2225.681ms（包含主动等待），64／128启用应用状态耗时约3.252／5.831ms，其余角度更新多数在0.2–1.5ms。场景Update为30回调一组，32／64／128实际组均值区间16.351–17.779／16.648–18.870／16.123–25.015ms；采样条件包括静态、操作和窗口变化，长度不同，不能作为受控GPU性能对比或真机帧率结论。初次ANR模态期回调降到约1000ms，已纠正最初frameSample命名为sceneTick。
+
+最终调试APK SHA-256：`6de0bcd6efc2d69b2c1a858cf91046be3195480da6cdbae30f2d04c95d5d8b80`。原始本机日志包括dt-p03-final-build.log、dt-p03-final-verification.log、dt-p03-final-runtime.log、dt-p03-final-crash.log、dt-p03-final-anr.log；构建与截图产物均不提交。仅P03验收勾选，后续P04正式实现仍未开始；旧P04分支缺累计原生成果，复用前先审差异并就同步命令另获授权。
+
+### 独立复核与裁定
+
+按executing-plans要求使用一次只读独立审查（gpt-6-astra）：未发现已证实的Critical／Important；新材质最终截图消除了黑石低对比疑点。审查指出Slider检查若状态文本缺失可能假阳性，本轮补为必须解析到合法非零角度，并用最终29°原始记录和3组缺失／未变化负例核对。窗口同名控件匹配的自动化范围有限，保留该限制；未把直接3D手势、GPU、快速进出压力测试或真机改为通过。placement源检查通过，唯一启发式提示来自`points.contains(entity)`，是实体集合成员判定，不是空间包含约束，不需为消除误报改代码。
+
+本轮一条日志读取曾因自动审批服务额度未能完成审核而未执行，并非安全性否决；用户再次要求继续后重新申请并成功执行，未绕过审批。所有Git元数据写入走获准本机通道；本轮仅本地提交，未使用此前已耗尽的merge／push授权。
+
+最终正常停止／重启复验：卸载本轮临时`com.lcy.spatiallearning.test`测试包，app stop后pidof退出1且没有PID，再launch成功、PID8166；等待后采集`p03-final/p03-restarted.png`，最终进程crash缓冲区为空，lastanr仍为本次开机后无ANR。保留应用与模拟器供用户查看。七文档校验通过、49个T项ID与顺序不变，仅P03-T01／T02／T03改为完成；`git diff --check`通过。无额外根目录文档、没有生成图片充当场景或修改上游许可；新增tools的Python缓存忽略，缓存不提交。

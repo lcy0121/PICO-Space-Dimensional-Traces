@@ -84,7 +84,7 @@ Tripo仅为P10-T01零现金素材候选、非运行时服务。教程浏览不�
 
 ## 4. 版本与安装状态
 
-2026-11-10完成P02-T02／T03：工具安装在用户本机持久目录，原生Stage调试APK已构建、安装、启动、停止和重启。当前为工程验证入口，课程与最终视觉未实现；真机未测。
+2026-11-10完成P02-T02／T03：工具安装在用户本机持久目录，原生Stage调试APK已构建、安装、启动、停止和重启。P02验收时为工程验证入口；P03现状见第4.1节，课程与最终视觉未交付，真机未测。
 
 | 项 | 实际版本与位置 | 已验证范围 |
 | --- | --- | --- |
@@ -94,7 +94,7 @@ Tripo仅为P10-T01零现金素材候选、非运行时服务。教程浏览不�
 | Spatial SDK | `com.pico.spatial:bom:6.1.9`，工程 `gradle/libs.versions.toml` | app实际编译并运行；SDK由Gradle解析，缓存位于用户 `~/.gradle` |
 | PICO知识库 | agent-vault6.1.2，`~/Library/PICO/sdk/6.1/agent-vault/spatial` | knowledge doctor通过；真实MCP initialize／tools/list／graph_stats／query_graph成功，返回DefaultStage等6.1本地文档 |
 | 知识查询运行时 | Graphify0.6.2，`~/.local/bin/graphify`；uv工具环境 `~/.local/share/uv/tools/graphify-vault` | 非Agent临时环境；运行时doctor及MCP服务探测通过 |
-| Agent插件 | spatial0.6.1、general0.1.1，用户 `~/.codex/plugins/cache/pico-xr/` | 官方plugin install修复成功；限定pico-xr列表确认installed／enabled。当前会话未冒称已加载知识工具，直接stdio协议探测已通过；新会话／MCP刷新用于加载工具列表 |
+| Agent插件 | spatial0.6.1、general0.1.1，用户 `~/.codex/plugins/cache/pico-xr/` | 官方plugin install修复成功；限定pico-xr列表确认installed／enabled。P02通过直接stdio协议探测；本轮P03会话已加载知识MCP并实际query_graph成功 |
 | Spatial Editor | 6.1.9，`~/Library/PICO/sdk/6.1/editor/Spatial Editor.app` | editor doctor通过；托管headless实例ready，backendConnected／mcpConnected／backendToolCallable均true。临时验证项目不导入产品；首轮结束后status确认无运行实例。用户反馈窗口不可见后，已另用GUI模式打开ToolchainReadiness，MCP确认gui／headless=false，原生UI读取确认窗口及编辑控件可见 |
 | Emulator | 6.1.0，`~/Library/PICO/sdk/6.1/emulator` | 唯一AVD `Dimensional_Traces_6_1` 位于 `~/.pico/avd`；ADB为emulator-5554，bootCompleted=true；实际Android16／API36镜像，应用仍按API35编译及target |
 | JDK | Homebrew OpenJDK21.0.13.0.3，已注册用户JVM目录 | 新登录shell与Gradle实际构建通过 |
@@ -104,11 +104,11 @@ Tripo仅为P10-T01零现金素材候选、非运行时服务。教程浏览不�
 
 本机路径由新 `/bin/zsh -lc` 验证：JAVA_HOME、ANDROID_HOME、PICO_HOME与PATH均持久有效；`~/.pico/config.json` 的picoHome为 `~/Library/PICO/sdk`。PICO Editor／Emulator来自CLI中国区官方 `sdk_config`，不是从隔离环境复制的工具。
 
-**诊断边界：**完整doctor为PARTIAL，未报告阻断error；警告为未安装的性能分析依赖，以及项目未保留CLI要求的额外根目录指南。前者留P13性能工作按需准备；后者按用户七文档约束，将SDK入口整合在现有AGENTS中，移除生成指南，不伪造context doctor通过。知识、Editor、Java／Android及插件实际检查均通过。Editor动态工具和知识MCP的宿主重新加载仍需新会话／刷新；已通过的后端及直接MCP调用分别记录，不混称。
+**诊断边界：**完整doctor为PARTIAL，未报告阻断error；警告为未安装的性能分析依赖，以及项目未保留CLI要求的额外根目录指南。前者留P13性能工作按需准备；后者按用户七文档约束，将SDK入口整合在现有AGENTS中，移除生成指南，不伪造context doctor通过。知识、Editor、Java／Android及插件实际检查均通过。P02记录的知识工具Host加载边界已在P03实际query_graph调用中解除；Editor托管Workflow的契约问题另见第4.1节，不将后端ready混称为托管构建通过。
 
 首次setup遇到Git网络超时及Codex全市场列表久候，未完整提交Host状态；限定 `pico-xr` 的列表成功，后续官方plugin install已成功完成修复。Git仅在该修复命令使用本机既有代理，不修改全局代理配置。setup刷新原有插件hook配置，不替用户审批hook，不能以注册成功推定其已获批准；原general5条、spatial1条来源见history。
 
-**原生工程入口：**`app/src/main/kotlin/com/lcy/spatiallearning/platform/SpatialApplication.kt` 调用 `launch(::mainApp)`，`Main.kt` 声明 `DefaultStage`，`HomeStage.kt` 通过 `SpatialView` 的AttachmentPanel创建启动标记。保留官方Stage Mixed启动样式；没有把该调试画面宣称为最终黑石世界。`core`未建立，按P04首次领域实现时添加，当前无空模块或模板占位测试。
+**原生工程入口：**`app/src/main/kotlin/com/lcy/spatiallearning/platform/SpatialApplication.kt`调用`launch(::mainApp)`，`Main.kt`声明`DefaultStage`及两个原生WindowContainer，`HomeStage`调用`SceneHost`。P02最初采用Mixed启动标记；P03的Manifest设置Full Stage，最终模拟器画面为暗色原生场景。`core`仍未建立，按P04首次领域实现时添加；现有P03状态测试不是数学模块交付。
 
 **本批验证：**`./gradlew :app:assembleDebug :app:lintDebug`成功，lint零error，保留兼容版本／系统启动主题的警告；实际APK路径 `app/build/outputs/apk/debug/app-debug.apk`，包名 `com.lcy.spatiallearning`，versionCode1／versionName0.1.0-dev，debug签名核验通过。模拟器安装、前台Activity、画面、停止后PID消失、重启及crash缓冲区均已检查。最终APK重装后立即launch曾未生成进程；退出记录仅为PACKAGE UPDATED、无crash，显式stop再launch恢复，README已采用这一实测顺序。`--spatial`截图参数在此镜像不支持，使用标准截图实际看到启动面板；图像见本机 `app/build/reports/bootstrap-emulator.png`（构建产物不提交）。Vulkan/MoltenVK启动警告仍保留，不据画面可见推定所有GPU路径通过。
 
@@ -116,9 +116,22 @@ Tripo仅为P10-T01零现金素材候选、非运行时服务。教程浏览不�
 
 来源：[官方CLI0.6.1](https://www.npmjs.com/package/@picoxr/pico-cli/v/0.6.1)、[官方Stage模板包](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)、[CLI原生路线](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/)、[AGP8.13兼容要求](https://developer.android.com/build/releases/agp-8-13-0-release-notes)、[Gradle8.13分发校验和](https://services.gradle.org/distributions/gradle-8.13-bin.zip.sha256)。详细命令、失败与恢复证据归入history。
 
+### 4.1 P03原生场景与输入基线
+
+SDK与工具版本维持第4节。`spatial/SceneHost.kt`承载Stage，`SceneObjects.kt`创建原生Entity／ModelEntity、球体网格、PBR黑石、Unlit点／平面及PointLightComponent；`PrototypeState.kt`只管理P03角度与点数，不实现投影数学。`PrototypeController.kt`在应用DSL中创建，供Stage及两个带固定tag复用的WindowContainer共享。原模板启动入口仍保留；HomeStage已由启动标记改为实验台。
+
+- Stage为非有界场景；原生坐标单位米，+Y向上、+Z朝向用户。观察组位于(0.35,2.05,−3.1)，平面方向是该组的子变换；观察只旋转整组显示，不修改平面参数或样本。
+- 固定8×4×4格点按`cell=(i×37)%128`排列，32／64／128前缀均分布于三维。共享一个半径0.023m的球网格及点材质，一次分批建立128实体；切点数仅改enabled，不重建资源。主线程每4点让出一次事件循环，离开组合取消订阅并销毁根实体。
+- 透明平面1.45×1.1m，opacity0.20、双面、深度测试开／深度写入关；边框在侧视时提供方向参照。数据Unlit材质禁用tone mapping稳定颜色；黑石使用PBR、粗糙度0.72、金属度0.12及低亮度emissive保底轮廓；单暖色点光源，未实现体积光。外观仍需P10／P14复核。
+- 控件使用原生PICO Slider／Button。角度Double，边界：平面偏航±90°、俯仰±75°，观察偏航±60°、俯仰±35°；独立重置。Spatial Tap／Drag需CollisionComponent和InteractableComponent，拖动像素只映射为明确的角度控制，不当作米。基础面板通路已做模拟器集成验证，空间手柄／手势增强没有据此标为真机通过。
+- `tools/verify_p03.py`读取当时uiautomator节点的局部bounds与layer-id，使用此镜像明确支持的`input tap/swipe ... --layerid ID`；不能删去layer模式后用FOV坐标代替。Android Accessibility ACTION_CLICK曾返回成功却未改变状态，未采信；失败测试探针未留在产品。标准截图有效，镜像拒绝`--spatial`，不伪称原生FOV截图API通过。
+- `SceneEvents.Update.deltaTime`只称场景回调间隔，静止／后台／模态提示会降频，不转换为渲染FPS。点数开销以本批实际进程PSS、构建／状态应用耗时和回调条件记录于history；GPU／真机帧时间未测。
+
+原生构建与5项状态测试使用`./gradlew :app:testDebugUnitTest :app:assembleDebug :app:lintDebug`；图像／集成JSON位于忽略的`app/build/reports/p03-final/`。使用匹配6.1知识MCP后阅读本地mesh／material／model、dynamic-lighting、spatial-gesture、WindowContainer官方文档；Gesture签名存在文档差异时只核对安装AAR公开签名。托管Codegen Workflow入口拒绝文档契约，本批采用实际SDK与本机Wrapper完成构建，未虚构托管成功。
+
 ## 5. 代码结构与边界
 
-以下为目标布局；当前已存在app原生入口、构建配置与Wrapper，其余领域／课程目录仍待对应P项实现。SDK入口以第4节实际模板为准。
+以下为目标布局；当前已存在app原生入口、P03空间／控件及状态验证、构建配置与Wrapper，其余领域／课程目录仍待对应P项实现。SDK入口以第4节实际模板为准。
 
 ```text
 根目录七份文档

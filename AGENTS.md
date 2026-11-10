@@ -79,6 +79,7 @@
 - CLI编排开发、SDK提供能力；概念图不证实时场景，模拟器不证真机；单人人工验收负担不能按AI运行时间替代。
 - `/usr/bin/java`可能只是占位启动器，`/usr/bin/pico`是文本编辑器；选JDK同时核对CLI内部工具与Gradle，CLI0.6.1 Primer需Java21。
 - setup／project create会隐式下载agent-vault／模板，setup自动传接受许可参数；检查所有实际package.xml，不以可下载／自动接受推定已签独立协议。未明条件的草稿不计交付；针对具体版本的官方澄清记录来源后执行，不反复等待已解除条件、不改上游许可。2026-11-10官方确认PICO CLI／Spatial SDK／工具链正式外发、无需NDA，见history的A00-T03关闭记录。
+- 程序化大量Entity须分批创建并让出主循环，避免启动输入超时；网格／材质按场景复用。场景Update可降频，不把deltaTime直接写成渲染FPS；自动化动作返回成功仍须核对实际状态变化，空间层输入须使用镜像已证实的定向能力，不能套用FOV坐标。
 - npm若跳过生命周期脚本，核对二进制，必要时只执行已审阅的该包安装脚本；用新登录shell验证路径／架构／版本，不全局放开脚本。
 
 遵守七文档约束，不保留setup额外根目录指南。SDK开发读本机 `~/.codex/plugins/cache/pico-xr/pico-spatial-agentic-tools/0.6.1/AGENTS.md` 及匹配技能；真实API为 `~/Library/PICO/sdk/6.1/agent-vault/spatial/`，通用检索规则见general0.1.1的AGENTS.md。插件指南不覆盖项目任务、分支、预算、权限；版本变化同步technology_stack。

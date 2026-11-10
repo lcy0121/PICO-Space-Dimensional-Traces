@@ -42,6 +42,8 @@
 
 飞书上下文读取开发工具已于2026-11-10安装到用户本机：`@larksuite/cli@1.0.99`，来自[官方npm包](https://www.npmjs.com/package/@larksuite/cli/v/1.0.99)与[larksuite/cli](https://github.com/larksuite/cli)，MIT，Copyright (c) 2026 Lark Technologies Pte. Ltd.。CLI完整LICENSE保留在 `/opt/homebrew/lib/node_modules/@larksuite/cli/LICENSE`。配套 `lark-shared`、`lark-im`技能来自同仓库固定提交8d8357d39dd15ac5e9aa815d4ab2639d56bd3239，安装于用户Codex技能目录，各自补存同提交的MIT LICENSE。本条归类为仅开发工具与Agent技能，不是改编入产品的代码或APK组件；用户已自行完成账号授权，本轮已只读验证指定外部比赛群话题；未引入飞书聊天或媒体为产品资源。
 
+P03新增的JVM测试仅使用`junit:junit:4.13.2`及其`org.hamcrest:hamcrest-core:1.3`传递依赖，分别按实际缓存POM的EPL-1.0和BSD许可登记；只在testImplementation中，不进入应用运行时或APK。原生几何、控件文案和验证脚本为项目原创；未复制知识库示例文件或引入模型／纹理／音频。
+
 ## 5. 参考或改编的代码
 
 已改编官方Stage6.1.0生成模板：来源为[官方模板包](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)，PICO版权及SDK条款适用；原始工具许可保留在 `assets/legal/pico-spatial-tools-license.txt`。保留SpatialApplication／LaunchActivity／DefaultStage入口，调整包名、应用名称及版本，增加最小空间启动面板，移除示例模型、模板图片与占位测试。原生调用依据本机6.1知识库和模板，不将其他示例仓库的Apache／CC许可套用到本模板。

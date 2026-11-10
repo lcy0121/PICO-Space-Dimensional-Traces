@@ -6,7 +6,7 @@
 
 私有仓库：[PICO-Space-Dimensional-Traces](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)。报名名：**维迹空间团队**；单人开发、AI辅助。
 
-**当前状态：P02工程闭环已完成。开发版可在Emulator6.1.0启动原生空间提示面板，课程内容与最终视觉仍在开发，真机未测试。**
+**当前状态：P03原生场景与基础控件验证已实现。开发版包含黑石、32／64／128点云、透明平面及两个独立窗口；课程、存档和最终美术尚未交付，真机未测试。**
 
 ## 适合谁
 
@@ -48,7 +48,7 @@
 
 核心学习无需网络或账号，进度保存在本机。重新安装或清除应用数据可能移除本地进度；最终恢复行为以交付版本说明为准。
 
-上述是正式产品的目标流程，当前调试APK只显示工程验证入口。PICO Emulator 用于开发期运行验证，不代表真机输入、舒适度和性能已通过测试。
+上述是正式产品的目标流程，当前调试APK提供原生空间实验台。PICO Emulator 用于开发期运行验证，不代表真机输入、舒适度和性能已通过测试。
 
 ## 开发版构建与启动
 
@@ -57,7 +57,7 @@
 在已按官方路线配置好工具的本机终端，从仓库根目录执行：
 
 ```sh
-./gradlew :app:assembleDebug :app:lintDebug
+./gradlew :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
 pico-cli emulator start --avd Dimensional_Traces_6_1 --bundle-version 6.1.0 --source cn --yes
 pico-cli device list --format json
 ```
@@ -76,11 +76,15 @@ pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 
 ## 产品效果
 
-2026-11-10在PICO Emulator6.1.0实测：原生Stage中的“维迹 / Dimensional Traces”面板可见，安装、启动、停止和重启通过，观察期间crash缓冲区未报告启动崩溃。该结果只验证工程启动；黑石、点云、课程、习题及学习效果未实现或验收。
+2026-11-10在PICO Emulator6.1.0中核对原生黑石轮廓、暖色标记、真实球体点云与双面透明平面。实验台可切换点数，通过滑块和5°步进调整平面，分别重置平面和观察方向，并打开／关闭说明与控制窗口。窗口重开保留本进程参数，退出进程后恢复初始值；当前不保存学习进度。
+
+当前只验证空间呈现与操作通路，不计算二维投影、方差或PCA。点选样本／拖动平面是已接入的增强操作，真实手柄／手势、佩戴与性能仍待真机；所有核心调整均有基础控件通路。减少动态开关已接入，当前版本本身无自动动画或镜头移动。
+
+本机模拟器集成检查：`python3 tools/verify_p03.py --device emulator-5554 --out app/build/reports/p03`。它依据实际原生节点和镜像支持的`--layerid`定向输入验证面板，不模拟空间手势；输出真实截图、内存记录和验证JSON。该入口只用于已配置好的开发模拟器。
 
 ## 面向开发者
 
-计划采用 Kotlin、Compose／SpatialUI 和 PICO Spatial SDK，生成原生 APK。数学计算与呈现分离，内容与进度本地处理。
+采用 Kotlin、Compose／SpatialUI 和 PICO Spatial SDK，生成原生 APK。数学计算与呈现分离，内容与进度本地处理。
 
 - [产品设计](design.md)：用户、内容、世界与交互。
 - [技术栈](technology_stack.md)：架构、工具和版本状态。
@@ -89,7 +93,7 @@ pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 
 分支：每P项一个、每A项-T项各一个，修订复用；映射见开发计划。
 
-Stage工程及模拟器闭环已验收；上文安装后的stop→launch顺序用于清理本轮遇到的更新后旧任务状态。
+Stage工程与P03原生实验台已有模拟器验证；安装后的stop→launch顺序用于清理更新后旧任务状态。
 
 ## 项目与许可状态
 
