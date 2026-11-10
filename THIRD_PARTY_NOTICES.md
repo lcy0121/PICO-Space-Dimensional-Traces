@@ -2,9 +2,9 @@
 
 更新：2026-11-10。
 
-本文件记录本项目实际引入或分发的第三方软件、代码和资源。项目采用根目录的 [MIT License](LICENSE)，版权为 Copyright (c) 2026 lcy0121；第三方内容保留其自身许可证、版权与告知要求。
+本文件记录项目实际引入或分发的第三方软件、代码和资源。项目采用根目录的 [MIT License](LICENSE)，版权为 Copyright (c) 2026 lcy0121；第三方内容保留其自身许可证、版权与告知要求。
 
-结构参考 [dsh-plugin-compat-check 的 THIRD_PARTY_NOTICES.md](https://github.com/lcy0121/dsh-plugin-compat-check/blob/main/THIRD_PARTY_NOTICES.md)，不复制该项目的依赖清单、版本、项目许可证或与本项目无关的许可正文。
+结构参考 [dsh-plugin-compat-check 的 THIRD_PARTY_NOTICES.md](https://github.com/lcy0121/dsh-plugin-compat-check/blob/main/THIRD_PARTY_NOTICES.md)，不复制该项目的依赖清单、版本、项目许可证或与项目无关的许可正文。
 
 ## 1. 当前清单范围
 
@@ -30,13 +30,13 @@
 
 许可来源已核对实际缓存POM和AAR／JAR内文本。Guava ListenableFuture1.0从父POM `guava-parent:26.0-android`继承Apache-2.0；不能因子POM没列许可证就标记未知或无许可。PICO的4个Compose衍生组件 `com.pico.spatial.ui.foundation:foundation-android:1.2.5` 与 `com.pico.spatial.ui:ui-android`／`ui-graphics-android`／`ui-text-android:1.2.5` 的POM列Apache-2.0，AAR内还附PICO专有声明，原文均保留，不能只登记Apache。其余7个PICO6.1.9运行时组件按SDK条款登记，不从空POM许可推断为MIT。
 
-原始PICO声明仍含旧NDA文字，包括部分AAR内部文本；2026-11-10官方针对原话题明确CLI、Spatial SDK及工具链已正式外发、无需签NDA，并确认文字尚未删除，A00-T03已关闭。原始文本及[官方答复来源](history.md)同时保留；这不改写其他SDK条款或授予所有独立素材的任意分发权。发布前继续按P15复核最终APK依赖及各原生组件的完整告知。
+原始PICO声明仍含旧NDA文字，包括部分AAR内部文本；2026-11-10官方针对原话题明确CLI、Spatial SDK及工具链已正式外发、无需签NDA，并确认文字未删除，A00-T03已关闭。原始文本及[官方答复来源](history.md)同时保留；这不改写其他SDK条款或授予所有独立素材的任意分发权。发布前继续按P15复核最终APK依赖及各原生组件的完整告知。
 
 ## 4. 开发与构建工具
 
-已本机安装 PICO CLI0.6.1 与 Homebrew OpenJDK21.0.13，均为开发工具，不是 APK 运行时组件。CLI 来源为官方 npm 包，版权 PICO Immersive Pte. Ltd.，LICENSE 引用 [PICO SDK License Terms](https://developer.picoxr.com/document/distribute/sdk-license-terms/)，包内另有 ThirdPartyNoticeText.txt，随本机包保留；OpenJDK 来源 Homebrew openjdk@21，遵循其发行包所附 GPLv2 with Classpath Exception 等告知，不把其许可扩展到应用代码。已引入的项目运行时依赖见第2、3节。Editor6.1.9／Emulator6.1.0 元数据引用含 NDA 前置条件的 `pico-spatial-tools-license`，2026-11-10官方针对原话题确认工具链已正式外发、无需签署NDA，遗留文本尚未移除，A00-T03已关闭；不据此声称用户曾签署NDA。实际采用前确认对应包许可，不把整个 SDK 当作 MIT 项目的一部分。
+已本机安装 PICO CLI0.6.1 与 Homebrew OpenJDK21.0.13，均为开发工具，不是 APK 运行时组件。CLI 来源为官方 npm 包，版权 PICO Immersive Pte. Ltd.，LICENSE 引用 [PICO SDK License Terms](https://developer.picoxr.com/document/distribute/sdk-license-terms/)，包内另有 ThirdPartyNoticeText.txt，随本机包保留；OpenJDK 来源 Homebrew openjdk@21，遵循其发行包所附 GPLv2 with Classpath Exception 等告知，不把其许可扩展到应用代码。已引入的项目运行时依赖见第2、3节。Editor6.1.9／Emulator6.1.0 元数据引用含 NDA 前置条件的 `pico-spatial-tools-license`，该遗留文本按第3节官方澄清处理，不推定用户曾签署NDA；SDK不随项目变为MIT。
 
-已安装的 Google Android 开发组件：Command-line Tools23.0（含Android CLI1.1.16717390）、platform-tools37.0.1、Android API35 r2、Sources35 r1、Build Tools35.0.0。来源为 [Google官方工具目录](https://dl.google.com/android/repository/repository2-1.xml)，均在本机 `~/Library/Android/sdk`，遵循 [Android SDK License](https://developer.android.com/studio/terms) 及各包随附的 NOTICE／许可；`licenses/android-sdk-license` 已由官方安装流程保存，不随本项目当作APK组件分发。
+已安装的 Google Android 开发组件：Command-line Tools23.0（含Android CLI1.1.16717390）、platform-tools37.0.1、Android API35 r2、Sources35 r1、Build Tools35.0.0。来源为 [Google官方工具目录](https://dl.google.com/android/repository/repository2-1.xml)，均在本机 `~/Library/Android/sdk`，遵循 [Android SDK License](https://developer.android.com/studio/terms) 及各包随附的 NOTICE／许可；`licenses/android-sdk-license` 已由官方安装流程保存，不随项目当作APK组件分发。
 
 公共 PICO 插件spatial0.6.1／general0.1.1已注册到本机Codex，来自 [PICO-Intelligent-Plugins](https://github.com/Pico-Developer/PICO-Intelligent-Plugins)，按各文件／插件随附许可使用；它们的公共许可不扩展到工具下载数据包。agent-vault6.1.2和templates6.1.0已由官方流程下载到本机，实际package.xml同样引用含NDA前置的许可；此前暂停查询／构建，现依据官方答复恢复；这不替代实际引入资源及APK依赖的分发许可核对。本轮已导入官方Stage模板必需入口与构建配置，示例box.usdz和模板图标未采用。Gradle8.13作为Wrapper构建工具，生成脚本保留Apache-2.0头部；完整发行包LICENSE／NOTICE留在本机分发目录。新增的Editor6.1.9／Emulator6.1.0也只作为本机开发工具，不进入APK。Graphify0.6.2通过uv安装，实际METADATA标为MIT，运行时位于用户uv tools目录，仅用于开发知识查询。
 
@@ -56,7 +56,7 @@ Welcome Space／SpatialUI Samples仍仅阅读参考，未复制；若后续引�
 
 生成式工具产物另行记录工具、生成日期、提示词、输入来源、后续修改和项目文件路径，不自动标为某个开源许可证，也不冒称为外部开源项目。
 
-**候选服务，尚未引入：Tripo API赛事积分。**用户2026-11-09提供的比赛群公告称每队5000积分、可生成200个3D模型，附[积分发放教程](https://my.feishu.cn/docx/A6mPdVeUeo7VR2xCCs9c9SS6nPb?from=from_copylink)。本项目尚无额度到账、API调用或生成／下载模型的记录，尚无Tripo资源。教程正文本轮未能读取，免费额度不等于模型已获分发许可；实际采用时再记录服务适用条款、生成记录、输入来源、模型文件及随包使用要求。不把候选额度登记为APK依赖或已取得的授权。
+**候选服务，未引入：Tripo API赛事积分。**用户2026-11-09提供的比赛群公告称每队5000积分、可生成200个3D模型，附[积分发放教程](https://my.feishu.cn/docx/A6mPdVeUeo7VR2xCCs9c9SS6nPb?from=from_copylink)。项目无额度到账、API调用或生成／下载模型的记录，无Tripo资源。教程正文本轮未能读取，免费额度不等于模型已获分发许可；实际采用时再记录服务适用条款、生成记录、输入来源、模型文件及随包使用要求。不把候选额度登记为APK依赖或已取得的授权。
 
 ## 7. 每项正式登记格式
 
@@ -79,10 +79,10 @@ Welcome Space／SpatialUI Samples仍仅阅读参考，未复制；若后续引�
 
 ## 8. 许可正文与发布核对
 
-已取得的完整许可正文保存在app/src/main/assets/legal并随当前APK打包，具体原文路径与逐组件映射见第1节。依赖新增或变化时继续保留实际要求的完整文本，不只用SPDX名称或URL替代必须随分发提供的声明。当前资源不代替发布前对最终变体、原生库及素材告知的复核。
+已取得的完整许可正文保存在app/src/main/assets/legal并随当前APK打包，具体原文路径与逐组件映射见第1节。依赖新增或变化时继续保留实际要求的完整文本，不只用SPDX名称或URL替代须随分发提供的声明。当前资源不代替发布前对最终变体、原生库及素材告知的复核。
 
 在引入、升级、删除、改编依赖或更换资源时同步更新本文件。发布前核对实际 APK、Gradle 发布闭包和素材路径；未知许可条目不得在“已核对”状态下分发。项目根目录不因此新增无关报告文件。
 
-维护分支遵循项目规则：每个P项一个固定分支、每个A项下的每个T项各一个固定分支，所有后续修订复用原分支，不为告知或许可记录的修订另开分支。具体映射见plan，历史记录见history。
+分支：每P项一个、每A项-T项各一个，修订复用；映射见plan，过程见history。
 
 PICO插件的宿主钩子也属于开发工具引入范围：general0.1.1带5条Codex hook注册，spatial0.6.1另带1条。来源为已安装插件的 `host-assets/codex/hooks/hooks.json`，不属于APK依赖，也不是本仓库Git钩子。本条仅记录来源与数量，不表示这些钩子已获用户批准或已完成行为审查。

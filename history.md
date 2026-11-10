@@ -7,7 +7,7 @@
 ### 产品收敛
 
 - 从单独 KNN 演示发展为机器学习空间与几何专题，最终优先投影／PCA 与显式特征映射；KNN 为较短入门，PCA 分类反例为可选进阶。
-- 目标用户可以没有机器学习基础，但理解坐标、向量和基本函数。重点是直觉、解释和新案例预测，附少量简单计算。
+- 目标用户可没有机器学习基础，但理解坐标、向量和基本函数。重点是直觉、解释和新案例预测，附少量简单计算。
 - 确定自由进入专题、主动检查练习、针对性提示与重试；解谜线索不锁住学习。
 - 确定探索者身份、稳定黑石中枢与关键空间变化。暗色和少量暖光提供氛围，最新修正要求提高黑石轮廓对比。
 - 确定完全离线、无账号、本机存档；启动回中枢，可继续上次探索。资源新增预算为零，代码先私有。
@@ -16,39 +16,37 @@
 
 曾制作本机 HTML 概念稿和生成环境图，用于比较中枢、折叠空间、档案群及明暗关系。它们不是原生产品，也不是已验证的头显效果。
 
-用户要求简化文件组织后，已停止本机预览服务、删除工作目录临时稿和旧层级，将设计稿改为根目录 design.md。之后用户指定维护七份根目录长期文档，本轮按此初始化；不恢复旧草图目录。
+按用户要求停止预览、删除临时稿及旧层级，改为根目录design.md，再初始化指定七文档；不恢复草图目录。
 
 ### 技术事实核对
 
 核对官方原生 CLI 快速开始：CLI 是开发编排工具，正式应用使用 Kotlin／Compose／Spatial SDK；CLI 路线不强制 Android Studio，PDC 是可选的独立桌面工具。模拟器支持有限输入模拟，不能代替真实佩戴和性能验收。详细选型及来源集中到 technology_stack.md。
 
-先前只读预检发现 Node.js／npm／Git 可用，PICO CLI、ADB 和命令行 Java 尚未就绪或未在常见位置发现；没有安装动作。此记录不是当前完整环境审计，P02 必须重查。
+先前只读预检发现 Node.js／npm／Git 可用，PICO CLI、ADB 和命令行 Java 未就绪或未在常见位置发现；没有安装动作。此记录不是当前完整环境审计，P02 须重查。
 
 ### 本轮七文档初始化
 
 - design.md 保留产品内容、体验与设计，技术选型迁往 technology_stack.md。
 - plan.md 拆分完整开发阶段、任务依赖、文件接口和验收，第二节维护下一批。
 - AGENTS.md 固定根目录规则、单人约束、自主 commit、push／merge 每次授权仅一条命令，以及阶段对应分支。
-- README.md 面向用户介绍目标与预期使用，明确尚无 APK 或实机效果。
+- README.md 面向用户介绍目标与预期使用，明确无 APK 或实机效果。
 - THIRD_PARTY_NOTICES.md 参考用户指定仓库的分类结构；当前无工程和实际依赖，因此只初始化范围与登记规则，不复制参考项目的依赖版本或 MIT 项目许可。
 
-当前尚未初始化 Git、创建远端、安装 PICO 工具或编写正式应用代码；这些属于后续计划，不得勾选为已完成。
+当前未初始化 Git、创建远端、安装 PICO 工具或编写正式应用代码；这些属于后续计划，不得勾选为已完成。
 
 ### 文档校验结果
 
-已核对根目录七份 Markdown、本地文档链接、计划章节复选框、任务 ID 与引用。计划共有 16 个开发阶段、46 个小项，每项包含至少三个可检查步骤及验收标准；开发阶段仍全部未完成。清理了自动生成的 `.DS_Store`，未初始化 Git。另补入 setup 可能写 AGENTS 的保护规则，避免未来工具配置覆盖本项目规范。
+文档检查：根目录七Markdown、链接、章节复选框、ID／引用通过；16个开发阶段／46个小项，各至少三步及验收，均未完成。清理 `.DS_Store`，未初始化Git；补setup保护AGENTS规则。
 
 ## 2026-11-09：增加 A00 辅助阶段
 
 按用户要求增加常驻 A00，复杂新问题从 A00-T01 顺序递增，编号永久保留，完成也不删除。可当即解决的问题直接处理或并入原小项，不更改原编号。
 
-同步了 plan 第二节对 P／A00 的统一调度、受影响任务的依赖关系、A00 分支与复开规则；详细过程继续放本文件。当前尚未执行开发项，A00 没有实际问题，下一编号为 A00-T01，没有为了示例虚构待办。未初始化 Git、创建仓库或执行远端操作。
+同步了 plan 第二节对 P／A00 的统一调度、受影响任务的依赖关系、A00 分支与复开规则；详细过程继续放本文件。当前未执行开发项，A00 没有实际问题，下一编号为 A00-T01，没有为了示例虚构待办。未初始化 Git、创建仓库或执行远端操作。
 
 ## 2026-11-09：暂定产品名与拟用仓库名
 
-用户同意暂定中文名“维迹”、英文名“Dimensional Traces”及副标题“机器学习的几何之旅”，并提出仓库名 `PICO-Space-Dimensional-Traces`。该仓库名用于表达 PICO 空间平台与产品身份，已作为拟用名称同步到设计、README、技术文档和计划。
-
-早期“看见分类”及视觉稿“维度之外”保留为历史名称，不作为当前展示名称。现阶段无需因展示名调整尚未创建的工程标识；未初始化 Git、创建远端或执行任何上传，仓库仍按私有准备。
+用户确认“维迹 / Dimensional Traces”和“机器学习的几何之旅”，提议 `PICO-Space-Dimensional-Traces` 表达PICO空间平台与产品身份，已同步设计／README／技术／计划。早期“看见分类”“维度之外”仅作历史名；尚无工程标识需改，未初始化Git／创建远端／上传，先私有。
 
 ## 2026-11-09：P01 本地版本基线与首次内容提交
 
@@ -62,13 +60,13 @@ P01-T02 添加必要 `.gitignore`，覆盖构建输出、本机配置、IDE 状�
 
 提交前验证：LICENSE 与远程初始版本逐字节一致；`git check-ignore --no-index` 的 11 个应忽略样例与 13 个应保留样例均符合预期；七文档本地链接均可解析，plan 保留 46 个唯一 P 系列任务及章节复选框。Git 作者身份已配置，根目录没有无关文件。当前无应用工程，本次不声称构建或设备测试通过。
 
-首次内容提交主题为 `docs: establish Dimensional Traces project foundation`。提交后逐一从 HEAD 读回七文档、忽略规则和 LICENSE，与工作区逐字节一致；祖先检查确认保留远程初始提交，当前阶段分支正确，工作区干净。随后将本段及 plan 的 T01／T02 验收状态补入同一条尚未推送的内容提交；P01-T03 留待后续，不因初始化 Git 扩大到赛程研究或工具安装。
+首次内容提交主题 `docs: establish Dimensional Traces project foundation`；从HEAD读回七文档／忽略规则／LICENSE与工作区逐字节一致，原MIT提交仍为祖先、分支正确且干净。此检查及T01／T02状态补入同一未推提交；T03／SDK安装／应用实现未扩展。
 
-实际推送结果：仅执行上述一条 `git push`，退出码 128，连接 github.com:443 约 75 秒后超时，未自动重试。只读 GitHub API 核对远程仍仅有 main，指向原始 `f8ee0ac`；仓库仍为私有。诊断期间 API 可达、网页 HTTPS 曾成功一次，但 Git HTTPS 与系统 Git 均发生连接超时，未发现 Git 代理配置，不据此判断为权限错误。连接问题登记为 A00-T01，等待网络恢复和新的一条推送授权，不阻断 P01-T03；本段与问题状态补入同一条本地内容提交，尚未上传。
+实际推送结果：仅执行上述一条 `git push`，退出码 128，连接 github.com:443 约 75 秒后超时，未自动重试。只读 GitHub API 核对远程仍仅有 main，指向原始 `f8ee0ac`；仓库仍为私有。诊断期间 API 可达、网页 HTTPS 曾成功一次，但 Git HTTPS 与系统 Git 均发生连接超时，未发现 Git 代理配置，不据此判断为权限错误。连接问题登记为 A00-T01，等待网络恢复和新的一条推送授权，不阻断 P01-T03；本段与问题状态补入同一条本地内容提交，未上传。
 
 ## 2026-11-09：A00-T01 改用 gh CLI 同步
 
-用户询问失败原因并要求尝试 gh CLI，作为本次单条远端写入的新授权。先前错误位于 github.com:443 的 TCP 连接阶段，不是已观察到的认证拒绝；具体网络根因未确定。本次 gh 现有 keyring 登录有效，API 可达，远程 main 仍为 `f8ee0ac`。不更改全局 Git 认证或仓库可见性。
+用户要求尝试gh，授权本次单条远端写入。原失败在github.com:443 TCP阶段，非已知认证拒绝，网络根因未定；gh keyring有效、API可达、main仍 `f8ee0ac`，不改全局认证／私有性。
 
 在 `phase/a00-issues` 处理。gh 没有直接上传本地提交的 push 子命令，改用 GitHub GraphQL 的 createCommitOnBranch：单条 `gh api graphql --input $TMPDIR/dimensional-traces-gh-upload.json` 将七文档与 `.gitignore` 作为同一提交写到 main，expectedHeadOid 固定为远程当前值；保留既有 LICENSE 和父提交。参数以 GitHub 当前 GraphQL schema 只读核对；上传数据文件只放系统临时目录，不含认证令牌。此方式由 GitHub 生成提交身份与哈希，内容核对后本地采用对应远程提交，原本地 P01 提交保留在原阶段分支；不做 merge 或强制覆盖。
 
@@ -76,7 +74,7 @@ P01-T02 添加必要 `.gitignore`，覆盖构建输出、本机配置、IDE 状�
 
 实际结果：该唯一一条 gh 写入命令成功，远程 main 提交为 `c7f01b855d2c0462291108b0aa3bd37ac6715533`，父提交仍为原 MIT 提交 `f8ee0ac`。远端树 `fef7c1ab5bac5fe6ba2d3e002888cbacfd08b1ab` 与本地上传前 `git write-tree` 完全一致，证明所有文件名、内容和模式一致；仓库仍为私有。只读 API 取回签名元数据，按原始格式重建 Git 对象并校验其 SHA 与远端相等，再在 A00 分支采用该对象、同步本地 origin/main 引用；原本地 P01 提交保留在原分支，无 merge 或额外远端写入。
 
-同步目标已完成，关闭 A00-T01；此结果不代表底层 Git HTTPS 连接故障已消失。本段和 plan 完成状态形成一条本地验收记录提交，在本次上传之后产生，尚未再次上传；不以记录结果为由额外消耗另一条远端命令。
+同步目标已完成，关闭 A00-T01；此结果不代表底层 Git HTTPS 连接故障已消失。本段和 plan 完成状态形成一条本地验收记录提交，在本次上传之后产生，未再次上传；不以记录结果为由额外消耗另一条远端命令。
 
 ## 2026-11-09：P01-T03 时间、调试与免费真机条件核对
 
@@ -109,7 +107,7 @@ P01-T02 添加必要 `.gitignore`，覆盖构建输出、本机配置、IDE 状�
 | 尚未开放 | 北京、上海、广州字节工区线下调试，未来线上预约；未公布具体开放日和可用测试时段 |
 | 12 月 26 日 | 北京线下决赛路演与颁奖；页面地点为大钟寺 F3 Lecture Room，具体到场安排以官方通知为准，未公布具体开始时刻 |
 
-原计划的 12 月 17 日候选版本、12 月 18 日交付缓冲继续保留。P16 必须再次核对官网与当期通知，本次调查不承诺赛程不会变化。
+原计划的 12 月 17 日候选版本、12 月 18 日交付缓冲继续保留。P16 须再次核对官网与当期通知，本次调查不承诺赛程不会变化。
 
 ### 渠道、申请条件与缺口
 
@@ -124,16 +122,16 @@ P01-T02 添加必要 `.gitignore`，覆盖构建输出、本机配置、IDE 状�
 
 公开前端定义的预约表单要求报名邮箱、提交凭证、工区、日期、时段、姓名和手机号，可选填写调试需求；这仅是当前客户端定义，预约未开放，开放后以实际表单及官方要求为准。报名状态、凭证和私人联系信息均未读取或写入仓库。
 
-需要向渠道确认的问题清单：① 能否在 12 月 19 日截止前测试未入围作品；② 设备型号、OS 6 构建与 SDK 兼容版本；③ 能否安装自有离线 APK、连接调试电脑、抓日志和性能数据；④ 可用时长、能否重复预约、能否带少量试用者；⑤ 是否收测试／借用费、押金或运费，有无归还及损坏责任。询问文本属于准备，不等于已联系、预约或接受条件。
+需向渠道确认的问题清单：① 能否在 12 月 19 日截止前测试未入围作品；② 设备型号、OS 6 构建与 SDK 兼容版本；③ 能否安装自有离线 APK、连接调试电脑、抓日志和性能数据；④ 可用时长、能否重复预约、能否带少量试用者；⑤ 是否收测试／借用费、押金或运费，有无归还及损坏责任。询问文本属于准备，不等于已联系、预约或接受条件。
 
 ### 风险与可执行后续
 
 - **独立风险：截止前真机渠道未落实。**由既有 P14-T01 承接，关联 P03 早期能力验证、P14、P15 和 P16；不为同一前置条件再建 A00 重复项。P02 可继续模拟器路线，P14 实际佩戴、交互与性能验收仍未通过。
 - 建议在 **11 月 25 日**开放作品提交时复查预约与通知，在 **12 月 7 日**进入既定真机窗口前核实可用时段；如仍无设备，在 **12 月 14 日**候选准备开始时明确记录缺口，交由用户决定参赛版本策略。这里只记录复核点，未创建提醒或自动预约。
 - 如获得有限调试时段，先准备固定提交的离线 APK、安装／恢复说明与测试清单，优先验证黑石暗部和文字可读性、输入准确性与舒适度、重复完整体验和实际性能；只有真实记录才能关闭 P14。
-- **新增 A00-T02：零预算与线下决赛形式。**规则明确参赛者参加线下决赛的交通、住宿、餐食自理，未承诺报销或远程路演。现有设计明确的是零新增资源预算，不据此推断用户已禁止所有差旅，也不能据此认为差旅已获授权；需要用户决定可接受的出行／费用边界。若希望远程或其他形式，需实际向主办方确认是否允许及其对资格、评分的影响。不推断无法到场必然失去资格，也不擅自增加预算。该决定不阻断本地开发。
+- **新增 A00-T02：零预算与线下决赛形式。**规则明确参赛者参加线下决赛的交通、住宿、餐食自理，未承诺报销或远程路演。现有设计明确的是零新增资源预算，不据此推断用户已禁止所有差旅，也不能据此认为差旅已获授权；需用户决定可接受的出行／费用边界。若希望远程或其他形式，需实际向主办方确认是否允许及其对资格、评分的影响。不推断无法到场必然失去资格，也不擅自增加预算。该决定不阻断本地开发。
 
-P01-T03 的三条调研验收均已满足：时间、时区、候选渠道、条件和缺口有本日官方依据，下一步明确，且未产生外部报名／预约／联系／支出。P01 整阶段完成只表示准备基线清楚；不表示已经取得设备、报名成功或产品可运行。同步 plan 的勾选、下一批 P02 待办与 A00-T02，并在 technology_stack 补充实际设备条件待核对状态。
+P01-T03 的三条调研验收均已满足：时间、时区、候选渠道、条件和缺口有本日官方依据，下一步明确，且未产生外部报名／预约／联系／支出。P01 整阶段完成仅指准备基线清楚；不表示已取得设备、报名成功或产品可运行。同步 plan 的勾选、下一批 P02 待办与 A00-T02，并在 technology_stack 补充实际设备条件待核对状态。
 
 验收检查通过：官网文件哈希与两项公开接口状态对应记录；46 个 P 系列任务编号保持不变，A00-T01 保留且 T02 顺增；P01 已勾选，P02–P16 与新增问题未误勾选；本地链接有效，分支继承最新累计成果，差异仅涉及 plan、history、technology_stack。独立只读复核对照官网原件，未发现阻断性事实错误或实质矛盾。`git diff --check` 通过，本次只做本地提交，未执行 push、merge 或任何外部写入。
 
@@ -141,7 +139,7 @@ P01-T03 的三条调研验收均已满足：时间、时区、候选渠道、条
 
 用户先授权推送全部分支、不授权 merge；已执行唯一一条 `git -c http.proxy=http://127.0.0.1:7897 push --atomic --set-upstream origin --all`，成功上传 `phase/p01-foundation`（`9270701`）、`phase/a00-issues`（`83e25e2`）和 `phase/p01-foundation-r2`（`fe5c4bf`）。只读远端引用逐一匹配，main 仍为 `c7f01b8`，当时未执行任何合并。代理来自现有系统设置，仅用于命令，不修改永久网络配置。
 
-随后用户要求本地切到 main，并将本地和远程全部分支合并到 main。本次只读核对全部远程引用，三个阶段分支与本地一致，远程 main 为最新累计分支的祖先。本地原无 main，因此从 `fe5c4bf` 创建并跟踪 origin/main；A00 及远程 main 已包含其中，唯一尚未包含的分支末端为原始 P01 的 `9270701`。
+随后用户要求本地切到 main，并将本地和远程全部分支合并到 main。本次只读核对全部远程引用，三个阶段分支与本地一致，远程 main 为最新累计分支的祖先。本地原无 main，因此从 `fe5c4bf` 创建并跟踪 origin/main；A00 及远程 main 已包含其中，唯一未包含的分支末端为原始 P01 的 `9270701`。
 
 检查两个 P01 分支的内容差异后，确认最新累计分支保留产品设计并增加后续调研及问题记录；旧分支只保留较早的文档快照。执行本次获授权的唯一一条 `git merge --no-ff --no-commit -X ours phase/p01-foundation`，自动合并成功，无未解决冲突；提交前比较暂存区与工作区，内容均与最新 `fe5c4bf` 一致。这样保留两条父历史，不让旧快照覆盖已验收的最新文档；各原分支仍保留，不删除或改写。
 
@@ -153,7 +151,7 @@ P01-T03 的三条调研验收均已满足：时间、时区、候选渠道、条
 
 ### 实际环境
 
-执行 `sw_vers`、`uname -m`、`sysctl`、`df -h .`、Node／npm／Git 版本查询、`java_home -V`、PATH 解析和默认位置检查。硬件 sysctl 在受限环境被拒绝后仅为只读查询提权重试，得到 Apple M5 与 25769803776 字节（24 GiB）内存。macOS26.6／25G72，arm64，工作盘可用约817GiB。磁盘与总内存满足官方列出的基本门槛；没有测量运行模拟器时的可用内存，不能据此声明启动已通过。
+执行 `sw_vers`、`uname -m`、`sysctl`、`df -h .`、Node／npm／Git 版本查询、`java_home -V`、PATH 解析和默认位置检查。硬件 sysctl 在受限环境被拒绝后仅为只读查询提权重试，得到 Apple M5 与 25769803776 字节（24 GiB）内存。macOS26.6／25G72，arm64，工作盘可用约817GiB。磁盘与总内存满足官方列出的基本门槛；没有测量运行模拟器时的可用内存，不据此声称启动已通过。
 
 Node26.13.0、npm11.20.0、Git2.56.0 位于 `/opt/homebrew/bin`，复用而不降级或重复安装。`/usr/bin/java`、`javac` 是系统入口，`java_home -V` 找不到 Java Runtime；系统 JDK 目录为空，常见 Homebrew JDK17／21 路径不存在。`adb`、`sdkmanager`、`pico-cli` 不在 PATH；`/usr/bin/pico` 是系统文本编辑器，不能算 PICO CLI。
 
@@ -164,15 +162,15 @@ Node26.13.0、npm11.20.0、Git2.56.0 位于 `/opt/homebrew/bin`，复用而不�
 1. [CLI 初始化](https://developer.picoxr.com/document/pico-cli/quickstart-common/)与[配置说明](https://developer.picoxr.com/document/pico-cli/config/)：Node >=20，CLI／Agent 插件／知识库解耦，知识库按 SDK major.minor 匹配；setup 不等于 SDK／Editor／Emulator 已全部安装。网页正文在 RSC 数据中，使用 JSON 解码提取 insert 文本核对，没有执行网页脚本。
 2. [官方 npm 元数据](https://registry.npmjs.org/@picoxr%2fpico-cli)核对到0.6.1（engines Node>=20）。仅把发布包下载到 `$TMPDIR/dt-pico-cli-0.6.1.tgz`，SHA-512 与 npm dist.integrity 一致；静态读取 package.json 与 dist 源码，没有 npm install、npx 或执行包。包内 Primer 的 `PRIMER_REQUIRED_JAVA_MAJOR=21`，便携 JDK 解析为 Adoptium21；因此选 ARM64 JDK21，而非仅按 AGP 最低值选17。
 3. [官方 Welcome Space 固定提交](https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-WelcomeSpace/tree/28e389f5b3a1a5022f5bfda873728f37899327a5)的 versions.toml／Wrapper／app 配置给出 SDK BOM6.1.9、AGP8.8.0、Kotlin2.0.0、Gradle8.10.2、compileSdk／targetSdk35、minSdk26 与 arm64-v8a。示例 JVM 字节码目标11，不能与构建进程 JDK 混淆；P02-T03 生成模板后再核对，不把本次参考视为已引入示例代码或依赖。
-4. [AGP8.8 兼容表](https://developer.android.com/build/releases/agp-8-8-0-release-notes)确认 Gradle8.10.2、Build Tools35.0.0、JDK最低17；[Gradle兼容表](https://docs.gradle.org/current/userguide/compatibility.html)确认从8.5起可以运行于Java21。选 JDK21 同时满足 CLI 的要求，实际编译仍待 T03。
-5. CLI0.6.1 内置的[公开工具配置接口](https://is.snssdk.com/service/settings/v3/?app=1&aid=13&caller_name=spatial_plugin)在中国区 `sdk_config` 提供 macOS aarch64 的 Editor6.1.9、Emulator6.1.0；国际 `sdk_config_global` 的 Editor 为6.1.7，不混用。选择中国区稳定6.1线和SDK6.1.9、知识库6.1线；工具间不要求版本号相等。知识库补丁、插件和引擎具体发布版本待 T02 的实际解析记录；这是选定兼容线，不是已经锁定并运行的整套工具。
-6. [Emulator 宿主要求](https://developer.picoxr.com/document/spatial-toolkit/install-pico-emulator/)列 macOS14、16GB RAM、32GB磁盘与 Apple Silicon；[CLI Emulator 指南](https://developer.picoxr.com/document/pico-cli/emulator-guide/)建议至少12GB可用内存，单实例约6GB／6vCPU。只准备一个实例，不通过已满足最低参数推定 M5／macOS26.6 组合已经官方实测。
+4. [AGP8.8 兼容表](https://developer.android.com/build/releases/agp-8-8-0-release-notes)确认 Gradle8.10.2、Build Tools35.0.0、JDK最低17；[Gradle兼容表](https://docs.gradle.org/current/userguide/compatibility.html)确认从8.5起可运行于Java21。选 JDK21 同时满足 CLI 的要求，实际编译仍待 T03。
+5. CLI0.6.1 内置的[公开工具配置接口](https://is.snssdk.com/service/settings/v3/?app=1&aid=13&caller_name=spatial_plugin)在中国区 `sdk_config` 提供 macOS aarch64 的 Editor6.1.9、Emulator6.1.0；国际 `sdk_config_global` 的 Editor 为6.1.7，不混用。选择中国区稳定6.1线和SDK6.1.9、知识库6.1线；工具间不要求版本号相等。知识库补丁、插件和引擎具体发布版本待 T02 的实际解析记录；这是选定兼容线，不是已锁定并运行的整套工具。
+6. [Emulator 宿主要求](https://developer.picoxr.com/document/spatial-toolkit/install-pico-emulator/)列 macOS14、16GB RAM、32GB磁盘与 Apple Silicon；[CLI Emulator 指南](https://developer.picoxr.com/document/pico-cli/emulator-guide/)建议至少12GB可用内存，单实例约6GB／6vCPU。只准备一个实例，不通过已满足最低参数推定 M5／macOS26.6 组合已官方实测。
 
 选择的缺失组件、安装位置及依据已集中写 technology_stack 第4节。优先由兼容的 CLI 工作流准备 JDK21 与 Android工具；JDK21 补丁版本、platform-tools 发布版本及实际工具路径在 T02 安装后记录，不在本次捏造。计划 PICO_HOME 为 `~/Library/PICO/sdk`、Android SDK 为 `~/Library/Android/sdk`，当前均不存在；知识库及工具子目录按实际解析布局填写，不手工编造。Android Studio／PDC 保持可选，未扩展必装清单。
 
 ### 新问题 A00-T03 与验收边界
 
-同一公开配置的6.1 Editor／Emulator 包均通过 uses-license 引用 `pico-spatial-tools-license`，其原文要求开发者已与 PICO 签署 Mutual Non-Disclosure Agreement，并引用 [SDK条款](https://developer.picoxr.com/document/distribute/sdk-license-terms/)。本项目尚无用户已签署记录，元数据是否沿用旧文本、公开赛事是否有适用授权说明亦未确认。此次只检查元数据，没有下载这些工具包或接受协议；不能把公开下载地址当作前置条件已满足。
+同一公开配置的6.1 Editor／Emulator 包均通过 uses-license 引用 `pico-spatial-tools-license`，其原文要求开发者已与 PICO 签署 Mutual Non-Disclosure Agreement，并引用 [SDK条款](https://developer.picoxr.com/document/distribute/sdk-license-terms/)。项目无用户已签署记录，元数据是否沿用旧文本、公开赛事是否有适用授权说明亦未确认。此次只检查元数据，没有下载这些工具包或接受协议；不能把公开下载地址当作前置条件已满足。
 
 该跨 T项问题登记 A00-T03，影响 P02-T02 相关工具下载与后续原生验证，细节与依赖已写 plan；不替用户接受未知条件或发送咨询。它不妨碍完成本次技术预检及选型，但未厘清前不能宣称相关工具已获准使用。notices 同步候选工具的许可核对状态，无新增实际运行时依赖。
 
@@ -182,7 +180,7 @@ P02-T01 三条验收已满足：当前状态经实际查询，选择有官方包
 
 ## 2026-11-09：A00-T03 进一步核对与本机工具安装启动
 
-用户授权按第二节推进 A00-T03、P02-T02、P02-T03，明确所有工具必须安装到其 Mac 的持久目录，不以 Agent／沙箱环境代替。在干净的 `733e0f2` 基线上创建 `phase/a00-issues-r2` 先核对前置条件。按计划执行技能推进；历史与临时证据替代技能默认的额外文档层级，遵守本项目七文档规则。
+用户授权按第二节推进 A00-T03、P02-T02、P02-T03，明确所有工具须安装到其 Mac 的持久目录，不以 Agent／沙箱环境代替。在干净的 `733e0f2` 基线上创建 `phase/a00-issues-r2` 先核对前置条件。按计划执行技能推进；历史与临时证据替代技能默认的额外文档层级，遵守项目七文档规则。
 
 实际读取 [SDK公开条款](https://developer.picoxr.com/document/distribute/sdk-license-terms/)正文及 CLI0.6.1 包的 LICENSE：SDK 条款允许为 PICO 平台开发测试，CLI LICENSE 仅引用该公开条款；未发现 CLI 包自身要求预先签署 NDA。该网页条款没有解释 Editor／Emulator 配置中 NDA 文本是否已被替代，因此不把“网页未提 NDA”当作具体工具包条件自动失效。已向用户解释 NDA 为保密协议；用户表示不清楚含义，不能据此登记为已签署或已获得例外。未发送邮件、工单或代签协议。A00-T03 继续保留未完成，安装相关工具包的验收不提前勾选。
 
@@ -202,7 +200,7 @@ P02-T01 三条验收已满足：当前状态经实际查询，选择有官方包
 - 从 [Google官方工具目录](https://dl.google.com/android/repository/repository2-1.xml)选择稳定Command-line Tools23.0，下载包校验SHA-1与目录提供的 `112cf9618794a997ff273537d55bee02c22abffe` 一致。实际工具装在 `~/Library/Android/sdk/cmdline-tools/23.0`，`latest` 是指向该目录的链接；下载归档在同一本机SDK下的 `.downloads`，不是Agent专用环境。
 - 该版本 `sdkmanager` 转接到 Android CLI1.1.16717390；先读实际help，再以 `android --sdk=... sdk install` 依次安装platform-tools37.0.1、platforms/android-35 r2、build-tools/35.0.0与sources/android-35 r1。官方安装命令均成功，实际source.properties与安装清单对应；手工展开的命令行工具在清单中显示unknown版本，但source.properties与实际CLI输出可核对，未把清单unknown说成全面诊断通过。
 - 持久配置 `~/.pico/config.json` 的picoHome为 `~/Library/PICO/sdk`，并在 `~/.zprofile` 以独立标记块添加 JAVA_HOME、ANDROID_HOME、PICO_HOME及工具PATH，保留原内容。用 `zsh -n` 检查语法，并通过新的 `zsh -lc` 验证 pico-cli、java、sdkmanager、adb可发现；ADB返回37.0.1与本机安装路径。当前Agent进程一度找不到新增PATH，不等于本机安装失败；以绝对路径和新登录shell分别核验，没有改写HOME或使用Agent的skill-envs。
-- Primer底层 `env doctor --format=json` 确认Java、AndroidSDK平台与Sources、M5／24GB／系统和磁盘要求通过；SDK Tools当时尚未装，CLI包装诊断仍返回退出码4和 `PICO_HOME_PROBE_FAILED`，不把已创建目录替代完整工具链验收。
+- Primer底层 `env doctor --format=json` 确认Java、AndroidSDK平台与Sources、M5／24GB／系统和磁盘要求通过；SDK Tools当时未装，CLI包装诊断仍返回退出码4和 `PICO_HOME_PROBE_FAILED`，不把已创建目录替代完整工具链验收。
 
 ### 已获授权发送的咨询
 
@@ -218,11 +216,11 @@ P02-T01 三条验收已满足：当前状态经实际查询，选择有官方包
 
 公共插件setup的首次非交互尝试卡在Git源同步，定位本轮进程后中断，以仅作用于该次子进程的GIT_CONFIG代理重试，未改永久Git设置。公共Codex插件spatial0.6.1、general0.1.1随后注册成功，位于本机用户正常的 `~/.codex/plugins/cache/pico-xr` 配置中；这不是把CLI／JDK／Android SDK安装到Agent隔离环境。实际setup依据项目BOM拉取了agent-vault6.1.2到本机6.1目录，全局 `.pico/.pico-env.json` 也记录version6.1／platform spatial，说明审阅页6.0显示不是实际项目解析结果。graphify准备开始，uv下载了其Python运行时，但graphify没有安装完成。
 
-**需要纠正的检查范围：**检查已下载agent-vault的package.xml时发现它也引用同一NDA文本，setup日志还显示自动传入 `--accept-license`；进一步核对templates的package.xml同样如此。此前仅把Editor／Emulator列为受影响包，范围不够；公开模板／知识包也必须在A00-T03中澄清。工具自动接受不代表用户已经签署单独NDA，不能据此关闭问题。
+**需纠正的检查范围：**检查已下载agent-vault的package.xml时发现它也引用同一NDA文本，setup日志还显示自动传入 `--accept-license`；进一步核对templates的package.xml同样如此。此前仅把Editor／Emulator列为受影响包，范围不够；公开模板／知识包也须在A00-T03中澄清。工具自动接受不代表用户已签署单独NDA，不能据此关闭问题。
 
 发现后立即定位并停止本轮setup与Gradle进程，两者退出130，随后检查没有本轮setup／构建／graphify安装进程继续运行。不再查询知识数据或运行相关生成草稿；Editor／Emulator从未下载或启动，也没有APK或设备安装回执。未提交草稿与额外根目录插件指南完整移回 `$TMPDIR/dt-p02-stage-pending-license`，没有把这些模板材料提交或上传；正式根目录仍只维护七份长期Markdown。临时草稿可能被系统清理，后续可在条件明确后由官方模板重新生成，不能依赖它作为交付版本。AGENTS恢复原正文后，只补充用户要求的本机安装规则及此次隐式下载经验，未让SDK上下文覆盖用户规范。
 
-本机已取得的templates／agent-vault及公开插件部分配置保留原状态、停止使用，记录在技术文档和notices中；不是声称尚未下载它们，也不是声称已获准使用。A00-T03沿原编号扩大到同一许可条件的实际覆盖范围，等待官方当期说明；当前邮件已问Editor／Emulator，若答复未覆盖其他包，需在用户另行授权后补问，不能自动追加通信。
+本机已取得的templates／agent-vault及公开插件部分配置保留原状态、停止使用，记录在技术文档和notices中；不是声称未下载它们，也不是声称已获准使用。A00-T03沿原编号扩大到同一许可条件的实际覆盖范围，等待官方当期说明；当前邮件已问Editor／Emulator，若答复未覆盖其他包，需在用户另行授权后补问，不能自动追加通信。
 
 本轮无Git push／merge，无可运行产品／模拟器验收结论。准备成果、实际中断点与下一步均维护于plan／technology_stack；README明确暂无通过设备验收的APK。
 
@@ -232,7 +230,7 @@ P02-T01 三条验收已满足：当前状态经实际查询，选择有官方包
 
 用户明确修正规则：**每个P项只创建一个固定工作分支，该P项的所有T项与后续修订继续使用它；每个A项下的每个T项各自只创建一个固定工作分支，该T项后续修订也继续使用原分支。**不再为返工创建 `-r2`／`-r3` 等修订分支，A项也不再共用一个总分支。这条新规则已同步根目录七份长期文档；之前条目中的旧规则仅作为当时实际操作的历史，不再指导后续执行。
 
-本次在既有 `phase/p02-toolchain-r2` 上维护规则，没有新建、删除、合并、重写或推送分支。为避免丢失最新累计成果，P02后续固定沿用该现有分支（名称虽带旧后缀，不再派生新分支），P01固定沿用已有 `phase/p01-foundation-r2`；其他旧P01／P02分支仅保留历史。A00-T01固定沿用既有 `phase/a00-issues`，A00-T03固定沿用既有 `phase/a00-issues-r2`；A00-T02尚无实际处理分支，计划首次处理时创建 `issue/a00-t02` 一次。将来新A项-T项可用 `issue/aXX-tYY`。已有固定分支缺少必要成果时先核对差异，并按原授权规则在该分支同步，不用新分支回避merge权限。
+本次在既有 `phase/p02-toolchain-r2` 上维护规则，没有新建、删除、合并、重写或推送分支。为避免丢失最新累计成果，P02后续固定沿用该现有分支（名称虽带旧后缀，不再派生新分支），P01固定沿用已有 `phase/p01-foundation-r2`；其他旧P01／P02分支仅保留历史。A00-T01固定沿用既有 `phase/a00-issues`，A00-T03固定沿用既有 `phase/a00-issues-r2`；A00-T02无实际处理分支，计划首次处理时创建 `issue/a00-t02` 一次。将来新A项-T项可用 `issue/aXX-tYY`。已有固定分支缺少必要成果时先核对差异，并按原授权规则在该分支同步，不用新分支回避merge权限。
 
 用户另问新出现的5个待审钩子是否由本次操作创建。只读检查本机已安装PICO插件及Codex插件配置，确认spatial0.6.1与general0.1.1已由此前的 `pico-cli setup` 注册并在Codex配置中enabled。这些钩子是该安装操作引入的插件自带文件，不是AI手写的新脚本；先前没有提前说明hooks和遥测入口，是执行说明中的遗漏。项目 `.git/hooks` 没有非sample钩子，不能把宿主hooks误认为Git hooks。
 
@@ -250,21 +248,21 @@ P02-T01 三条验收已满足：当前状态经实际查询，选择有官方包
 
 另在 `~/.codex/plugins/cache/pico-xr/pico-spatial-agentic-tools/0.6.1/host-assets/codex/hooks/hooks.json` 发现1条PreToolUse注册，入口capture-context.mjs，仅在匹配PICO工作流启动时调用 `pico-cli workflow capture-context` 捕获调用上下文。因此两插件配置合计6条注册；通用插件的5条与用户所述数量一致，但本轮没有读取审查界面，不能断言界面上5条逐项就是它们。插件enabled和钩子审查批准是不同状态；本次没有更改插件／钩子配置，没有手动运行钩子脚本、替用户批准或卸载它们，未据此断言宿主从未自动执行过钩子。
 
-本轮验证：七份文档均包含固定分支约定，本地Markdown链接可解析；plan中46个P系列T项和3个A00-T项的编号、勾选状态与修改前一致。现有7个本地分支均保留，`git diff --check`通过。本次仅修改七份文档，沿用既有P02分支作本地提交，不执行push或merge。
+验证：七文档分支规则／链接通过，46个P系列与3个A00-T项ID／状态不变，7个本地分支保留，`git diff --check`通过；仅七文档、原P02分支、本地提交，无push／merge。
 
 ## 2026-11-09：调整可推进待办并收拢本地重复分支
 
-用户要求稍调plan第2节，明确等待许可答复期间可做的工作，并把修订成果收回P项固定分支、删去重复分支。第2节改为“现在可推进／回复后恢复／其他外部条件”：先准备P04-T01的数学规格与手算案例，再准备P05-T01的投影学习脚本与练习草案；只调整排程，尚未实施。准备成果分别维护到technology_stack与design，过程写本文件，不为此新建辅助文档或任务编号；不依赖SDK、不生成正式工程、不提前勾选完整T项。同步分支表和P04／P05的前置说明，正式实现仍保留原有能力验证门槛。
+用户要求稍调plan第2节，明确等待许可答复期间可做的工作，并把修订成果收回P项固定分支、删去重复分支。第2节改为“现在可推进／回复后恢复／其他外部条件”：先准备P04-T01的数学规格与手算案例，再准备P05-T01的投影学习脚本与练习草案；只调整排程，未实施。准备成果分别维护到technology_stack与design，过程写本文件，不为此新建辅助文档或任务编号；不依赖SDK、不生成正式工程、不提前勾选完整T项。同步分支表和P04／P05的前置说明，正式实现仍保留原有能力验证门槛。
 
 整理前工作区干净，7个本地分支。检查提交图后确认两个P项均可快进，按用户本次授权执行一条merge，再就第二条单独提问并收到明确授权：
 
 1. 在 `phase/p02-toolchain` 执行 `git merge --ff-only phase/p02-toolchain-r2`，从733e0f2快进至677d40e；用普通 `git branch -d` 删除已完整纳入的本地P02修订分支。
 2. 用户另行授权后，在 `phase/p01-foundation` 执行 `git merge --ff-only main`，从9270701快进至b09c5a5。main已含原始9270701与修订fe5c4bf的全部历史，因此不用重复制造合并提交；随后用普通 `git branch -d` 删除本地P01修订分支。
-3. A项按T项独立管理：已有 `phase/a00-issues` 改名为 `issue/a00-t01`（83e25e2），已有 `phase/a00-issues-r2` 改名为 `issue/a00-t03`（e38b0cb）。只改引用名称，不合并不同问题，不变更提交；A00-T02尚无执行分支，不创建占位。
+3. A项按T项独立管理：已有 `phase/a00-issues` 改名为 `issue/a00-t01`（83e25e2），已有 `phase/a00-issues-r2` 改名为 `issue/a00-t03`（e38b0cb）。只改引用名称，不合并不同问题，不变更提交；A00-T02无执行分支，不创建占位。
 
-返回 `phase/p02-toolchain` 更新本次文档。本地仅保留main、phase/p01-foundation、phase/p02-toolchain、issue/a00-t01、issue/a00-t03；未重写提交，未执行reset、rebase、cherry-pick或强制删除，main不变。AGENTS移除上轮“保留重复分支及沿用-r2”的过渡约定，固定分支名称与plan一致。远端分支未随本地改名／删除自动变化，其整理需要明确的push命令授权，不把本次本地merge授权扩展为远端写入。
+返回 `phase/p02-toolchain` 更新本次文档。本地仅保留main、phase/p01-foundation、phase/p02-toolchain、issue/a00-t01、issue/a00-t03；未重写提交，未执行reset、rebase、cherry-pick或强制删除，main不变。AGENTS移除上轮“保留重复分支及沿用-r2”的过渡约定，固定分支名称与plan一致。远端分支未随本地改名／删除自动变化，其整理需明确的push命令授权，不把本次本地merge授权扩展为远端写入。
 
-验证：46个P系列T项与3个A00-T项的编号及勾选状态不变，根目录文档链接有效；提交祖先检查确认P01的9270701／fe5c4bf及P02的733e0f2／e38b0cb／599db96／677d40e均由各自固定分支保留。main仍为b09c5a5，A项两个分支的提交不变，本地分支恰为上述5个；清除A00-T01对旧远端总分支名称的上游绑定。`git diff --check`通过，仅修改AGENTS、plan、history。通过GitHub API只读核对，远端此时仍是main、phase/a00-issues、phase/p01-foundation及其-r2共4个，尚未整理；不把本地完成说成远端完成。
+验证：46个P系列T项与3个A00-T项的编号及勾选状态不变，根目录文档链接有效；提交祖先检查确认P01的9270701／fe5c4bf及P02的733e0f2／e38b0cb／599db96／677d40e均由各自固定分支保留。main仍为b09c5a5，A项两个分支的提交不变，本地分支恰为上述5个；清除A00-T01对旧远端总分支名称的上游绑定。`git diff --check`通过，仅修改AGENTS、plan、history。通过GitHub API只读核对，远端此时仍是main、phase/a00-issues、phase/p01-foundation及其-r2共4个，未整理；不把本地完成说成远端完成。
 
 用户随后明确授权一条远端命令：`git push --atomic --set-upstream origin phase/p01-foundation phase/p02-toolchain issue/a00-t01 issue/a00-t03 :phase/p01-foundation-r2 :phase/a00-issues`。命令退出0；P01远端快进至b09c5a5，P02上传至本轮文档提交375425c，两个A项-T项分支分别上传83e25e2／e38b0cb，删除两个旧远端名称，并设置四个固定分支的同名上游。未改变main，未执行第二次push或重试；先前“远端未改动”是本次授权前状态，不再代表当前结果。事后将结果同步本文件及plan，仅作本地记录提交，远端仍停在已授权上传的375425c。
 
@@ -276,7 +274,7 @@ P02-T01 三条验收已满足：当前状态经实际查询，选择有官方包
 
 范围裁定（Ruling）：本次是规格与参考准备，尚非正式实现。遵循executing-plans的逐项核对与完成前验证；沿用户指定的现有工作目录和唯一P项分支工作，记录使用本history，临时脚本放系统临时目录，不另建worktree、根目录草稿或.superpowers账本。无生产代码可做RED→GREEN，不伪造Kotlin测试；将来正式实现仍需按计划先定义可执行预期再实现。若把准备当作正式验收会掩盖实际缺口，因此只勾第2节准备条目，P04、完整P04-T01及其三条实现／测试步骤仍未勾选。
 
-前置接口复核：P04-T01的投影需要与未来T02的中心化总体协方差保持一致，并向P05内容／练习提供同一套指标。统一除以N、平面过均值、二维表示与三维重构分开；MSE按每点完整三维平方误差平均，不额外除以3。成功结果补明mean、实际基、总方差和零方差状态，仍沿用plan的project接口方向，尚未创建任何源码或API实现。P05只消费这些参考，不在本次编写学习脚本。
+前置接口复核：P04-T01的投影需与未来T02的中心化总体协方差保持一致，并向P05内容／练习提供同一套指标。统一除以N、平面过均值、二维表示与三维重构分开；MSE按每点完整三维平方误差平均，不额外除以3。成功结果补明mean、实际基、总方差和零方差状态，仍沿用plan的project接口方向，未创建任何源码或API实现。P05只消费这些参考，不在本次编写学习脚本。
 
 技术规格集中写入technology_stack第6.1节：实验坐标与显示／观察变换、中心化与正交投影公式、残差和方差分解、等价基行为、独立的数值／基检查容差，以及空输入、非有限数、非法基、可归一化基、微小正交漂移和零方差的处理约定。对极小非零方差不使用普通绝对容差当作退化阈值；超出可表示范围不能伪装为成功。输入拒绝／修正与原生观察隔离只是契约，本轮没有可执行的生产逻辑来证明它们已实现。
 
@@ -305,7 +303,7 @@ P02-T01 三条验收已满足：当前状态经实际查询，选择有官方包
 
 design第4.1.1节新增8步主线：入口45秒，发现重叠90秒，均值平面90秒，重构90秒，指标120秒，调整方向120秒，迁移120秒，回顾45秒，总计720秒。4道核心自检分别覆盖多对一、重构不等于唯一恢复、按保留方差调整平面、迁移选平面；每题给出题设、目标、操作、两级提示、正确／错误反馈与答案依据，另有不计入主线时长的零方差解释题和可直接查看的档案解谜。时长仅为作者估计，未招募用户或证明教学效果。
 
-教学与数学接口复核：沿P04参考的总体方差和每点三维平方重构误差，不将保留比例叫作样本保留率或分类准确率；中心和平面方向是把二维数解释回三维重构的必要条件，原始对照不能当作从二维数据“恢复”的证据。主案例BOX_B按原符号枚举编号1–8，E1接受四对等价重叠；PLANE_A用于均值与不丢失位置说明，TILT_C复用BOX_B坐标，仅改变平面配置。PCA保留最多方差的概念可以讲解，但通用求解／自动比较和分类反例未实现，不以预制动画冒充运行结果。
+教学与数学接口复核：沿P04参考的总体方差和每点三维平方重构误差，不将保留比例叫作样本保留率或分类准确率；中心和平面方向是把二维数解释回三维重构的必要条件，原始对照不能当作从二维数据“恢复”的证据。主案例BOX_B按原符号枚举编号1–8，E1接受四对等价重叠；PLANE_A用于均值与不丢失位置说明，TILT_C复用BOX_B坐标，仅改变平面配置。PCA保留最多方差的概念可讲解，但通用求解／自动比较和分类反例未实现，不以预制动画冒充运行结果。
 
 新迁移案例TRANSFER_XZ由四个原创确定性点构成，均值(1,2,−1)，中心化偏移(±2,0,0)、(0,0,±1)，故协方差diag(2,0,1/2)。xy投影有3个不同落点，保留2、MSE=1/2、比例4/5；xz投影有4个落点，保留5/2、MSE=0、比例1。改变均值与不变坐标，避免学生只记“xy最好”，不引入随机数、外部数据或新数学依赖。
 
@@ -329,39 +327,39 @@ design第4.1.1节新增8步主线：入口45秒，发现重叠90秒，均值平�
 
 逐个祖先检查确认所有本地和已核对远端tip都包含于01d3003。切到main后，执行唯一合并命令：`git merge --ff-only issue/a00-t01 issue/a00-t03 phase/p01-foundation phase/p02-toolchain phase/p04-math phase/p05-learning-state origin/main origin/issue/a00-t01 origin/issue/a00-t03 origin/phase/p01-foundation origin/phase/p02-toolchain`。命令退出0，main从b09c5a5快进至01d3003，无冲突、无历史重写，全部7个本地分支保留。
 
-仅在main补记此次仓库汇总并同步plan第2节的当前位置；产品、任务勾选及许可阻碍不变，不新增P项或分支。推送授权的具体命令为 `git push --atomic --set-upstream --all origin`：一次原子同步全部本地heads并设置同名上游，含首次上传P04／P05，不删除远端引用；仓库无tag需另推。先检查并提交本条记录，再执行这一条push。此段随待推提交写入，仅记录已完成合并和已获推送授权；推送成功必须由随后实际命令及GitHub API／跟踪引用回读证明，不以预记作成功证明。为避免推送后又留一条未上传日志提交，最终远端结果在本次对话执行回执中报告，不再据此自动追加push。
+仅在main补记此次仓库汇总并同步plan第2节的当前位置；产品、任务勾选及许可阻碍不变，不新增P项或分支。推送授权的具体命令为 `git push --atomic --set-upstream --all origin`：一次原子同步全部本地heads并设置同名上游，含首次上传P04／P05，不删除远端引用；仓库无tag需另推。先检查并提交本条记录，再执行这一条push。此段随待推提交写入，仅记录已完成合并和已获推送授权；推送成功须由随后实际命令及GitHub API／跟踪引用回读证明，不以预记作成功证明。为避免推送后又留一条未上传日志提交，最终远端结果在本次对话执行回执中报告，不再据此自动追加push。
 
 ## 2026-11-09：赛事群公告、报名名称与NDA群内咨询准备
 
 用户确认报名名称为“维迹空间团队”，并已加入比赛交流群，提供群公告原文，要求将关键信息纳入根目录文档及拟定NDA提问。design和README补记报名名称，不改变按用户一个人开发的安排；本轮在当前main作统一资料记录，未进入A00修复或P项实现，不创建新分支、不merge／push、不继续安装。
 
-公告来源为用户转录，未由Agent直接读取群消息。关键信息：赛事已启动，鼓励Spatial／Unity／Unreal路线；推荐npm安装CLI并执行setup，提供通用、Unity、Spatial快速开始、Unity文档及OpenXR／Unreal资源入口，开发问题可在群内交流。技术文档第3.1节集中保存链接并标明本项目只选Kotlin／Spatial；其他路线是参考，不据此安装额外引擎或升级已固定版本。
+公告来源为用户转录，未由Agent直接读取群消息。关键信息：赛事已启动，鼓励Spatial／Unity／Unreal路线；推荐npm安装CLI并执行setup，提供通用、Unity、Spatial快速开始、Unity文档及OpenXR／Unreal资源入口，开发问题可在群内交流。技术文档第3.1节集中保存链接并标明项目只选Kotlin／Spatial；其他路线是参考，不据此安装额外引擎或升级已固定版本。
 
 Tripo公告口径为每队5000积分、足够生成200个3D模型，教程为用户给出的飞书链接。本轮浏览工具无法读取正文；对公开URL的HTTP请求出现重定向循环，未登录或尝试绕过权限。故只登记额度和数量的公告说法，领取细则／到账／有效期及实际模型使用许可未核实；本轮没有领取或调用／下载，项目也未登记额度已到账，不推断用户其他账号状态。design保留零现金预算，technology_stack登记P10-T01素材候选，notices明确未实际引入；不把候选服务改为产品在线依赖，不因有额度扩大内容体量。
 
-NDA证据补充：本会话此前只读核对中国区开发文档和赛事页面，公开的环境准备、Emulator安装和CLI快速开始未列另签NDA前置；SDK公开许可正文亦未发现该前置。开发者服务协议第8节列非公开版本／技术及商业信息的保密义务及例外；赛事官网链接的规则PDF第7页“保密义务”要求保护参赛中知悉的非公开信息，未写安装前必须另签双向NDA。公开文档与具体包文本的适用关系仍待确认，不把“未查到”写成全面豁免。本地直接可读证据是agent-vault和templates的package.xml第5行，license id为pico-spatial-tools-license；第7行引用SDK条款，第9行规定冲突时Agreement优先。
+NDA证据补充：本会话此前只读核对中国区开发文档和赛事页面，公开的环境准备、Emulator安装和CLI快速开始未列另签NDA前置；SDK公开许可正文亦未发现该前置。开发者服务协议第8节列非公开版本／技术及商业信息的保密义务及例外；赛事官网链接的规则PDF第7页“保密义务”要求保护参赛中知悉的非公开信息，未写安装前须另签双向NDA。公开文档与具体包文本的适用关系仍待确认，不把“未查到”写成全面豁免。本地直接可读证据是agent-vault和templates的package.xml第5行，license id为pico-spatial-tools-license；第7行引用SDK条款，第9行规定冲突时Agreement优先。
 
 公开依据：[中国区环境准备](https://developer-cn.picoxr.com/document/spatial-sdk/set-up-development-environment/)、[模拟器安装](https://developer-cn.picoxr.com/document/spatial-toolkit/install-pico-emulator/)、[SDK许可](https://developer-cn.picoxr.com/document/distribute/sdk-license-terms/)、[开发者服务协议第8节](https://developer-cn.picoxr.com/terms/)、[赛事规则PDF第7页](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf#page=7)。当时公开页面和PDF的临时审查副本在$TMPDIR/dt-pico-official-nda-review；正文采用网站返回的文章数据及PDF文本读取，不把仅含页脚的抓取结果当作正文无条款的证据。
 
-群内提问草案将由用户自行发送：说明按公告配置Spatial环境，列CLI取得的Agent Vault6.1.2／Templates6.1.0和许可id，询问普通参赛者是否另需签NDA、现有赛事／开发者协议是否已覆盖、需要时从何签署、不需要时该包内条款对公开参赛开发是否适用。可附第5行截图，请官方针对具体包版本确认；不预设条款已过时、不把一般“直接使用”推定为解决所有版本许可。没有代发群消息、追加咨询邮件或接受协议。
+群内提问草案将由用户自行发送：说明按公告配置Spatial环境，列CLI取得的Agent Vault6.1.2／Templates6.1.0和许可id，询问普通参赛者是否另需签NDA、现有赛事／开发者协议是否已覆盖、需时从何签署、无需时该包内条款对公开参赛开发是否适用。可附第5行截图，请官方针对具体包版本确认；不预设条款已过时、不把一般“直接使用”推定为解决所有版本许可。没有代发群消息、追加咨询邮件或接受协议。
 
-验证：仅修改design、technology_stack、plan、history、README、THIRD_PARTY_NOTICES六份文档；根目录7份长期Markdown保留，链接文件目标有效，全部公告入口已登记。49个完整T项的编号／勾选与起点一致，A00-T03仍未完成；没有新分支、正式代码或依赖，原有7个本地分支均保留，`git diff --check`通过。AGENTS现有规则足以覆盖来源与授权边界，不为复制公告重复新增规则。本次仅作本地提交，不沿用上轮已用完的merge／push授权。
+验证：仅修改design、technology_stack、plan、history、README、THIRD_PARTY_NOTICES六份文档；根目录7份长期Markdown保留，链接文件目标有效，全部公告入口已登记。49个完整T项的编号／勾选与起点一致，A00-T03仍未完成；没有新分支、正式代码或依赖，原有7个本地分支均保留，`git diff --check`通过。AGENTS现有规则足以覆盖来源与授权边界，不为复制公告重复新增规则。本次仅本地提交，不沿用上轮已用完的merge／push授权。
 
 ## 2026-11-10：飞书CLI与消息技能安装到本机
 
-用户明确要求安装飞书接入工具，且必须落在本机，不能只存在Agent隔离环境。用户此前确认使用个人飞书账号，目标比赛群带“外部”标记。本轮范围为CLI和认证／消息技能安装与本机验证，不创建应用或代为授权，不读取／发送群消息。项目起点main=7a706e3，工作区干净；辅助工具记录在main维护，不新建项目分支、merge或push，也不改变PICO工具暂停及原有T项验收。
+用户明确要求安装飞书接入工具，且须落在本机，不能只存在Agent隔离环境。用户此前确认使用个人飞书账号，目标比赛群带“外部”标记。本轮范围为CLI和认证／消息技能安装与本机验证，不创建应用或代为授权，不读取／发送群消息。项目起点main=7a706e3，工作区干净；辅助工具记录在main维护，不新建项目分支、merge或push，也不改变PICO工具暂停及原有T项验收。
 
 只读预检确认Node v26.13.0、npm11.20.0均来自/opt/homebrew/bin，npm全局前缀/opt/homebrew，宿主arm64；原PATH无lark-cli。npm官方元数据当前版为@larksuite/cli1.0.99、Node>=16、MIT。下载npm归档到$TMPDIR/dt-lark-cli-install-w04d9I，SHA-512与registry dist.integrity一致；静态审阅postinstall、run入口与交互向导，确认全局包安装器下载对应GitHub release的darwin-arm64原生程序，并以包内checksums.txt校验归档SHA-256，交互install向导另含批量技能和应用配置步骤，本轮未运行该向导。
 
 执行 `npm install --global --prefix /opt/homebrew @larksuite/cli@1.0.99`，退出0、增加7个包，但npm提示postinstall不在allowScripts放行范围，因此不能把包装程序已安装当作二进制就绪。随后仅执行已核对的 `node /opt/homebrew/lib/node_modules/@larksuite/cli/scripts/install.js`，退出0并显示1.0.99安装成功；未修改npm全局脚本放行设置。实际入口/opt/homebrew/bin/lark-cli链接至全局包scripts/run.js，原生程序位于包内bin/lark-cli，file确认为Mach-O64位arm64；二进制SHA-256为a8f652c2a62577a152467a983ec60548570fb0a08715e95fa3f579438c81885b。原生程序不在临时目录，临时目录只用于审阅和下载缓存。
 
-以新的 `/bin/zsh -lc` 执行command -v、--version和--help，均退出0，显示本机/opt/homebrew/bin/lark-cli和1.0.99；npm全局列表同样确认该固定版本，证明不依赖当前Agent的临时PATH。读取嵌入认证／输出契约参考后，执行本地 `auth status --json`，只报告状态与错误类型，不输出凭据：退出3、config/not_configured。这是尚未完成账号接入的实际状态，不是安装失败，也不是外部群已可读的证据；没有执行config init、auth login或verify网络认证。
+以新的 `/bin/zsh -lc` 执行command -v、--version和--help，均退出0，显示本机/opt/homebrew/bin/lark-cli和1.0.99；npm全局列表同样确认该固定版本，证明不依赖当前Agent的临时PATH。读取嵌入认证／输出契约参考后，执行本地 `auth status --json`，只报告状态与错误类型，不输出凭据：退出3、config/not_configured。这是未完成账号接入的实际状态，不是安装失败，也不是外部群已可读的证据；没有执行config init、auth login或verify网络认证。
 
 配套技能使用Codex官方skill-installer的install-skill-from-github.py，从v1.0.99标签对应的固定提交8d8357d39dd15ac5e9aa815d4ab2639d56bd3239下载，仅安装skills/lark-shared与skills/lark-im到~/.codex/skills。技能版本分别为1.1.0／1.0.0；SKILL.md与同提交审阅副本逐字节一致。原安装结果含7／61个文件，随后为每个目录补存同提交根LICENSE，共8／62个文件。两个目录均无hooks.json／yaml／toml注册配置；技能安装步骤未改Codex插件配置或自动覆盖项目AGENTS，本轮另按经验手动维护AGENTS。只安装用户级技能，不安装其他飞书业务域。MIT原文同时保留于CLI包与两项技能目录。
 
-technology_stack记录实际位置、来源、验证和账号边界，notices登记仅开发工具，plan补明授权读取仍待后续；AGENTS积累npm脚本未执行时必须验证原生程序的经验。下一步若用户要完成接入，需执行应用配置并由用户在浏览器确认，再按最小必要群聊读取权限授权、实测指定比赛群及话题回复；个人账号／外部群的具体可见范围不能仅凭安装推定。凭据不进入项目或Git，技能可在后续对话加载。
+technology_stack记录实际位置、来源、验证和账号边界，notices登记仅开发工具，plan补明授权读取仍待后续；AGENTS积累npm脚本未执行时须验证原生程序的经验。下一步若用户要完成接入，需执行应用配置并由用户在浏览器确认，再按最小必要群聊读取权限授权、实测指定比赛群及话题回复；个人账号／外部群的具体可见范围不能仅凭安装推定。凭据不进入项目或Git，技能可在后续对话加载。
 
-最终检查通过：CLI实际二进制路径与SHA-256一致，两份技能含完整相对引用及许可证；根目录仍为7份长期文档，49个完整T项的编号与勾选未变，仅维护AGENTS、technology_stack、plan、history、notices，`git diff --check`通过。安装、帮助与新登录shell验证已执行；账号尚未配置的状态保持如实记录。工作成果仅本地提交，不push或merge，不将安装成功当作群聊接入验收。
+最终检查通过：CLI实际二进制路径与SHA-256一致，两份技能含完整相对引用及许可证；根目录仍为7份长期文档，49个完整T项的编号与勾选未变，仅维护AGENTS、technology_stack、plan、history、notices，`git diff --check`通过。安装、帮助与新登录shell验证已执行；账号未配置的状态保持如实记录。工作成果仅本地提交，不push或merge，不将安装成功当作群聊接入验收。
 
 ## 后续记录方式
 
@@ -431,3 +429,12 @@ APK安装Success，前台Activity为com.lcy.spatiallearning/.platform.LaunchActi
 最终复核Ruling：真机输入／性能、黑石及课程属于P03以后，发布变体完整许可审计留P15，不扩大本批；当前宿主知识MCP重新加载不冒称通过，已通过直接stdio查询。普通跨提交diff --check会提示原始Windows Wrapper CRLF、上游许可与模板尾部空行；原文保留，不能无条件声称该完整命令零提示。原生代码未因文档修正改变，已通过的构建结果继续适用。
 
 最终验收补记：同一哈希APK执行stop成功，停止后pidof输出0字节，再launch成功、PID6388；crash缓冲区为空，标准截图重新采集到app/build/reports/bootstrap-emulator.png。再次核对APK哈希仍为c8e486f1b4ea4cd4c02ab7f687a63be87641fcf1555506482bff31af7adde902。最终doctor为PARTIAL、无error，插件context和项目context警告同属七文档约束的已知取舍，性能依赖另按需准备；独立复核指出的README旧状态及notices未来时已修正。
+
+
+## 2026-11-10：七文档精简与本轮整合授权
+
+按用户指定顺序先精简根目录七文档，再本地提交、将所有分支合入main、推送全部仓库分支。规则集中于AGENTS，plan第2节只留状态／P03待办／外部阻碍，已完成准备细节归原T项；历史仍保留各次版本、操作、失败、恢复与证据。顺带修正design末尾旧“工程未入库”及A00未完成数：目前仅T02未关闭（原汇总误写2）。
+
+校验：49个T项ID／勾选及任务步骤状态不变；design和technology_stack的表格、围栏公式原样保留；七文档全部外部来源链接与行内代码事实可追溯，本地链接有效，仅移除plan第2节旧2.1／2.2／2.3子标题。压缩前223,680字节，记录本条前213,174字节；plan第2节由3,015降至928字节（约减69%）。只改七文档，未改应用源码／许可资源，不重跑无关应用测试。
+
+用户本轮明确授权一次all-branch merge及一次all-branch push；待文档提交后列明并各执行一条命令，原分支保留、不强推或删除。最终同步结果以命令回执及远端引用核对为准，不预记成功。

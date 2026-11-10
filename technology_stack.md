@@ -8,7 +8,7 @@
 
 原生 Kotlin／Compose／PICO Spatial SDK 应用，由 AI 辅助编写，通过 PICO CLI 和 Gradle 构建、运行与调试。正式交付 APK，主要运行目标为兼容 PICO OS 6 的设备。
 
-应用本身完全离线，无账号、无自建后端、无在线推理服务。开发时下载依赖和访问文档需要网络，与产品运行时联网是两回事。HTML／CSS／JavaScript 只用于用户需要的临时讨论原型，不作为正式产品实现。
+应用本身完全离线，无账号、无自建后端、无在线推理服务。开发时下载依赖和访问文档需网络，与产品运行时联网是两回事。HTML／CSS／JavaScript 只用于用户需的临时讨论原型，不作为正式产品实现。
 
 ## 2. 全流程技术选择
 
@@ -30,11 +30,11 @@
 | 验证 | JVM 数学测试、Android 测试、Emulator、真机 | 各自只证明可覆盖的层次 |
 | 版本交付 | Git、私有 GitHub、APK＋Commit ID | commit 自主；远端写入、push、merge 按 AGENTS.md 授权 |
 
-分支组织：每个P项只有一个固定工作分支，覆盖其所有T项和后续修订；每个A项下的每个T项各自只有一个固定工作分支，后续修订复用原分支，不再创建修订分支。已有固定分支同步必要成果时仍遵守merge等操作的授权规则，实际映射以plan为准。
+分支：每P项一个、每A项-T项各一个，修订复用；映射见plan，同步／merge依AGENTS授权。
 
 [官方原生快速开始](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/)给出 Kotlin／Compose、Gradle 构建、模拟器安装运行的工作流。[DataStore](https://developer.android.com/topic/libraries/architecture/datastore)用于小规模状态，实际序列化、损坏恢复与迁移在 P05 固定。
 
-## 3. 哪些需要安装
+## 3. 哪些需安装
 
 | 组件 | 本地要求 | 准备方式 |
 | --- | --- | --- |
@@ -51,15 +51,15 @@
 | 开发者网页平台／GitHub 网页 | 无需本地安装 | 账号、仓库、提交和发布操作使用；不替代 SDK |
 | 免费建模／音频工具 | 按需 | 确有资源制作任务时引入，并记录版本与授权 |
 
-CLI setup 配置 Agent 插件、知识库及相关工具，**不表示 Spatial SDK、Editor 和 Emulator 全部已经安装**。桌面 AI 的插件／MCP 注册也需单独确认。[初始化说明](https://developer.picoxr.com/document/pico-cli/quickstart-common/)
+CLI setup 配置 Agent 插件、知识库及相关工具，**不表示 Spatial SDK、Editor 和 Emulator 全部已安装**。桌面 AI 的插件／MCP 注册也需单独确认。[初始化说明](https://developer.picoxr.com/document/pico-cli/quickstart-common/)
 
-setup 可能修改项目 AGENTS 上下文；执行前保留并核对现有规则，优先采用适合本项目的作用域，把必要 SDK 入口合并进当前 AGENTS.md，不覆盖用户规范。不要把官方生成模板当作对本项目规则的替代。
+setup前保存AGENTS、选合适作用域，执行后核对差异并合入SDK入口，不覆盖用户规则（详见AGENTS）。
 
-PDC 是本地桌面软件，不是开发者网页；CLI 原生快速开始未把它列为默认前置，因此本项目不预先安装。[PDC 说明](https://developer-cn.picoxr.com/document/pico-unity-quickstart/pdc-basic-info/)
+PDC 是本地桌面软件，不是开发者网页；CLI 原生快速开始未把它列为默认前置，因此项目不预先安装。[PDC 说明](https://developer-cn.picoxr.com/document/pico-unity-quickstart/pdc-basic-info/)
 
 ### 3.1 赛事群公告中的资源入口与使用状态
 
-来源：用户于2026-11-09提供的比赛交流群公告原文；不把用户转录与本轮直接读取群消息混为一谈。公告推荐 `npm install -g @picoxr/pico-cli`、`pico-cli setup`，覆盖初始化、项目创建、运行、调试和打包。本项目继续使用已选Kotlin／Spatial路线及固定版本，不因公告重复安装、升级或切换引擎。
+来源为用户2026-11-09转录的群公告，非Agent直接读取。推荐 `npm install -g @picoxr/pico-cli`、`pico-cli setup`，覆盖初始化／创建／运行／调试／打包；项目仍用固定Kotlin／Spatial路线，不据此重复安装、升级或换引擎。
 
 | 用途 | 公告提供的入口 | 本项目定位 |
 | --- | --- | --- |
@@ -70,22 +70,21 @@ PDC 是本地桌面软件，不是开发者网页；CLI 原生快速开始未把
 | 赛事及交流 | [赛事主页](https://spaceprogram-cn.picoxr.com/) | 用户已加入比赛交流群，可自行向官方人员询问开发问题；不代表AI获准代发消息 |
 | Tripo活动积分 | [积分发放教程](https://my.feishu.cn/docx/A6mPdVeUeo7VR2xCCs9c9SS6nPb?from=from_copylink) | 公告称每队5000积分、足够生成200个3D模型；数量按公告口径记录，本项目尚无额度到账／使用记录 |
 
-Tripo仅为P10-T01的零现金预算素材候选，不是核心运行时服务。教程正文本轮未能访问：浏览工具无法读取，公开HTTP请求发生重定向循环；领取条件、到账／有效期、实际可生成数量及输出模型使用／随APK分发许可尚未核实。若采用，下载、整理并核对实际模型资源后按本地资源打包，产品核心仍离线；是否注册／申请额度或调用服务在对应任务另按用户指令执行。第三方状态见notices，资源获取不替代几何精度与性能验证。
+Tripo仅为P10-T01零现金素材候选、非运行时服务。教程浏览不可读，公开HTTP重定向循环；领取条件、到账／有效期、实际数量、模型使用／随APK分发许可均未核实。采用时按用户指令注册／领额／调用，下载整理并核对资源后本地打包；核心仍离线，不以资源取得替代几何／性能验证，第三方状态见notices。
 
-2026-11-10已直接读取官方针对具体包版本的[原话题](https://applink.feishu.cn/client/thread/open?open_chat_id=oc_5e41befe5c910b51230a7fe336532d25&open_thread_id=omt_1997217e728e1ba2)。付龙15:20明确“PICO CLI, Spatial SDK及其工具链都已正式外发, 不需要签署NDA”；娄帅15:22确认遗留内容尚未移除。A00-T03关闭，继续使用已选官方CLI路线；不修改本地许可文本，不等待另一封邮件或臆测0.7.0已修复。一般SDK及各资源条款仍分别适用。
+2026-11-10已直接读取官方针对具体包版本的[原话题](https://applink.feishu.cn/client/thread/open?open_chat_id=oc_5e41befe5c910b51230a7fe336532d25&open_thread_id=omt_1997217e728e1ba2)。付龙15:20明确“PICO CLI, Spatial SDK及其工具链都已正式外发, 不需要签署NDA”；娄帅15:22确认遗留内容未移除。A00-T03关闭，继续使用已选官方CLI路线；不修改本地许可文本，不等待另一封邮件或臆测0.7.0已修复。一般SDK及各资源条款仍分别适用。
 
 ### 3.2 飞书比赛群上下文工具：已安装并验证目标话题读取
 
-2026-11-10按用户明确安装授权，在其Mac本机安装官方 `@larksuite/cli@1.0.99`，复用 `/opt/homebrew/bin/node` v26.13.0、npm11.20.0。全局前缀为 `/opt/homebrew`，入口 `/opt/homebrew/bin/lark-cli` 指向全局包 `scripts/run.js`；实际原生程序为 `/opt/homebrew/lib/node_modules/@larksuite/cli/bin/lark-cli`，Mach-O arm64。新的 `/bin/zsh -lc` 登录shell已实测找到该入口并返回1.0.99，不依赖Agent环境或临时目录。
+2026-11-10获授权安装官方 `@larksuite/cli@1.0.99` 到用户Mac，复用 `/opt/homebrew/bin/node` v26.13.0／npm11.20.0。全局前缀 `/opt/homebrew`，`/opt/homebrew/bin/lark-cli`→全局包 `scripts/run.js`；二进制 `/opt/homebrew/lib/node_modules/@larksuite/cli/bin/lark-cli` 为Mach-O arm64。新 `/bin/zsh -lc` 已找到入口并返回1.0.99，不依赖Agent或临时目录。
 
-Codex配套仅安装 `lark-shared`（技能版本1.1.0）与 `lark-im`（1.0.0），位于 `~/.codex/skills/` 下同名目录。这是用户级Codex技能集成位置，CLI本体仍在本机Homebrew前缀。技能固定来源于[官方仓库v1.0.99对应提交](https://github.com/larksuite/cli/tree/8d8357d39dd15ac5e9aa815d4ab2639d56bd3239/skills)，使用Codex技能安装器复制完整参考文件，并保留MIT LICENSE；未运行官方交互安装向导或注册额外hook配置。新增技能供后续对话加载，必要时重启Codex刷新。
+仅装 `lark-shared`1.1.0／`lark-im`1.0.0到 `~/.codex/skills/` 同名目录，CLI仍在本机。来源固定为[官方v1.0.99提交](https://github.com/larksuite/cli/tree/8d8357d39dd15ac5e9aa815d4ab2639d56bd3239/skills)，用Codex技能安装器复制完整参考及MIT LICENSE；未运行交互向导、注册额外hook。技能后续对话加载，必要时重启Codex。
 
-用户已自行完成配置与账号授权；本轮显式使用user身份实测读取目标外部群、13:20问题及全部3条话题回复，分页complete=true。读取不等于授权代发消息；实际账号scope包含写权限，任务执行仍限只读。沙箱读钥匙串失败时，改用本机授权执行读取成功，未降级密钥存储。
-
+用户自行配置／授权后，显式user身份读到指定外部群13:20问题及全部3条回复（complete=true）。账号scope含写权限，但本任务仅只读，不授权代发。沙箱读钥匙串失败后，本机授权执行成功，未降级密钥存储。
 
 ## 4. 版本与安装状态
 
-2026-11-10完成P02-T02／T03：工具安装在用户本机持久目录，原生Stage调试APK已构建、安装、启动、停止和重启。当前为工程验证入口，课程与最终视觉尚未实现；真机未测。
+2026-11-10完成P02-T02／T03：工具安装在用户本机持久目录，原生Stage调试APK已构建、安装、启动、停止和重启。当前为工程验证入口，课程与最终视觉未实现；真机未测。
 
 | 项 | 实际版本与位置 | 已验证范围 |
 | --- | --- | --- |
@@ -109,7 +108,7 @@ Codex配套仅安装 `lark-shared`（技能版本1.1.0）与 `lark-im`（1.0.0�
 
 首次setup遇到Git网络超时及Codex全市场列表久候，未完整提交Host状态；限定 `pico-xr` 的列表成功，后续官方plugin install已成功完成修复。Git仅在该修复命令使用本机既有代理，不修改全局代理配置。setup刷新原有插件hook配置，不替用户审批hook，不能以注册成功推定其已获批准；原general5条、spatial1条来源见history。
 
-**原生工程入口：**`app/src/main/kotlin/com/lcy/spatiallearning/platform/SpatialApplication.kt` 调用 `launch(::mainApp)`，`Main.kt` 声明 `DefaultStage`，`HomeStage.kt` 通过 `SpatialView` 的AttachmentPanel创建启动标记。保留官方Stage Mixed启动样式；没有把该调试画面宣称为最终黑石世界。`core`尚未建立，按P04首次领域实现时添加，当前无空模块或模板占位测试。
+**原生工程入口：**`app/src/main/kotlin/com/lcy/spatiallearning/platform/SpatialApplication.kt` 调用 `launch(::mainApp)`，`Main.kt` 声明 `DefaultStage`，`HomeStage.kt` 通过 `SpatialView` 的AttachmentPanel创建启动标记。保留官方Stage Mixed启动样式；没有把该调试画面宣称为最终黑石世界。`core`未建立，按P04首次领域实现时添加，当前无空模块或模板占位测试。
 
 **本批验证：**`./gradlew :app:assembleDebug :app:lintDebug`成功，lint零error，保留兼容版本／系统启动主题的警告；实际APK路径 `app/build/outputs/apk/debug/app-debug.apk`，包名 `com.lcy.spatiallearning`，versionCode1／versionName0.1.0-dev，debug签名核验通过。模拟器安装、前台Activity、画面、停止后PID消失、重启及crash缓冲区均已检查。最终APK重装后立即launch曾未生成进程；退出记录仅为PACKAGE UPDATED、无crash，显式stop再launch恢复，README已采用这一实测顺序。`--spatial`截图参数在此镜像不支持，使用标准截图实际看到启动面板；图像见本机 `app/build/reports/bootstrap-emulator.png`（构建产物不提交）。Vulkan/MoltenVK启动警告仍保留，不据画面可见推定所有GPU路径通过。
 
@@ -149,7 +148,7 @@ app/
 tools/                             需要时增加小型验证／清单工具
 ```
 
-默认 namespace／本地 applicationId 为 `com.lcy.spatiallearning`；商店登记前确认是否需要调整。具体文件和接口在 plan.md 对应任务中定义，不为空目录预建大量抽象。
+默认 namespace／本地 applicationId 为 `com.lcy.spatiallearning`；商店登记前确认是否需调整。具体文件和接口在 plan.md 对应任务中定义，不为空目录预建大量抽象。
 
 数学模块以 Double 计算，渲染适配最后转换到 SDK 所需类型；数据坐标与世界位姿分开。练习判定直接使用领域数据，不能从截图反推答案。
 
@@ -167,7 +166,7 @@ tools/                             需要时增加小型验证／清单工具
 
 ### 6.1 P04-T01准备：正交投影规格与解析参考
 
-状态：2026-11-09完成规格准备，尚无正式Kotlin实现或JVM测试。范围为三维到二维的手动正交投影；不实现PCA求解、课程脚本或PICO场景。以下公式与数据为本项目自行推导的参考，详细核对记录见history。
+状态：2026-11-09完成规格准备，无正式Kotlin实现或JVM测试。范围为三维到二维的手动正交投影；不实现PCA求解、课程脚本或PICO场景。以下公式与数据为项目自行推导的参考，详细核对记录见history。
 
 #### 坐标、中心化与结果含义
 
@@ -211,7 +210,7 @@ MSE是每个样本的三维平方欧氏误差的平均，不再除以3，不开�
 | 仅平移／旋转／缩放显示，或转动观察方向 | 领域结果完全不变；该行为的原生验证留后续任务 |
 | 有限输入运算后上溢、下溢致非退化变零，或无法形成有限有效结果 | 返回可区分的数值范围错误，不输出NaN、无穷指标或成功评分 |
 
-上表是待正式实现验证的契约，不声称上述拒绝／修正逻辑已经运行。合法基先校正再代入统一公式；非法输入不产出可供评分的ProjectionResult。输入约束与实际基必须在未来接口中可追踪。
+上表是待正式实现验证的契约，不声称上述拒绝／修正逻辑已运行。合法基先校正再代入统一公式；非法输入不产出可供评分的ProjectionResult。输入约束与实际基须在未来接口中可追踪。
 
 #### 解析案例A：有偏移的平面内数据
 
@@ -258,13 +257,13 @@ ratio   = (298/25)/14 = 149/175
 #### 解析案例D：退化与缩放对照
 
 - 四个样本均为(2,−1,3)，使用任意合法基：mean=(2,−1,3)，y均为(0,0)，重构均为原样本，V_total=V_keep=MSE=0，ratio=null。只保留其中一个样本时结论相同。
-- 案例B中心化偏移改为 `10⁻⁶·(3s,2t,r)`，mean仍为μ，使用e₁、e₂：`V_total=14×10⁻¹²`、`V_keep=13×10⁻¹²`、`MSE=10⁻¹²`、ratio=13/14。规格上的精确预期按有理数计算；未来Double测试允许中心化舍入误差，但必须检查指标为正，并以相对误差检验这些小量，不能让普通1e−9绝对容差掩盖输出全0。
+- 案例B中心化偏移改为 `10⁻⁶·(3s,2t,r)`，mean仍为μ，使用e₁、e₂：`V_total=14×10⁻¹²`、`V_keep=13×10⁻¹²`、`MSE=10⁻¹²`、ratio=13/14。规格上的精确预期按有理数计算；未来Double测试允许中心化舍入误差，但须检查指标为正，并以相对误差检验这些小量，不能让普通1e−9绝对容差掩盖输出全0。
 
 ## 7. 场景与输入的证据边界
 
 官方提供 Stage／Full Space、拖动、旋转、缩放及手部／控制器输入入口。[Welcome Space](https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-WelcomeSpace)、[手势 API](https://developer.picoxr.com/spatial-api/6.1.9/spatialui/foundation/com.pico.spatial.ui.foundation.gesture/index.html)
 
-暗环境与聚光灯有 API 支持；体积光、雾散射、反射和暗部层次尚未验证。先验证简单几何、材质与照明，不用概念图冒充可交互世界。[SpotLightComponent](https://developer.picoxr.com/spatial-api/6.1.9/spatialpack/core/com.pico.spatial.core.ecs/-spot-light-component/index.html)
+暗环境与聚光灯有 API 支持；体积光、雾散射、反射和暗部层次未验证。先验证简单几何、材质与照明，不用概念图冒充可交互世界。[SpotLightComponent](https://developer.picoxr.com/spatial-api/6.1.9/spatialpack/core/com.pico.spatial.core.ecs/-spot-light-component/index.html)
 
 模拟器有有限交互模拟，但不能证明真实输入、佩戴体验和真机性能。真机记录设备、OS、刷新率及条件，再据其帧预算确定优化目标。[Emulator 指南](https://developer.picoxr.com/document/pico-cli/emulator-guide/)
 
