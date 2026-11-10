@@ -528,3 +528,5 @@ T01的11项契约测试在未实现入口全部失败后实现并通过；T02新
 临时Gradle只读审计任务解析debugRuntimeClasspath与releaseRuntimeClasspath，按ModuleComponentIdentifier排除自有core，重新对比外部artifact坐标和SHA-256：各94项，与包内dependencies.json逐项一致，无新增／缺失／哈希变化；结果`dt-p04-runtime-audit.json`。core是项目原创MIT，NumPy仅开发参考工具，本机发行包复合License-Expression已据实际METADATA登记notices；Python、文献与NumPy源码不进入APK。没有修改既有第三方许可原文。
 
 完成后plan只勾P04-T01～T03及对应步骤，编号保留，下一批转P05；七文档分别维护实际职责，不复制完整运行日志。AGENTS新增分步检查下溢与计算结果所有权经验。没有对新原生画面、美术、课程或真机作完成声明；用户前一轮对视觉质量的要求保持，P06～P08逐步改善和P10美术打磨继续按计划进行。
+
+最终文档／Git核对：根目录仍为七份长期Markdown，本地文件链接有效，49个T项编号／顺序不变，仅P04-T01／T02／T03及其步骤转为完成；`git diff --check`通过。P04代码、测试与文档已在原固定分支本地提交`4f98fac`（feat: complete P04 math and assessment core），本补记记录实际回执；没有push或合回main，既有P03分支保持不动。
