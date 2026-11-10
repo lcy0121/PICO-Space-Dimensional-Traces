@@ -88,3 +88,7 @@ Welcome Space／SpatialUI Samples仍仅阅读参考，未复制；若后续引�
 分支：每P项一个、每A项-T项各一个，修订复用；映射见plan，过程见history。
 
 PICO插件的宿主钩子也属于开发工具引入范围：general0.1.1带5条Codex hook注册，spatial0.6.1另带1条。来源为已安装插件的 `host-assets/codex/hooks/hooks.json`，不属于APK依赖，也不是本仓库Git钩子。本条仅记录来源与数量，不表示这些钩子已获用户批准或已完成行为审查。
+
+P04依赖核对（2026-11-10）：新增core为项目原创MIT代码，自行实现投影、3×3 Jacobi PCA、映射与判定，不引入第三方运行时数值库。app依赖自有core模块；debug／release各94个外部运行时artifact的坐标与SHA-256重新核对，均与dependencies.json一致，未因新增模块扩大第三方APK闭包。core测试复用JUnit4.13.2／Hamcrest1.3，Kotlin JVM插件与既有2.1.20一致。
+
+独立参考生成工具使用本机已有NumPy2.5.3（NumPy Developers，本机发行包License-Expression为`BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0`，原文及原生组件告知保留于本机安装目录），来源[NumPy官方文档](https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigh.html)。仅在开发时运行，不进入Gradle运行时或APK。固定种子样本和参考TSV为本项目原创数据／计算结果；未复制NumPy源代码。Jacobi数学背景参考[Anderson报告](https://library.eecs.utk.edu/files/ut-cs-00-454.pdf)，Kotlin实现原创，未复制文献代码，不将文献或工具许可套用为项目源码许可。

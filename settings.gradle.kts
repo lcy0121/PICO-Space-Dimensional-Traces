@@ -29,4 +29,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "DimensionalTraces"
 
-include(":app")
+include(":app", ":core")

@@ -6,7 +6,7 @@
 
 私有仓库：[PICO-Space-Dimensional-Traces](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)。报名名：**维迹空间团队**；单人开发、AI辅助。
 
-**当前状态：P03原生场景与基础控件验证已实现。开发版包含黑石、32／64／128点云、透明平面及两个独立窗口；课程、存档和最终美术尚未交付，真机未测试。**
+**当前状态：P04数学与练习判定基础已实现并验证。原生界面仍为P03实验台；课程、存档和最终美术尚未交付，真机未测试。**
 
 ## 适合谁
 
@@ -57,7 +57,7 @@
 在已按官方路线配置好工具的本机终端，从仓库根目录执行：
 
 ```sh
-./gradlew :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
+./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
 pico-cli emulator start --avd Dimensional_Traces_6_1 --bundle-version 6.1.0 --source cn --yes
 pico-cli device list --format json
 ```
@@ -72,15 +72,17 @@ pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 
 结束体验时执行 `pico-cli app stop com.lcy.spatiallearning --device emulator-5554`。
 
-开发版versionName为 `0.1.0-dev`，最低Android API35，使用本机debug签名；不提供发布下载链接。初次构建需联网取得依赖。当前不要求建立core模块或运行尚不存在的课程测试；数学模块在对应任务加入。第三方组件与包内告知见[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+开发版versionName为 `0.1.0-dev`，最低Android API35，使用本机debug签名；不提供发布下载链接。初次构建需联网取得依赖。core是独立Kotlin/JVM模块，提供投影、PCA、特征映射及练习判定，测试不依赖Android或头显。课程与存档测试随对应任务加入。第三方组件与包内告知见[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ## 产品效果
 
 2026-11-10在PICO Emulator6.1.0中核对原生黑石轮廓、暖色标记、真实球体点云与双面透明平面。实验台可切换点数，通过滑块和5°步进调整平面，分别重置平面和观察方向，并打开／关闭说明与控制窗口。窗口重开保留本进程参数，退出进程后恢复初始值；当前不保存学习进度。
 
-当前只验证空间呈现与操作通路，不计算二维投影、方差或PCA。点选样本／拖动平面是已接入的增强操作，真实手柄／手势、佩戴与性能仍待真机；所有核心调整均有基础控件通路。减少动态开关已接入，当前版本本身无自动动画或镜头移动。
+当前实验台只验证空间呈现与操作通路，尚未显示core已经实现的二维投影、方差或PCA结果。点选样本／拖动平面是已接入的增强操作，真实手柄／手势、佩戴与性能仍待真机；所有核心调整均有基础控件通路。减少动态开关已接入，当前版本本身无自动动画或镜头移动。
 
 本机模拟器集成检查：`python3 tools/verify_p03.py --device emulator-5554 --out app/build/reports/p03`。它依据实际原生节点和镜像支持的`--layerid`定向输入验证面板，不模拟空间手势；输出真实截图、内存记录和验证JSON。该入口只用于已配置好的开发模拟器。
+
+P04数学计算已通过解析案例、独立NumPy参考及边界测试；结果尚未接入课程界面，不能据此宣称学习体验已完成。
 
 ## 面向开发者
 

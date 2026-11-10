@@ -491,3 +491,40 @@ APK安装Success，前台Activity为com.lcy.spatiallearning/.platform.LaunchActi
 最终正常停止／重启复验：卸载本轮临时`com.lcy.spatiallearning.test`测试包，app stop后pidof退出1且没有PID，再launch成功、PID8166；等待后采集`p03-final/p03-restarted.png`，最终进程crash缓冲区为空，lastanr仍为本次开机后无ANR。保留应用与模拟器供用户查看。七文档校验通过、49个T项ID与顺序不变，仅P03-T01／T02／T03改为完成；`git diff --check`通过。无额外根目录文档、没有生成图片充当场景或修改上游许可；新增tools的Python缓存忽略，缓存不提交。
 
 Git结果：P03源码、测试与七文档已在`phase/p03-native-proof`本地提交`70a421b`（feat: complete P03 native scene and control proof）；本补记仅记录该实际回执，不改变已验收代码或APK。未merge／push，固定分支保留。
+
+
+## 2026-11-10：P04-T01／T02／T03数学与练习判定基础
+
+### 授权、范围与分支
+
+用户要求开发整个P04。起点`phase/p03-native-proof`=1774387、工作区干净；既有P04分支停在128f2d0准备稿，没有Gradle／原生工程。先审40文件差异和祖先关系，证明可以快进；说明目标和作用后，用户单独授权一次`git merge --ff-only phase/p03-native-proof`。切换到原`phase/p04-math`，只执行这一条merge并成功快进128f2d0→1774387，授权耗尽；未另开修订分支、重置引用、cherry-pick、push或merge回main。A00复核T01／T03关闭，T02外部参与条件不阻断本次；没有新增独立A项。
+
+沿executing-plans逐T项实现并进行一次独立全分支审查。遵守七文档／固定工作目录，临时ledger和日志放`$TMPDIR/dt-p04-*`，没有新计划目录、worktree或根目录报告。只实现数学／规则底座，P03界面保持原状；P05内容／状态／存储、P07／P08专题可视化未执行。没有调用PICO运行工具、安装新工具、启动模拟器验收或用新构建覆盖旧原生测试结论。
+
+### 模块与数学实现
+
+新增`core`纯Kotlin/JVM模块，复用Kotlin2.1.20、JDK21并输出JVM11字节码，app增加自有项目依赖。生产模块只依赖原有Kotlin标准库，不依赖Android、Compose／PICO或外部数值库。测试复用JUnit4.13.2。核心入口与错误约定集中于technology_stack第6节，以下只记方法和验证。
+
+T01：实现Vec2／Vec3／PlaneBasis、稳定基归一化、1e−8内微小正交漂移修正、中心化总体协方差和投影／重构／残差／指标。均值以锚点差和补偿和累计；在平方前按sqrt(N)缩放，让可表示的平均方差不因单点平方先溢出而失败。MSE由实际中心化残差计算，不用总方差减保留方差。任意缩放基可归一化，斜基／平行／零向量不悄悄修为正确；完全常量包括正负零给ratio=null。所有聚合入口检查非有限输入、空数据和数值范围，失败不产出可评分结果。
+
+T02：原创3×3对称最大非对角元Jacobi求解，归一化矩阵、hypot旋转参数、64次上限和1e−14收敛阈值。特征值／方向共同降序，区分轴重根与截止处主平面不唯一；零方差无主平面，非零退化给代表平面但明确非唯一。主平面比较使用子空间／目标值，不比较向量符号。参考Anderson平面旋转数学资料，未复制文献代码或引入算法库，来源链接在技术文档。
+
+独立路径使用用户本机既有`~/.codex/skill-envs/core/bin/python`与NumPy2.5.3，未安装依赖。`tools/generate_math_reference.py`以PCG64种子20261110生成36组原创样本，含旋转、平移、1／1e−6／1e6尺度；按q.T@q/N和NumPy的LAPACK eigh计算协方差、谱及主子空间投影矩阵，输出TSV。Kotlin测试逐组比较矩阵、谱、Cv−λv残差、正交性、子空间及最优投影目标；手算diag(9,4,1)、重复谱、秩一／秩二、各向同性与零方差另验。参考文件SHA-256为`96becaa0b5b90528b3c88dc85c70f94eafc1baa49a4b227fb96c9f6d512055ee`，不以待测求解器生成自身期望。
+
+T03：实现显式lift、严格`映射高度>=height`的classify以及Circle／WholePlane／None等值集合；amount=0不除零，半径和映射高度用必要缩放避免中间上溢。边界指等值集合，不把amount>0／height=0的原点等值集合误说成只有原点为正类。5780组网格点／参数／阈值组合比较原公式、映射后高度与分类，另验边界内外、同心圆、负阈值、非有限和不可表示结果。练习结果区分Correct／TryAgain／InvalidInput／NotApplicable；投影默认相对目标损失0.02，计算容差1e−10另设，零方差不自动判对。
+
+### RED→GREEN与独立审查修复
+
+T01的11项契约测试在未实现入口全部失败后实现并通过；T02新增8项测试失败、其后19项全通过；T03新增14项失败、其后33项全通过。随后补正负零、各向同性／秩二和数值范围回归；正负零及非零残差／比例下溢确实先失败再修正。没有把缺文件或占位算术测试当成数学验收。
+
+一次只读独立审查（gpt-6-astra）用本机JDK21及现有编译产物复现两个Important：四点(±1e−160,±1e150,0)中可表示的1e−320协方差在除最大项时抹零，错误得到小特征值0；四点(±1e−160,0,0)配基((1,0,5e−164),Y)残差约±Double.MIN_VALUE，在除sqrt(4)时先抹零，错误返回MSE=0。对fitPca／assessment及残差路径新增3个回归，实测39项中3项失败，然后在对应缩放点检查非零→零、返回NUMERICAL_RANGE；整套通过。没有只在最终值有限或最大特征值非零处检查，也没有通过放宽评分阈值掩盖问题。
+
+审查另指出Minor：Kotlin只读List可被Java List.set或强转改写。裁定属于本次结果边界可即时解决的一致性问题，成本是小规模结果的线性复制；为各数学工厂输出做防御复制和不可修改包装。先实测两个所有权测试失败，再修正投影列表、PCA谱／方向及lift输出，最终全套绿色；调用者不得通过改写计算结果影响后续评分。其余合理边界按审查保留：有限精度不保证任意动态范围，不引入任意精度库；显式范围错误不算正常教学数据失败；课程、存档及真机不属于P04。不重复派发审查，以覆盖缺陷的回归及全套通过作为修复依据。
+
+### 最终验证与依赖
+
+最终执行`./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:lintDebug`成功（日志`dt-p04-final-check.log`）：core 41项（Projection14、PCA10、FeatureMapping8、Assessment7、ResultOwnership2）及既有app5项全部通过，零跳过／失败／error；core包含36组独立参考，不能误称成36个JUnit测试。lint 0 error／15 warning，主要是固定配套版本／target、启动主题、已有备份／未用启动字符串及依赖目录建议，未为清告警升级工具链。报告在`core/build/reports/tests/test/`、`app/build/reports/`，不提交构建日志。最终debug APK SHA-256为`69a8343fac063cd979b72ddcda12654f03cb9339851f2e1a84692e8b50e5f16e`；仅构建集成通过，未安装／启动该APK，不沿用P03旧APK哈希证明新运行。
+
+临时Gradle只读审计任务解析debugRuntimeClasspath与releaseRuntimeClasspath，按ModuleComponentIdentifier排除自有core，重新对比外部artifact坐标和SHA-256：各94项，与包内dependencies.json逐项一致，无新增／缺失／哈希变化；结果`dt-p04-runtime-audit.json`。core是项目原创MIT，NumPy仅开发参考工具，本机发行包复合License-Expression已据实际METADATA登记notices；Python、文献与NumPy源码不进入APK。没有修改既有第三方许可原文。
+
+完成后plan只勾P04-T01～T03及对应步骤，编号保留，下一批转P05；七文档分别维护实际职责，不复制完整运行日志。AGENTS新增分步检查下溢与计算结果所有权经验。没有对新原生画面、美术、课程或真机作完成声明；用户前一轮对视觉质量的要求保持，P06～P08逐步改善和P10美术打磨继续按计划进行。

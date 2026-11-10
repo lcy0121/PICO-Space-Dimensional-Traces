@@ -108,7 +108,7 @@ Tripo仅为P10-T01零现金素材候选、非运行时服务。教程浏览不�
 
 首次setup遇到Git网络超时及Codex全市场列表久候，未完整提交Host状态；限定 `pico-xr` 的列表成功，后续官方plugin install已成功完成修复。Git仅在该修复命令使用本机既有代理，不修改全局代理配置。setup刷新原有插件hook配置，不替用户审批hook，不能以注册成功推定其已获批准；原general5条、spatial1条来源见history。
 
-**原生工程入口：**`app/src/main/kotlin/com/lcy/spatiallearning/platform/SpatialApplication.kt`调用`launch(::mainApp)`，`Main.kt`声明`DefaultStage`及两个原生WindowContainer，`HomeStage`调用`SceneHost`。P02最初采用Mixed启动标记；P03的Manifest设置Full Stage，最终模拟器画面为暗色原生场景。`core`仍未建立，按P04首次领域实现时添加；现有P03状态测试不是数学模块交付。
+**原生工程入口：**`app/src/main/kotlin/com/lcy/spatiallearning/platform/SpatialApplication.kt`调用`launch(::mainApp)`，`Main.kt`声明`DefaultStage`及两个原生WindowContainer，`HomeStage`调用`SceneHost`。P02最初采用Mixed启动标记；P03的Manifest设置Full Stage，最终模拟器画面为暗色原生场景。P04现已建立独立core模块，P03状态测试与数学测试分开；具体接口见第6节。
 
 **本批验证：**`./gradlew :app:assembleDebug :app:lintDebug`成功，lint零error，保留兼容版本／系统启动主题的警告；实际APK路径 `app/build/outputs/apk/debug/app-debug.apk`，包名 `com.lcy.spatiallearning`，versionCode1／versionName0.1.0-dev，debug签名核验通过。模拟器安装、前台Activity、画面、停止后PID消失、重启及crash缓冲区均已检查。最终APK重装后立即launch曾未生成进程；退出记录仅为PACKAGE UPDATED、无crash，显式stop再launch恢复，README已采用这一实测顺序。`--spatial`截图参数在此镜像不支持，使用标准截图实际看到启动面板；图像见本机 `app/build/reports/bootstrap-emulator.png`（构建产物不提交）。Vulkan/MoltenVK启动警告仍保留，不据画面可见推定所有GPU路径通过。
 
@@ -131,7 +131,7 @@ SDK与工具版本维持第4节。`spatial/SceneHost.kt`承载Stage，`SceneObje
 
 ## 5. 代码结构与边界
 
-以下为目标布局；当前已存在app原生入口、P03空间／控件及状态验证、构建配置与Wrapper，其余领域／课程目录仍待对应P项实现。SDK入口以第4节实际模板为准。
+以下为目标布局；当前已存在app原生入口、P03空间／控件及状态验证、P04 core数学／判定模块、构建配置与Wrapper，其余课程／存档目录仍待对应P项实现。SDK入口以第4节实际模板为准。
 
 ```text
 根目录七份文档
@@ -179,7 +179,7 @@ tools/                             需要时增加小型验证／清单工具
 
 ### 6.1 P04-T01准备：正交投影规格与解析参考
 
-状态：2026-11-09完成规格准备，无正式Kotlin实现或JVM测试。范围为三维到二维的手动正交投影；不实现PCA求解、课程脚本或PICO场景。以下公式与数据为项目自行推导的参考，详细核对记录见history。
+状态：2026-11-09建立规格，2026-11-10已在纯Kotlin/JVM的core模块完成实现与测试。以下保留投影规格和自行推导的解析参考；PCA与特征映射的正式接口见6.2／6.3。没有据此交付课程脚本或原生专题界面，过程证据见history。
 
 #### 坐标、中心化与结果含义
 
@@ -188,7 +188,7 @@ tools/                             需要时增加小型验证／清单工具
 - 正交单位基 `B=[u v]` 为3×2矩阵，`BᵀB=I₂`；法向 `n=u×v`。平面为 `μ+span(u,v)`，法向正负表示同一个平面。
 - 二维表示 `yᵢ=Bᵀqᵢ`；重构点 `x̂ᵢ=μ+B yᵢ`，残差 `rᵢ=xᵢ−x̂ᵢ=n(nᵀqᵢ)`。重构只给出该表示对应的平面上点，不能唯一恢复原始样本。
 - 成功结果至少明确mean、实际使用的正交单位基、按输入顺序的二维点、总方差、保留方差、重构MSE、可空的保留比例及零方差状态；三维重构点可由mean、基和二维点导出，验证时逐点核对。二维坐标不能被当成世界坐标使用。
-- 渲染可将实验点映为 `W=T+σR(x−μ)`（R为旋转，σ为正的统一显示缩放），重构点用同一变换；相机观察另行作用。T、R、σ和相机变化都不回写数据、投影基或指标，显示单位与数据单位分别标示。实际SDK轴适配留P03验证。
+- 渲染可将实验点映为 `W=T+σR(x−μ)`（R为旋转，σ为正的统一显示缩放），重构点用同一变换；相机观察另行作用。T、R、σ和相机变化都不回写数据、投影基或指标，显示单位与数据单位分别标示。P03仅验证原生显示坐标及观察通路；数学坐标到实际课程渲染的映射留P07／P08接入，不冒称数学结果已在实验台联动。
 
 #### 指标与数值约定
 
@@ -207,7 +207,7 @@ MSE是每个样本的三维平方欧氏误差的平均，不再除以3，不开�
 
 普通数值比对沿用 `|actual−expected|≤1e−9+1e−8·|expected|`。另设无量纲的基正交检查阈值 `basisDotTol=1e−8`，与方差退化、练习可操作容差分开；不使用1e−9把小而非零的总方差判成零。样本完全相同时输出零方差状态，V_total=V_keep=MSE=0、ratio=null；UI解释为“不适用”，不能因此自动记为答题成功。单个样本同此处理。非恒定的小尺度数据仍保留其比例；若浮点范围使非退化数据坍缩为零或结果非有限，返回数值范围错误，不伪装成零方差成功。
 
-#### 输入处理与未来验证清单
+#### 输入处理与验证契约
 
 | 输入／操作 | 约定与预期 |
 | --- | --- |
@@ -223,7 +223,7 @@ MSE是每个样本的三维平方欧氏误差的平均，不再除以3，不开�
 | 仅平移／旋转／缩放显示，或转动观察方向 | 领域结果完全不变；该行为的原生验证留后续任务 |
 | 有限输入运算后上溢、下溢致非退化变零，或无法形成有限有效结果 | 返回可区分的数值范围错误，不输出NaN、无穷指标或成功评分 |
 
-上表是待正式实现验证的契约，不声称上述拒绝／修正逻辑已运行。合法基先校正再代入统一公式；非法输入不产出可供评分的ProjectionResult。输入约束与实际基须在未来接口中可追踪。
+上表契约已由core入口实现并通过对应测试。合法基先校正再代入统一公式，ProjectionResult返回实际基、均值、投影点、重构点、残差、总体协方差及指标；非法输入抛带MathError的MathInputException，不产出可供评分的结果。
 
 #### 解析案例A：有偏移的平面内数据
 
@@ -271,6 +271,38 @@ ratio   = (298/25)/14 = 149/175
 
 - 四个样本均为(2,−1,3)，使用任意合法基：mean=(2,−1,3)，y均为(0,0)，重构均为原样本，V_total=V_keep=MSE=0，ratio=null。只保留其中一个样本时结论相同。
 - 案例B中心化偏移改为 `10⁻⁶·(3s,2t,r)`，mean仍为μ，使用e₁、e₂：`V_total=14×10⁻¹²`、`V_keep=13×10⁻¹²`、`MSE=10⁻¹²`、ratio=13/14。规格上的精确预期按有理数计算；未来Double测试允许中心化舍入误差，但须检查指标为正，并以相对误差检验这些小量，不能让普通1e−9绝对容差掩盖输出全0。
+
+### 6.2 P04-T02：三维PCA与等价解
+
+正式实现：`core/math/Pca.kt`。`fitPca(points)`复用投影的中心化总体协方差，返回mean、covariance、降序eigenvalues、对应单位eigenvectors、principalPlane及zeroVariance／nonUniqueAxes／nonUniquePrincipalPlane。不依赖Android／Spatial SDK，app仅增加对自有core模块的编译依赖，P03界面没有接入计算。
+
+- 原创实现3×3对称最大非对角元Jacobi旋转，先除以矩阵最大绝对项，至归一化最大非对角元≤1e−14或64次上限；未收敛返回NO_CONVERGENCE。使用hypot避免旋转参数无谓上溢，特征对共同排序。算法数学背景参考[Anderson的对称特征值与平面旋转报告](https://library.eecs.utk.edu/files/ut-cs-00-454.pdf)，没有复制报告代码或引入数值运行时库。
+- 对归一化谱的轻微负值只在1e−12舍入范围内置0，超出则拒绝。邻接特征值除以最大特征值后的差≤1e−8视为数值上不唯一：λ1≈λ2只影响轴；λ2≈λ3影响主平面。这里λ1为最大特征值；非零、截止处退化时仍提供一个代表平面并明确标记，不能暗示唯一正确方向。
+- 完全常量／单样本返回零谱、principalPlane=null、零方差与非唯一标记；返回的标准轴仅是无方向意义的占位基，不据此评分。正负零按同一数值处理。小尺度非零数据不使用固定绝对阈值判零。
+- `subspaceDistance(a,b)`为单位法向夹角的正弦；翻转法向、换轴或平面内正交旋转不改变平面。练习判定以目标值为准，不逐元素比较特征向量。
+- 超出Double可表达范围时明确NUMERICAL_RANGE；特别检查协方差除scale时非零项被抹为0、平均前的缩放／平方下溢及保留比例下溢。该实现不承诺任意动态范围或任意精度，拒绝边界不能变成零误差或假成功。
+
+独立参考：`tools/generate_math_reference.py`用已存在的本机NumPy2.5.3，固定PCG64种子20261110生成36组项目原创样本。按总体协方差、[numpy.linalg.eigh的LAPACK路径](https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigh.html)生成降序谱与主子空间投影矩阵，保存`core/src/test/resources/pca-reference.tsv`。覆盖1、1e−6、1e6尺度及旋转／平移；Kotlin测试比较协方差、特征值、Cv−λv残差、正交性、投影矩阵及最优目标值。另有手算diag(9,4,1)、重复谱、秩一／秩二、各向同性、零方差和范围错误。NumPy仅是开发验证工具，不随APK分发。
+
+### 6.3 P04-T03：特征映射、边界与判定
+
+`FeatureMapping.kt`实现`lift(points,amount)`、`classify(point,amount,height)`和`boundary(amount,height)`，共用同一映射高度函数。amount必须有限且在[0,1]，height和坐标必须有限；lift可接受空列表，投影／PCA因统计量无定义而拒绝空列表。普通尺度直接按`amount*(x²+y²)`，必要时先缩放再平方避免中间半径溢出，非零高度下溢或不可表示结果返回范围错误。分类严格使用映射高度`>=height`，不夹入用户操作容差。
+
+Boundary2D描述**等值集合**`amount*(x²+y²)=height`，不混称为正类区域：
+
+| 条件 | 返回／分类含义 |
+| --- | --- |
+| amount>0、height>0 | Circle(sqrt(height/amount))，外部及圆上为正类 |
+| amount>0、height=0 | Circle(0)，等值集合为原点；分类处处为正 |
+| amount=0、height=0 | WholePlane，分类处处为正 |
+| amount=0、height>0 | None(false)，处处为负 |
+| height<0 | None(true)，处处为正 |
+
+半径求解避免先计算不可表示的height/amount；最终半径仍不可表示时拒绝，不显示伪造无穷圆。二维原空间判断、lift后的三维高度判断和练习判定共用该`>=`约定。
+
+`core/lesson/Assessment.kt`提供Correct／TryAgain／InvalidInput／NotApplicable。`assessProjection`默认允许相对最优保留方差损失0.02，另有1e−10相对计算容差；二者与1e−8基正交校验独立。最佳子空间的符号／退化等价不误判，零方差为NotApplicable；非法输入或数值范围错误为InvalidInput，不发“正确”。`assessMapping`调用同一classify，无第二套答案公式。提示枚举不写死课程文案，后续P05／P07负责说明及交互。
+
+数学工厂输出列表使用防御复制和不可修改视图，避免Java List.set或Kotlin强转破坏已计算结果；输入点本身为值对象。core固定Kotlin2.1.20、JDK21工具链、JVM11字节码，唯一直接生产依赖为原有Kotlin标准库；测试复用JUnit4.13.2。验证命令：`./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:lintDebug`；报告位于`core/build/reports/tests/test/`。本批不运行模拟器或宣称新的原生交互验收。
 
 ## 7. 场景与输入的证据边界
 
