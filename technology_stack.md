@@ -1,6 +1,6 @@
 # 技术栈与开发工具
 
-更新：2026-11-09。产品内容见 [design.md](design.md)，任务见 [plan.md](plan.md)。本文区分“选型”“已安装”“已验证”，不把计划当作现状。
+更新：2026-11-10。产品内容见 [design.md](design.md)，任务见 [plan.md](plan.md)。本文区分“选型”“已安装”“已验证”，不把计划当作现状。
 
 项目暂定名为“维迹 / Dimensional Traces”，副标题“机器学习的几何之旅”；用户已创建私有仓库 [PICO-Space-Dimensional-Traces](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)，项目采用 [MIT License](LICENSE)。展示名称与仓库名称不要求和代码包名一致，当前规划的 namespace／applicationId 维持下文约定。
 
@@ -73,6 +73,14 @@ PDC 是本地桌面软件，不是开发者网页；CLI 原生快速开始未把
 Tripo仅为P10-T01的零现金预算素材候选，不是核心运行时服务。教程正文本轮未能访问：浏览工具无法读取，公开HTTP请求发生重定向循环；领取条件、到账／有效期、实际可生成数量及输出模型使用／随APK分发许可尚未核实。若采用，下载、整理并核对实际模型资源后按本地资源打包，产品核心仍离线；是否注册／申请额度或调用服务在对应任务另按用户指令执行。第三方状态见notices，资源获取不替代几何精度与性能验证。
 
 群公告本身未说明是否另签NDA，不能据推荐setup流程关闭A00-T03。需官方针对 `pico-spatial-tools-license` 确认：赛事／开发者现有保密条款是否覆盖其所称Mutual NDA，还是需要另外签署，以及对应获取路线。
+
+### 3.2 飞书比赛群上下文工具：已安装，尚未授权接入
+
+2026-11-10按用户明确安装授权，在其Mac本机安装官方 `@larksuite/cli@1.0.99`，复用 `/opt/homebrew/bin/node` v26.13.0、npm11.20.0。全局前缀为 `/opt/homebrew`，入口 `/opt/homebrew/bin/lark-cli` 指向全局包 `scripts/run.js`；实际原生程序为 `/opt/homebrew/lib/node_modules/@larksuite/cli/bin/lark-cli`，Mach-O arm64。新的 `/bin/zsh -lc` 登录shell已实测找到该入口并返回1.0.99，不依赖Agent环境或临时目录。
+
+Codex配套仅安装 `lark-shared`（技能版本1.1.0）与 `lark-im`（1.0.0），位于 `~/.codex/skills/` 下同名目录。这是用户级Codex技能集成位置，CLI本体仍在本机Homebrew前缀。技能固定来源于[官方仓库v1.0.99对应提交](https://github.com/larksuite/cli/tree/8d8357d39dd15ac5e9aa815d4ab2639d56bd3239/skills)，使用Codex技能安装器复制完整参考文件，并保留MIT LICENSE；未运行官方交互安装向导或注册额外hook配置。新增技能供后续对话加载，必要时重启Codex刷新。
+
+安装验证与账号接入分开：`lark-cli --version`及帮助可用；`auth status --json`返回退出码3、`config/not_configured`。本轮没有运行config init或auth login，没有创建飞书应用、申请权限、读取群聊或发送消息。用户为个人账号，目标比赛群带“外部”标记；后续须由用户完成应用配置和必要的群聊只读授权，再对指定比赛群实测近期消息及话题回复，不能以CLI安装成功声称外部群可读。具体权限以匹配版本的官方技能、API说明和真实错误为准；不是PICO应用运行时依赖，不解除A00-T03许可阻碍。
 
 ## 4. 版本与安装状态
 

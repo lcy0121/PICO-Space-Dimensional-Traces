@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-更新：2026-11-09。
+更新：2026-11-10。
 
 本文件记录本项目实际引入或分发的第三方软件、代码和资源。项目采用根目录的 [MIT License](LICENSE)，版权为 Copyright (c) 2026 lcy0121；第三方内容保留其自身许可证、版权与告知要求。
 
@@ -27,6 +27,8 @@
 已安装的 Google Android 开发组件：Command-line Tools23.0（含Android CLI1.1.16717390）、platform-tools37.0.1、Android API35 r2、Sources35 r1、Build Tools35.0.0。来源为 [Google官方工具目录](https://dl.google.com/android/repository/repository2-1.xml)，均在本机 `~/Library/Android/sdk`，遵循 [Android SDK License](https://developer.android.com/studio/terms) 及各包随附的 NOTICE／许可；`licenses/android-sdk-license` 已由官方安装流程保存，不随本项目当作APK组件分发。
 
 公共 PICO 插件spatial0.6.1／general0.1.1已注册到本机Codex，来自 [PICO-Intelligent-Plugins](https://github.com/Pico-Developer/PICO-Intelligent-Plugins)，按各文件／插件随附许可使用；它们的公共许可不扩展到工具下载数据包。agent-vault6.1.2和templates6.1.0已由官方流程下载到本机，实际package.xml同样引用含NDA前置的许可；已停止查询／构建，待A00-T03澄清，不能标成已核对可分发。模板生成草稿及图标未纳入本仓库提交，未据其他示例的Apache／CC许可替它们指定许可证。Gradle8.13仅作为本机开发工具缓存，遵循其发行包随附许可；本项目尚无已分发APK依赖清单。
+
+飞书上下文读取开发工具已于2026-11-10安装到用户本机：`@larksuite/cli@1.0.99`，来自[官方npm包](https://www.npmjs.com/package/@larksuite/cli/v/1.0.99)与[larksuite/cli](https://github.com/larksuite/cli)，MIT，Copyright (c) 2026 Lark Technologies Pte. Ltd.。CLI完整LICENSE保留在 `/opt/homebrew/lib/node_modules/@larksuite/cli/LICENSE`。配套 `lark-shared`、`lark-im`技能来自同仓库固定提交8d8357d39dd15ac5e9aa815d4ab2639d56bd3239，安装于用户Codex技能目录，各自补存同提交的MIT LICENSE。本条归类为仅开发工具与Agent技能，不是改编入产品的代码或APK组件；未授权接入账号、未引入飞书聊天或媒体为产品资源。
 
 ## 5. 参考或改编的代码
 

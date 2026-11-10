@@ -347,6 +347,22 @@ NDA证据补充：本会话此前只读核对中国区开发文档和赛事页�
 
 验证：仅修改design、technology_stack、plan、history、README、THIRD_PARTY_NOTICES六份文档；根目录7份长期Markdown保留，链接文件目标有效，全部公告入口已登记。49个完整T项的编号／勾选与起点一致，A00-T03仍未完成；没有新分支、正式代码或依赖，原有7个本地分支均保留，`git diff --check`通过。AGENTS现有规则足以覆盖来源与授权边界，不为复制公告重复新增规则。本次仅作本地提交，不沿用上轮已用完的merge／push授权。
 
+## 2026-11-10：飞书CLI与消息技能安装到本机
+
+用户明确要求安装飞书接入工具，且必须落在本机，不能只存在Agent隔离环境。用户此前确认使用个人飞书账号，目标比赛群带“外部”标记。本轮范围为CLI和认证／消息技能安装与本机验证，不创建应用或代为授权，不读取／发送群消息。项目起点main=7a706e3，工作区干净；辅助工具记录在main维护，不新建项目分支、merge或push，也不改变PICO工具暂停及原有T项验收。
+
+只读预检确认Node v26.13.0、npm11.20.0均来自/opt/homebrew/bin，npm全局前缀/opt/homebrew，宿主arm64；原PATH无lark-cli。npm官方元数据当前版为@larksuite/cli1.0.99、Node>=16、MIT。下载npm归档到$TMPDIR/dt-lark-cli-install-w04d9I，SHA-512与registry dist.integrity一致；静态审阅postinstall、run入口与交互向导，确认全局包安装器下载对应GitHub release的darwin-arm64原生程序，并以包内checksums.txt校验归档SHA-256，交互install向导另含批量技能和应用配置步骤，本轮未运行该向导。
+
+执行 `npm install --global --prefix /opt/homebrew @larksuite/cli@1.0.99`，退出0、增加7个包，但npm提示postinstall不在allowScripts放行范围，因此不能把包装程序已安装当作二进制就绪。随后仅执行已核对的 `node /opt/homebrew/lib/node_modules/@larksuite/cli/scripts/install.js`，退出0并显示1.0.99安装成功；未修改npm全局脚本放行设置。实际入口/opt/homebrew/bin/lark-cli链接至全局包scripts/run.js，原生程序位于包内bin/lark-cli，file确认为Mach-O64位arm64；二进制SHA-256为a8f652c2a62577a152467a983ec60548570fb0a08715e95fa3f579438c81885b。原生程序不在临时目录，临时目录只用于审阅和下载缓存。
+
+以新的 `/bin/zsh -lc` 执行command -v、--version和--help，均退出0，显示本机/opt/homebrew/bin/lark-cli和1.0.99；npm全局列表同样确认该固定版本，证明不依赖当前Agent的临时PATH。读取嵌入认证／输出契约参考后，执行本地 `auth status --json`，只报告状态与错误类型，不输出凭据：退出3、config/not_configured。这是尚未完成账号接入的实际状态，不是安装失败，也不是外部群已可读的证据；没有执行config init、auth login或verify网络认证。
+
+配套技能使用Codex官方skill-installer的install-skill-from-github.py，从v1.0.99标签对应的固定提交8d8357d39dd15ac5e9aa815d4ab2639d56bd3239下载，仅安装skills/lark-shared与skills/lark-im到~/.codex/skills。技能版本分别为1.1.0／1.0.0；SKILL.md与同提交审阅副本逐字节一致。原安装结果含7／61个文件，随后为每个目录补存同提交根LICENSE，共8／62个文件。两个目录均无hooks.json／yaml／toml注册配置；技能安装步骤未改Codex插件配置或自动覆盖项目AGENTS，本轮另按经验手动维护AGENTS。只安装用户级技能，不安装其他飞书业务域。MIT原文同时保留于CLI包与两项技能目录。
+
+technology_stack记录实际位置、来源、验证和账号边界，notices登记仅开发工具，plan补明授权读取仍待后续；AGENTS积累npm脚本未执行时必须验证原生程序的经验。下一步若用户要完成接入，需执行应用配置并由用户在浏览器确认，再按最小必要群聊读取权限授权、实测指定比赛群及话题回复；个人账号／外部群的具体可见范围不能仅凭安装推定。凭据不进入项目或Git，技能可在后续对话加载。
+
+最终检查通过：CLI实际二进制路径与SHA-256一致，两份技能含完整相对引用及许可证；根目录仍为7份长期文档，49个完整T项的编号与勾选未变，仅维护AGENTS、technology_stack、plan、history、notices，`git diff --check`通过。安装、帮助与新登录shell验证已执行；账号尚未配置的状态保持如实记录。工作成果仅本地提交，不push或merge，不将安装成功当作群聊接入验收。
+
 ## 后续记录方式
 
 每条围绕任务 ID 记录：日期、阶段与实际分支、解决的问题、关键方法／取舍、修改文件、执行的检查及结果、证据位置、提交（如有）和下一步。外部命令授权及执行结果简明记录；失败、未验证和已通过分开写。长日志留在临时或构建输出目录，文档保留必要摘要和可定位证据。
