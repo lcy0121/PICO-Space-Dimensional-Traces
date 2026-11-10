@@ -438,3 +438,7 @@ APK安装Success，前台Activity为com.lcy.spatiallearning/.platform.LaunchActi
 校验：49个T项ID／勾选及任务步骤状态不变；design和technology_stack的表格、围栏公式原样保留；七文档全部外部来源链接与行内代码事实可追溯，本地链接有效，仅移除plan第2节旧2.1／2.2／2.3子标题。压缩前223,680字节，记录本条前213,174字节；plan第2节由3,015降至928字节（约减69%）。只改七文档，未改应用源码／许可资源，不重跑无关应用测试。
 
 用户本轮明确授权一次all-branch merge及一次all-branch push；待文档提交后列明并各执行一条命令，原分支保留、不强推或删除。最终同步结果以命令回执及远端引用核对为准，不预记成功。
+
+文档压缩提交为 `6453d85`。随后在main执行本轮唯一 `git merge --ff-only phase/p02-toolchain`，从21d697c快进至6453d85；合并前独立头检查证明其已累计全部其他本地／远端分支，合并后 `git branch --no-merged main`、`git branch -r --no-merged main`、`git log --all --not main --oneline` 均空。未删除或重写分支；仅补本条及plan当前main状态。
+
+本轮唯一推送命令为 `git -c http.proxy=http://127.0.0.1:7897 push --atomic --set-upstream origin --all`，同步全部7个本地分支（无tag待推），代理仅作用此命令。推送后只读核对全部远端引用与私有性；实际结果在对话回执报告，不为追加上传日志再消耗另一条push。
