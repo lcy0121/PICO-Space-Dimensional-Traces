@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """P07 native course walkthrough. Requires the matching debug + androidTest APKs.
 
-Reuses P06's emulator-only durable backup, real layer-directed UI input and restoration.
+Reuses P06's emulator-only durable backup and restoration; operates native accessibility controls.
 Elapsed times describe automated development checks, never learner study time.
 """
 import base64
@@ -14,12 +14,31 @@ import sys
 import time
 
 
+def wait_panel_absent(d, text, timeout=15):
+    deadline=time.monotonic()+timeout
+    while time.monotonic()<deadline:
+        visible=[n for n in d.nodes() if n.get('layer-id')]
+        labels={n.get('text') for n in visible}
+        if text not in labels and labels.intersection({'返回中枢','从这里开始'}):
+            d.records.append({'nativeWindowClosed':True,'control':text})
+            return
+        time.sleep(.3)
+    raise AssertionError('Native window did not disappear while product remained visible: '+text)
+
+
+def close_panel(d, text, layer):
+    d.choose(text,layer)
+    wait_panel_absent(d,text)
+
+
 def run_course(d, smoke=False):
     started=time.monotonic()
     def mark(step):
         d.records.append({'courseStep':step,'automatedElapsedSeconds':round(time.monotonic()-started,3)})
     def picture(name):
-        time.sleep(1)
+        # A closed root can disappear before the native compositor's fade finishes.
+        # Root absence is checked separately; allow the observed transition to settle for capture.
+        time.sleep(3)
         d.capture(name)
         data=(d.args.out/(name+'.png')).read_bytes()
         assert data[:8]==b'\x89PNG\r\n\x1a\n','Not a PNG'
@@ -32,7 +51,7 @@ def run_course(d, smoke=False):
         if not (tab=='自检' and d.find('检查',layer)):
             d.choose(tab,layer)
         return layer
-    def close(layer): d.choose('关闭控制',layer)
+    def close(layer): close_panel(d,'关闭控制',layer)
     def next_step(title):
         d.choose('下一步',primary());d.expect(title);mark(title)
     def progress(key): return d.saved()['lessons']['PROJECTION']['exercises'].get(key,{})
@@ -55,7 +74,17 @@ def run_course(d, smoke=False):
             d.expect('样本'+str(index)+' · 原坐标 x = '+coordinates)
             assert d.saved()==snapshot,'Inspection must not change saved mathematical state'
         picture('data-native-window')
-        d.choose('关闭投影数据',layer);d.choose('返回中枢',primary());return
+        close_panel(d,'关闭投影数据',layer)
+        d.choose('讲解与目录',primary());info=d.wait_find('关闭讲解')[0].get('layer-id')
+        d.choose('6. 寻找方向',info);d.expect('6 / 10 · 寻找方向')
+        wait_panel_absent(d,'关闭讲解')
+        d.expect('保留 71.43% · 重构 MSE 4.000')
+        layer=control('对照');d.choose('查看PCA结果',layer);close(layer)
+        d.expect('PCA 参考 · 本题仍按手动平面检查');picture('pca-reference-unoccluded')
+        layer=control('对照');d.choose('返回手动结果',layer);close(layer)
+        d.choose('返回中枢',primary());d.expect('从这里开始')
+        for name in ['关闭控制','关闭投影数据','关闭讲解']: wait_panel_absent(d,name)
+        return
     next_step('2 / 10 · 同一个落点')
     layer=control('自检')
     d.choose('样本1',layer);d.choose('样本3',layer);d.choose('法向分量没有保留',layer)
@@ -73,7 +102,7 @@ def run_course(d, smoke=False):
     d.expect('原坐标 x = (4.000, -1.000, 3.000)');d.expect('中心化 q = x − μ = (2.000, 0.000, 0.000)')
     snapshot=d.saved();d.choose('查看2',data);d.expect('原坐标 x = (0.000, -1.000, 3.000)')
     assert d.saved()==snapshot,'Inspecting a sample must not save a new mathematical state'
-    picture('mean-plane-data');d.choose('关闭投影数据',data)
+    picture('mean-plane-data');close_panel(d,'关闭投影数据',data)
     next_step('4 / 10 · 记录与重构')
     d.expect('重构 (-1.000, -3.000, 3.000)');picture('reconstruction-native')
     layer=control('自检');d.choose('唯一确定原始样本',layer);d.choose('检查',layer)
@@ -113,7 +142,7 @@ def run_course(d, smoke=False):
     e=progress('projection.transfer_plane');assert e['solved'] and e['independentCorrect']
     close(layer);picture('transfer-native')
     next_step('8 / 10 · 回顾与自由探索')
-    d.expect('本专题自检完成');d.reveal('本专题自检完成',primary());picture('completion-native')
+    d.reveal('本专题自检完成',primary());d.expect('本专题自检完成');picture('completion-native')
     assert all(progress(key)['solved'] for key in ['projection.overlap_pair','projection.reconstruction','projection.retain_variance','projection.transfer_plane'])
     assert not d.saved()['clues'],'Core flow must not require optional archive/puzzle'
     snapshot=d.saved();d.stop_app();d.launch_app();d.click('继续上次探索');d.expect('8 / 10 · 回顾与自由探索')

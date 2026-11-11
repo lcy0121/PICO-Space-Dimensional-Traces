@@ -338,7 +338,7 @@ Application在加载LearningService后创建唯一InputAdapter；所有正式窗
 
 Main仍为Full Stage薄入口，增加固定id/tag的原生投影数据WindowContainer；切步／专题清理旧窗口。Stage原生附件展示标签和紧凑结果，数据窗口承载详细公式／逐点列表，PCA和手动值的来源明确。映射仍使用P06基础工作区，不借本项冒称P08表现已交付。
 
-设备入口为`python3 tools/verify_p07.py --device emulator-5554 --out app/build/reports/p07`，可加`--smoke`仅核对入口和数据窗。先构建并安装当前debug与androidTest APK；测试APK包含独立target自身的P07HierarchyProbe（Android／Java公共UiAutomation，读取／操作原生控件，不调用产品服务），与原P05StorageProbe共存。脚本复用P06完整磁盘备份和恢复／总结果合取。
+设备入口为`python3 tools/verify_p07.py --device emulator-5554 --out app/build/reports/p07`，可加`--smoke`核对入口、样本切换、数据窗和PCA窗口关闭。先构建并安装当前debug与androidTest APK；测试APK包含独立target自身的P07HierarchyProbe（Android／Java公共UiAutomation，读取／操作原生控件，不调用产品服务），与原P05StorageProbe共存。脚本复用P06完整磁盘备份和恢复／总结果合取。
 
 镜像只读节点可能只含最后附件；探针读取全部产品根，根尺寸与实际WMS／input记录对应。Accessibility窗口ID每次连接变化，动作在本次连接中以已观察的唯一根尺寸＋文本／描述定位可点击祖先；重复静态标题不能猜作输入目标。动作返回仍须实际回调、界面及保存验证。镜像--layerid事件未证实跨附件命中，不据此称空间指针或手柄通过。开发自动化耗时包含CLI／探针，不代表学习时长；详细失败和恢复记录见history。
 
@@ -361,3 +361,5 @@ Main仍为Full Stage薄入口，增加固定id/tag的原生投影数据WindowCon
 第三方软件、工具链、示例和资源分开登记到 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。参考不等于引入，开发工具不等于随 APK 分发。
 
 共享点材质在高亮／类别切换时可能临时没有绑定实体；Kotlin字段不延长SDK原生引用计数寿命。按本机6.1公开Resource管理文档，在cyan／amber／selected创建后调用`toGlobal()`，owner销毁后显式`close()`；其他静态绑定材质仍由实体生命周期管理。真实模拟器查看2→1→8→1回归先复现closed UnlitMaterial，再修复通过，不能用仅持有字段替代原生资源持有。
+
+P07验收（2026-11-12）：47项core＋91项app共138项JVM和14项工具测试通过；debug／androidTest构建通过，lint为0error、21warning、1hint。真实模拟器整段课程`p07-accepted-course/verification.json`四项检查／恢复标志均true，受保护schema99原字节不变、crash缓冲为空。新增窗口关闭屏障先RED后GREEN，要求产品仍可见且目标根消失；截图另等待已观察到的关闭淡出结束，不把ACTION_CLICK接受视作最终画面。运行时debug／release各95个实际物理依赖坐标／文件／哈希与许可清单一致；无新增或升级依赖。真机输入／性能和实际学习时长仍未验收。

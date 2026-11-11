@@ -666,3 +666,25 @@ ProjectionAssessment按课程的最小保留比例／最大相对重构误差判
 因高亮从编号较小的点移到后面的点时，循环先解绑旧点再绑定新点，最后一个native材质引用会短暂归零；Kotlin字段本身不持有SDK引用计数。该问题来自P06共用点材质切换，在P07当前授权的原生对照任务内就地修复，不另开修订分支。先扩展原生smoke为查看2→1→8→1并要求坐标更新、已保存数学状态不变，在旧APK复现；知识MCP后读取匹配6.1公开Resource overview／API，确认toGlobal持有及owner销毁后close语义，再修复并复验，不用仿造SDK计数的JVM测试代替真实资源回归。
 
 修复后`p07-material-green/verification.json`的checksPassed／progressRestored／wifiRestored／appRestored均true；真实查看2→1→8→1都更新对应原坐标，保存的数学与答题状态不变，crash缓冲为空。共享材质创建后toGlobal，owner销毁后close，并清理附件引用；原138项JVM、12项工具保护测试和debug／androidTest／lint继续通过。原生整段课程继续单独验收，不把本smoke当作完整课程已通过。
+
+本地实现提交dd9ac2d已保存P07原生对象／数据窗／真实PCA比较／目标判定／来源汇总及验证工具；该提交文档仍标整体验收中。当前修复APK SHA-256为c2f7ab5edf8843bbdd4cd532af2e8d24666e3fbe5294184e344adc8a4dcc7a3e。按executing-plans要求，对c272b52..dd9ac2d发起一次新上下文只读整分支审查；与正在运行的课程验证仅并行读取，不允许审查操作模拟器或修改工程。
+
+### 独立审查与最后一轮验证修正
+
+新上下文只读整分支审查完成：未发现确认的Critical或数学／状态／存档阻断；提出1项Important——关闭动作只确认无障碍接受，没有等待窗口实际消失，而PCA截图仍被控制窗遮挡，不能据此宣称无遮挡空间对照已验收。该项作为验收缺口修复，不先推断SDK窗口关闭有产品缺陷。两个自动化保护测试先RED（缺少关闭后置条件），再实现有界等待：同时需要仍可见的产品中枢／返回锚点、目标原生窗口不再可见；产品消失、窗口仍在均不得通过。14项工具测试GREEN，原生补验单独保留收据。
+
+完整候选课程p07-course-final实际通过四道主线题、错误／提示／解释来源、真实PCA往返、斜向不达标、近似通过和新数据独立正确；到回顾时脚本先expect再reveal，滚动区下方汇总未出现在可访问树，故总收据false。原件／Wi-Fi／普通启动三项均恢复。改为先实际滚动揭示再核对，不改产品答案／数学或忽略缺失，整段课程重新执行后才可最终勾选。
+
+审查保留项均按项目既定验收处理：真机输入／佩戴／性能仍归P14，初学者学习时长与效果归P11，托管Unsupported不改称通过，P08／最终美术／可选分类反例不在本次实现。课程最终结果须由本轮实际收据裁定；窗口关闭根因需实际根与画面补验，无静态猜测结论。上述边界若未补足，代价是不能据P07开发验收推断真机或教学效果。审查没有延期Minor。
+
+窗口补验p07-window-barrier/verification.json实际passed=true，四项检查／恢复标志均true。关闭投影数据、关闭控制（PCA参考与返回手动各一次）、返回中枢后旧上下文均等待可见根消失；pca-reference-unoccluded.png已实际查看，原始／空心重构模型与二维板可见，控制窗没有遮挡。确认需要的是异步关闭结果屏障，未据旧截图猜测SDK产品缺陷。保持同一APK，按修正脚本重跑完整课程；无第二轮审查。
+
+### 正式验收（2026-11-12）
+
+`app/build/reports/p07-accepted-course/verification.json`为case=projection-course、passed=true；checksPassed／progressRestored／wifiRestored／appRestored均true，原六种存档文件不存在状态全部一致，完整磁盘清单restored=true。crash.txt为0字节，未知schema99退出的exactBytesUnchanged／originalUnchanged为true。关闭声音、未收集线索完成四道主线；点对提示后正确、重构解释后正确、保留方差参考后近似达标、迁移曾独立正确，course-progress.json与真实汇总画面均逐项核对。观察不落盘、手动/PCA往返不改参数、零方差不适用、强停续学、映射无投影板残留、再次进入保持专题位置均实际通过。
+
+自动化课程走查506.018秒（约8分26秒），含CLI／探针／等待与截图开销，仅作开发流程记录，不表示初学者达到10–15分钟学习目标。卡点和修正为：多附件读取与输入定位、共享材质归零崩溃、关闭异步结果与淡出、滚动下方汇总应先揭示再检查；失败收据全部保留，未用重试答案或更改数学阈值伪造通过。
+
+最终产品APK仍为c2f7ab5edf8843bbdd4cd532af2e8d24666e3fbe5294184e344adc8a4dcc7a3e。审查修复后的完整JVM套件用--rerun-tasks实跑，47core＋91app无失败／错误／跳过；工具14项通过。构建／lint的实际范围见技术栈，未称零warning。plan勾选P07及T01～T03，下一批仅列P08-T01～T03，尚未实施。
+
+收尾采用finishing-a-development-branch的保留分支路线：用户明确每P固定分支、远端／merge逐条授权，本次只开发P07；保留phase/p07-projection与当前工作目录，不要求额外集成选择，也不执行merge／push／PR／公开上传。代价是成果尚未进入main或远端；无需为普通本地提交重复询问。

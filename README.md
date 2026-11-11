@@ -6,7 +6,7 @@
 
 私有仓库：[PICO-Space-Dimensional-Traces](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)。报名名：**维迹空间团队**；单人开发、AI辅助。
 
-**当前状态：P07投影／PCA专题已接入原生对照和自检，正在完成整体验收；中枢、续学和本机进度沿用P06。特征映射完整对照、最终美术及真机验收仍待后续P项。**
+**当前状态：P07投影／PCA专题已完成原生对照、四道主线自检和模拟器完整验收；中枢、续学和本机进度沿用P06。特征映射完整对照、最终美术及真机验收仍待后续P项。**
 
 ## 适合谁
 
@@ -82,7 +82,7 @@ pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 
 设置支持减少动态与独立声音开关，当前无自动动画／镜头，音频内容尚未开放；关闭声音不隐藏文字。重置当前实验不清其他进度；清空全部另需确认。未知存档版本停止写入，保存失败提示重试，不把未确认操作发布为已保存。
 
-P07开发验收入口为`python3 tools/verify_p07.py --device emulator-5554 --out app/build/reports/p07`，可加`--smoke`只核对入口与数据窗口。先构建`:app:assembleDebug :app:assembleDebugAndroidTest`并在开发模拟器安装两份APK。脚本通过Android公共无障碍动作操作真实原生控件，另核对界面与保存，结束还原原进度与Wi-Fi；全部原件及不存在清单保留在输出目录。空间指针／手柄不由此通过，测试APK不属于产品分发包；完整环境和运行边界见技术栈。
+P07开发验收入口为`python3 tools/verify_p07.py --device emulator-5554 --out app/build/reports/p07`，可加`--smoke`核对入口、样本切换、数据窗口和PCA窗口关闭。先构建`:app:assembleDebug :app:assembleDebugAndroidTest`并在开发模拟器安装两份APK。脚本通过Android公共无障碍动作操作真实原生控件，另核对界面与保存，结束还原原进度与Wi-Fi；全部原件及不存在清单保留在输出目录。空间指针／手柄不由此通过，测试APK不属于产品分发包；完整环境和运行边界见技术栈。
 
 P03脚本是历史实验台入口；P05存储探针仍可独立运行。P06旧单根脚本不证明P07多附件图层定向输入。P08完整映射与边界、P09档案／解谜及P10最终美术仍未交付。10–15分钟为学习体验目标，开发自动化走查耗时不等于学习时长，理解效果留P11试用；模拟器不证明真实手势、佩戴或头显性能。
 
