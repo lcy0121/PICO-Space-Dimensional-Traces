@@ -44,7 +44,7 @@ if not args.device.startswith('emulator-'):
 wifi = shell('settings', 'get', 'global', 'wifi_on').stdout.strip()
 if wifi not in ('0', '1', '2', '3'):
     raise SystemExit(f'Unknown Wi-Fi state, no settings changed: {wifi}')
-succeeded = False
+checks_passed = cleanup_passed = wifi_restored = False
 try:
     shell('svc', 'wifi', 'disable')
     assert shell('settings', 'get', 'global', 'wifi_on').stdout.strip() == '0'
@@ -57,18 +57,22 @@ try:
     run('app', 'stop', package, '--device', args.device)
     probe('verify-interruption')
     probe('abnormal')
-    succeeded = True
+    checks_passed = True
 finally:
     try:
         probe('cleanup')
+        cleanup_passed = True
     finally:
         try:
             shell('svc', 'wifi', 'enable' if wifi in ('1', '2') else 'disable')
             restored = shell('settings', 'get', 'global', 'wifi_on').stdout.strip()
             assert (restored in ('1', '2')) == (wifi in ('1', '2'))
+            wifi_restored = True
         finally:
             (args.out / 'storage.json').write_text(json.dumps(
-                {'passed': succeeded, 'device': args.device, 'wifiOriginal': wifi,
+                {'passed': checks_passed and cleanup_passed and wifi_restored,
+                 'checksPassed': checks_passed, 'cleanupPassed': cleanup_passed,
+                 'wifiRestored': wifi_restored, 'device': args.device, 'wifiOriginal': wifi,
                  'scope': 'PICO Emulator Android storage; no hardware or course UI claim',
                  'records': records}, ensure_ascii=False, indent=2) + '\n')
 print(f'P05 storage PASS; Wi-Fi restored; evidence: {args.out / "storage.json"}')

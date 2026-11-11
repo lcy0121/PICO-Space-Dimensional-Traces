@@ -95,7 +95,7 @@ private fun LearningReadiness() {
                 LearningStatus.Loading -> "正在恢复进度…"
                 is LearningStatus.Blocked -> storage.detail
                 is LearningStatus.Ready -> storage.saveError ?: if (storage.notices.isEmpty())
-                    "离线内容与学习存档已就绪 · 课程入口将在 P06 接入"
+                    "离线内容与学习存档已就绪"
                 else "存档已恢复，异常原始文件已保留；部分参数或进度已调整。"
             }
         }

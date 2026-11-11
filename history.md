@@ -564,3 +564,13 @@ P05StorageProbe使用真正Android AtomicFile，仅操作filesDir/p05-storage-pr
 可复现入口tools/verify_p05.py，最终15条实际设备命令与6次PASS记录在忽略的app/build/reports/p05-final/storage.json。原生课程布局、手势／佩戴、真机性能和学习效果均未测，不以本项完成替代P06–P08／P13／P14验收。
 
 新增固定kotlinx-serialization-json1.7.3，协程core1.9.0复用已解析版本；独立物理运行时由94增至95，唯一新增json-jvm的SHA-256为b1e9138499ed8d20375edda3f2b1c95f3103a258eff6af9edc5ea07100f2b29c，POM为Apache-2.0、JAR无额外notice。debug／release其余坐标与哈希未变；Gradle原始列表重复列同一androidx.core AAR，按物理artifact去重计数。许可映射和原创内容来源已更新并随APK打包。
+
+### 独立审查与收尾
+
+本地实现提交3705135。按executing-plans要求，唯一新上下文只读审查覆盖f540f0e..3705135；未发现Critical／Important实现缺陷。指出一个报告聚合状态问题：核心检查后即写passed=true，finally清理／无线恢复失败时JSON可能仍为成功。因JSON是可单独读取的验收记录，将其按重要证据缺陷修正；两项故障注入先实际失败，再将总结果改为checksPassed／cleanupPassed／wifiRestored三者合取，两项通过，无二次审查。审查建议下次修改存储时补充取消／非轴平面覆盖，未发现对应现有缺陷。
+
+审查未评价的三项按原范围保留：P06–P08大厅／课程呈现未交付；头显舒适度、手势及性能留P14；教学效果／时长留试用。没有以这些未测项阻断已独立可验的P05，也没有替它们勾选。原生提示去掉P编号，只显示用户可理解的离线就绪状态。
+
+采用finishing-a-development-branch核对收尾；依项目固定分支／逐条merge与push授权规则保留本地分支，不套用菜单要求发起额外集成，不删分支或工作目录。差异检查、49个T项ID保留、七文档与相对链接、95个运行时artifact坐标／哈希均已核对；详细临时记录不另建根目录报告。
+
+最终复验：41项core＋42项app＋2项报告故障测试全部通过，debug／androidTest构建及lint通过（0error、19warning）；修复后的脚本在最终APK上重新完成6模式PASS，checksPassed／cleanupPassed／wifiRestored均true。APK SHA-256为15f10145ef9804bc40629ab01d3a721fa5e1ac323df3731bef83126f13d3b2f9。最终正常启动原生就绪提示可见，crash缓冲区为空；测试APK移除、Wi-Fi还原。
