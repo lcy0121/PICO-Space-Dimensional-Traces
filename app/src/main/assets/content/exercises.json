@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "exercises": [
+    {
+      "id": "projection.overlap_pair",
+      "lesson": "PROJECTION",
+      "datasetId": "PROJ_BOX_B",
+      "kind": "PROJECTION_PAIR",
+      "prompt": "选择两个不同、却投到同一位置的样本，再解释原因。",
+      "choices": [
+        {
+          "id": "same",
+          "text": "原始样本相同"
+        },
+        {
+          "id": "lost",
+          "text": "法向分量没有保留"
+        }
+      ],
+      "correctChoice": "lost",
+      "hints": [
+        "比较两点的第三坐标。",
+        "xy平面不记录法向的差别。"
+      ],
+      "explanation": "样本1/2、3/4、5/6、7/8分别共享二维落点；法向坐标不同。样本1/2的二维记录都是(-3,-2)，z分别为2和4。"
+    },
+    {
+      "id": "projection.reconstruction",
+      "lesson": "PROJECTION",
+      "datasetId": "PROJ_BOX_B",
+      "kind": "CHOICE",
+      "prompt": "仅凭二维(-3,-2)、均值和xy平面，能确定什么？",
+      "choices": [
+        {
+          "id": "original",
+          "text": "唯一确定原始样本"
+        },
+        {
+          "id": "representative",
+          "text": "平面上的重构点"
+        }
+      ],
+      "correctChoice": "representative",
+      "hints": [
+        "两份原始记录对应同一表示。",
+        "加回中心得到z=3的代表。"
+      ],
+      "explanation": "重构点是(-1,-3,3)，无法唯一选择z=2或4的原点。"
+    },
+    {
+      "id": "projection.retain_variance",
+      "lesson": "PROJECTION",
+      "datasetId": "PROJ_BOX_B",
+      "kind": "PROJECTION_RATIO",
+      "prompt": "让保留比例达到92%，并选择优化目标。",
+      "choices": [
+        {
+          "id": "variance",
+          "text": "保留相对中心的分散程度"
+        },
+        {
+          "id": "accuracy",
+          "text": "分类准确率"
+        }
+      ],
+      "correctChoice": "variance",
+      "hints": [
+        "比较三个方向的分散程度。",
+        "保留方差9与4对应的两个方向。"
+      ],
+      "explanation": "xy最优保留13/14；92%是操作门槛，不是准确率。",
+      "threshold": 0.92
+    },
+    {
+      "id": "projection.transfer_plane",
+      "lesson": "PROJECTION",
+      "datasetId": "PROJ_TRANSFER_XZ",
+      "kind": "RECONSTRUCTION_RATIO",
+      "prompt": "把重构MSE降至总方差1%以内，并选择依据。",
+      "choices": [
+        {
+          "id": "xz",
+          "text": "本组y固定为2，保留x与z"
+        },
+        {
+          "id": "xy",
+          "text": "每次都选择xy"
+        }
+      ],
+      "correctChoice": "xz",
+      "hints": [
+        "找不变化的坐标。",
+        "本题y恒为2，试xz平面。"
+      ],
+      "explanation": "xz平面过均值，保留全部5/2方差；xy只保留4/5。",
+      "threshold": 0.01
+    },
+    {
+      "id": "projection.zero_variance",
+      "lesson": "PROJECTION",
+      "datasetId": "PROJ_CONSTANT_D",
+      "kind": "CHOICE",
+      "prompt": "所有点相同，保留比例应如何解释？",
+      "choices": [
+        {
+          "id": "all",
+          "text": "100%"
+        },
+        {
+          "id": "undefined",
+          "text": "不适用"
+        }
+      ],
+      "correctChoice": "undefined",
+      "hints": [
+        "总方差是多少？",
+        "这里的比例是0/0。"
+      ],
+      "explanation": "零误差不能让0/0变成100%。"
+    },
+    {
+      "id": "mapping.representation",
+      "lesson": "MAPPING",
+      "datasetId": "MAP_RINGS",
+      "kind": "CHOICE",
+      "prompt": "抬升后的高度来自什么？",
+      "choices": [
+        {
+          "id": "feature",
+          "text": "新特征x²+y²"
+        },
+        {
+          "id": "training",
+          "text": "训练完成度"
+        }
+      ],
+      "correctChoice": "feature",
+      "hints": [
+        "比较圆心距离与高度。",
+        "t控制表示的变化，不是在训练模型。"
+      ],
+      "explanation": "这是显式特征映射，原始x、y不变。"
+    },
+    {
+      "id": "mapping.separate",
+      "lesson": "MAPPING",
+      "datasetId": "MAP_RINGS",
+      "kind": "MAPPING_SEPARATION",
+      "prompt": "调整t与h，让内圈为负、外圈为正，并解释原因。",
+      "choices": [
+        {
+          "id": "feature",
+          "text": "不同半径产生不同高度"
+        },
+        {
+          "id": "move",
+          "text": "移动观察位置改变类别"
+        }
+      ],
+      "correctChoice": "feature",
+      "hints": [
+        "观察两圈的平方半径。",
+        "t=1、h=4时内圈高度1，外圈高度9。"
+      ],
+      "explanation": "平面z=4分隔映射后的两圈，对应原空间圆x²+y²=4。"
+    },
+    {
+      "id": "mapping.boundary",
+      "lesson": "MAPPING",
+      "datasetId": "MAP_RINGS",
+      "kind": "MAPPING_PREDICTION",
+      "prompt": "t=0.5、h=2时，点(2,0)属于哪一侧？",
+      "choices": [
+        {
+          "id": "positive",
+          "text": "正类（含边界）"
+        },
+        {
+          "id": "negative",
+          "text": "负类"
+        }
+      ],
+      "correctChoice": "positive",
+      "hints": [
+        "计算映射高度。",
+        "0.5×(2²+0²)=2，判别包含等号。"
+      ],
+      "explanation": "映射高度等于h，按统一>=规则属于正类。",
+      "probe": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": "mapping.transfer",
+      "lesson": "MAPPING",
+      "datasetId": "MAP_TRANSFER",
+      "kind": "MAPPING_SEPARATION",
+      "prompt": "用新半径样本寻找分隔平面。",
+      "choices": [
+        {
+          "id": "feature",
+          "text": "按当前映射高度分隔"
+        },
+        {
+          "id": "old",
+          "text": "固定照搬上题高度"
+        }
+      ],
+      "correctChoice": "feature",
+      "hints": [
+        "新的内外圈半径是0.5与1.5。",
+        "t=1时可在0.25（不含）与2.25（含）之间选高度，例如1。"
+      ],
+      "explanation": "阈值取决于当前数据和t；移动观察不改变特征或类别。"
+    }
+  ]
+}

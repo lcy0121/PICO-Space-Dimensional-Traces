@@ -1,5 +1,5 @@
 {
-  "snapshotDate": "2026-11-10",
+  "snapshotDate": "2026-11-11",
   "scope": "Resolved Gradle debug/release runtime artifacts; not a release compliance certificate",
   "sdkBom": "com.pico.spatial:bom:6.1.9",
   "dependencies": [
@@ -1671,6 +1671,21 @@
         "releaseRuntimeClasspath"
       ],
       "artifactSha256": "f0adde45864144475385cf4aa7e0b7feb27f61fcf9472665ed98cc971b06b1eb",
+      "pomLicenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "embeddedNotices": []
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.7.3",
+      "variants": [
+        "debugRuntimeClasspath",
+        "releaseRuntimeClasspath"
+      ],
+      "artifactSha256": "b1e9138499ed8d20375edda3f2b1c95f3103a258eff6af9edc5ea07100f2b29c",
       "pomLicenses": [
         {
           "name": "The Apache Software License, Version 2.0",

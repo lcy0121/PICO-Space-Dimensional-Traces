@@ -1,0 +1,28 @@
+package com.lcy.spatiallearning.state
+
+import com.lcy.spatiallearning.content.*
+import com.lcy.spatiallearning.core.lesson.AssessmentResult
+
+data class ObservationState(val yaw: Double=0.0,val pitch: Double=0.0)
+data class Settings(val audioEnabled: Boolean=true,val reducedMotion: Boolean=true)
+data class ExerciseProgress(val attempts: Int=0,val hintsUsed: Int=0,val explanationViewed: Boolean=false,val solved: Boolean=false,val independentCorrect: Boolean=false,val afterExplanationCorrect: Boolean=false,val answer: String?=null,val selectedSamples: List<Int> = emptyList())
+data class LessonProgress(val stepId: String,val parameters: Parameters,val visited: Set<String> = emptySet(),val exercises: Map<String,ExerciseProgress> = emptyMap())
+data class LearningState(val revision: Long=0,val currentLesson: LessonId?=null,val lastLesson: LessonId?=null,val lessons: Map<LessonId,LessonProgress> = emptyMap(),val clues: Map<String,Boolean> = emptyMap(),val settings: Settings=Settings(),val observation: ObservationState=ObservationState(),val feedback: AssessmentResult?=null)
+sealed interface LearningAction {
+    data class Enter(val lesson: LessonId,val stepId: String?=null): LearningAction
+    data class Continue(val lesson: LessonId?=null): LearningAction
+    data class SetParameters(val value: Parameters): LearningAction
+    data class SelectAnswer(val choice: String): LearningAction
+    data class SelectSamples(val indices: List<Int>): LearningAction
+    data object Check: LearningAction
+    data object Retry: LearningAction
+    data object Hint: LearningAction
+    data object Explain: LearningAction
+    data object ResetExperiment: LearningAction
+    data object ResetObservation: LearningAction
+    data class Observe(val yaw: Double,val pitch: Double): LearningAction
+    data class DiscoverClue(val id: String,val viewed: Boolean=false): LearningAction
+    data class Configure(val settings: Settings): LearningAction
+    data object ReturnHub: LearningAction
+    data object ClearAll: LearningAction
+}

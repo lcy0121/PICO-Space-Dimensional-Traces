@@ -1,0 +1,57 @@
+package com.lcy.spatiallearning.data
+
+import com.lcy.spatiallearning.content.*
+import com.lcy.spatiallearning.state.*
+import org.junit.Assert.*
+import org.junit.Test
+
+class ProgressCodecTest {
+    private val reducer=LearningReducer(catalog())
+    private val codec=ProgressCodec(reducer)
+    fun sample(): SavedProgress {
+        var s=reducer.reduce(reducer.initial(),LearningAction.Enter(LessonId.MAPPING,"mapping.transfer"))
+        s=reducer.reduce(s,LearningAction.Configure(Settings(false,true)))
+        s=reducer.reduce(s,LearningAction.DiscoverClue("mapping.annotation_01",true))
+        s=reducer.reduce(s,LearningAction.Observe(30.0,20.0))
+        return SavedProgress.from(s)
+    }
+    @Test fun roundTripPreservesProgressButNotObservationOrActiveRoute() {
+        val saved=sample();val read=codec.decode(codec.encode(saved)) as DecodedProgress.Ready
+        assertEquals(saved,read.progress);assertTrue(read.notices.isEmpty());assertNull(read.progress.state.currentLesson)
+        assertEquals(ObservationState(),read.progress.state.observation)
+    }
+    @Test fun selectedOverlapSamplesSurviveRoundTrip() {
+        var s=reducer.reduce(reducer.initial(),LearningAction.Enter(LessonId.PROJECTION,"projection.overlap"))
+        s=reducer.reduce(s,LearningAction.SelectSamples(listOf(4,5)))
+        s=reducer.reduce(s,LearningAction.SelectAnswer("lost"))
+        val saved=SavedProgress.from(s)
+        assertEquals(saved,(codec.decode(codec.encode(saved)) as DecodedProgress.Ready).progress)
+    }
+    @Test fun futureVersionRemainsUnsupportedEvenWithUnknownFields() {
+        val decoded=codec.decode("{\"schemaVersion\":99,\"futureData\":true}".toByteArray())
+        assertEquals(DecodedProgress.Unsupported(99),decoded)
+    }
+    @Test fun corruptBytesAndUnknownCurrentFieldsAreNotFirstUse() {
+        assertTrue(codec.decode(byteArrayOf(0,-1,4)) is DecodedProgress.Corrupt)
+        val text=String(codec.encode(sample())).replace("\"schemaVersion\":2","\"schemaVersion\":2,\"unknown\":true")
+        assertTrue(codec.decode(text.toByteArray()) is DecodedProgress.Corrupt)
+    }
+    @Test fun outOfBoundsParametersRecoverWithAnExplicitNotice() {
+        val text=String(codec.encode(sample())).replace("\"amount\":1.0","\"amount\":99.0")
+        val recovered=codec.decode(text.toByteArray()) as DecodedProgress.Ready
+        assertTrue(recovered.notices.isNotEmpty());assertEquals(1.0,recovered.progress.state.lessons.getValue(LessonId.MAPPING).parameters.amount,0.0)
+    }
+    @Test fun unknownStepResetsItsParametersToTheFallbackExperiment() {
+        val text=String(codec.encode(sample())).replace("mapping.transfer", "mapping.removed")
+        val read=codec.decode(text.toByteArray()) as DecodedProgress.Ready
+        val restored=read.progress.state.lessons.getValue(LessonId.MAPPING)
+        assertEquals("mapping.entry",restored.stepId)
+        assertEquals(reducer.catalog.lessons.getValue(LessonId.MAPPING).steps.first().initial,restored.parameters)
+    }
+    @Test fun knownV1FormatMigratesWithoutInventingPriorReleaseHistory() {
+        val current=String(codec.encode(sample()))
+        val old=current.replace("\"schemaVersion\":2","\"schemaVersion\":1").replace("\"settings\":{\"audioEnabled\":false,\"reducedMotion\":true}","\"soundEnabled\":false,\"reducedMotion\":true")
+        val read=codec.decode(old.toByteArray()) as DecodedProgress.Ready
+        assertFalse(read.progress.state.settings.audioEnabled);assertTrue(read.notices.contains("MIGRATED_V1"))
+    }
+}

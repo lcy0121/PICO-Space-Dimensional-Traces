@@ -5,6 +5,12 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalContext
+import com.lcy.spatiallearning.platform.LearningStartup
+import com.lcy.spatiallearning.platform.SpatialApplication
+import com.lcy.spatiallearning.state.LearningStatus
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -20,6 +26,7 @@ fun PrototypeControls(controller: PrototypeController, standalone: Boolean = fal
     Column(Modifier.width(760.dp).height(650.dp).background(Color(0xFF142235))
         .verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("维迹 · 空间实验台", color = Color(0xFFFFCC87), fontSize = 30.sp)
+        LearningReadiness()
         Text("原生能力验证 · 课程尚未开放", color = Color(0xFFBCCDDD), fontSize = 20.sp)
         Text("${state.pointCount} 个样本 · 平面 ${state.planeYaw.toInt()}° / ${state.planePitch.toInt()}°", color = Color.White, fontSize = 24.sp)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -73,4 +80,25 @@ fun PrototypeExplanation(controller: PrototypeController) {
 @Composable
 private fun Action(label: String, onClick: () -> Unit) {
     Button(onClick = onClick, modifier = Modifier.heightIn(min = 52.dp)) { Text(label, fontSize = 20.sp) }
+}
+
+@Composable
+private fun LearningReadiness() {
+    val application = LocalContext.current.applicationContext as SpatialApplication
+    val startup by application.learning.collectAsState()
+    val text = when (val loaded = startup) {
+        LearningStartup.Loading -> "正在读取离线内容与进度…"
+        is LearningStartup.Failed -> "学习内容无法加载：${loaded.detail}"
+        is LearningStartup.Ready -> {
+            val status by loaded.service.status.collectAsState()
+            when (val storage = status) {
+                LearningStatus.Loading -> "正在恢复进度…"
+                is LearningStatus.Blocked -> storage.detail
+                is LearningStatus.Ready -> storage.saveError ?: if (storage.notices.isEmpty())
+                    "离线内容与学习存档已就绪 · 课程入口将在 P06 接入"
+                else "存档已恢复，异常原始文件已保留；部分参数或进度已调整。"
+            }
+        }
+    }
+    Text(text, color = Color(0xFF9FE5F5), fontSize = 19.sp)
 }

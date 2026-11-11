@@ -3,10 +3,39 @@ package com.lcy.spatiallearning.platform
 import android.app.Application
 import com.pico.spatial.ui.foundation.dsl.launch
 import com.lcy.spatiallearning.mainApp
+import com.lcy.spatiallearning.content.ContentRepository
+import com.lcy.spatiallearning.data.*
+import com.lcy.spatiallearning.state.*
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.*
+import java.io.File
+
+sealed interface LearningStartup {
+    data object Loading: LearningStartup
+    data class Ready(val service: LearningService): LearningStartup
+    data class Failed(val detail: String): LearningStartup
+}
 
 class SpatialApplication : Application() {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val mutableLearning = MutableStateFlow<LearningStartup>(LearningStartup.Loading)
+    val learning: StateFlow<LearningStartup> = mutableLearning.asStateFlow()
+
     override fun onCreate() {
         super.onCreate()
+        scope.launch {
+            try {
+                val catalog = ContentRepository { name -> assets.open("content/$name").bufferedReader(Charsets.UTF_8).use { it.readText() } }.loadCatalog()
+                val reducer = LearningReducer(catalog)
+                val repository = ProgressRepository(AndroidProgressStorage(File(filesDir, "progress.json")), ProgressCodec(reducer))
+                val service = LearningService(reducer, repository)
+                service.initialize()
+                mutableLearning.value = LearningStartup.Ready(service)
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+                mutableLearning.value = LearningStartup.Failed(e.message ?: "内容或存档加载失败")
+            }
+        }
         launch(::mainApp)
     }
 }

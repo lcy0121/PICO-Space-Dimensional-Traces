@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "lessons": [
+    {
+      "id": "PROJECTION",
+      "title": "投影与PCA",
+      "available": true,
+      "steps": [
+        {
+          "id": "projection.entry",
+          "datasetId": "PROJ_BOX_B",
+          "text": "8个原始样本只留下4个投影位置。请查清这份记录省略了什么。",
+          "adjustable": false,
+          "basis": "XY",
+          "amount": 0,
+          "height": 4,
+          "optional": false
+        },
+        {
+          "id": "projection.overlap",
+          "datasetId": "PROJ_BOX_B",
+          "text": "沿垂直于平面的方向投影，同一落点不等于原始点相同。",
+          "adjustable": false,
+          "basis": "XY",
+          "amount": 0,
+          "height": 4,
+          "optional": false,
+          "exerciseId": "projection.overlap_pair"
+        },
+        {
+          "id": "projection.mean_plane",
+          "datasetId": "PROJ_PLANE_A",
+          "text": "先减均值(2,-1,3)，用平面内两个方向表示；本组点本来就在z=3。",
+          "adjustable": false,
+          "basis": "XY",
+          "amount": 0,
+          "height": 4,
+          "optional": false
+        },
+        {
+          "id": "projection.reconstruction",
+          "datasetId": "PROJ_BOX_B",
+          "text": "重构是平面上的代表，不能唯一恢复丢失的法向信息。",
+          "adjustable": false,
+          "basis": "XY",
+          "amount": 0,
+          "height": 4,
+          "optional": false,
+          "exerciseId": "projection.reconstruction"
+        },
+        {
+          "id": "projection.metrics",
+          "datasetId": "PROJ_BOX_B",
+          "text": "保留方差13加重构MSE1等于总方差14；比例不是样本比例或准确率。",
+          "adjustable": false,
+          "basis": "XY",
+          "amount": 0,
+          "height": 4,
+          "optional": false
+        },
+        {
+          "id": "projection.orientation",
+          "datasetId": "PROJ_BOX_B",
+          "text": "调整平面，比较保留与丢失的分量。PCA优化方差，不保证分类。",
+          "adjustable": true,
+          "basis": "XZ",
+          "amount": 0,
+          "height": 4,
+          "optional": false,
+          "exerciseId": "projection.retain_variance"
+        },
+        {
+          "id": "projection.transfer",
+          "datasetId": "PROJ_TRANSFER_XZ",
+          "text": "换一组数据，依据不变化的坐标选择平面。",
+          "adjustable": true,
+          "basis": "XY",
+          "amount": 0,
+          "height": 4,
+          "optional": false,
+          "exerciseId": "projection.transfer_plane"
+        },
+        {
+          "id": "projection.debrief",
+          "datasetId": "PROJ_BOX_B",
+          "text": "二维表示有边界；理解当前记录保留了什么，再比较不同表示。",
+          "adjustable": true,
+          "basis": "XY",
+          "amount": 0,
+          "height": 4,
+          "optional": false
+        },
+        {
+          "id": "projection.optional_zero",
+          "datasetId": "PROJ_CONSTANT_D",
+          "text": "所有点相同时，没有可保留的分散量。",
+          "adjustable": false,
+          "basis": "XY",
+          "amount": 0,
+          "height": 4,
+          "optional": true,
+          "exerciseId": "projection.zero_variance"
+        },
+        {
+          "id": "projection.optional_annotation",
+          "datasetId": "PROJ_BOX_B",
+          "text": "留下记录的人，也在记录表示的边界。二维坐标保存平面内位置，中心与方向解释重构，原样本用于对照。",
+          "adjustable": false,
+          "basis": "XY",
+          "amount": 0,
+          "height": 4,
+          "optional": true,
+          "clueId": "projection.annotation_01"
+        }
+      ]
+    },
+    {
+      "id": "MAPPING",
+      "title": "显式非线性特征映射",
+      "available": true,
+      "steps": [
+        {
+          "id": "mapping.entry",
+          "datasetId": "MAP_RINGS",
+          "text": "两圈数据在平面上相互环绕。先比较表示，再尝试分隔。",
+          "adjustable": false,
+          "basis": "XY",
+          "amount": 0,
+          "height": 4,
+          "optional": false
+        },
+        {
+          "id": "mapping.lift",
+          "datasetId": "MAP_RINGS",
+          "text": "第三个特征为t(x²+y²)，原来的两个坐标保持不变。",
+          "adjustable": true,
+          "basis": "XY",
+          "amount": 0,
+          "height": 4,
+          "optional": false,
+          "exerciseId": "mapping.representation"
+        },
+        {
+          "id": "mapping.separate",
+          "datasetId": "MAP_RINGS",
+          "text": "调整抬升参数t与分隔平面高度h；观察视角不参与分类。",
+          "adjustable": true,
+          "basis": "XY",
+          "amount": 1,
+          "height": 4,
+          "optional": false,
+          "exerciseId": "mapping.separate"
+        },
+        {
+          "id": "mapping.boundary",
+          "datasetId": "MAP_RINGS",
+          "text": "映射后平面对应原空间的圆；圆上的点按>=规则为正。",
+          "adjustable": false,
+          "basis": "XY",
+          "amount": 0.5,
+          "height": 2,
+          "optional": false,
+          "exerciseId": "mapping.boundary"
+        },
+        {
+          "id": "mapping.transfer",
+          "datasetId": "MAP_TRANSFER",
+          "text": "新数据的半径变了；请按当前高度关系作出选择。",
+          "adjustable": true,
+          "basis": "XY",
+          "amount": 1,
+          "height": 1,
+          "optional": false,
+          "exerciseId": "mapping.transfer"
+        },
+        {
+          "id": "mapping.debrief",
+          "datasetId": "MAP_RINGS",
+          "text": "换一种表示能让简单平面表达非线性分隔；本体验不训练SVM。",
+          "adjustable": true,
+          "basis": "XY",
+          "amount": 1,
+          "height": 4,
+          "optional": false
+        },
+        {
+          "id": "mapping.optional_annotation",
+          "datasetId": "MAP_RINGS",
+          "text": "同一记录，换一种表示，边界也随之改变。",
+          "adjustable": false,
+          "basis": "XY",
+          "amount": 0,
+          "height": 4,
+          "optional": true,
+          "clueId": "mapping.annotation_01"
+        }
+      ]
+    },
+    {
+      "id": "DISTANCE",
+      "title": "距离与KNN（尚未交付）",
+      "available": false,
+      "steps": []
+    }
+  ],
+  "clues": [
+    {
+      "id": "projection.annotation_01",
+      "text": "留下记录的人，也在记录表示的边界。"
+    },
+    {
+      "id": "mapping.annotation_01",
+      "text": "表示改变，边界随之改变。"
+    }
+  ]
+}

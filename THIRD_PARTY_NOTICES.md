@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-更新：2026-11-10。
+更新：2026-11-11。
 
 本文件记录项目实际引入或分发的第三方软件、代码和资源。项目采用根目录的 [MIT License](LICENSE)，版权为 Copyright (c) 2026 lcy0121；第三方内容保留其自身许可证、版权与告知要求。
 
@@ -8,7 +8,7 @@
 
 ## 1. 当前清单范围
 
-2026-11-10已导入PICO官方Stage6.1.0模板并构建SDK6.1.9开发APK。当前清单依据实际Gradle debug／release运行时各94个物理组件；这是开发构建的依赖登记，不替代P15对发布APK、原生库和最终资源的分发核对。
+2026-11-11已构建P05开发APK，沿用官方Stage6.1.0模板与SDK6.1.9。当前清单依据实际Gradle debug／release运行时各95个物理组件；这是开发构建的依赖登记，不替代P15对发布APK、原生库和最终资源的分发核对。
 
 全部坐标、版本、实际artifact SHA-256、POM许可与包内notice来源映射见 [dependencies.json](app/src/main/assets/legal/dependencies.json)。保留取得的原文位于 [legal/notices](app/src/main/assets/legal/notices/)，按内容去重，不改写文本；它们和项目MIT文本及原始PICO工具许可同时打入APK的assets/legal。
 
@@ -22,6 +22,8 @@
 | `androidx.annotation:annotation` | 请求1.7.0，实际JVM组件1.9.1 | Apache-2.0；AndroidX／Google Maven |
 | `androidx.appcompat:appcompat` | 1.6.1 | Apache-2.0；AndroidX／Google Maven |
 | Compose UI tooling／preview | 1.10.4 Android组件 | Apache-2.0；官方模板引入，当前debug／release解析均包含tooling，不声称发布包已精简 |
+| `org.jetbrains.kotlinx:kotlinx-serialization-json` | 1.7.3（JVM实际组件json-jvm） | Apache-2.0；JetBrains／Maven Central，P05本地JSON解析；POM许可已核对，JAR无额外内嵌notice |
+| `org.jetbrains.kotlinx:kotlinx-coroutines-core` | 1.9.0（复用原有JVM运行时） | Apache-2.0；JetBrains／Maven Central，P05事务与StateFlow |
 | Kotlin标准库 | 2.1.20 | Apache-2.0；JetBrains／Maven Central，由Kotlin插件引入 |
 
 ## 3. 随 APK 分发的传递依赖
@@ -48,7 +50,7 @@ P03新增的JVM测试仅使用`junit:junit:4.13.2`及其`org.hamcrest:hamcrest-c
 
 已改编官方Stage6.1.0生成模板：来源为[官方模板包](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)，PICO版权及SDK条款适用；原始工具许可保留在 `assets/legal/pico-spatial-tools-license.txt`。保留SpatialApplication／LaunchActivity／DefaultStage入口，调整包名、应用名称及版本，增加最小空间启动面板，移除示例模型、模板图片与占位测试。原生调用依据本机6.1知识库和模板，不将其他示例仓库的Apache／CC许可套用到本模板。
 
-Welcome Space／SpatialUI Samples仍仅阅读参考，未复制；若后续引入，逐文件核对对应提交的LICENSE／NOTICE。DataStore仍是规划候选，当前未加入。生成的Gradle Wrapper保留其原始脚本许可头；`gradle-wrapper.jar`由本机官方Gradle8.13生成。
+Welcome Space／SpatialUI Samples仍仅阅读参考，未复制；若后续引入，逐文件核对对应提交的LICENSE／NOTICE。DataStore为已放弃的早期候选，P05采用平台AtomicFile，当前未加入DataStore。生成的Gradle Wrapper保留其原始脚本许可头；`gradle-wrapper.jar`由本机官方Gradle8.13生成。
 
 ## 6. 模型、图片、材质、字体、声音与数据
 
@@ -92,3 +94,5 @@ PICO插件的宿主钩子也属于开发工具引入范围：general0.1.1带5条
 P04依赖核对（2026-11-10）：新增core为项目原创MIT代码，自行实现投影、3×3 Jacobi PCA、映射与判定，不引入第三方运行时数值库。app依赖自有core模块；debug／release各94个外部运行时artifact的坐标与SHA-256重新核对，均与dependencies.json一致，未因新增模块扩大第三方APK闭包。core测试复用JUnit4.13.2／Hamcrest1.3，Kotlin JVM插件与既有2.1.20一致。
 
 独立参考生成工具使用本机已有NumPy2.5.3（NumPy Developers，本机发行包License-Expression为`BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0`，原文及原生组件告知保留于本机安装目录），来源[NumPy官方文档](https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigh.html)。仅在开发时运行，不进入Gradle运行时或APK。固定种子样本和参考TSV为本项目原创数据／计算结果；未复制NumPy源代码。Jacobi数学背景参考[Anderson报告](https://library.eecs.utk.edu/files/ut-cs-00-454.pdf)，Kotlin实现原创，未复制文献代码，不将文献或工具许可套用为项目源码许可。
+
+P05内容资源`assets/content/`的中文讲解、提示、解释、档案与有限数据均为本项目原创确定性枚举，不复制课件或外部数据。JSON库新增物理artifact的坐标／SHA-256记录在dependencies.json，其余既有运行时artifact未变；Android AtomicFile为平台API，不引入DataStore或额外存储包。

@@ -530,3 +530,37 @@ T01的11项契约测试在未实现入口全部失败后实现并通过；T02新
 完成后plan只勾P04-T01～T03及对应步骤，编号保留，下一批转P05；七文档分别维护实际职责，不复制完整运行日志。AGENTS新增分步检查下溢与计算结果所有权经验。没有对新原生画面、美术、课程或真机作完成声明；用户前一轮对视觉质量的要求保持，P06～P08逐步改善和P10美术打磨继续按计划进行。
 
 最终文档／Git核对：根目录仍为七份长期Markdown，本地文件链接有效，49个T项编号／顺序不变，仅P04-T01／T02／T03及其步骤转为完成；`git diff --check`通过。P04代码、测试与文档已在原固定分支本地提交`4f98fac`（feat: complete P04 math and assessment core），本补记记录实际回执；没有push或合回main，既有P03分支保持不动。
+
+## 2026-11-11：P05内容、学习状态与本地存档
+
+### 范围与分支
+
+用户明确要求开发整个P05。先复核P／A系列：A00-T02仍等待线下／费用决定，不阻断；P14真机未落实。P05旧固定分支缺P03／P04工程，确认01d3003为f540f0e祖先、差异均为累计已验收成果；用户单独授权后，只执行一次`git merge --ff-only phase/p04-math`，在phase/p05-learning-state上成功快进至f540f0e，授权已耗尽。没有push、远端写入、合并main或创建修订分支。
+
+按plan调用executing-plans，自己完成实现；七文档与既有固定分支优先，临时ledger／RED→GREEN日志置于$TMPDIR/dt-p05-*。P05仅交付内容、状态、存储和应用加载／异常提示，不提前做P06大厅或P07／P08课程场景；最后进行一次只读独立全分支审查。
+
+### T01内容与T02状态
+
+3份schemaVersion=1原创JSON，投影10步（8主线＋2可选）、映射7步（6主线＋1可选）、6组确定性数据、9题、2档案；DISTANCE为不可用空占位。ContentRepository一次性加载并严格验证ID、引用、字段类型、有限维度／范围和题型语义；坏资源给路径错误，不返回半加载目录。保留准备稿稳定标识，包括projection.reconstruction。固定预测题核对core.classify与答案一致。
+
+LearningReducer独立于PICO，消费core数学；按Check才产生答题反馈。允许任一步进入、跨专题继续、跳过线索，区分独立正确、提示使用、解释查看与解释后正确；ResetExperiment只复位当前参数，ClearAll清全部。Observe不改变参数／revision；视图以后统一消费Application拥有的LearningService。重新核对脚本发现重叠题不能仅验证预指定点对的原因，补齐SelectSamples与全部4对数学检查；重试清本次选择，点对索引随存档保存。映射迁移数据采用半径0.5／1.5，旧h=4确实失败、新h=1成功，避免“照搬旧高度”也能过题的矛盾。
+
+T01原8项RED失败于NotImplemented后通过；T02原9项RED后通过；新增非法可选labels、固定题错误答案两项真实RED后修复；新增点对／迁移两项RED后补齐，点对往返存档真实RED后补齐。完整内容／状态／codec边界详见测试源码，原始日志不入Git。
+
+### T03事务、恢复与应用接入
+
+选平台AtomicFile而非早期候选DataStore：一份带版本JSON、应用唯一Repository＋Mutex串行事务；AtomicFile本身不负责并发锁，write后回读核对才确认。LearningService串行动作、写入成功才发布StateFlow；保存失败保留先前状态并产生可见saveError，NonCancellable覆盖提交到发布的间隙。加载首次／正常／恢复异常／未知版本／I/O失败有不同结果。Application在IO协程加载内容和服务，P03面板显示就绪／异常，不把验证台角度冒称课程存档。
+
+schema2只保存必要步骤、参数、选择、帮助／答题记录、线索和设置，不保存路由／观察／反馈；重开领域状态回中枢、Continue恢复参数与稳定默认观察，真实大厅交互留P06。规定并测试未发布schema1旧格式迁移，不虚构旧版发布史。未知版本每次写前检查，拒绝覆盖；损坏／可恢复异常在开始改写前留一份最新.recovery原件、附notice，load不立即改写原档。超过1MiB／I/O失败阻止操作并保留原件。陈旧／冲突revision拒绝，正常更新无无限历史。
+
+Codec5项、Repository6项、Service3项均先RED再GREEN；覆盖并发、写失败、未来文件、越界恢复、损坏字节、旧格式和已确认状态。42项app测试含原P03的5项，core仍41项，全83项通过；`:app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug`成功。当前lint无error，原模板兼容／主题等警告保留，不为通过测试升级SDK。
+
+### 模拟器实测与依赖
+
+环境沿用本机CLI0.6.1、SDK6.1.9、Emulator6.1.0／emulator-5554（Android16 API36），未安装或更新工具。本次只读root doctor卡在其启动的全市场`codex plugin list`，不把空输出当成功；终止仅本次诊断及子进程。复用同一宿主此前P03 doctor PARTIAL／errors=[]及已核验路径／SDK知识6.1，无工具变化；本次adb设备、构建、安装、启动均实际通过，不声称这次完整doctor通过。
+
+P05StorageProbe使用真正Android AtomicFile，仅操作filesDir/p05-storage-probe；不写正式progress.json。最终APK在Wi-Fi关闭时seed→强停（pidof无进程）→正常launch→新进程verify，参数／步骤／设置／线索完整；prepare-interruption留未完成.new→强停→verify-interruption，恢复上次已确认完整版本；abnormal验证坏字节先备份、未来schema99逐字节不变和20并发动作最终磁盘／内存一致。全部PASS，cleanup通过；工具finally恢复原wifi_on=1，测试目录已清理、测试APK已卸载。镜像无phone服务，不将一次svc data失败算作关闭蜂窝成功；覆盖Wi-Fi关闭，本应用合并Manifest无INTERNET权限且allowBackup=false，不推定头显真机通过。
+
+可复现入口tools/verify_p05.py，最终15条实际设备命令与6次PASS记录在忽略的app/build/reports/p05-final/storage.json。原生课程布局、手势／佩戴、真机性能和学习效果均未测，不以本项完成替代P06–P08／P13／P14验收。
+
+新增固定kotlinx-serialization-json1.7.3，协程core1.9.0复用已解析版本；独立物理运行时由94增至95，唯一新增json-jvm的SHA-256为b1e9138499ed8d20375edda3f2b1c95f3103a258eff6af9edc5ea07100f2b29c，POM为Apache-2.0、JAR无额外notice。debug／release其余坐标与哈希未变；Gradle原始列表重复列同一androidx.core AAR，按物理artifact去重计数。许可映射和原创内容来源已更新并随APK打包。

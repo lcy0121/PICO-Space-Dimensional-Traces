@@ -1,6 +1,6 @@
 # 技术栈与开发工具
 
-更新：2026-11-10。产品内容见 [design.md](design.md)，任务见 [plan.md](plan.md)。本文区分“选型”“已安装”“已验证”，不把计划当作现状。
+更新：2026-11-11。产品内容见 [design.md](design.md)，任务见 [plan.md](plan.md)。本文区分“选型”“已安装”“已验证”，不把计划当作现状。
 
 项目暂定名为“维迹 / Dimensional Traces”，副标题“机器学习的几何之旅”；用户已创建私有仓库 [PICO-Space-Dimensional-Traces](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)，项目采用 [MIT License](LICENSE)。展示名称与仓库名称不要求和代码包名一致，当前规划的 namespace／applicationId 维持下文约定。
 
@@ -22,8 +22,8 @@
 | 三维世界 | PICO Spatial SDK、Stage／Full Space | 实体、数据对象、材质、灯光和输入 |
 | 状态 | Kotlin 不可变状态＋协程／Flow | 单一实验状态驱动图形和解释；计算不阻塞界面 |
 | 数学 | 独立 Kotlin/JVM 模块 | 小规模向量、投影、PCA、特征映射、距离与判定 |
-| 内容 | APK 内 JSON 与本地数据生成器 | 精选案例、题目、提示、线索；固定随机种子 |
-| 存档 | 优先单个带版本的 DataStore 状态 | 设置、进度、线索和最近参数；避免跨多个文件双写不一致 |
+| 内容 | APK 内 JSON 与确定性枚举数据 | 精选案例、题目、提示、线索；无外部数据源 |
+| 存档 | 平台 AtomicFile＋带版本 JSON 状态 | 设置、进度、线索和最近参数；避免跨多个文件双写不一致 |
 | 场景资源 | PICO Spatial Editor、适用的模型／材质格式 | 真正三维资源的编排和打包；需要建模时再评估免费工具 |
 | 音频 | 本地资源与平台适用播放接口 | 环境音、反馈音、可关闭旁白，不依赖在线 TTS |
 | 构建 | JDK、Android SDK、Gradle Wrapper／AGP | 与官方原生模板版本配套；不靠全局 Gradle 碰版本 |
@@ -32,7 +32,7 @@
 
 分支：每P项一个、每A项-T项各一个，修订复用；映射见plan，同步／merge依AGENTS授权。
 
-[官方原生快速开始](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/)给出 Kotlin／Compose、Gradle 构建、模拟器安装运行的工作流。[DataStore](https://developer.android.com/topic/libraries/architecture/datastore)用于小规模状态，实际序列化、损坏恢复与迁移在 P05 固定。
+[官方原生快速开始](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/)给出 Kotlin／Compose、Gradle 构建、模拟器安装运行的工作流。P05已采用平台[AtomicFile](https://developer.android.com/reference/android/util/AtomicFile)与应用内Mutex实现单文件事务；DataStore为未引入的早期候选。
 
 ## 3. 哪些需安装
 
@@ -41,7 +41,7 @@
 | PICO CLI | 本路线必需 | npm 安装后执行 setup、doctor；命令先核对当前版本 help |
 | Node.js／npm、Git | 必需 | 复用兼容的已安装版本，不重复安装 |
 | PICO Spatial SDK | 构建必需 | 通过实际工程依赖／官方工具链获取，不是每日打开的软件 |
-| Kotlin、Compose、协程、DataStore | 工程依赖 | 由构建配置解析与锁定，不逐个安装桌面应用 |
+| Kotlin、Compose、协程、JSON序列化库 | 工程依赖 | 由构建配置解析与锁定，不逐个安装桌面应用 |
 | JDK、Android SDK、ADB | 构建／运行必需 | P02 按官方模板和 doctor 结果准备 |
 | PICO Emulator | 无真机时必需 | 可由 CLI 下载和管理，不要求手工重复安装 |
 | PICO Spatial Editor | 三维资源阶段使用 | 按 CLI／官方兼容路线下载、打包 |
@@ -112,7 +112,7 @@ Tripo仅为P10-T01零现金素材候选、非运行时服务。教程浏览不�
 
 **本批验证：**`./gradlew :app:assembleDebug :app:lintDebug`成功，lint零error，保留兼容版本／系统启动主题的警告；实际APK路径 `app/build/outputs/apk/debug/app-debug.apk`，包名 `com.lcy.spatiallearning`，versionCode1／versionName0.1.0-dev，debug签名核验通过。模拟器安装、前台Activity、画面、停止后PID消失、重启及crash缓冲区均已检查。最终APK重装后立即launch曾未生成进程；退出记录仅为PACKAGE UPDATED、无crash，显式stop再launch恢复，README已采用这一实测顺序。`--spatial`截图参数在此镜像不支持，使用标准截图实际看到启动面板；图像见本机 `app/build/reports/bootstrap-emulator.png`（构建产物不提交）。Vulkan/MoltenVK启动警告仍保留，不据画面可见推定所有GPU路径通过。
 
-实际解析的debug及release运行时各94个物理依赖组件，坐标／哈希／包内许可映射保存在 `app/src/main/assets/legal/dependencies.json`，原始license／notice文本随资源保存；分发告知见THIRD_PARTY_NOTICES。当前不是发布候选，发布前仍按实际release APK复核完整许可和资源。
+实际解析的debug及release运行时各95个物理依赖组件（P05增加JSON运行时），坐标／哈希／包内许可映射保存在 `app/src/main/assets/legal/dependencies.json`，原始license／notice文本随资源保存；分发告知见THIRD_PARTY_NOTICES。当前不是发布候选，发布前仍按实际release APK复核完整许可和资源。
 
 来源：[官方CLI0.6.1](https://www.npmjs.com/package/@picoxr/pico-cli/v/0.6.1)、[官方Stage模板包](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)、[CLI原生路线](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/)、[AGP8.13兼容要求](https://developer.android.com/build/releases/agp-8-13-0-release-notes)、[Gradle8.13分发校验和](https://services.gradle.org/distributions/gradle-8.13-bin.zip.sha256)。详细命令、失败与恢复证据归入history。
 
@@ -131,7 +131,7 @@ SDK与工具版本维持第4节。`spatial/SceneHost.kt`承载Stage，`SceneObje
 
 ## 5. 代码结构与边界
 
-以下为目标布局；当前已存在app原生入口、P03空间／控件及状态验证、P04 core数学／判定模块、构建配置与Wrapper，其余课程／存档目录仍待对应P项实现。SDK入口以第4节实际模板为准。
+以下含目标布局；当前已存在app入口、P03空间／控件、P04 core、P05 content／state／data及原创assets；feature／audio课程呈现目录仍待对应P项实现。SDK入口以第4节实际模板为准。
 
 ```text
 根目录七份文档
@@ -321,3 +321,15 @@ Boundary2D描述**等值集合**`amount*(x²+y²)=height`，不混称为正类�
 数学用解析案例和独立参考验证，发布包不携带开发期 Python。交付时检查实际解析的依赖和传递依赖、权限、资源授权及对应 Commit ID。
 
 第三方软件、工具链、示例和资源分开登记到 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。参考不等于引入，开发工具不等于随 APK 分发。
+
+### 6.4 P05内容、学习状态与存档
+
+`ContentRepository.loadCatalog()`只读APK内3份schemaVersion=1 JSON；稳定LessonId为PROJECTION／MAPPING／DISTANCE。前两项有正式资源，DISTANCE为不可用空占位；没有以可加载资源宣称专题界面已交付。加载后一次性验证唯一ID、引用、维度、参数、题型／数据一致性与答案；任一失败返回可定位ContentException，不暴露半成品目录。数据、讲解、9题、两级提示和2条档案均原创，映射迁移半径0.5／1.5；无随机或外部数据依赖。
+
+`LearningReducer`消费core，`LearningState`维护每专题最近步骤／参数、浏览、答题帮助／结果、线索与设置。进入任意步骤无先修锁，只有Check判题；重叠题选择两个0起始样本索引并验证实际二维落点，接受全部4对；重试清本次选择，历史帮助／正确记录保留。独立正确、提示使用、解释后正确分别记录。ResetExperiment只复位当前参数／反馈，ClearAll清全进度；Observe／ResetObservation无持久化revision变化，不参与数学计算。
+
+`SpatialApplication`在IO协程中加载一次目录及应用唯一LearningService／ProgressRepository。服务用Mutex串行化动作，写入确认后才发布StateFlow；失败保留旧状态并产生saveError，取消不能落在“磁盘成功、内存未发布”的间隙。P03控制面板显示加载、恢复／阻止写入提示；大厅和课程控件由P06–P08消费同一服务。P03验证台自身角度不冒充已保存的课程实验。
+
+存档位于Android内部filesDir/progress.json，schemaVersion=2，单份完整状态；AtomicFile＋回读确认，Repository自身加锁，必须每路径只用一个实例。只存必要步骤／参数、选择、帮助／结果、线索和设置；不存当前路由、观察和反馈。启动领域状态回中枢，Continue恢复最近参数并重置默认观察。v1是明确规定的未发布旧格式，迁移平铺声音／动态设置；不虚构历史发布版本。未知版本停止写入，且每次save重新检查原文件。损坏／可恢复越界先保留一份最新progress.json.recovery，恢复有notice，首次读取不立即覆盖原件；超过1MiB或I/O失败保留原件并阻止操作。过期／冲突revision拒绝覆盖；正常更新不保留无限历史。
+
+验证入口：`./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug`。Android原生P05StorageProbe只用filesDir/p05-storage-probe；安装测试APK后运行`python3 tools/verify_p05.py --device emulator-5554 --out app/build/reports/p05`，Wi-Fi临时关闭并在finally恢复，测试目录清理，证据留构建目录。不声称头显真机、课程教学效果或最终视觉已通过；过程与实际成绩见history。

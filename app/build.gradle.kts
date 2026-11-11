@@ -12,6 +12,7 @@ android {
         applicationId = "com.lcy.spatiallearning"
         minSdk = 35
         targetSdk = 35
+        testInstrumentationRunner = "com.lcy.spatiallearning.P05StorageProbe"
         versionCode = 1
         versionName = "0.1.0-dev"
 
@@ -34,6 +35,7 @@ android {
     kotlinOptions {
         jvmTarget = "11"
     }
+    testOptions { unitTests.all { it.systemProperty("content.dir", file("src/main/assets/content").absolutePath) } }
     buildFeatures {
         compose = true
     }
@@ -41,6 +43,8 @@ android {
 
 dependencies {
     implementation(project(":core"))
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
     testImplementation("junit:junit:4.13.2")
     implementation(libs.androidx.core.ktx)
     implementation(platform(libs.spatial.bom))
