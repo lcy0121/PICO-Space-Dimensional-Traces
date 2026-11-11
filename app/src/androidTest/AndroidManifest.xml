@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <instrumentation android:name="com.lcy.spatiallearning.P05StorageProbe"
+        android:targetPackage="com.lcy.spatiallearning" android:functionalTest="false" />
+    <!-- Self-targeted read-only probe: never restart the product process to inspect its panels. -->
+    <instrumentation android:name="com.lcy.spatiallearning.P07HierarchyProbe"
+        android:targetPackage="com.lcy.spatiallearning.test" android:functionalTest="false" />
+</manifest>

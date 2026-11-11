@@ -13,6 +13,7 @@ import com.lcy.spatiallearning.content.*
 import com.lcy.spatiallearning.core.lesson.*
 import com.lcy.spatiallearning.state.*
 import com.lcy.spatiallearning.spatial.*
+import com.lcy.spatiallearning.feature.projection.*
 import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 import java.util.Locale
 
@@ -47,6 +48,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
             Action("下一步",view.enabled && index<lesson.steps.lastIndex) { view.context?.let { view.send(InputIntent.Step(lesson.steps[index+1].id,it)) } }
         }
         Caption("已浏览 ${p.visited.size} 步 · 已通过 ${p.exercises.values.count { it.solved }} 道自检（不代表掌握认证）")
+        if(id==LessonId.PROJECTION && step.id=="projection.debrief") ProjectionCompletionPanel(view)
     }
 }
 
@@ -74,9 +76,11 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
 }
 
 @Composable fun ExperimentControls(view: LearningView) {
+    val projection=remember(view.state) { ExperimentPresenter.present(view.service.reducer.catalog,view.state).projection }
     Panel(header={
         Heading("实验控制");CloseWindow("关闭控制",LearningWindows.CONTROLS)
-        StorageNotice(view);Feedback(view.state.feedback)
+        StorageNotice(view)
+        if(projection!=null) ProjectionResultFeedback(view,projection) else Feedback(view.state.feedback)
     }) {
         val id=view.state.currentLesson;val key=view.context
         if(id==null || key==null) Body("已返回中枢，请先进入一个专题。") else {
@@ -84,7 +88,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
             Body(stepTitle(step.id))
             var section by remember(step.id) { mutableStateOf(if(step.exerciseId!=null) 2 else 0) }
             SegmentControl {
-                listOf("观察","参数","自检").forEachIndexed { index,label ->
+                (if(id==LessonId.PROJECTION) listOf("观察","参数","自检","对照") else listOf("观察","参数","自检")).forEachIndexed { index,label ->
                     SegmentItem(selected=section==index,title={Text(label,fontSize=20.sp,color=PicoTheme.colorScheme.labelPrimaryLight)},onClick={
                         section=index
                         if(view.enabled) view.send(InputIntent.Mode(if(index==1 && step.adjustable) ManipulationMode.PARAMETERS else ManipulationMode.OBSERVE,key))
@@ -123,7 +127,11 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
                 Caption("停止调整保留已确认参数；重置实验恢复题设。")
             } else Caption("本步题设参数固定；可观察、点选或切换步骤。")
                 }
-                else -> {
+                2 -> {
+            if(view.state.projection.previewPca && id==LessonId.PROJECTION) {
+                Caption("正在查看算法参考；返回手动结果后再检查自己的题设。")
+                Action("返回手动结果",view.enabled) { view.act(LearningAction.PreviewPca(false)) }
+            }
             step.exerciseId?.let { exerciseId ->
                 val e=view.service.reducer.catalog.exercises.getValue(exerciseId);val progress=p.exercises[exerciseId] ?: ExerciseProgress()
                 Body(e.prompt)
@@ -136,7 +144,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
                 }
                 e.choices.forEach { choice -> Action((if(progress.answer==choice.id) "✓ " else "")+choice.text,view.enabled,Modifier.fillMaxWidth()) { view.act(LearningAction.SelectAnswer(choice.id)) } }
                 Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                    Action("检查",view.enabled) { view.act(LearningAction.Check) }
+                    Action("检查",view.enabled && !(id==LessonId.PROJECTION && view.state.projection.previewPca)) { view.act(LearningAction.Check) }
                     Action("重试",view.enabled) { view.act(LearningAction.Retry) }
                     Action("提示",view.enabled && progress.hintsUsed<e.hints.size) { view.act(LearningAction.Hint) }
                 }
@@ -147,6 +155,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
             }
                     if(step.exerciseId==null) Caption("本步没有自检，可以继续观察或切换步骤。")
                 }
+                else -> if(projection!=null) ProjectionComparisonControls(view,projection)
             }
         }
     }
@@ -162,6 +171,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
 @Composable private fun Feedback(result: AssessmentResult?) {
     val text=when(result) {
         AssessmentResult.Correct->"本次检查正确。可以继续探索或查看解释。"
+        is AssessmentResult.AcceptedApproximation->"达到本题容差，近似结果可接受。可以继续探索或查看解释。"
         is AssessmentResult.TryAgain->"尚未达到本题目标，请检查选择与当前参数；可重试或查看提示。"
         is AssessmentResult.InvalidInput->"请先完成本题选择，再检查。"
         AssessmentResult.NotApplicable->"当前比例不适用，不能当作自动正确。"

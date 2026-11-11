@@ -1,6 +1,6 @@
 # 技术栈与开发工具
 
-更新：2026-11-11。产品内容见 [design.md](design.md)，任务见 [plan.md](plan.md)。本文区分“选型”“已安装”“已验证”，不把计划当作现状。
+更新：2026-11-12。产品内容见 [design.md](design.md)，任务见 [plan.md](plan.md)。本文区分“选型”“已安装”“已验证”，不把计划当作现状。
 
 项目暂定名为“维迹 / Dimensional Traces”，副标题“机器学习的几何之旅”；用户已创建私有仓库 [PICO-Space-Dimensional-Traces](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)，项目采用 [MIT License](LICENSE)。展示名称与仓库名称不要求和代码包名一致，当前规划的 namespace／applicationId 维持下文约定。
 
@@ -90,7 +90,7 @@ Tripo仅为P10-T01零现金素材候选、非运行时服务。教程浏览不�
 | --- | --- | --- |
 | 宿主 | macOS26.6（25G72）、arm64、Apple M5、24 GiB RAM | 单个模拟器实际启动；不推定真机性能 |
 | Node／npm／Git | v26.13.0／11.20.0／2.56.0，`/opt/homebrew/bin` | 复用已有安装 |
-| PICO CLI | public0.6.1，`/opt/homebrew/bin/pico-cli` | 官方更新检查返回当前即最新；未升级 |
+| PICO CLI | public0.6.1，`/opt/homebrew/bin/pico-cli` | 当前固定0.6.1；已收到0.7.0可用提示，未升级 |
 | Spatial SDK | `com.pico.spatial:bom:6.1.9`，工程 `gradle/libs.versions.toml` | app实际编译并运行；SDK由Gradle解析，缓存位于用户 `~/.gradle` |
 | PICO知识库 | agent-vault6.1.2，`~/Library/PICO/sdk/6.1/agent-vault/spatial` | knowledge doctor通过；真实MCP initialize／tools/list／graph_stats／query_graph成功，返回DefaultStage等6.1本地文档 |
 | 知识查询运行时 | Graphify0.6.2，`~/.local/bin/graphify`；uv工具环境 `~/.local/share/uv/tools/graphify-vault` | 非Agent临时环境；运行时doctor及MCP服务探测通过 |
@@ -330,6 +330,18 @@ Application在加载LearningService后创建唯一InputAdapter；所有正式窗
 
 设备验证入口`python3 tools/verify_p06.py --device emulator-5554 --out app/build/reports/p06`仅允许开发模拟器；可选`--protected-exit-only`仅检查未知版本退出，`--layout-only`仅切换三组控件并截图，两者互斥。删除设备测试文件前先将原始字节及SHA-256／不存在清单fsync落入输出目录original-progress-*；finally验证整套备份后逐字节还原原progress及异常备份、还原Wi-Fi。备份验证失败则不清设备，传输失败保留完整副本；成功后副本也保留为本机验收证据，不进入APK。UI节点缺layer-id时仅按真实局部根尺寸匹配dumpsys可见应用窗口layerId，歧义即失败；每次删除旧XML防止读取过期节点，不使用FOV坐标猜输入。真实头显操作、佩戴和性能不由此通过。结果与运行问题见history。
 
+### 6.6 P07投影、PCA参考与自检
+
+`feature/projection/ProjectionPresenter.kt`以实际P04数学结果生成原始／重构／二维板和残差快照，按原数据范围使用固定尺度；零方差及PCA非唯一标志保留。`ProjectionObjects.kt`在既有owner下分批创建有界原生方框／连线与记录板，材质／单位网格复用，更新仅改位姿和enabled。观察父变换只作用于空间模型，二维记录保持独立的(u,v)表示；没有重新拟合投影范围或从渲染反算答案。
+
+`ProjectionInspection`是唯一学习状态中的临时样本焦点／参考模式，SavedProgress明确排除。PCA参考使用真实fitPca，保留手动Parameters，预览检查在控件和Reducer两处保护；编辑手动平面即退出参考，切上下文拒绝旧输入。查看有意义的算法参考时复用既有explanationViewed确认保存，防止误记独立正确；存档字段和schema保持兼容，不另建答案状态。`core/lesson/ProjectionAssessment.kt`按课程目标区分Correct／AcceptedApproximation／TryAgain／NotApplicable；精确等价基与容差通过均用实际指标判定，成功来源继续沿P05记录。
+
+Main仍为Full Stage薄入口，增加固定id/tag的原生投影数据WindowContainer；切步／专题清理旧窗口。Stage原生附件展示标签和紧凑结果，数据窗口承载详细公式／逐点列表，PCA和手动值的来源明确。映射仍使用P06基础工作区，不借本项冒称P08表现已交付。
+
+设备入口为`python3 tools/verify_p07.py --device emulator-5554 --out app/build/reports/p07`，可加`--smoke`仅核对入口和数据窗。先构建并安装当前debug与androidTest APK；测试APK包含独立target自身的P07HierarchyProbe（Android／Java公共UiAutomation，读取／操作原生控件，不调用产品服务），与原P05StorageProbe共存。脚本复用P06完整磁盘备份和恢复／总结果合取。
+
+镜像只读节点可能只含最后附件；探针读取全部产品根，根尺寸与实际WMS／input记录对应。Accessibility窗口ID每次连接变化，动作在本次连接中以已观察的唯一根尺寸＋文本／描述定位可点击祖先；重复静态标题不能猜作输入目标。动作返回仍须实际回调、界面及保存验证。镜像--layerid事件未证实跨附件命中，不据此称空间指针或手柄通过。开发自动化耗时包含CLI／探针，不代表学习时长；详细失败和恢复记录见history。
+
 ## 7. 场景与输入的证据边界
 
 官方提供 Stage／Full Space、拖动、旋转、缩放及手部／控制器输入入口。[Welcome Space](https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-WelcomeSpace)、[手势 API](https://developer.picoxr.com/spatial-api/6.1.9/spatialui/foundation/com.pico.spatial.ui.foundation.gesture/index.html)
@@ -347,3 +359,5 @@ Application在加载LearningService后创建唯一InputAdapter；所有正式窗
 数学用解析案例和独立参考验证，发布包不携带开发期 Python。交付时检查实际解析的依赖和传递依赖、权限、资源授权及对应 Commit ID。
 
 第三方软件、工具链、示例和资源分开登记到 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。参考不等于引入，开发工具不等于随 APK 分发。
+
+共享点材质在高亮／类别切换时可能临时没有绑定实体；Kotlin字段不延长SDK原生引用计数寿命。按本机6.1公开Resource管理文档，在cyan／amber／selected创建后调用`toGlobal()`，owner销毁后显式`close()`；其他静态绑定材质仍由实体生命周期管理。真实模拟器查看2→1→8→1回归先复现closed UnlitMaterial，再修复通过，不能用仅持有字段替代原生资源持有。

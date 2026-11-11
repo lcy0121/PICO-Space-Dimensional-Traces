@@ -8,6 +8,20 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class InputAdapterTest {
+    @Test fun nonQuestionPointTapInspectsWithoutSavingAndPreviewRejectsOldDragContext()=runBlocking { fixture { s,a,d->
+        a.submit(InputIntent.Open(LessonId.PROJECTION)).await()
+        val old=s.state.value;val bytes=d.read()
+        assertTrue(a.submit(InputIntent.ToggleSample(5,a.context.value!!)).await())
+        assertEquals(5,s.state.value.projection.sample);assertEquals(old.revision,s.state.value.revision)
+        assertArrayEquals(bytes,d.read())
+        a.submit(InputIntent.Step("projection.orientation",a.context.value!!)).await()
+        a.submit(InputIntent.Mode(ManipulationMode.PARAMETERS,a.context.value!!)).await()
+        val key=a.context.value!!;val manual=s.state.value.lessons.getValue(LessonId.PROJECTION).parameters
+        assertTrue(a.submit(InputIntent.Act(LearningAction.PreviewPca(true),key)).await())
+        assertEquals(ManipulationMode.OBSERVE,a.mode.value)
+        assertFalse(a.submit(InputIntent.Drag(20.0,30.0,ManipulationMode.PARAMETERS,key)).await())
+        assertEquals(manual,s.state.value.lessons.getValue(LessonId.PROJECTION).parameters)
+    } }
     private suspend fun fixture(block: suspend (LearningService,InputAdapter,MemoryStorage)->Unit) {
         val r=LearningReducer(catalog());val disk=MemoryStorage();val service=LearningService(r,ProgressRepository(disk,ProgressCodec(r)));service.initialize()
         val scope=CoroutineScope(SupervisorJob()+Dispatchers.Default)

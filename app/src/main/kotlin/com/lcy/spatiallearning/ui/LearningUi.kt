@@ -73,6 +73,7 @@ object LearningWindows {
     const val INFO="learning-info"
     const val CONTROLS="learning-controls"
     const val SETTINGS="learning-settings"
+    const val PROJECTION_DATA="learning-projection-data"
     const val TAG="single"
 }
 @Composable fun CloseWindow(text: String,id: String) {

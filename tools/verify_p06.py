@@ -11,15 +11,27 @@ import re
 import subprocess
 import time
 import xml.etree.ElementTree as ET
+from types import SimpleNamespace
 from progress_backup import ProgressBackup
+from native_layers import assign_layers
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--device',required=True)
 parser.add_argument('--out',type=Path,required=True)
+parser.add_argument('--all-panels',action='store_true',help='Read all native roots with the self-targeted P07 test probe')
+parser.add_argument('--accessibility-input',action='store_true',help='Use public Android accessibility actions; verify actual UI/state changes separately')
+parser.add_argument('--course-smoke',action='store_true',help='Only P07 entry/data-window smoke with the course case')
 cases=parser.add_mutually_exclusive_group()
 cases.add_argument('--protected-exit-only',action='store_true',help='Only verify future-version no-write exit and restoration')
 cases.add_argument('--layout-only',action='store_true',help='Capture the three native control sections and restore originals')
+cases.add_argument('--projection-course',action='store_true',help='P07 native course; normally invoked through verify_p07.py')
 args=parser.parse_args()
+if args.accessibility_input and not args.all_panels:
+    parser.error('--accessibility-input requires --all-panels')
+if args.course_smoke and not args.projection_course:
+    parser.error('--course-smoke requires --projection-course')
+if args.projection_course and not (args.all_panels and args.accessibility_input):
+    parser.error('P07 course requires all-panel reading and verified native accessibility input')
 if not args.device.startswith('emulator-'):
     raise SystemExit('Development emulator only.')
 args.out.mkdir(parents=True,exist_ok=True)
@@ -46,6 +58,14 @@ def launch_app():
         result=cli('app','launch',package,allow_failure=True)
         records.append({'launchAttempt':attempt+1,'code':result.returncode,'output':result.stdout+result.stderr})
         if result.returncode==0:
+            if args.all_panels:
+                started=time.monotonic()
+                while time.monotonic()-started<30:
+                    if any('从这里开始' in n.get('text','') for n in nodes()):
+                        records.append({'nativeHubReadySeconds':round(time.monotonic()-started,3)})
+                        return
+                    time.sleep(.4)
+                raise RuntimeError('Native hub did not become accessible within 30s; no UI launch success claimed')
             return
         crash=shell('logcat','-b','crash','-d','-t','80').stdout
         system=shell('logcat','-d','-t','150','-s','ActivityTaskManager:V','*:S').stdout
@@ -59,7 +79,16 @@ def launch_app():
 
 def nodes():
     raw = None
-    for _ in range(4):
+    if args.all_panels:
+        dump=shell('am','instrument','-w',package+'.test/com.lcy.spatiallearning.P07HierarchyProbe').stdout
+        match=re.search(r'INSTRUMENTATION_RESULT: hierarchy=(.*)',dump)
+        if not match and 'No product accessibility roots found' in dump:
+            records.append({'nativeProbe':'not-ready:no-product-roots'})
+            return []  # Stage surfaces may not be registered immediately after a successful launch.
+        if not match or 'INSTRUMENTATION_RESULT: result=PASS:' not in dump:
+            raise RuntimeError('Read-only native probe failed: '+dump[-2500:])
+        raw=base64.b64decode(match[1],validate=True).decode('utf-8')
+    for _ in range(0 if args.all_panels else 4):
         shell('rm','-f','/data/local/tmp/dt-p06-verification.xml')
         shell('uiautomator','dump','--verbose','/data/local/tmp/dt-p06-verification.xml')
         read=shell('cat','/data/local/tmp/dt-p06-verification.xml',allow_failure=True)
@@ -80,10 +109,14 @@ def nodes():
             found[(n.get('layer-id'),n.get('bounds'),n.get('text'),n.get('class'))]=n
         for child in n:
             walk(child,viewport)
-    walk(ET.fromstring(raw))
+    tree=ET.fromstring(raw)
+    if args.all_panels:
+        records.extend(assign_layers(list(tree),shell('dumpsys','window','windows').stdout,package,shell('dumpsys','input').stdout))
+        (args.out/'native-hierarchy.xml').write_text(raw)
+    walk(tree)
     result=list(found.values())
     app_nodes=[n for n in result if n.get('package')==package]
-    if app_nodes and not any(n.get('layer-id') for n in app_nodes):
+    if not args.all_panels and app_nodes and not any(n.get('layer-id') for n in app_nodes):
         # Some focused WindowContainer dumps omit the extension attribute. Match the
         # actual local root size to the system's visible app window, never FOV pixels.
         rectangles=[list(map(int,re.findall(r'\d+',n.get('bounds','')))) for n in app_nodes]
@@ -127,6 +160,15 @@ def wait_find(text,layer=None):
     raise AssertionError(f'Missing control: {text}; nodes={[(n.get("text"),n.get("bounds"),n.get("layer-id")) for n in nodes() if n.get("text")]}')
 
 def tap_node(n):
+    if args.accessibility_input:
+        label=n.get('text') or n.get('content-desc')
+        assert label and n.get('root-width') and n.get('root-height'),'Native action has no observed selector'
+        label64=base64.b64encode(label.encode()).decode()
+        result=shell('am','instrument','-w','-e','action','click','-e','width',n.get('root-width'),'-e','height',n.get('root-height'),'-e','label64',label64,package+'.test/com.lcy.spatiallearning.P07HierarchyProbe').stdout
+        assert 'INSTRUMENTATION_RESULT: action=click:true' in result,result[-2000:]
+        records.append({'nativeAccessibilityClick':label,'observedRoot':[n.get('root-width'),n.get('root-height')]})
+        time.sleep(.3)
+        return
     x1,y1,x2,y2=map(int,re.findall(r'\d+',n.get('bounds')))
     shell('input','tap',str((x1+x2)//2),str((y1+y2)//2),'--layerid',n.get('layer-id'))
     time.sleep(.25)
@@ -143,6 +185,11 @@ def scroll(layer,up=True):
     views=[n for n in nodes() if n.get('class')=='android.widget.ScrollView' and n.get('layer-id')==layer]
     if len(views)!=1:
         raise AssertionError(f'Need one actual scroll viewport, got {len(views)}')
+    if args.accessibility_input:
+        result=shell('am','instrument','-w','-e','action','forward' if up else 'backward','-e','width',views[0].get('root-width'),'-e','height',views[0].get('root-height'),package+'.test/com.lcy.spatiallearning.P07HierarchyProbe').stdout
+        assert 'INSTRUMENTATION_RESULT: action=' in result,result[-2000:]
+        records.append({'nativeAccessibilityScroll':'forward' if up else 'backward','accepted':':true' in result})
+        time.sleep(.5);return
     x1,y1,x2,y2=map(int,re.findall(r'\d+',views[0].get('bounds')))
     height=y2-y1
     start=y1+int(height*(.82 if up else .25));end=y1+int(height*(.25 if up else .82))
@@ -196,11 +243,17 @@ for name in progress_files:
 backup=ProgressBackup.capture(args.out,original)
 records.append({'originalBackup':str(backup.path)})
 try:
+    if args.all_panels:
+        (args.out/'pre-existing-crash.txt').write_text(shell('logcat','-b','crash','-d').stdout)
+        shell('logcat','-b','crash','-c')
     reset_test_progress()
     shell('svc','wifi','disable')
     assert shell('settings','get','global','wifi_on').stdout.strip()=='0'
     launch_app()
-    if args.layout_only:
+    if args.projection_course:
+        from verify_p07 import run_course
+        run_course(SimpleNamespace(**globals()),args.course_smoke)
+    elif args.layout_only:
         expect('从这里开始');capture('hub')
         click('投影与PCA  ·  开始探索');expect('1 / 10 · 开始观察')
         click('讲解与目录');info=wait_find('关闭讲解')[0].get('layer-id')
@@ -292,7 +345,7 @@ try:
         click('退出应用');expect('离开学习空间');click('继续留在这里');expect('从这里开始')
         click('退出应用');click('离开学习空间');time.sleep(.5)
         launch_app();expect('从这里开始')
-    if not args.layout_only:
+    if not args.layout_only and not args.course_smoke:
         stop_app()
         future=b'{"schemaVersion":99,"sentinel":"p06-exit-probe"}'
         future_file=args.out/'future-probe.json';future_file.write_bytes(future)
@@ -314,6 +367,15 @@ try:
     (args.out/'native-state.txt').write_text(log)
     assert 'owner=1 capacity=8' in log and 'samples=8' in log,'Native owner/state application evidence missing'
     checks=True
+except BaseException:
+    # Preserve the failing UI before restoration/normal launch replaces the last hierarchy.
+    current=args.out/'native-hierarchy.xml'
+    if current.exists(): (args.out/'failure-hierarchy.xml').write_bytes(current.read_bytes())
+    try: capture('failure-native')
+    except Exception as failure: records.append({'failureCaptureError':str(failure)})
+    try: (args.out/'failure-crash.txt').write_text(shell('logcat','-b','crash','-d').stdout)
+    except Exception as failure: records.append({'failureCrashReadError':str(failure)})
+    raise
 finally:
     try:
         stop_app()
@@ -343,8 +405,8 @@ finally:
             finally:
                 (args.out/'verification.json').write_text(json.dumps({
                     'passed':checks and restored and wifi_restored and app_restored,
-                    'case':'layout' if args.layout_only else 'protected-exit' if args.protected_exit_only else 'full',
+                    'case':('projection-smoke' if args.course_smoke else 'projection-course') if args.projection_course else 'layout' if args.layout_only else 'protected-exit' if args.protected_exit_only else 'full',
                     'checksPassed':checks,'progressRestored':restored,'wifiRestored':wifi_restored,
                     'appRestored':app_restored,'backupPath':str(backup.path),'device':args.device,
                     'records':records},ensure_ascii=False,indent=2)+'\n')
-print('P06 native integration PASS; original progress and Wi-Fi restored',flush=True)
+print(('P07' if args.projection_course else 'P06')+' native integration PASS; original progress and Wi-Fi restored',flush=True)

@@ -7,6 +7,7 @@ data class AssessmentTolerance(val maxVarianceLossFraction: Double = 0.02)
 enum class Feedback { VARIANCE_LOSS, PREDICTION_MISMATCH }
 sealed interface AssessmentResult {
     data object Correct : AssessmentResult
+    data class AcceptedApproximation(val normalizedGap: Double) : AssessmentResult
     data class TryAgain(val feedback: Feedback, val normalizedGap: Double? = null) : AssessmentResult
     data class InvalidInput(val code: MathError, val detail: String) : AssessmentResult
     data object NotApplicable : AssessmentResult

@@ -7,6 +7,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import com.lcy.spatiallearning.ui.LearningView
+import com.lcy.spatiallearning.feature.projection.*
+import com.lcy.spatiallearning.content.LessonId
 import com.pico.spatial.core.ecs.*
 import com.pico.spatial.core.ecs.resource.*
 import com.pico.spatial.core.math.*
@@ -20,7 +22,7 @@ fun NativeLearningScene(view: LearningView,primary: @Composable ()->Unit) {
     val holder=remember { LearningSceneHolder() }
     val frame=remember(view.state) { ExperimentPresenter.present(view.service.reducer.catalog,view.state) }
     val key=view.context
-    DisposableEffect(Unit) { onDispose { holder.publication.dispose();holder.objects?.destroy();holder.objects=null;holder.panel=null } }
+    DisposableEffect(Unit) { onDispose { holder.publication.dispose();holder.objects?.destroy();holder.objects=null;holder.panel=null;holder.projectionPanels.clear() } }
     SpatialView(
         modifier=Modifier.fillMaxSize()
             .pointerInput(key) {
@@ -35,7 +37,12 @@ fun NativeLearningScene(view: LearningView,primary: @Composable ()->Unit) {
                     if(key!=null) view.input.submit(InputIntent.Drag(value.dragAmount.x.toDouble(),value.dragAmount.y.toDouble(),view.mode,key))
                 }
             },
-        attachments={ AttachmentPanel("learning-primary") { primary() } },
+        attachments={
+            AttachmentPanel("learning-primary") { primary() }
+            AttachmentPanel("projection-original-title") { ProjectionTitle(false) }
+            AttachmentPanel("projection-record-title") { ProjectionTitle(true,frame.projection) }
+            AttachmentPanel("projection-readout") { ProjectionScene(view,frame.projection) }
+        },
         initial=initial@{ content,attachments->
             if(holder.publication.disposed) return@initial
             holder.publication.seed(frame)
@@ -44,24 +51,37 @@ fun NativeLearningScene(view: LearningView,primary: @Composable ()->Unit) {
             content.addEntity(objects.root)
             holder.panel=attachments.entity("learning-primary")
             holder.panel?.let { it.transform().scaleBy(2.25f);content.addEntity(it) }
+            for((id,position) in listOf(
+                "projection-original-title" to Vector3(.20f,2.87f,-3.2f),
+                "projection-record-title" to Vector3(1.93f,2.87f,-3.75f),
+                "projection-readout" to Vector3(.65f,.70f,-2.7f))) {
+                attachments.entity(id)?.let {
+                    it.transform().setPosition(position);it.transform().scaleBy(if(id=="projection-readout") 2.6f else 3.0f)
+                    it.enabled=false;holder.projectionPanels.add(it);content.addEntity(it)
+                }
+            }
             objects.populate { !holder.publication.disposed }
             val latest=holder.publication.ready() ?: return@initial
             objects.apply(latest)
-            holder.place(latest.lesson!=null)
+            holder.place(latest.lesson)
             Log.i("P06","scene-created owner=1 capacity=${objects.points.size} bounds=${objects.root.getVisualBounds(objects.root)}")
         },
-        update={ _,_->holder.publication.offer(frame)?.let { holder.objects?.apply(it) };holder.place(frame.lesson!=null) }
+        update={ _,_->holder.publication.offer(frame)?.let { holder.objects?.apply(it) };holder.place(frame.lesson) }
     )
 }
 private class LearningSceneHolder {
     val publication=ScenePublication<ExperimentFrame>()
     var objects: LearningSceneObjects?=null
     var panel: Entity?=null
-    private var lesson: Boolean?=null
-    fun place(active: Boolean) {
-        if(active==lesson) return
-        panel?.transform()?.setPosition(if(active) Vector3(-0.85f,1.35f,-2.3f) else Vector3(0f,1.65f,-2.35f))
-        if(panel!=null) lesson=active
+    val projectionPanels=mutableListOf<Entity>()
+    private var lesson: LessonId?=null
+    private var positioned=false
+    fun place(id: LessonId?) {
+        val active=id!=null
+        projectionPanels.forEach { it.enabled=id==LessonId.PROJECTION }
+        if(id==lesson && positioned) return
+        panel?.transform()?.setPosition(if(id==LessonId.PROJECTION) Vector3(-.95f,1.35f,-2.3f) else if(active) Vector3(-.85f,1.35f,-2.3f) else Vector3(0f,1.65f,-2.35f))
+        if(panel!=null) { lesson=id;positioned=true }
     }
 }
 
@@ -71,12 +91,15 @@ private class LearningSceneObjects(private val capacity: Int) {
     private val observation=Entity()
     val plane=Entity()
     val points=mutableListOf<Entity>()
-    private val cyan=unlit(.30f,.83f,.95f)
-    private val amber=unlit(1f,.66f,.29f)
-    private val selected=unlit(1f,1f,.83f)
+    // Material slot swaps can temporarily leave zero native users. Kotlin fields do not retain them.
+    private val cyan=unlit(.30f,.83f,.95f).apply { toGlobal() }
+    private val amber=unlit(1f,.66f,.29f).apply { toGlobal() }
+    private val selected=unlit(1f,1f,.83f).apply { toGlobal() }
     private val frameMaterial=unlit(.38f,.57f,.72f)
     private val sphere=MeshResource.createSphere(.030f)
     private var applied: ExperimentFrame?=null
+    private var destroyed=false
+    private val projection: ProjectionObjects
     init {
         root.setName("learning_scene_owner")
         val stone=PhysicallyBasedMaterial.create().apply {
@@ -99,6 +122,7 @@ private class LearningSceneObjects(private val capacity: Int) {
         for(x in listOf(-.825f,.825f)) plane.addChild(box(Vector3(.009f,1.65f,.009f),frameMaterial,Vector3(x,0f,0f)))
         plane.components.set(InteractableComponent());plane.components.set(CollisionComponent(listOf(ShapeResource.createBox(Vector3(1.65f,1.65f,.025f))),PhysicsMaterialResource()))
         observation.addChild(plane);observation.enabled=false
+        projection=ProjectionObjects(capacity,observation,root)
     }
     suspend fun populate(alive: ()->Boolean) {
         val shape=ShapeResource.createSphere(.045f);val physics=PhysicsMaterialResource()
@@ -112,10 +136,12 @@ private class LearningSceneObjects(private val capacity: Int) {
             }
             observation.addChild(point);points.add(point)
         }
+        projection.populate(alive)
     }
     fun apply(frame: ExperimentFrame) {
         if(frame==applied) return
         observation.enabled=frame.lesson!=null
+        observation.transform().setPosition(if(frame.lesson==LessonId.PROJECTION) Vector3(.20f,1.9f,-3.2f) else Vector3(.70f,1.65f,-3.1f))
         observation.transform().setEulerAngles(EulerAngles(frame.observation.pitch.toFloat(),frame.observation.yaw.toFloat(),0f))
         frame.plane?.let { p->
             plane.transform().setPosition(Vector3(p.position.x.toFloat(),p.position.y.toFloat(),p.position.z.toFloat()))
@@ -133,10 +159,18 @@ private class LearningSceneObjects(private val capacity: Int) {
                 }
             }
         }
+        projection.apply(frame.projection)
         applied=frame
         Log.i("P06","frame lesson=${frame.lesson} step=${frame.stepId} samples=${frame.samples.size} view=${frame.observation.yaw},${frame.observation.pitch} plane=${frame.plane} mse=${frame.mse} owner=1 capacity=$capacity")
     }
-    fun destroy() { root.destroy();points.clear();Log.i("P06","scene-destroyed owner=0") }
+    fun destroy() {
+        if(destroyed) return
+        destroyed=true
+        root.destroy();points.clear()
+        listOf(cyan,amber,selected).forEach { it.close() }
+        Log.i("P07","shared-palette-released valid=${listOf(cyan,amber,selected).any { it.valid }}")
+        Log.i("P06","scene-destroyed owner=0")
+    }
     private fun unlit(r: Float,g: Float,b: Float)=UnlitMaterial.create().apply { setBaseColor(Color4(r,g,b,1f));setApplyToneMapping(false) }
     private fun box(size: Vector3,material: Material,position: Vector3)=ModelEntity(MeshResource.createBox(size),material).apply { transform().setPosition(position) }
 }

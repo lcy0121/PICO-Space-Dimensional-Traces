@@ -632,3 +632,37 @@ WindowContainer的顶部关闭按钮实测未触发监听，移出系统标题�
 plan勾选P06-T01～T03，仅表示公共工作区与模拟器范围完成；下一批改为P07-T01～T03，用户另行指定后实施。保留同一phase/p06-hub-input及工作目录；没有push、merge、PR、上传或公开发布。独立审查最后汇总未取得、托管网关／缺失校验脚本、完整专题／最终美术与真机边界均如上保留，不因本地提交改写为通过。
 
 本次提交收据：69cb4a7为P06中枢／统一输入／原生窗口实现；9c1ba68为同一固定分支上的审查修复、分组与对比度修正、持久备份保护及正式验收勾选。后续收据仅补记录，不改变已验收APK；两者均为本地提交，未合并main或上传。
+
+## 2026-11-11：P07投影与PCA主专题（实施中）
+
+用户授权整个P07。工作区从P06验收提交c272b52开始干净，P07固定分支此前不存在，首次创建phase/p07-projection；没有merge、push或其他远端写入。复核P／A：A00-T02线下形式／费用与P14免费真机仍为外部等待，不阻断本项。沿executing-plans在既有工作目录自行实现，临时ledger／日志在$TMPDIR/dt-p07-*，不另建根目录设计包或.superpowers目录。
+
+### 领域与原生呈现
+
+ProjectionPresenter直接消费P04的project／fitPca，输出原始／中心化／二维坐标／重构／残差和显示快照；Double计算，到SDK适配时才转Float。原始与重构共用经过均值的同一实验变换；二维记录在独立的原生实体板内展示Bᵀq，并非将二维坐标当成世界重构位置。尺度只按原始数据固定范围确定，不在换平面或PCA预览时重新拟合。重合按数据坐标的数值容差分组，样本仍完整保留；原始实心点、空心重构方框、当前查看点的残差连线及计数／文字共同解释，不只靠颜色。
+
+沿用Full Stage、唯一LearningService／InputAdapter与P06三个窗口；新增用户主动打开的投影数据WindowContainer，固定id/tag，切步／专题时关闭旧上下文。样本检查和PCA预览使用同一LearningState的临时ProjectionInspection，不另存数学参数；保存快照明确清除临时观察／检查／预览。PCA参考切换真实显示结果，保留手动参数，预览时禁用检查且领域层再次保护；调手动参数自动回手动结果。零方差没有有意义的PCA平面；主轴不唯一和主平面不唯一分别说明，不要求相同向量符号。
+
+算法参考会揭示答案，不能在之后误记成独立作答。新增边界测试先失败于没有帮助记录，再复用既有explanationViewed记录参考使用，不增加存档字段或版本；用户点击前明确提示此规则。手动参数不被参考覆盖，但相应帮助记录须获存储确认。返回手动结果本身不增加保存；零方差不伪造可查看的参考。
+
+ProjectionAssessment按课程的最小保留比例／最大相对重构误差判题，操作阈值与1e-10数值余量分开；区分精确／最优正确、容差内近似可接受、尚需调整及不适用。近似达标可记正确，但保留提示／解释来源。汇总仅看四道主线题，浏览、看解释和可选题不替代正确作答，不称掌握认证。未新增分类反例、KNN、P08边界表现或P09解谜。
+
+### 测试与运行调查
+
+8项呈现契约、7项检查／预览状态、4项PCA适配（含P04全部36组独立参考）先实际失败再实现；另有统一输入、近似判定接入、参考帮助与两项焦点隔离的先失败后修正。6项core目标判定及3项主线完成来源测试先RED再GREEN。坐标／非轴平面、固定尺度、真实连线端点、等价基、零方差／非唯一、旧输入拒绝和观察不落盘均有对应验证；详细命令在本机临时日志，最终累计数量在收尾记录。
+
+匹配BOM6.1.9后查询知识MCP并读取本机6.1公开mesh、AttachmentPanel和TransformComponent／Euler文档，再编译真实API。项目无本地.pico-env.json，不把全局知识状态冒称项目选择器证明；版本事实以Gradle声明和匹配文档路径为准。托管Codegen入口仍返回Unsupported Editor Workflow input contract，未伪造托管通过，不安装／升级工具。复用同宿主未变动的P06 doctor结果；当前device info确认emulator-5554为pico_spaceos_emulator_arm64、Android16／API36，非真机。
+
+首轮真实中枢截图正常，但stock uiautomator只导出最后一个附件根，新增只读标题会与另一个同尺寸标题产生图层匹配歧义。使用Android35本地公开UiAutomation／FLAG_RETRIEVE_INTERACTIVE_WINDOWS读取全部根，测试探针单独target测试APK自身，不重启产品进程。AGP会替换测试Manifest第一个instrumentation，明确同时保留原P05探针和P07自目标探针；首次Kotlin自目标探针因测试APK没有产品Kotlin运行时崩溃，产品PID未变，原日志已留存；改用Java公共API，无新增依赖。Java实测读到5个根及86个节点。
+
+各次未通过的布局脚本均保留false收据与完整备份，原进度／Wi-Fi／普通启动均恢复。调查发现Stage的WMS layerId与dumpsys input内同名窗口Surface id不同；新增逐根匹配及真实输入id测试先RED再GREEN，不用数值加减猜id。即使匹配到观察过的id，镜像input命令也未触发目标按钮，不能据命令成功声称命中；无效layer参数亦未报错，未将旧P06脚本在聚焦窗口的结果扩展成跨附件指针能力。继续用Android公开无障碍动作定位原生可点击祖先，核对实际监听／画面／保存后才可记通过；不直接调用领域服务、伪造答案或声称空间指针／手柄通过。
+
+可访问根在启动后延迟出现，加入30秒有界中枢就绪检查，记录的12～15秒包括测试探针／可访问服务连接，不能称为用户首帧耗时。实际无法读取时报告失败，不隐藏应用崩溃；历史测试探针崩溃先归档到输出再清理本轮crash缓冲，新的异常仍导致失败。完整课程自动化复用P06的磁盘备份／校验／恢复和总状态合取，不复制第二套存档恢复逻辑。
+
+### 2026-11-12续作：真实材质生命周期崩溃
+
+上轮完整验收实际通过点对错误反馈、提示后正确及均值／中心化数据显示；在数据窗口“查看2”后退出到模拟器环境。续作读取保留的crash缓冲和exit-info，确认是产品进程APP CRASH(EXCEPTION)：NativeLearningScene.apply在ModelComponent.MaterialArray.set复用了closed UnlitMaterial，不是测试读取器暂时失效。失败现场、原件清单及false收据均保留，原进度／Wi-Fi／普通启动已恢复。
+
+因高亮从编号较小的点移到后面的点时，循环先解绑旧点再绑定新点，最后一个native材质引用会短暂归零；Kotlin字段本身不持有SDK引用计数。该问题来自P06共用点材质切换，在P07当前授权的原生对照任务内就地修复，不另开修订分支。先扩展原生smoke为查看2→1→8→1并要求坐标更新、已保存数学状态不变，在旧APK复现；知识MCP后读取匹配6.1公开Resource overview／API，确认toGlobal持有及owner销毁后close语义，再修复并复验，不用仿造SDK计数的JVM测试代替真实资源回归。
+
+修复后`p07-material-green/verification.json`的checksPassed／progressRestored／wifiRestored／appRestored均true；真实查看2→1→8→1都更新对应原坐标，保存的数学与答题状态不变，crash缓冲为空。共享材质创建后toGlobal，owner销毁后close，并清理附件引用；原138项JVM、12项工具保护测试和debug／androidTest／lint继续通过。原生整段课程继续单独验收，不把本smoke当作完整课程已通过。

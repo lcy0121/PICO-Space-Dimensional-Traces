@@ -22,18 +22,31 @@ class LearningReducer(val catalog: ContentCatalog) {
             return commit(update(progress.copy(exercises=immutable(progress.exercises+(exercise.id to transform(progress.exercises[exercise.id] ?: ExerciseProgress()))))))
         }
         return try { when(action) {
+            is LearningAction.InspectSample -> {
+                val data=current?.let { catalog.datasets.getValue(it.datasetId) }
+                if(s.currentLesson!=LessonId.PROJECTION || data==null || action.index !in data.points.indices) invalid("Invalid sample")
+                else s.copy(projection=s.projection.copy(sample=action.index))
+            }
+            is LearningAction.PreviewPca -> {
+                if(s.currentLesson!=LessonId.PROJECTION || current==null) return invalid("PCA reference requires projection data")
+                val meaningful=fitPca(catalog.datasets.getValue(current.datasetId).points3()).principalPlane!=null
+                val shown=action.show && meaningful
+                // Algorithm reference reveals an answer. Reuse the existing explanation provenance/schema.
+                val next=if(shown && exercise!=null) changeExercise { it.copy(explanationViewed=true) } else s
+                next.copy(projection=s.projection.copy(previewPca=shown),feedback=null)
+            }
             is LearningAction.Enter -> {
                 val l=catalog.lessons[action.lesson]?.takeIf { it.available } ?: return invalid("Topic unavailable")
                 val st=if(action.stepId==null) l.steps.first() else l.steps.firstOrNull { it.id==action.stepId } ?: return invalid("Unknown step")
                 val old=s.lessons.getValue(l.id)
                 val visited=java.util.Collections.unmodifiableSet(old.visited+st.id)
-                commit(s.copy(currentLesson=l.id,lastLesson=l.id,observation=ObservationState(),feedback=null,
+                commit(s.copy(currentLesson=l.id,lastLesson=l.id,observation=ObservationState(),projection=ProjectionInspection(),feedback=null,
                     lessons=immutable(s.lessons+(l.id to old.copy(stepId=st.id,parameters=st.initial,visited=visited)))))
             }
             is LearningAction.Continue -> {
                 val id=action.lesson ?: s.lastLesson ?: return s
                 if(catalog.lessons[id]?.available!=true) return invalid("Topic unavailable")
-                commit(s.copy(currentLesson=id,lastLesson=id,observation=ObservationState(),feedback=null))
+                commit(s.copy(currentLesson=id,lastLesson=id,observation=ObservationState(),projection=ProjectionInspection(),feedback=null))
             }
             is LearningAction.Observe -> if(action.yaw.isFinite() && action.pitch.isFinite())
                 s.copy(observation=ObservationState(action.yaw.coerceIn(-60.0,60.0),action.pitch.coerceIn(-35.0,35.0))) else invalid("Invalid observation")
@@ -43,7 +56,7 @@ class LearningReducer(val catalog: ContentCatalog) {
                 val p=action.value
                 if(!p.amount.isFinite() || p.amount !in 0.0..1.0 || !p.height.isFinite() || p.height !in -1.0..12.0) return invalid("Parameters outside limits")
                 val normalized=p.copy(basis=orthonormalBasis(p.basis))
-                commit(update(progress.copy(parameters=normalized)))
+                commit(update(progress.copy(parameters=normalized)).copy(projection=s.projection.copy(previewPca=false)))
             }
             is LearningAction.SelectAnswer -> {
                 if(exercise==null || action.choice !in exercise.choices.map { it.id }) return invalid("Unknown choice")
@@ -53,13 +66,15 @@ class LearningReducer(val catalog: ContentCatalog) {
                 if(exercise?.kind!=ExerciseKind.PROJECTION_PAIR) return invalid("This question does not select samples")
                 val count=catalog.datasets.getValue(exercise.datasetId).points.size
                 if(action.indices.size>2 || action.indices.distinct().size!=action.indices.size || action.indices.any { it !in 0 until count }) return invalid("Invalid sample selection")
-                changeExercise { it.copy(selectedSamples=immutable(action.indices)) }
+                changeExercise { it.copy(selectedSamples=immutable(action.indices)) }.copy(
+                    projection=s.projection.copy(sample=action.indices.lastOrNull() ?: s.projection.sample))
             }
             LearningAction.Check -> {
+                if(s.currentLesson==LessonId.PROJECTION && s.projection.previewPca) return invalid("请先返回手动结果，再检查自己的平面。")
                 if(exercise==null || progress==null) return invalid("No exercise")
                 val old=progress.exercises[exercise.id] ?: ExerciseProgress()
                 val feedback=grade(exercise,progress.parameters,old.answer,old.selectedSamples)
-                val correct=feedback==AssessmentResult.Correct
+                val correct=feedback.isSuccessful
                 val marked=old.copy(attempts=(old.attempts+1).coerceAtMost(1_000_000),solved=old.solved||correct,
                     independentCorrect=old.independentCorrect||(correct && old.hintsUsed==0 && !old.explanationViewed),
                     afterExplanationCorrect=old.afterExplanationCorrect||(correct && old.explanationViewed))
@@ -68,8 +83,8 @@ class LearningReducer(val catalog: ContentCatalog) {
             LearningAction.Retry -> changeExercise { it.copy(answer=null,selectedSamples=emptyList()) }
             LearningAction.Hint -> changeExercise { it.copy(hintsUsed=(it.hintsUsed+1).coerceAtMost(exercise!!.hints.size)) }
             LearningAction.Explain -> changeExercise { it.copy(explanationViewed=true) }
-            LearningAction.ResetExperiment -> if(current==null || progress==null) s else commit(update(progress.copy(parameters=current.initial)))
-            LearningAction.ReturnHub -> commit(s.copy(currentLesson=null,observation=ObservationState(),feedback=null))
+            LearningAction.ResetExperiment -> if(current==null || progress==null) s else commit(update(progress.copy(parameters=current.initial)).copy(projection=ProjectionInspection()))
+            LearningAction.ReturnHub -> commit(s.copy(currentLesson=null,observation=ObservationState(),projection=ProjectionInspection(),feedback=null))
             is LearningAction.DiscoverClue -> if(action.id !in catalog.clues) invalid("Unknown clue") else commit(s.copy(clues=immutable(s.clues+(action.id to (s.clues[action.id]==true || action.viewed)))))
             is LearningAction.Configure -> commit(s.copy(settings=action.settings))
             LearningAction.ClearAll -> initial().copy(revision=Math.addExact(s.revision,1))
@@ -92,11 +107,8 @@ class LearningReducer(val catalog: ContentCatalog) {
                 }
             }
             ExerciseKind.PROJECTION_RATIO,ExerciseKind.RECONSTRUCTION_RATIO -> {
-                val result=project(d.points3(),p.basis)
-                if(result.zeroVariance) AssessmentResult.NotApplicable else {
-                    val pass=if(e.kind==ExerciseKind.PROJECTION_RATIO) result.retainedRatio!!>=e.threshold!!-1e-10 else result.reconstructionMse/result.totalVariance<=e.threshold!!+1e-10
-                    if(pass) AssessmentResult.Correct else AssessmentResult.TryAgain(Feedback.VARIANCE_LOSS)
-                }
+                assessProjectionTarget(d.points3(),p.basis,
+                    if(e.kind==ExerciseKind.PROJECTION_RATIO) ProjectionTarget.MIN_RETAINED_RATIO else ProjectionTarget.MAX_RECONSTRUCTION_FRACTION,e.threshold!!)
             }
             ExerciseKind.MAPPING_SEPARATION -> if(d.points2().map { classify(it,p.amount,p.height) }==d.labels) AssessmentResult.Correct else AssessmentResult.TryAgain(Feedback.PREDICTION_MISMATCH)
             ExerciseKind.MAPPING_PREDICTION -> error("Handled above")

@@ -4,7 +4,7 @@ import com.lcy.spatiallearning.state.*
 
 data class SavedProgress(val state: LearningState) {
     val revision get()=state.revision
-    companion object { fun from(state: LearningState)=SavedProgress(state.copy(currentLesson=null,observation=ObservationState(),feedback=null)) }
+    companion object { fun from(state: LearningState)=SavedProgress(state.copy(currentLesson=null,observation=ObservationState(),projection=ProjectionInspection(),feedback=null)) }
 }
 sealed interface DecodedProgress {
     data class Ready(val progress: SavedProgress,val notices: List<String> = emptyList()): DecodedProgress

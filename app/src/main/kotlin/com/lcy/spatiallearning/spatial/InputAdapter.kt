@@ -108,9 +108,10 @@ class InputAdapter(private val service: LearningService, scope: CoroutineScope) 
             is InputIntent.ToggleSample -> {
                 val state=service.state.value;val step=service.reducer.step(state) ?: error("没有当前步骤")
                 val exercise=step.exerciseId?.let { service.reducer.catalog.exercises[it] }
-                if(exercise?.kind!=com.lcy.spatiallearning.content.ExerciseKind.PROJECTION_PAIR) return false
-                val old=state.lessons.getValue(intent.context.lesson).exercises[exercise.id]?.selectedSamples.orEmpty()
-                LearningAction.SelectSamples(if(intent.index in old) old-intent.index else if(old.size==2) listOf(intent.index) else old+intent.index)
+                if(exercise?.kind==com.lcy.spatiallearning.content.ExerciseKind.PROJECTION_PAIR) {
+                    val old=state.lessons.getValue(intent.context.lesson).exercises[exercise.id]?.selectedSamples.orEmpty()
+                    LearningAction.SelectSamples(if(intent.index in old) old-intent.index else if(old.size==2) listOf(intent.index) else old+intent.index)
+                } else if(intent.context.lesson==LessonId.PROJECTION) LearningAction.InspectSample(intent.index) else return false
             }
             is InputIntent.Mode -> { mutableMode.value=intent.mode;null }
             is InputIntent.Drag -> {
@@ -131,8 +132,8 @@ class InputAdapter(private val service: LearningService, scope: CoroutineScope) 
         }
         if(action!=null) service.dispatch(action)
         val routeChanged=before?.copy(generation=0)!=currentContext()?.copy(generation=0) || action is LearningAction.Enter
-        if(routeChanged) mutableMode.value=ManipulationMode.OBSERVE
-        val invalidate=routeChanged || action==LearningAction.ResetExperiment || action==LearningAction.ClearAll || intent is InputIntent.Cancel || intent is InputIntent.Mode
+        if(routeChanged || action is LearningAction.PreviewPca) mutableMode.value=ManipulationMode.OBSERVE
+        val invalidate=routeChanged || action is LearningAction.PreviewPca || action==LearningAction.ResetExperiment || action==LearningAction.ClearAll || intent is InputIntent.Cancel || intent is InputIntent.Mode
         if(invalidate) generation++
         mutableContext.value=currentContext()
         mutableStatus.update { it.copy(error=null) }

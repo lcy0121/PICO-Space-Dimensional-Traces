@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""P07 native course walkthrough. Requires the matching debug + androidTest APKs.
+
+Reuses P06's emulator-only durable backup, real layer-directed UI input and restoration.
+Elapsed times describe automated development checks, never learner study time.
+"""
+import base64
+import hashlib
+import json
+from pathlib import Path
+import runpy
+import struct
+import sys
+import time
+
+
+def run_course(d, smoke=False):
+    started=time.monotonic()
+    def mark(step):
+        d.records.append({'courseStep':step,'automatedElapsedSeconds':round(time.monotonic()-started,3)})
+    def picture(name):
+        time.sleep(1)
+        d.capture(name)
+        data=(d.args.out/(name+'.png')).read_bytes()
+        assert data[:8]==b'\x89PNG\r\n\x1a\n','Not a PNG'
+        width,height=struct.unpack('>II',data[16:24]);assert width>0 and height>0
+        d.records.append({'screenshot':name,'width':width,'height':height})
+    def primary(): return d.wait_find('返回中枢')[0].get('layer-id')
+    def control(tab):
+        d.choose('实验控制',primary());layer=d.wait_find('关闭控制')[0].get('layer-id')
+        # A selected native tab has no redundant accessibility click action.
+        if not (tab=='自检' and d.find('检查',layer)):
+            d.choose(tab,layer)
+        return layer
+    def close(layer): d.choose('关闭控制',layer)
+    def next_step(title):
+        d.choose('下一步',primary());d.expect(title);mark(title)
+    def progress(key): return d.saved()['lessons']['PROJECTION']['exercises'].get(key,{})
+    def parameters(): return d.saved()['lessons']['PROJECTION']['parameters']
+    d.expect('从这里开始')
+    if not smoke:
+        d.click('设置与进度');settings=d.wait_find('关闭设置')[0].get('layer-id')
+        audio=[n for n in d.nodes() if n.get('content-desc')=='声音开关' and n.get('layer-id')==settings]
+        assert len(audio)==1;d.tap_node(audio[0]);assert not d.saved()['settings']['audioEnabled']
+        d.choose('关闭设置',settings)
+    d.click('投影与PCA  ·  开始探索');d.expect('1 / 10 · 开始观察')
+    d.expect('8个原始样本 / 4个不同投影位置');d.expect('2个样本同一落点')
+    mark('entry');picture('entry-native-comparison')
+    if smoke:
+        d.click('投影数据');layer=d.wait_find('关闭投影数据')[0].get('layer-id')
+        d.expect('中心 μ = (2.000, -1.000, 3.000)')
+        snapshot=d.saved()
+        for index,coordinates in [(2,'(-1.000, -3.000, 4.000)'),(1,'(-1.000, -3.000, 2.000)'),(8,'(5.000, 1.000, 4.000)'),(1,'(-1.000, -3.000, 2.000)')]:
+            d.choose('查看'+str(index),layer)
+            d.expect('样本'+str(index)+' · 原坐标 x = '+coordinates)
+            assert d.saved()==snapshot,'Inspection must not change saved mathematical state'
+        picture('data-native-window')
+        d.choose('关闭投影数据',layer);d.choose('返回中枢',primary());return
+    next_step('2 / 10 · 同一个落点')
+    layer=control('自检')
+    d.choose('样本1',layer);d.choose('样本3',layer);d.choose('法向分量没有保留',layer)
+    assert progress('projection.overlap_pair')['attempts']==0
+    d.choose('检查',layer);d.expect('二维位置还不相同')
+    assert not progress('projection.overlap_pair')['solved']
+    d.choose('重试',layer);d.choose('提示',layer)
+    d.choose('样本1',layer);d.choose('样本2',layer);d.choose('法向分量没有保留',layer)
+    d.choose('检查',layer);d.expect('本次检查正确')
+    e=progress('projection.overlap_pair');assert e['solved'] and e['hintsUsed']==1 and not e['independentCorrect']
+    close(layer)
+    next_step('3 / 10 · 中心与平面')
+    d.expect('中心 μ = (2.000, -1.000, 3.000)');d.expect('MSE 0.000')
+    d.click('投影数据');data=d.wait_find('关闭投影数据')[0].get('layer-id')
+    d.expect('原坐标 x = (4.000, -1.000, 3.000)');d.expect('中心化 q = x − μ = (2.000, 0.000, 0.000)')
+    snapshot=d.saved();d.choose('查看2',data);d.expect('原坐标 x = (0.000, -1.000, 3.000)')
+    assert d.saved()==snapshot,'Inspecting a sample must not save a new mathematical state'
+    picture('mean-plane-data');d.choose('关闭投影数据',data)
+    next_step('4 / 10 · 记录与重构')
+    d.expect('重构 (-1.000, -3.000, 3.000)');picture('reconstruction-native')
+    layer=control('自检');d.choose('唯一确定原始样本',layer);d.choose('检查',layer)
+    d.expect('不能唯一选择原样本');d.choose('查看解释',layer)
+    d.choose('平面上的重构点',layer);d.choose('检查',layer);d.expect('本次检查正确')
+    e=progress('projection.reconstruction');assert e['solved'] and e['afterExplanationCorrect'] and not e['independentCorrect']
+    close(layer)
+    next_step('5 / 10 · 保留与丢失')
+    d.expect('保留 92.86% · 重构 MSE 1.000');d.expect('总方差 14.000');picture('metrics-native')
+    next_step('6 / 10 · 寻找方向')
+    d.expect('保留 71.43% · 重构 MSE 4.000')
+    manual=parameters();layer=control('对照');d.choose('查看PCA结果',layer)
+    d.expect('PCA 参考 · 本题仍按手动平面检查')
+    assert parameters()==manual,'PCA preview overwrote the manual plane'
+    assert progress('projection.retain_variance')['explanationViewed']
+    close(layer);picture('pca-reference-native')
+    layer=control('自检');assert progress('projection.retain_variance')['attempts']==0
+    d.choose('返回手动结果',layer);d.expect('保留 71.43% · 重构 MSE 4.000')
+    assert parameters()==manual
+    d.choose('对照',layer);d.choose('斜向对照',layer)
+    d.expect('保留 85.14% · 重构 MSE 2.080')
+    d.choose('自检',layer);d.choose('保留相对中心的分散程度',layer);d.choose('检查',layer)
+    d.expect('目标至少 92.00%');assert not progress('projection.retain_variance')['solved']
+    d.choose('参数',layer);d.choose('XY平面',layer);d.choose('平面偏航 +',layer)
+    d.choose('自检',layer);d.choose('检查',layer);d.expect('近似结果可接受')
+    e=progress('projection.retain_variance');assert e['solved'] and e['afterExplanationCorrect'] and not e['independentCorrect']
+    close(layer)
+    next_step('7 / 10 · 换一组数据')
+    d.expect('4个原始样本 / 3个不同投影位置');d.expect('保留 80.00% · 重构 MSE 0.500')
+    layer=control('自检');d.choose('本组y固定为2，保留x与z',layer);d.choose('检查',layer)
+    d.expect('目标不超过 1.00%');assert not progress('projection.transfer_plane')['solved']
+    d.choose('参数',layer);d.choose('XZ平面',layer)
+    d.expect('保留 100.00% · 重构 MSE 0.000')
+    before=d.saved();d.choose('观察',layer);d.choose('向右看',layer);d.expect('观察角度 15.00° / 0.00°')
+    assert d.saved()==before,'Observation changed saved results or answers'
+    d.choose('重置观察',layer);d.choose('自检',layer);d.choose('检查',layer);d.expect('本次检查正确')
+    e=progress('projection.transfer_plane');assert e['solved'] and e['independentCorrect']
+    close(layer);picture('transfer-native')
+    next_step('8 / 10 · 回顾与自由探索')
+    d.expect('本专题自检完成');d.reveal('本专题自检完成',primary());picture('completion-native')
+    assert all(progress(key)['solved'] for key in ['projection.overlap_pair','projection.reconstruction','projection.retain_variance','projection.transfer_plane'])
+    assert not d.saved()['clues'],'Core flow must not require optional archive/puzzle'
+    snapshot=d.saved();d.stop_app();d.launch_app();d.click('继续上次探索');d.expect('8 / 10 · 回顾与自由探索')
+    assert d.saved()['lessons']==snapshot['lessons']
+    d.choose('讲解与目录',primary());info=d.wait_find('关闭讲解')[0].get('layer-id')
+    d.choose('9. 没有变化的样本（可选）',info);d.expect('9 / 10 · 没有变化的样本')
+    d.expect('保留 不适用 · 重构 MSE 0.000');d.expect('PCA没有有意义的主平面')
+    picture('zero-variance-native')
+    layer=control('自检');d.choose('不适用',layer);d.choose('检查',layer);d.expect('本次检查正确');close(layer)
+    d.choose('返回中枢',primary());d.click('显式非线性特征映射  ·  开始探索');d.expect('1 / 7 · 开始观察')
+    picture('mapping-regression-no-projection-board');d.choose('返回中枢',primary())
+    d.click('投影与PCA  ·  继续探索');d.expect('9 / 10 · 没有变化的样本')
+    assert not d.saved()['settings']['audioEnabled']
+    log=d.shell('logcat','-d','-s','P07:I','*:S').stdout
+    (d.args.out/'projection-native-state.txt').write_text(log)
+    for expected in ['points=8 landings=4','points=8 landings=8','preview=true','points=4 landings=3','points=4 landings=1']:
+        assert expected in log,'Missing native geometry evidence: '+expected
+    mark('mainline-and-regressions-complete')
+    d.records.append({'courseWalkthroughSeconds':round(time.monotonic()-started,3),'timingScope':'automated native development walkthrough including CLI overhead; not learner study time'})
+    (d.args.out/'course-progress.json').write_text(json.dumps(d.saved(),ensure_ascii=False,indent=2)+'\n')
+
+
+if __name__=='__main__':
+    arguments=sys.argv[1:]
+    smoke='--smoke' in arguments
+    if smoke: arguments.remove('--smoke')
+    sys.argv=[str(Path(__file__).with_name('verify_p06.py')),*arguments,'--all-panels','--accessibility-input','--projection-course',*(['--course-smoke'] if smoke else [])]
+    runpy.run_path(sys.argv[0],run_name='__main__')

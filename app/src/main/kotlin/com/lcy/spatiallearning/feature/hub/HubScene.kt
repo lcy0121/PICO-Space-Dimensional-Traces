@@ -19,6 +19,7 @@ fun HubScene(view: LearningView) {
     LaunchedEffect(lesson,step) {
         navigator.closeWindowContainer(LearningWindows.INFO,LearningWindows.TAG)
         navigator.closeWindowContainer(LearningWindows.CONTROLS,LearningWindows.TAG)
+        navigator.closeWindowContainer(LearningWindows.PROJECTION_DATA,LearningWindows.TAG)
     }
     NativeLearningScene(view) {
         if(lesson==null) HubPanel(view) else LessonSummary(view)
