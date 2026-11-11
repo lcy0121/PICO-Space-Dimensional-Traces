@@ -20,7 +20,7 @@ fun NativeLearningScene(view: LearningView,primary: @Composable ()->Unit) {
     val holder=remember { LearningSceneHolder() }
     val frame=remember(view.state) { ExperimentPresenter.present(view.service.reducer.catalog,view.state) }
     val key=view.context
-    DisposableEffect(Unit) { onDispose { holder.objects?.destroy();holder.objects=null } }
+    DisposableEffect(Unit) { onDispose { holder.publication.dispose();holder.objects?.destroy();holder.objects=null;holder.panel=null } }
     SpatialView(
         modifier=Modifier.fillMaxSize()
             .pointerInput(key) {
@@ -36,21 +36,25 @@ fun NativeLearningScene(view: LearningView,primary: @Composable ()->Unit) {
                 }
             },
         attachments={ AttachmentPanel("learning-primary") { primary() } },
-        initial={ content,attachments->
+        initial=initial@{ content,attachments->
+            if(holder.publication.disposed) return@initial
+            holder.publication.seed(frame)
             val objects=LearningSceneObjects(view.service.reducer.catalog.datasets.values.maxOf { it.points.size })
             holder.objects=objects
             content.addEntity(objects.root)
             holder.panel=attachments.entity("learning-primary")
             holder.panel?.let { it.transform().scaleBy(2.25f);content.addEntity(it) }
-            objects.populate()
-            objects.apply(frame)
-            holder.place(frame.lesson!=null)
+            objects.populate { !holder.publication.disposed }
+            val latest=holder.publication.ready() ?: return@initial
+            objects.apply(latest)
+            holder.place(latest.lesson!=null)
             Log.i("P06","scene-created owner=1 capacity=${objects.points.size} bounds=${objects.root.getVisualBounds(objects.root)}")
         },
-        update={ _,_->holder.objects?.apply(frame);holder.place(frame.lesson!=null) }
+        update={ _,_->holder.publication.offer(frame)?.let { holder.objects?.apply(it) };holder.place(frame.lesson!=null) }
     )
 }
 private class LearningSceneHolder {
+    val publication=ScenePublication<ExperimentFrame>()
     var objects: LearningSceneObjects?=null
     var panel: Entity?=null
     private var lesson: Boolean?=null
@@ -96,10 +100,12 @@ private class LearningSceneObjects(private val capacity: Int) {
         plane.components.set(InteractableComponent());plane.components.set(CollisionComponent(listOf(ShapeResource.createBox(Vector3(1.65f,1.65f,.025f))),PhysicsMaterialResource()))
         observation.addChild(plane);observation.enabled=false
     }
-    suspend fun populate() {
+    suspend fun populate(alive: ()->Boolean) {
         val shape=ShapeResource.createSphere(.045f);val physics=PhysicsMaterialResource()
         for(i in 0 until capacity) {
+            if(!alive()) return
             if(i%4==0) delay(16)
+            if(!alive()) return
             val point=ModelEntity(sphere,cyan).apply {
                 setName("learning_sample_${i+1}");enabled=false
                 components.set(InteractableComponent());components.set(CollisionComponent(listOf(shape),physics))

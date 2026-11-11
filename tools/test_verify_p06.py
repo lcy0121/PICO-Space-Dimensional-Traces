@@ -34,7 +34,7 @@ class ProgressBackupTest(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as directory:
             argv = ['verify_p06.py', '--device', 'emulator-test', '--out', directory]
-            with patch.object(sys, 'argv', argv), patch('subprocess.run', side_effect=command), contextlib.redirect_stdout(io.StringIO()):
+            with patch.object(sys, 'argv', argv), patch('subprocess.run', side_effect=command), patch('time.sleep', return_value=None), contextlib.redirect_stdout(io.StringIO()):
                 with self.assertRaises((RuntimeError, ValueError)):
                     runpy.run_path(str(Path(__file__).with_name('verify_p06.py')), run_name='__main__')
         self.assertEqual([], deleted, 'Unreadable existing progress must be preserved before any reset')

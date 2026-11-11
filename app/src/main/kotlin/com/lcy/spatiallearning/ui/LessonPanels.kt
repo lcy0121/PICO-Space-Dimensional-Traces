@@ -1,7 +1,12 @@
 package com.lcy.spatiallearning.ui
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
+import androidx.compose.ui.unit.sp
+import com.pico.spatial.ui.design.SegmentControl
+import com.pico.spatial.ui.design.SegmentItem
+import com.pico.spatial.ui.design.Text
+import com.pico.spatial.ui.design.PicoTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.lcy.spatiallearning.content.*
@@ -77,11 +82,18 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
         if(id==null || key==null) Body("已返回中枢，请先进入一个专题。") else {
             val p=view.state.lessons.getValue(id);val step=view.service.reducer.step(view.state)!!
             Body(stepTitle(step.id))
-            Caption("拖动模式：${if(view.mode==ManipulationMode.OBSERVE) "观察模型" else "调整实验参数"}")
-            Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                Action("观察模型",view.enabled) { view.send(InputIntent.Mode(ManipulationMode.OBSERVE,key)) }
-                Action("调整参数",view.enabled && step.adjustable) { view.send(InputIntent.Mode(ManipulationMode.PARAMETERS,key)) }
+            var section by remember(step.id) { mutableStateOf(if(step.exerciseId!=null) 2 else 0) }
+            SegmentControl {
+                listOf("观察","参数","自检").forEachIndexed { index,label ->
+                    SegmentItem(selected=section==index,title={Text(label,fontSize=20.sp,color=PicoTheme.colorScheme.labelPrimaryLight)},onClick={
+                        section=index
+                        if(view.enabled) view.send(InputIntent.Mode(if(index==1 && step.adjustable) ManipulationMode.PARAMETERS else ManipulationMode.OBSERVE,key))
+                    })
+                }
             }
+            if(section!=2) Caption("拖动模式：${if(view.mode==ManipulationMode.OBSERVE) "观察模型" else "调整实验参数"}")
+            when(section) {
+                0 -> {
             Body("观察角度 ${number(view.state.observation.yaw)}° / ${number(view.state.observation.pitch)}°")
             Row(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
                 Action("向左看",view.enabled) { view.nudge(Control.VIEW_YAW,-15.0) }
@@ -90,6 +102,8 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
                 Action("仰视",view.enabled) { view.nudge(Control.VIEW_PITCH,10.0) }
                 Action("重置观察",view.enabled) { view.act(LearningAction.ResetObservation) }
             }
+                }
+                1 -> {
             if(step.adjustable) {
                 if(id==LessonId.PROJECTION) {
                     val angles=ExperimentPresenter.angles(p.parameters.basis)
@@ -108,6 +122,8 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
                 }
                 Caption("停止调整保留已确认参数；重置实验恢复题设。")
             } else Caption("本步题设参数固定；可观察、点选或切换步骤。")
+                }
+                else -> {
             step.exerciseId?.let { exerciseId ->
                 val e=view.service.reducer.catalog.exercises.getValue(exerciseId);val progress=p.exercises[exerciseId] ?: ExerciseProgress()
                 Body(e.prompt)
@@ -128,6 +144,9 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
                 if(progress.explanationViewed) Body(e.explanation)
                 else Action("查看解释",view.enabled) { view.act(LearningAction.Explain) }
                 Caption("已检查 ${progress.attempts} 次 · 提示 ${progress.hintsUsed}/${e.hints.size}${if(progress.independentCorrect) " · 曾独立正确" else ""}${if(progress.afterExplanationCorrect) " · 解释后正确" else ""}")
+            }
+                    if(step.exerciseId==null) Caption("本步没有自检，可以继续观察或切换步骤。")
+                }
             }
         }
     }

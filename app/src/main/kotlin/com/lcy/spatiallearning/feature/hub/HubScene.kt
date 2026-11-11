@@ -30,6 +30,22 @@ private fun HubPanel(view: LearningView) {
     val nav=LocalSpatialNavigator.current
     val scope=rememberCoroutineScope()
     var confirmExit by remember { mutableStateOf(false) }
+    val prompt=exitPrompt(view.storage,view.inputStatus.pending)
+    if(confirmExit) {
+        Panel(Modifier.width(700.dp).height(600.dp)) {
+            Heading("离开学习空间？")
+            Body(prompt.message)
+            StorageNotice(view)
+            Action("继续留在这里") { confirmExit=false }
+            Action("离开学习空间",prompt.enabled) {
+                scope.launch {
+                    nav.closeWindowContainer(LearningWindows.SETTINGS,LearningWindows.TAG)
+                    nav.closeStage()
+                }
+            }
+        }
+        return
+    }
     Panel(Modifier.width(700.dp).height(600.dp)) {
         Heading("维迹")
         Body("机器学习的几何之旅")
@@ -45,18 +61,6 @@ private fun HubPanel(view: LearningView) {
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             Action("设置与进度") { nav.openWindowContainer(LearningWindows.SETTINGS,LearningWindows.TAG) }
             Action("退出应用") { confirmExit=true }
-        }
-        if(confirmExit) {
-            Body("离开学习空间？已确认的进度保留在本机。")
-            Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                Action("继续留在这里") { confirmExit=false }
-                Action("保存并离开",view.inputStatus.pending==0 && view.storage is com.lcy.spatiallearning.state.LearningStatus.Ready) {
-                    scope.launch {
-                        nav.closeWindowContainer(LearningWindows.SETTINGS,LearningWindows.TAG)
-                        nav.closeStage()
-                    }
-                }
-            }
         }
         Caption("无需联网 · 进度保存在本机 · 可自由进入任一专题")
     }
