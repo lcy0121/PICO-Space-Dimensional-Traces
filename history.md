@@ -574,3 +574,5 @@ P05StorageProbe使用真正Android AtomicFile，仅操作filesDir/p05-storage-pr
 采用finishing-a-development-branch核对收尾；依项目固定分支／逐条merge与push授权规则保留本地分支，不套用菜单要求发起额外集成，不删分支或工作目录。差异检查、49个T项ID保留、七文档与相对链接、95个运行时artifact坐标／哈希均已核对；详细临时记录不另建根目录报告。
 
 最终复验：41项core＋42项app＋2项报告故障测试全部通过，debug／androidTest构建及lint通过（0error、19warning）；修复后的脚本在最终APK上重新完成6模式PASS，checksPassed／cleanupPassed／wifiRestored均true。APK SHA-256为15f10145ef9804bc40629ab01d3a721fa5e1ac323df3731bef83126f13d3b2f9。最终正常启动原生就绪提示可见，crash缓冲区为空；测试APK移除、Wi-Fi还原。
+
+本次提交收据：3705135为P05实现与初验，8cab86f为审查后的报告误报修复、两项故障测试与正式验收勾选；均仅本地提交在phase/p05-learning-state。当前保留固定分支与工作目录，没有push、merge main、PR、公开发布或安装新工具。后续P06须单独任务授权，必要累计同步仍逐命令获授权。
