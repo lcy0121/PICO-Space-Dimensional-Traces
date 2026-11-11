@@ -688,3 +688,9 @@ ProjectionAssessment按课程的最小保留比例／最大相对重构误差判
 最终产品APK仍为c2f7ab5edf8843bbdd4cd532af2e8d24666e3fbe5294184e344adc8a4dcc7a3e。审查修复后的完整JVM套件用--rerun-tasks实跑，47core＋91app无失败／错误／跳过；工具14项通过。构建／lint的实际范围见技术栈，未称零warning。plan勾选P07及T01～T03，下一批仅列P08-T01～T03，尚未实施。
 
 收尾采用finishing-a-development-branch的保留分支路线：用户明确每P固定分支、远端／merge逐条授权，本次只开发P07；保留phase/p07-projection与当前工作目录，不要求额外集成选择，也不执行merge／push／PR／公开上传。代价是成果尚未进入main或远端；无需为普通本地提交重复询问。
+
+最终截图补验`p07-final-layout/verification.json`为passed=true、四项检查／恢复标志均true；同一产品APK，新增截图前等待已观察到的关闭淡出结束。该轮直接跳入第6步，从手动71.43%／MSE4进入真实PCA92.86%／MSE1后关闭控制窗，`pca-reference-unoccluded.png`已实际查看，模型、重构方框、二维记录和来源／指标均清楚，控制／数据／讲解窗口无残留。该补验只强化窗口结果与截图，不将完整课程冒记为另一产品APK；产品哈希未变化。
+
+本地收据：dd9ac2d为P07实现，daa1c2d为独立审查关闭屏障修复、保护测试及正式验收文档。完整课程和最终布局均通过后，卸载仅用于验证的com.lcy.spatiallearning.test，保留产品普通中枢和原进度。所有提交复用phase/p07-projection；没有merge、push、远端创建、PR或公开上传。
+
+卸载测试包后最终只读核对：产品进程仍在，普通中枢实际截图已查看；files下只有profileInstalled，无六种进度文件，与原不存在清单一致；Wi-Fi为原值1，crash为空，包列表只有产品包。main仍为43e8bbb6，未改动。
