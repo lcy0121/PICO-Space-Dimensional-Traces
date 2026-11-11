@@ -12,7 +12,7 @@ import java.io.File
 
 sealed interface LearningStartup {
     data object Loading: LearningStartup
-    data class Ready(val service: LearningService): LearningStartup
+    data class Ready(val service: LearningService,val input: com.lcy.spatiallearning.spatial.InputAdapter): LearningStartup
     data class Failed(val detail: String): LearningStartup
 }
 
@@ -30,7 +30,7 @@ class SpatialApplication : Application() {
                 val repository = ProgressRepository(AndroidProgressStorage(File(filesDir, "progress.json")), ProgressCodec(reducer))
                 val service = LearningService(reducer, repository)
                 service.initialize()
-                mutableLearning.value = LearningStartup.Ready(service)
+                mutableLearning.value = LearningStartup.Ready(service,com.lcy.spatiallearning.spatial.InputAdapter(service,scope))
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
                 mutableLearning.value = LearningStartup.Failed(e.message ?: "内容或存档加载失败")

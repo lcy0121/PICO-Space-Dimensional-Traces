@@ -108,7 +108,7 @@ Tripo仅为P10-T01零现金素材候选、非运行时服务。教程浏览不�
 
 首次setup遇到Git网络超时及Codex全市场列表久候，未完整提交Host状态；限定 `pico-xr` 的列表成功，后续官方plugin install已成功完成修复。Git仅在该修复命令使用本机既有代理，不修改全局代理配置。setup刷新原有插件hook配置，不替用户审批hook，不能以注册成功推定其已获批准；原general5条、spatial1条来源见history。
 
-**原生工程入口：**`app/src/main/kotlin/com/lcy/spatiallearning/platform/SpatialApplication.kt`调用`launch(::mainApp)`，`Main.kt`声明`DefaultStage`及两个原生WindowContainer，`HomeStage`调用`SceneHost`。P02最初采用Mixed启动标记；P03的Manifest设置Full Stage，最终模拟器画面为暗色原生场景。P04现已建立独立core模块，P03状态测试与数学测试分开；具体接口见第6节。
+**原生工程入口：**`app/src/main/kotlin/com/lcy/spatiallearning/platform/SpatialApplication.kt`调用`launch(::mainApp)`，`Main.kt`声明`DefaultStage`及三个原生WindowContainer，P06由`LearningAccess`进入`HubScene`／`NativeLearningScene`。原`HomeStage`／`SceneHost`留作P03验证代码，已不接入启动路径。P02最初采用Mixed启动标记；P03的Manifest设置Full Stage，最终模拟器画面为暗色原生场景。P04现已建立独立core模块，P03状态测试与数学测试分开；具体接口见第6节。
 
 **本批验证：**`./gradlew :app:assembleDebug :app:lintDebug`成功，lint零error，保留兼容版本／系统启动主题的警告；实际APK路径 `app/build/outputs/apk/debug/app-debug.apk`，包名 `com.lcy.spatiallearning`，versionCode1／versionName0.1.0-dev，debug签名核验通过。模拟器安装、前台Activity、画面、停止后PID消失、重启及crash缓冲区均已检查。最终APK重装后立即launch曾未生成进程；退出记录仅为PACKAGE UPDATED、无crash，显式stop再launch恢复，README已采用这一实测顺序。`--spatial`截图参数在此镜像不支持，使用标准截图实际看到启动面板；图像见本机 `app/build/reports/bootstrap-emulator.png`（构建产物不提交）。Vulkan/MoltenVK启动警告仍保留，不据画面可见推定所有GPU路径通过。
 
@@ -131,7 +131,7 @@ SDK与工具版本维持第4节。`spatial/SceneHost.kt`承载Stage，`SceneObje
 
 ## 5. 代码结构与边界
 
-以下含目标布局；当前已存在app入口、P03空间／控件、P04 core、P05 content／state／data及原创assets；feature／audio课程呈现目录仍待对应P项实现。SDK入口以第4节实际模板为准。
+以下含目标布局；当前已存在app入口、P03验证代码、P04 core、P05 content／state／data、P06 hub／输入与窗口及原创assets；完整专题对照、档案与音频仍待对应P项。SDK入口以第4节实际模板为准。
 
 ```text
 根目录七份文档
@@ -304,6 +304,30 @@ Boundary2D描述**等值集合**`amount*(x²+y²)=height`，不混称为正类�
 
 数学工厂输出列表使用防御复制和不可修改视图，避免Java List.set或Kotlin强转破坏已计算结果；输入点本身为值对象。core固定Kotlin2.1.20、JDK21工具链、JVM11字节码，唯一直接生产依赖为原有Kotlin标准库；测试复用JUnit4.13.2。验证命令：`./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:lintDebug`；报告位于`core/build/reports/tests/test/`。本批不运行模拟器或宣称新的原生交互验收。
 
+### 6.4 P05内容、学习状态与存档
+
+`ContentRepository.loadCatalog()`只读APK内3份schemaVersion=1 JSON；稳定LessonId为PROJECTION／MAPPING／DISTANCE。前两项有正式资源，DISTANCE为不可用空占位；没有以可加载资源宣称专题界面已交付。加载后一次性验证唯一ID、引用、维度、参数、题型／数据一致性与答案；任一失败返回可定位ContentException，不暴露半成品目录。数据、讲解、9题、两级提示和2条档案均原创，映射迁移半径0.5／1.5；无随机或外部数据依赖。
+
+`LearningReducer`消费core，`LearningState`维护每专题最近步骤／参数、浏览、答题帮助／结果、线索与设置。进入任意步骤无先修锁，只有Check判题；重叠题选择两个0起始样本索引并验证实际二维落点，接受全部4对；重试清本次选择，历史帮助／正确记录保留。独立正确、提示使用、解释后正确分别记录。ResetExperiment只复位当前参数／反馈，ClearAll清全进度；Observe／ResetObservation无持久化revision变化，不参与数学计算。
+
+`SpatialApplication`在IO协程中加载一次目录及应用唯一LearningService／ProgressRepository。服务用Mutex串行化动作，写入确认后才发布StateFlow；失败保留旧状态并产生saveError，取消不能落在“磁盘成功、内存未发布”的间隙。P03控制面板显示加载、恢复／阻止写入提示；大厅和课程控件由P06–P08消费同一服务。P03验证台自身角度不冒充已保存的课程实验。
+
+存档位于Android内部filesDir/progress.json，schemaVersion=2，单份完整状态；AtomicFile＋回读确认，Repository自身加锁，必须每路径只用一个实例。只存必要步骤／参数、选择、帮助／结果、线索和设置；不存当前路由、观察和反馈。启动领域状态回中枢，Continue恢复最近参数并重置默认观察。v1是明确规定的未发布旧格式，迁移平铺声音／动态设置；不虚构历史发布版本。未知版本停止写入，且每次save重新检查原文件。损坏／可恢复越界先保留一份最新progress.json.recovery，恢复有notice，首次读取不立即覆盖原件；超过1MiB或I/O失败保留原件并阻止操作。过期／冲突revision拒绝覆盖；正常更新不保留无限历史。
+
+验证入口：`./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug`。报告脚本故障测试为`python3 -m unittest discover -s tools -p test_verify_p05.py`，清理／无线恢复失败时总结果必须为失败。Android原生P05StorageProbe只用filesDir/p05-storage-probe；安装测试APK后运行`python3 tools/verify_p05.py --device emulator-5554 --out app/build/reports/p05`，Wi-Fi临时关闭并在finally恢复，测试目录清理，证据留构建目录。不声称头显真机、课程教学效果或最终视觉已通过；过程与实际成绩见history。
+
+### 6.5 P06中枢、输入队列与原生工作区
+
+Application在加载LearningService后创建唯一InputAdapter；所有正式窗口只采集这份StateFlow并提交类型化InputIntent，不创建Repository或各自答案。InputAdapter是非阻塞邮箱，串行消费动作；Set值按控件和InputContext合并，Drag累计增量合并，检查／重置／导航是顺序屏障。Context含lesson／step／generation，导航、重置和停止当前调整后拒绝旧上下文输入。Nudge读取处理时的最新参数；两个设置字段分别按最新设置更新，避免不同窗口覆盖彼此。保存失败不发布新领域状态，输入队列保留错误后仍可重试。
+
+`ExperimentPresenter`为纯Kotlin，计算当前场景快照与Euler法向适配；PICO仅接收最终Float坐标。投影以均值为中心按固定原始数据尺度显示，改变平面不缩放点云；映射使用固定0.13m／实验单位及(x,y,z)→(x,z,−y)，第三特征沿世界上方向。观察是整组父变换，平面是其子变换；原样本、数学基和判定不从渲染反读。P06显示原始／抬升点和当前平面；二维落点、残差、PCA及边界对照留P07／P08。
+
+`NativeLearningScene`在SpatialView.initial建立一份owner和按目录最大数据量分配的点池（当前8点），共享网格／材质／碰撞形状，更新只设enabled、位姿和材质槽。切专题复用池，离开组合销毁owner，无每次进入累积对象或伪FPS统计。交互复用已验证的Tap／Drag及Collision＋Interactable，直接空间手势仍待真机；编号按钮、预置、滑块／步进与重置提供基础通路。
+
+`HubScene`承载中枢和学习摘要；讲解／控制／设置通过稳定id和tag=single打开，使用官方SpatialNavigator的id/tag定向关闭，路由变化关闭旧上下文窗口。Main保持薄入口，不更换Full Stage或SDK。P03原验证源保留但不在产品路径；正式操作不读PrototypeController。独立窗口采用明确关闭系统底材的单层暗蓝表面，PicoTheme、原生Button／Slider／Switch与主题前景，未导入Material／Material3或HTML。
+
+设备验证入口`python3 tools/verify_p06.py --device emulator-5554 --out app/build/reports/p06`仅允许开发模拟器；先备份并在finally逐字节还原原progress及异常备份、还原Wi-Fi。UI节点缺layer-id时仅按真实局部根尺寸匹配dumpsys可见应用窗口layerId，歧义即失败；每次删除旧XML防止读取过期节点，不使用FOV坐标猜输入。真实头显操作、佩戴和性能不由此通过。结果与运行问题见history。
+
 ## 7. 场景与输入的证据边界
 
 官方提供 Stage／Full Space、拖动、旋转、缩放及手部／控制器输入入口。[Welcome Space](https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-WelcomeSpace)、[手势 API](https://developer.picoxr.com/spatial-api/6.1.9/spatialui/foundation/com.pico.spatial.ui.foundation.gesture/index.html)
@@ -321,15 +345,3 @@ Boundary2D描述**等值集合**`amount*(x²+y²)=height`，不混称为正类�
 数学用解析案例和独立参考验证，发布包不携带开发期 Python。交付时检查实际解析的依赖和传递依赖、权限、资源授权及对应 Commit ID。
 
 第三方软件、工具链、示例和资源分开登记到 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。参考不等于引入，开发工具不等于随 APK 分发。
-
-### 6.4 P05内容、学习状态与存档
-
-`ContentRepository.loadCatalog()`只读APK内3份schemaVersion=1 JSON；稳定LessonId为PROJECTION／MAPPING／DISTANCE。前两项有正式资源，DISTANCE为不可用空占位；没有以可加载资源宣称专题界面已交付。加载后一次性验证唯一ID、引用、维度、参数、题型／数据一致性与答案；任一失败返回可定位ContentException，不暴露半成品目录。数据、讲解、9题、两级提示和2条档案均原创，映射迁移半径0.5／1.5；无随机或外部数据依赖。
-
-`LearningReducer`消费core，`LearningState`维护每专题最近步骤／参数、浏览、答题帮助／结果、线索与设置。进入任意步骤无先修锁，只有Check判题；重叠题选择两个0起始样本索引并验证实际二维落点，接受全部4对；重试清本次选择，历史帮助／正确记录保留。独立正确、提示使用、解释后正确分别记录。ResetExperiment只复位当前参数／反馈，ClearAll清全进度；Observe／ResetObservation无持久化revision变化，不参与数学计算。
-
-`SpatialApplication`在IO协程中加载一次目录及应用唯一LearningService／ProgressRepository。服务用Mutex串行化动作，写入确认后才发布StateFlow；失败保留旧状态并产生saveError，取消不能落在“磁盘成功、内存未发布”的间隙。P03控制面板显示加载、恢复／阻止写入提示；大厅和课程控件由P06–P08消费同一服务。P03验证台自身角度不冒充已保存的课程实验。
-
-存档位于Android内部filesDir/progress.json，schemaVersion=2，单份完整状态；AtomicFile＋回读确认，Repository自身加锁，必须每路径只用一个实例。只存必要步骤／参数、选择、帮助／结果、线索和设置；不存当前路由、观察和反馈。启动领域状态回中枢，Continue恢复最近参数并重置默认观察。v1是明确规定的未发布旧格式，迁移平铺声音／动态设置；不虚构历史发布版本。未知版本停止写入，且每次save重新检查原文件。损坏／可恢复越界先保留一份最新progress.json.recovery，恢复有notice，首次读取不立即覆盖原件；超过1MiB或I/O失败保留原件并阻止操作。过期／冲突revision拒绝覆盖；正常更新不保留无限历史。
-
-验证入口：`./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug`。报告脚本故障测试为`python3 -m unittest discover -s tools -p test_verify_p05.py`，清理／无线恢复失败时总结果必须为失败。Android原生P05StorageProbe只用filesDir/p05-storage-probe；安装测试APK后运行`python3 tools/verify_p05.py --device emulator-5554 --out app/build/reports/p05`，Wi-Fi临时关闭并在finally恢复，测试目录清理，证据留构建目录。不声称头显真机、课程教学效果或最终视觉已通过；过程与实际成绩见history。

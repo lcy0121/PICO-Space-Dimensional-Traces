@@ -1,20 +1,20 @@
 package com.lcy.spatiallearning
 
 import androidx.compose.ui.unit.dp
-import com.lcy.spatiallearning.content.HomeStage
-import com.lcy.spatiallearning.spatial.PrototypeController
-import com.lcy.spatiallearning.ui.PrototypeControls
-import com.lcy.spatiallearning.ui.PrototypeExplanation
+import com.lcy.spatiallearning.feature.hub.HubScene
+import com.lcy.spatiallearning.ui.*
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.foundation.dsl.*
 
 fun mainApp(scope: SpatialAppScope) = with(scope) {
-    val controller = PrototypeController()
-    DefaultStage { PicoTheme { HomeStage(controller) } }
-    WindowContainer("p03-controls", form = Form.Planar, defaultSize = WindowContainerSize(760.dp, 650.dp)) {
-        PicoTheme { PrototypeControls(controller, standalone = true) }
+    DefaultStage { PicoTheme { LearningAccess { HubScene(it) } } }
+    WindowContainer(LearningWindows.INFO,form=Form.Planar,defaultSize=WindowContainerSize(760.dp,720.dp),enableMaterialBackground=false) {
+        PicoTheme { LearningAccess { ExplanationPanel(it) } }
     }
-    WindowContainer("p03-info", form = Form.Planar, defaultSize = WindowContainerSize(700.dp, 520.dp)) {
-        PicoTheme { PrototypeExplanation(controller) }
+    WindowContainer(LearningWindows.CONTROLS,form=Form.Planar,defaultSize=WindowContainerSize(800.dp,760.dp),enableMaterialBackground=false) {
+        PicoTheme { LearningAccess { ExperimentControls(it) } }
+    }
+    WindowContainer(LearningWindows.SETTINGS,form=Form.Planar,defaultSize=WindowContainerSize(720.dp,660.dp),enableMaterialBackground=false) {
+        PicoTheme { LearningAccess { SettingsPanel(it) } }
     }
 }

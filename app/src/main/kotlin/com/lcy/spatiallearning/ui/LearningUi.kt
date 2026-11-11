@@ -1,0 +1,81 @@
+package com.lcy.spatiallearning.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.lcy.spatiallearning.platform.*
+import com.lcy.spatiallearning.state.*
+import com.lcy.spatiallearning.spatial.*
+import com.pico.spatial.ui.design.*
+import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
+
+/** Immutable frame of the application-owned state, never a second answer/parameter store. */
+data class LearningView(val service: LearningService,val input: InputAdapter,val state: LearningState,
+    val storage: LearningStatus,val context: InputContext?,val mode: ManipulationMode,val inputStatus: InputStatus) {
+    val enabled get()=storage is LearningStatus.Ready
+    fun send(intent: InputIntent) { input.submit(intent) }
+    fun act(action: LearningAction) { send(InputIntent.Act(action,context)) }
+    fun set(control: Control,value: Double) { context?.let { send(InputIntent.Set(control,value,it)) } }
+    fun nudge(control: Control,value: Double) { context?.let { send(InputIntent.Nudge(control,value,it)) } }
+}
+
+@Composable
+fun LearningAccess(content: @Composable (LearningView)->Unit) {
+    val app=LocalContext.current.applicationContext as SpatialApplication
+    val startup by app.learning.collectAsState()
+    when(val ready=startup) {
+        LearningStartup.Loading -> Panel(Modifier.width(620.dp).height(300.dp)) { Heading("维迹");Body("正在读取离线内容与本机进度…") }
+        is LearningStartup.Failed -> Panel(Modifier.width(620.dp).height(350.dp)) { Heading("暂时无法进入");Body(ready.detail) }
+        is LearningStartup.Ready -> {
+            val state by ready.service.state.collectAsState()
+            val storage by ready.service.status.collectAsState()
+            val context by ready.input.context.collectAsState()
+            val mode by ready.input.mode.collectAsState()
+            val status by ready.input.status.collectAsState()
+            content(LearningView(ready.service,ready.input,state,storage,context,mode,status))
+        }
+    }
+}
+
+@Composable
+fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnScope.()->Unit={},content: @Composable ColumnScope.()->Unit) {
+    // design-style: opaque-root — Stage attachment has no glass; independent windows disable system glass.
+    Column(modifier.clip(RoundedCornerShape(28.dp)).background(com.lcy.spatiallearning.ui.theme.LearningPalette.panel)
+        .padding(28.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
+        header()
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(14.dp),content=content)
+    }
+}
+@Composable fun Heading(text: String) { Text(text,fontSize=32.sp,color=PicoTheme.colorScheme.labelPrimaryLight) }
+@Composable fun Body(text: String) { Text(text,fontSize=22.sp,color=PicoTheme.colorScheme.labelPrimaryLight) }
+@Composable fun Caption(text: String) { Text(text,fontSize=18.sp,color=PicoTheme.colorScheme.labelPrimaryLight) }
+@Composable fun Action(text: String,enabled: Boolean=true,modifier: Modifier=Modifier,onClick: ()->Unit) {
+    Button(onClick={android.util.Log.i("P06","ui-action=$text");onClick()},enabled=enabled,modifier=modifier.heightIn(min=54.dp)) { Text(text,fontSize=20.sp) }
+}
+@Composable fun StorageNotice(view: LearningView) {
+    val message=when(val s=view.storage) {
+        LearningStatus.Loading -> "正在恢复进度…"
+        is LearningStatus.Blocked -> s.detail
+        is LearningStatus.Ready -> s.saveError ?: view.inputStatus.error ?: if(s.notices.isNotEmpty()) "存档已恢复，异常原件已保留；部分记录或参数已调整。" else null
+    }
+    if(message!=null) Text(message,fontSize=20.sp,color=PicoTheme.colorScheme.alert)
+    Caption(if(view.inputStatus.pending>0) "正在确认本机保存…" else "本机进度已就绪")
+}
+object LearningWindows {
+    const val INFO="learning-info"
+    const val CONTROLS="learning-controls"
+    const val SETTINGS="learning-settings"
+    const val TAG="single"
+}
+@Composable fun CloseWindow(text: String,id: String) {
+    val navigator=LocalSpatialNavigator.current
+    Action(text) { navigator.closeWindowContainer(id,LearningWindows.TAG) }
+}

@@ -1,0 +1,46 @@
+package com.lcy.spatiallearning.spatial
+
+import com.lcy.spatiallearning.content.*
+import com.lcy.spatiallearning.core.math.*
+import com.lcy.spatiallearning.state.*
+import kotlin.math.*
+
+data class SceneSample(val index: Int, val position: Vec3, val positive: Boolean, val selected: Boolean)
+data class PlanePose(val position: Vec3, val yaw: Double, val pitch: Double)
+data class ExperimentFrame(val lesson: LessonId?,val stepId: String?,val samples: List<SceneSample>,val plane: PlanePose?,val observation: ObservationState,val retainedRatio: Double?=null,val mse: Double?=null)
+
+/** Explicit experiment→world adaptation. Observation is a parent transform, never applied to math. */
+object ExperimentPresenter {
+    fun present(catalog: ContentCatalog,state: LearningState): ExperimentFrame {
+        val id=state.currentLesson ?: return ExperimentFrame(null,null,emptyList(),null,state.observation)
+        val progress=state.lessons.getValue(id)
+        val step=catalog.lessons.getValue(id).steps.first { it.id==progress.stepId }
+        val data=catalog.datasets.getValue(step.datasetId)
+        val selected=step.exerciseId?.let { progress.exercises[it]?.selectedSamples }.orEmpty()
+        val p=progress.parameters
+        return if(id==LessonId.PROJECTION) {
+            val points=data.points3();val result=project(points,p.basis)
+            // Fit only the original fixed data. Changing the plane never rescales the data.
+            val scale=0.72/maxOf(1.0,points.maxOf { (it-result.mean).norm() })
+            val a=angles(p.basis)
+            ExperimentFrame(id,step.id,points.mapIndexed { i,v->SceneSample(i,(v-result.mean)*scale,false,i in selected) },
+                PlanePose(Vec3.ZERO,a.first,a.second),state.observation,result.retainedRatio,result.reconstructionMse)
+        } else {
+            // Mapping's third feature is world up: (x,y,z)→(x,z,-y), a proper rotation.
+            // One fixed scale for both mapping datasets and every t/h; no data-dependent animated fit.
+            val points=lift(data.points2(),p.amount)
+            ExperimentFrame(id,step.id,points.mapIndexed { i,v->SceneSample(i,Vec3(v.x*0.13,v.z*0.13-0.65,-v.y*0.13),data.labels.getOrElse(i) { false },i in selected) },
+                PlanePose(Vec3(0.0,p.height*0.13-0.65,0.0),0.0,-90.0),state.observation)
+        }
+    }
+    /** SDK extrinsic ZXY with roll=0: normal=(sin(yaw)cos(pitch),-sin(pitch),cos(yaw)cos(pitch)). */
+    fun angles(basis: PlaneBasis): Pair<Double,Double> {
+        val b=orthonormalBasis(basis);val n=b.u.cross(b.v)
+        return Math.toDegrees(atan2(n.x,n.z)) to Math.toDegrees(-asin(n.y.coerceIn(-1.0,1.0)))
+    }
+    fun plane(yaw: Double,pitch: Double): PlaneBasis {
+        require(yaw.isFinite() && pitch.isFinite())
+        val y=Math.toRadians(yaw);val p=Math.toRadians(pitch)
+        return PlaneBasis(Vec3(cos(y),0.0,-sin(y)),Vec3(sin(y)*sin(p),cos(p),cos(y)*sin(p)))
+    }
+}

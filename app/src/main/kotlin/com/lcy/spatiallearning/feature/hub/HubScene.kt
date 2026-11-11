@@ -1,0 +1,63 @@
+package com.lcy.spatiallearning.feature.hub
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
+import com.lcy.spatiallearning.content.LessonId
+import com.lcy.spatiallearning.spatial.*
+import com.lcy.spatiallearning.ui.*
+import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
+
+@Composable
+fun HubScene(view: LearningView) {
+    val navigator=LocalSpatialNavigator.current
+    val lesson=view.state.currentLesson
+    val step=lesson?.let { view.state.lessons.getValue(it).stepId }
+    // Fixed id+tag reuses each native window. Context windows close when their data context leaves.
+    LaunchedEffect(lesson,step) {
+        navigator.closeWindowContainer(LearningWindows.INFO,LearningWindows.TAG)
+        navigator.closeWindowContainer(LearningWindows.CONTROLS,LearningWindows.TAG)
+    }
+    NativeLearningScene(view) {
+        if(lesson==null) HubPanel(view) else LessonSummary(view)
+    }
+}
+
+@Composable
+private fun HubPanel(view: LearningView) {
+    val nav=LocalSpatialNavigator.current
+    val scope=rememberCoroutineScope()
+    var confirmExit by remember { mutableStateOf(false) }
+    Panel(Modifier.width(700.dp).height(600.dp)) {
+        Heading("维迹")
+        Body("机器学习的几何之旅")
+        Caption("从这里开始")
+        StorageNotice(view)
+        for(id in listOf(LessonId.PROJECTION,LessonId.MAPPING)) {
+            val lesson=view.service.reducer.catalog.lessons.getValue(id)
+            val progress=view.state.lessons.getValue(id)
+            Action(lesson.title+(if(progress.visited.isEmpty()) "  ·  开始探索" else "  ·  继续探索"),view.enabled,Modifier.fillMaxWidth()) { view.send(InputIntent.Open(id)) }
+            Caption(if(id==LessonId.PROJECTION) "压成二维时，保留了什么，又丢失了什么？" else "换一种表示，为什么更容易分开？")
+        }
+        if(view.state.lastLesson!=null) Action("继续上次探索",view.enabled) { view.send(InputIntent.Resume) }
+        Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+            Action("设置与进度") { nav.openWindowContainer(LearningWindows.SETTINGS,LearningWindows.TAG) }
+            Action("退出应用") { confirmExit=true }
+        }
+        if(confirmExit) {
+            Body("离开学习空间？已确认的进度保留在本机。")
+            Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                Action("继续留在这里") { confirmExit=false }
+                Action("保存并离开",view.inputStatus.pending==0 && view.storage is com.lcy.spatiallearning.state.LearningStatus.Ready) {
+                    scope.launch {
+                        nav.closeWindowContainer(LearningWindows.SETTINGS,LearningWindows.TAG)
+                        nav.closeStage()
+                    }
+                }
+            }
+        }
+        Caption("无需联网 · 进度保存在本机 · 可自由进入任一专题")
+    }
+}

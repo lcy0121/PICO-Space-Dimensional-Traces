@@ -96,3 +96,5 @@ P04依赖核对（2026-11-10）：新增core为项目原创MIT代码，自行实
 独立参考生成工具使用本机已有NumPy2.5.3（NumPy Developers，本机发行包License-Expression为`BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0`，原文及原生组件告知保留于本机安装目录），来源[NumPy官方文档](https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigh.html)。仅在开发时运行，不进入Gradle运行时或APK。固定种子样本和参考TSV为本项目原创数据／计算结果；未复制NumPy源代码。Jacobi数学背景参考[Anderson报告](https://library.eecs.utk.edu/files/ut-cs-00-454.pdf)，Kotlin实现原创，未复制文献代码，不将文献或工具许可套用为项目源码许可。
 
 P05内容资源`assets/content/`的中文讲解、提示、解释、档案与有限数据均为本项目原创确定性枚举，不复制课件或外部数据。JSON库新增物理artifact的坐标／SHA-256记录在dependencies.json，其余既有运行时artifact未变；Android AtomicFile为平台API，不引入DataStore或额外存储包。
+
+P06沿用同一SDK／运行时，不新增第三方库、字体、图标、模型、纹理或音频。黑石与数据点等程序化几何、输入适配及窗口代码为项目原创，主题仍消费PICO SpatialUI。公开文档与示例仅用于核对API，未复制示例业务／美术资产；构建产物许可登记仍按实际运行时闭包复核。

@@ -576,3 +576,33 @@ P05StorageProbe使用真正Android AtomicFile，仅操作filesDir/p05-storage-pr
 最终复验：41项core＋42项app＋2项报告故障测试全部通过，debug／androidTest构建及lint通过（0error、19warning）；修复后的脚本在最终APK上重新完成6模式PASS，checksPassed／cleanupPassed／wifiRestored均true。APK SHA-256为15f10145ef9804bc40629ab01d3a721fa5e1ac323df3731bef83126f13d3b2f9。最终正常启动原生就绪提示可见，crash缓冲区为空；测试APK移除、Wi-Fi还原。
 
 本次提交收据：3705135为P05实现与初验，8cab86f为审查后的报告误报修复、两项故障测试与正式验收勾选；均仅本地提交在phase/p05-learning-state。当前保留固定分支与工作目录，没有push、merge main、PR、公开发布或安装新工具。后续P06须单独任务授权，必要累计同步仍逐命令获授权。
+
+## 2026-11-11：P06中枢、公共输入与原生窗口
+
+用户授权整个P06。先核对P05已验收累计提交6bdd1f2、工作区干净及P／A系列：A00-T02和P14真机仍是原外部等待，不阻断本项。P06固定分支此前不存在，直接从6bdd1f2首次创建phase/p06-hub-input，无需merge；没有远端写入。沿executing-plans自己完成实现，保留七文档和既有工作目录；临时ledger／测试日志在$TMPDIR/dt-p06-*，未新建根目录设计稿或.superpowers目录。
+
+### 实现范围与状态所有权
+
+正式启动路径由P03实验台改为LearningAccess→HubScene／NativeLearningScene，Main只声明Full Stage与讲解／控制／设置三个WindowContainer。目录仅开放两个实际可进入的主专题，DISTANCE不显示；可继续每专题最近步骤与参数，返回中枢、任意目录跳转、提示／解释、点对选择和检查使用P05状态。P07的二维投影落点、残差、PCA比较和P08边界对照未在本项伪造；P03旧验证代码保留但不读入正式界面。
+
+Application唯一LearningService加唯一InputAdapter，窗口不创建第二个Repository／答案库。队列非阻塞接收类型化意图，连续同控件Set合并、空间Drag增量合并，在检查／重置／导航前收束；Nudge按执行时最新状态增减，设置分字段更新避免双窗口覆盖。InputContext包含lesson／step／generation，切步、重置、停止调整后旧输入被拒绝，换步回观察模式；观察不改变数学参数或存档revision。保存失败维持旧状态并显示重试说明，后续队列仍可用。
+
+ExperimentPresenter纯Kotlin生成原生数据快照；投影以均值中心化、按固定原始数据范围显示，平面方向改变不缩放数据。Euler法向适配依据公开SDK extrinsic ZXY角度约定；映射第三特征沿世界竖直，(x,y,z)→(x,z,−y)，固定0.13m尺度。NativeLearningScene在initial只建立一份owner和8点池，复用网格／材质／碰撞形状，切步设enabled／位姿／材质槽，观察在父节点、实验平面在子节点；组合释放销毁owner，无重复场景订阅。点选／拖动增强走同一输入意图；原生手势与真实头显仍未验收，按钮／预置／步进／滑块覆盖基础通路。
+
+### RED→GREEN与原生验收中的修正
+
+最初10项Presenter／InputAdapter契约测试确实失败于NotImplemented，随后通过。样本选择／两种拖动新增1项失败后接入；两个独立设置字段新增1项失败后修正；高频Drag合并／换步观察模式新增1项失败后修正。另检查停止后可重新输入、非法有限值与上下限、非轴平面保存后重开等真实边界。原core41项＋app57项通过，完整debug构建与lint通过；P03原5项仍保留，不将它们冒称P06验证。
+
+原生基线导出中无“从这里开始”；接入后实际中枢、两专题与独立窗口出现。安装后一次launch未创建进程，系统日志明确current Full Space不允许fullscreen启动，exit-info仅PACKAGE UPDATED、无新应用崩溃；后续普通启动成功，不把首次失败藏掉或称构建即运行通过。
+
+WindowContainer的顶部关闭按钮实测未触发监听，移出系统标题命中区域，改为明确id/tag关闭后实际通过。控制窗口内容较长，检查反馈曾落在滚动区域外；将标题／关闭／存储提示／答题反馈固定在上部、正文滚动后检查反馈可见。声音／减少动态原生Switch导出为checkable的View，组件内部覆盖传入modifier语义；外层clearAndSetSemantics补名称／状态／可访问动作，保留原生Switch的指针／hover／触感，再以实际节点确认两个开关名称与checked值。没有用自绘控件替换原生组件或制造另一份设置状态。
+
+设备脚本只允许开发模拟器，先停止并逐项备份原progress及其原子／异常备份，测试在finally逐字节恢复原件与Wi-Fi，恢复状态纳入总结果。自查发现“文件存在但备份读失败”可能被误当不存在，两个故障测试分别以非零读取／畸形base64先失败后修正；备份无法验证时在任何清理／改写前退出，不能删除原档。P05报告失败回归一并保持通过。
+
+### 工具与证据边界
+
+限定claude-code宿主范围的doctor返回PARTIAL、errors=[]，CLI0.6.1 public、SDK6.1.9、知识6.1、Emulator6.1.0、Editor6.1.9；该宿主范围插件not-installed不等于当前Codex已加载插件缺失，未修复／升级工具。匹配知识MCP检索后读取公开的SpatialNavigator、ModelComponent.MaterialArray、EulerAngles和窗口文档，再使用现有本机Wrapper；托管Codegen网关仍拒绝Unsupported Editor Workflow input contract，插件所称verify_spatial_ui_design.py文件不存在。本项采用实际SDK文档、编译、原生设备行为与图像证据，未虚构托管校验成功，不擅自安装替代工具或扩大架构迁移。
+
+镜像UIAutomator有时只导出当前窗口且漏layer-id；按实际局部根尺寸匹配dumpsys window windows中唯一可见应用窗口layerId后操作，歧义即失败，不用FOV坐标猜测。每次删除旧XML再导出，避免把未刷新的层次当当前UI；SurfaceFlinger列表被系统拒绝后未提权。输入失败必须结合实际ui-action／状态变化核对，不能据tap返回成功验收。原始screencap帮助不支持spatial／layer参数，常规场景截图有效；窗口首帧可能尚未绘出，使用后续实际稳定截图观察其原生渲染，不伪造独立图层截图。
+
+运行时审计：debug／release各95个唯一物理artifact的坐标／SHA-256与包内dependencies.json逐项一致。未新增第三方运行时、资源、图标、字体或音频；窗口代码与程序化几何为项目原创，原文许可未改动。
