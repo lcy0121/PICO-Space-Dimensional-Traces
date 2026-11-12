@@ -130,7 +130,9 @@ p06-final全流程四检查／恢复标志true，schema99不变、crash空；最
 
 **本次实际主机验证：**`./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug --offline --rerun-tasks`成功（10秒、84任务执行）；JUnit XML共52core＋107app、0失败／错误／跳过；15项Python保护测试通过；lint XML为21Warning＋1Hint、0Error。重建debug APK SHA-256=ec22efdb8eab6618c0a8dcaee9a206ed216a3e02ae623dc757a3f2385ca58b6e；仅重建未跑新的模拟器验收，不混同上表cad0a9…原生包。日志及临时核验脚本不进Git。
 
-**后续命令（实际结果另补收据）：**压缩提交后切main，单条`git merge --ff-only phase/p08-feature-mapping`快进即可包含全部分支历史；不删分支／强移引用／rebase／cherry-pick。核无未合并分支后记录收据并本地提交；单条`git -c http.proxy=http://127.0.0.1:7897 push --atomic --set-upstream origin --all`同步11本地分支（含新远端P03／P06／P07／P08），无tags／force／删除。实际push结果以核对远端引用及本次对话回执为准，不预记成功。
+**本地提交／合并收据：**文档审计压缩提交31c51d48decfb13115f3e3194ad4e1a5fa43bff9，七文档313792→171716字节（正文约减45.3%，原文在基准Git对象逐字保全）。49个T项（26完成／23未完成）的编号、标题、勾选、全部行动及验收句逐项一致；仅七文档改变。工作区干净后切main，用户本次授权的单条`git merge --ff-only phase/p08-feature-mapping`成功，main由43e8bbb快进到31c51d4，授权耗尽。全部11本地／7远端分支tip均已被main包含，`git branch --no-merged main`、远端同检、`git log --all --not main --oneline`全空；main与P08树一致，git fsck --full通过。不删分支、无强移引用／rebase／cherry-pick。本main收据提交只更新plan／history，不改变已验证源代码。
+
+**本次整库远端同步命令：**`git -c http.proxy=http://127.0.0.1:7897 push --atomic --set-upstream origin --all`，目标同一私有origin、全部11本地分支（新远端P03／P06／P07／P08），无tags／force／删除／公开发布。该命令按用户本次第4项授权单独执行一次；实际结果以执行后的远端引用核验及本对话回执为准，本提交不预记成功，也不授权失败自动重试。
 
 ## 无损压缩与逐字原文索引
 
