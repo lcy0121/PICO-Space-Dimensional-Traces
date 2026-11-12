@@ -722,3 +722,13 @@ P08实现候选本地提交dff1939，范围429afd3..dff1939。按executing-plans
 审查另把图例范围列Minor，执行者按实际影响提升Important：核心分类目标可能被“映射负类球体旁写负类为方块”误教。明确形状图例适用原空间，并说明原空间十字对应映射亮球探针。按项目AGENTS第5节不为可逆文案写镜像测试，通过实际最终原生画面核对。没有延期Minor，也不再派第二轮审查。真机／学习效果、最终美术音频和可选扩展、托管Unsupported均继续保持原验收边界，不因代码审查改称通过。
 
 首个完整带ANR保护收据p08-anr-guarded-course为passed=true，检查／原件／Wi-Fi／普通启动四项均true，旧13:48:54 ANR未新增，crash为空；自动化走查525.446秒，包含CLI开销，不代表学习时长。直接先学映射、四道主线、等号探针／退化条件、不同半径迁移、提示／解释／独立来源、无声音／无线索、强停续学、P07往返与schema99原件不变均通过。审查后仅清理协议／图例改变，最终产品APK为cad0a9cca142c5c68c633aaaba86e141ee9d10e0707b4c59f1e7f4c5b9cb1aeb，正执行p08-final-course完整复验，未先行勾选。
+
+### 正式验收与本地收尾（2026-11-12）
+
+`app/build/reports/p08-final-course/verification.json`为mapping-course、passed=true，checksPassed／progressRestored／wifiRestored／appRestored均true，crash.txt为空；pre-existing-anr／anr／restored-anr的产品ANR身份未变，没有新增产品ANR。完整原六种存档文件不存在状态全部一致，磁盘清单restored=true；未知schema99退出exactBytesUnchanged=true。最终APK仍为cad0a9cca142c5c68c633aaaba86e141ee9d10e0707b4c59f1e7f4c5b9cb1aeb，实际最终原生图已查看，图例明确原空间，边界／计数／空间高度匹配。
+
+完整走查498.742秒（约8分19秒），含CLI／探针／等待等开销，仅为开发自动化流程，不是学习时长。实际覆盖直接先学映射、声音关闭／无线索、样本8→1查看不写数学状态、t中间值、t/h零／负／等号探针、错误／提示／解释来源、实验与观察重置、新半径阈值迁移、四题完成汇总、强停继续、P07两章往返和受保护存档退出。52core＋107app及15工具测试通过，构建／lint实际范围见技术栈，不宣称无warning或已测原生内存增长。
+
+本地实现dff1939、独立审查修复1a321bb均保留在phase/p08-feature-mapping。按项目固定分支与逐命令集成规则，采用finishing-a-development-branch保留分支收尾，不请求不必要的集成选择，不执行merge／push／PR／公开上传；代价为main／远端尚无P08成果。plan勾选P08及T01～T03，下一批仅列P09-T01／T02，尚未实施；最终美术音频、试用与真机仍各自等待验收。完整验收后卸载仅用于开发的测试APK，保留产品与备份证据。
+
+卸载测试包后最终只读审计：普通中枢截图已实际查看，产品进程仍在；files下只有profileInstalled，无六种进度文件，与原不存在清单一致；Wi-Fi为原值1、crash为空，包列表仅产品包。main仍为43e8bbb6，产品APK哈希未变。

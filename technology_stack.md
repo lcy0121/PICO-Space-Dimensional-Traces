@@ -377,3 +377,5 @@ Stage沿用既有三个标题／结果附件槽位，按当前专题显示投影
 新增原生ANR保护将最新系统ANR的时间／Reason与本轮基线比较，检查结束及普通启动恢复均不得出现新的产品ANR；历史ANR与旧系统对话框单独保留。创建映射池和静态网格也在已让出主循环的suspend初始化序列内，不能只分批点池而保留同步网格构造。当前实际debug／release95个物理依赖哈希与许可清单一致，无新增依赖。
 
 中断初始化清理：所有私有Resource在创建时注册InitializationCleanup，轻量实体在首次挂起前归入owner，owner销毁后对仍valid资源主动close。覆盖尚未绑定资源，避免只依赖正常ModelComponent引用计数；清理幂等，某个释放失败仍处理其他项。协议4项先RED后GREEN，实际SDK的valid／close语义依据匹配公开资料，不以协议测试冒称实测原生内存。当前完整159项JVM＋15项工具测试通过。
+
+P08最终验收（2026-11-12）：52core＋107app共159项JVM和15项工具测试通过；debug／androidTest构建、lint通过（0error、21warning、1hint）。`p08-final-course/verification.json`四项检查／恢复标志均true；当前产品APK SHA-256为cad0a9cca142c5c68c633aaaba86e141ee9d10e0707b4c59f1e7f4c5b9cb1aeb，crash为空，前后及恢复后的最新产品ANR记录未变。原进度全部还原，测试APK验收后卸载。原生完整流程含直接先学映射、四题、自检来源、P07来回与续学，不把模拟器无障碍动作当成真机手势／指针或性能通过。
