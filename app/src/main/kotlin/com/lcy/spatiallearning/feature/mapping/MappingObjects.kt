@@ -1,0 +1,93 @@
+package com.lcy.spatiallearning.feature.mapping
+
+import android.util.Log
+import com.lcy.spatiallearning.spatial.transform
+import com.lcy.spatiallearning.core.math.Boundary2D
+import com.pico.spatial.core.ecs.*
+import com.pico.spatial.core.ecs.resource.*
+import com.pico.spatial.core.math.*
+import kotlinx.coroutines.delay
+import kotlin.math.*
+
+/** Static-bound resource pools: toggling classification never unbinds the last material user. */
+class MappingObjects(private val capacity: Int,observation: Entity,owner: Entity) {
+    private val board=Entity();private val mapped=Entity()
+    private val cube=MeshResource.createBox(Vector3(1f,1f,1f))
+    private val sphere=MeshResource.createSphere(.022f)
+    private val cyan=ink(.30f,.83f,.95f);private val amber=ink(1f,.66f,.29f);private val pale=ink(1f,1f,.83f)
+    private val grid=ink(.16f,.29f,.40f)
+    private data class Point(val root: Entity,val negative: Entity,val positive: Entity,val predicted: Entity,val focus: Entity)
+    private val points=mutableListOf<Point>();private val predictions=mutableListOf<Entity>();private val curve=mutableListOf<Entity>()
+    private val center=Entity();private val probe=Entity();private val probe3d=ModelEntity(sphere,pale)
+    init {
+        board.setName("mapping_original_space");board.transform().setPosition(Vector3(1.93f,1.9f,-3.75f));owner.addChild(board)
+        mapped.setName("mapping_predictions");observation.addChild(mapped)
+        board.enabled=false;mapped.enabled=false
+    }
+    suspend fun populate(alive: ()->Boolean) {
+        delay(16);if(!alive()) return
+        board.addChild(ModelEntity(MeshResource.createPlane(1.65f,1.65f),ink(.025f,.06f,.09f)).apply { transform().setPosition(Vector3(0f,0f,-.015f)) })
+        for(i in -4..4) {
+            delay(16);if(!alive()) return
+            board.addChild(bar(Vector3(.003f,1.6f,.003f),Vector3(i*.2f,0f,0f),grid))
+            board.addChild(bar(Vector3(1.6f,.003f,.003f),Vector3(0f,i*.2f,0f),grid))
+        }
+        center.addChild(bar(Vector3(.07f,.008f,.008f),Vector3(0f,0f,.008f),amber))
+        center.addChild(bar(Vector3(.008f,.07f,.008f),Vector3(0f,0f,.008f),amber));board.addChild(center)
+        probe.addChild(bar(Vector3(.06f,.008f,.008f),Vector3(0f,0f,0f),pale))
+        probe.addChild(bar(Vector3(.008f,.06f,.008f),Vector3(0f,0f,0f),pale));board.addChild(probe)
+        mapped.addChild(probe3d)
+        delay(16);if(!alive()) return
+        for(i in 0 until 72) {
+            if(i%4==0) delay(16)
+            if(!alive()) return
+            val e=ModelEntity(cube,amber).apply { enabled=false };board.addChild(e);curve.add(e)
+        }
+        for(i in 0 until capacity) {
+            delay(16);if(!alive()) return
+            val root=Entity()
+            val negative=bar(Vector3(.038f,.038f,.018f),Vector3(0f,0f,0f),cyan)
+            val positive=ModelEntity(sphere,amber)
+            val predicted=square(.075f,pale);val focus=square(.11f,amber)
+            root.addChild(negative);root.addChild(positive);root.addChild(predicted);root.addChild(focus)
+            root.enabled=false;board.addChild(root);points.add(Point(root,negative,positive,predicted,focus))
+            val mark=square(.09f,pale).apply { enabled=false };mapped.addChild(mark);predictions.add(mark)
+        }
+    }
+    fun apply(f: MappingFrame?) {
+        board.enabled=f!=null;mapped.enabled=f!=null
+        if(f==null) return
+        points.forEachIndexed { i,p->
+            val s=f.samples.getOrNull(i);p.root.enabled=s!=null
+            if(s!=null) {
+                p.root.transform().setPosition(Vector3(s.record.x.toFloat(),s.record.y.toFloat(),.01f))
+                p.negative.enabled=!s.expected;p.positive.enabled=s.expected;p.predicted.enabled=s.positive;p.focus.enabled=i==f.focus
+            }
+        }
+        predictions.forEachIndexed { i,e->val s=f.samples.getOrNull(i);e.enabled=s?.positive==true
+            if(s!=null) e.transform().setPosition(Vector3(s.world.x.toFloat(),s.world.y.toFloat(),s.world.z.toFloat())) }
+        val radius=(f.boundary as? Boundary2D.Circle)?.radius
+        center.enabled=radius==0.0
+        curve.forEachIndexed { i,e->
+            e.enabled=f.circleVisible && radius!=null && radius>0
+            if(e.enabled) {
+                val r=radius!!*.18;val a=2*PI*i/72;val b=2*PI*(i+1)/72
+                val x=r*(cos(a)+cos(b))/2;val y=r*(sin(a)+sin(b))/2
+                e.transform().setPosition(Vector3(x.toFloat(),y.toFloat(),.008f))
+                e.transform().setScaleVector(Vector3((2*r*sin(PI/72)).toFloat(),.007f,.007f))
+                e.transform().setEulerAngles(EulerAngles(0f,0f,Math.toDegrees((a+b)/2+PI/2).toFloat()))
+            }
+        }
+        probe.enabled=f.probe!=null;probe3d.enabled=f.probe!=null
+        f.probe?.let { p->probe.transform().setPosition(Vector3(p.record.x.toFloat(),p.record.y.toFloat(),.018f));probe3d.transform().setPosition(Vector3(p.world.x.toFloat(),p.world.y.toFloat(),p.world.z.toFloat())) }
+        Log.i("P08","mapping points=${f.samples.size} t=${f.amount} h=${f.height} correct=${f.correct} boundary=${f.boundary} circleVisible=${f.circleVisible} focus=${f.focus} capacity=$capacity")
+    }
+    private fun square(size: Float,material: Material)=Entity().apply {
+        for(sign in listOf(-1f,1f)) {
+            addChild(bar(Vector3(size,.005f,.005f),Vector3(0f,sign*size/2,.006f),material))
+            addChild(bar(Vector3(.005f,size,.005f),Vector3(sign*size/2,0f,.006f),material))
+        }
+    }
+    private fun bar(size: Vector3,position: Vector3,material: Material)=ModelEntity(cube,material).apply { transform().setScaleVector(size);transform().setPosition(position) }
+    private fun ink(r: Float,g: Float,b: Float)=UnlitMaterial.create().apply { setBaseColor(Color4(r,g,b,1f));setApplyToneMapping(false);setCullingMode(MaterialCullingMode.NONE) }
+}

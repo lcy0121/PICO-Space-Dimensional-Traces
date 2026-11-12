@@ -38,3 +38,11 @@ def assign_layers(roots, windows, package, input_dump=None):
         for n in descendants: n.set('layer-id',layer)
         records.append({'inputLayerSource':'dumpsys input + exact WMS window name' if input_dump is not None else 'dumpsys window windows','size':size,'layer':layer})
     return records
+
+
+def new_product_anr(before, after, package):
+    """Compare the latest ANR identity; unrelated running-task text is not the ANR subject."""
+    def identity(value):
+        return tuple(line.strip() for line in value.splitlines() if line.strip().startswith(('ANR time:','Reason:')))
+    old,new=identity(before),identity(after)
+    return old!=new and any(line.startswith('Reason:') and package in line for line in new)

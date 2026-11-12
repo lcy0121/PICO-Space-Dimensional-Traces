@@ -5,10 +5,11 @@ import com.lcy.spatiallearning.core.lesson.AssessmentResult
 
 data class ObservationState(val yaw: Double=0.0,val pitch: Double=0.0)
 data class ProjectionInspection(val sample: Int=0,val previewPca: Boolean=false)
+data class MappingInspection(val sample: Int=0)
 data class Settings(val audioEnabled: Boolean=true,val reducedMotion: Boolean=true)
 data class ExerciseProgress(val attempts: Int=0,val hintsUsed: Int=0,val explanationViewed: Boolean=false,val solved: Boolean=false,val independentCorrect: Boolean=false,val afterExplanationCorrect: Boolean=false,val answer: String?=null,val selectedSamples: List<Int> = emptyList())
 data class LessonProgress(val stepId: String,val parameters: Parameters,val visited: Set<String> = emptySet(),val exercises: Map<String,ExerciseProgress> = emptyMap())
-data class LearningState(val revision: Long=0,val currentLesson: LessonId?=null,val lastLesson: LessonId?=null,val lessons: Map<LessonId,LessonProgress> = emptyMap(),val clues: Map<String,Boolean> = emptyMap(),val settings: Settings=Settings(),val observation: ObservationState=ObservationState(),val feedback: AssessmentResult?=null,val projection: ProjectionInspection=ProjectionInspection())
+data class LearningState(val revision: Long=0,val currentLesson: LessonId?=null,val lastLesson: LessonId?=null,val lessons: Map<LessonId,LessonProgress> = emptyMap(),val clues: Map<String,Boolean> = emptyMap(),val settings: Settings=Settings(),val observation: ObservationState=ObservationState(),val feedback: AssessmentResult?=null,val projection: ProjectionInspection=ProjectionInspection(),val mapping: MappingInspection=MappingInspection())
 sealed interface LearningAction {
     data class Enter(val lesson: LessonId,val stepId: String?=null): LearningAction
     data class Continue(val lesson: LessonId?=null): LearningAction

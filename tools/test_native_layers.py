@@ -26,3 +26,12 @@ class NativeLayerTest(unittest.TestCase):
     def test_ambiguous_interactive_root_fails_without_inventing_coordinates(self):
         with self.assertRaises(AssertionError):
             assign_layers([root(800,760,'button','true')],window(1,800,760)+window(2,800,760),PACKAGE)
+
+class AnrEvidenceTest(unittest.TestCase):
+    def test_new_product_anr_is_not_hidden_by_empty_crash_buffer_or_stale_history(self):
+        from native_layers import new_product_anr
+        old='ANR time: yesterday\nReason: Input dispatching timed out (com.lcy.spatiallearning/.LaunchActivity)'
+        new=old.replace('yesterday','today')
+        self.assertFalse(new_product_anr(old,old,'com.lcy.spatiallearning'))
+        self.assertTrue(new_product_anr(old,new,'com.lcy.spatiallearning'))
+        self.assertFalse(new_product_anr(old,new.replace('Reason: Input dispatching timed out (com.lcy.spatiallearning','Reason: Input dispatching timed out (other.app')+'\nRunning: com.lcy.spatiallearning','com.lcy.spatiallearning'))

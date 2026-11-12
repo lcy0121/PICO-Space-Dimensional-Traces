@@ -34,15 +34,21 @@ public final class P07HierarchyProbe extends Instrumentation {
                 int height = Integer.parseInt(arguments.getString("height", "-1"));
                 String label = new String(Base64.decode(arguments.getString("label64", ""), Base64.DEFAULT), StandardCharsets.UTF_8);
                 AccessibilityNodeInfo selected = null;
-                for (AccessibilityWindowInfo window : automation.getWindows()) {
-                    AccessibilityNodeInfo root = window.getRoot();
-                    if (root != null && "com.lcy.spatiallearning".contentEquals(root.getPackageName())) {
-                        Rect bounds = new Rect(); root.getBoundsInScreen(bounds);
-                        if (bounds.width() == width && bounds.height() == height) {
-                            if (selected != null) throw new IllegalStateException("Ambiguous native root size");
-                            selected = root;
+                // Each instrumentation connection asynchronously receives the native window list.
+                // Wait only for acquisition; never repeat an action that might already have executed.
+                long deadline = System.nanoTime() + 5_000_000_000L;
+                while (selected == null && System.nanoTime() < deadline) {
+                    for (AccessibilityWindowInfo window : automation.getWindows()) {
+                        AccessibilityNodeInfo root = window.getRoot();
+                        if (root != null && "com.lcy.spatiallearning".contentEquals(root.getPackageName())) {
+                            Rect bounds = new Rect(); root.getBoundsInScreen(bounds);
+                            if (bounds.width() == width && bounds.height() == height) {
+                                if (selected != null) throw new IllegalStateException("Ambiguous native root size");
+                                selected = root;
+                            }
                         }
                     }
+                    if (selected == null) Thread.sleep(100);
                 }
                 if (selected == null) throw new IllegalStateException("Observed native root not found");
                 boolean acted = act(selected, action, label);

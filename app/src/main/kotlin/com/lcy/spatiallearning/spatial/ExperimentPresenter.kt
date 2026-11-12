@@ -5,10 +5,11 @@ import com.lcy.spatiallearning.core.math.*
 import com.lcy.spatiallearning.state.*
 import com.lcy.spatiallearning.feature.projection.*
 import kotlin.math.*
+import com.lcy.spatiallearning.feature.mapping.*
 
 data class SceneSample(val index: Int, val position: Vec3, val positive: Boolean, val selected: Boolean)
 data class PlanePose(val position: Vec3, val yaw: Double, val pitch: Double)
-data class ExperimentFrame(val lesson: LessonId?,val stepId: String?,val samples: List<SceneSample>,val plane: PlanePose?,val observation: ObservationState,val retainedRatio: Double?=null,val mse: Double?=null,val projection: ProjectionFrame?=null)
+data class ExperimentFrame(val lesson: LessonId?,val stepId: String?,val samples: List<SceneSample>,val plane: PlanePose?,val observation: ObservationState,val retainedRatio: Double?=null,val mse: Double?=null,val projection: ProjectionFrame?=null,val mapping: MappingFrame?=null)
 
 /** Explicit experiment→world adaptation. Observation is a parent transform, never applied to math. */
 object ExperimentPresenter {
@@ -27,11 +28,10 @@ object ExperimentPresenter {
             ExperimentFrame(id,step.id,f.points.map { SceneSample(it.index,it.worldOriginal,false,it.index in f.focusedSamples) },
                 PlanePose(Vec3.ZERO,a.first,a.second),state.observation,f.manual.retainedRatio,f.manual.reconstructionMse,f)
         } else {
-            // Mapping's third feature is world up: (x,y,z)→(x,z,-y), a proper rotation.
-            // One fixed scale for both mapping datasets and every t/h; no data-dependent animated fit.
-            val points=lift(data.points2(),p.amount)
-            ExperimentFrame(id,step.id,points.mapIndexed { i,v->SceneSample(i,Vec3(v.x*0.13,v.z*0.13-0.65,-v.y*0.13),data.labels.getOrElse(i) { false },i in selected) },
-                PlanePose(Vec3(0.0,p.height*0.13-0.65,0.0),0.0,-90.0),state.observation)
+            val exercise=step.exerciseId?.let { catalog.exercises.getValue(it) }
+            val f=MappingPresenter.present(data.points2(),data.labels,p.amount,p.height,state.mapping.sample,exercise?.probe)
+            ExperimentFrame(id,step.id,f.samples.map { SceneSample(it.index,it.world,it.expected,it.index==f.focus) },
+                PlanePose(Vec3(0.0,p.height*.13-.65,0.0),0.0,-90.0),state.observation,mapping=f)
         }
     }
     /** SDK extrinsic ZXY with roll=0: normal=(sin(yaw)cos(pitch),-sin(pitch),cos(yaw)cos(pitch)). */

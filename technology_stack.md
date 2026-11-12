@@ -363,3 +363,15 @@ Main仍为Full Stage薄入口，增加固定id/tag的原生投影数据WindowCon
 共享点材质在高亮／类别切换时可能临时没有绑定实体；Kotlin字段不延长SDK原生引用计数寿命。按本机6.1公开Resource管理文档，在cyan／amber／selected创建后调用`toGlobal()`，owner销毁后显式`close()`；其他静态绑定材质仍由实体生命周期管理。真实模拟器查看2→1→8→1回归先复现closed UnlitMaterial，再修复通过，不能用仅持有字段替代原生资源持有。
 
 P07验收（2026-11-12）：47项core＋91项app共138项JVM和14项工具测试通过；debug／androidTest构建通过，lint为0error、21warning、1hint。真实模拟器整段课程`p07-accepted-course/verification.json`四项检查／恢复标志均true，受保护schema99原字节不变、crash缓冲为空。新增窗口关闭屏障先RED后GREEN，要求产品仍可见且目标根消失；截图另等待已观察到的关闭淡出结束，不把ACTION_CLICK接受视作最终画面。运行时debug／release各95个实际物理依赖坐标／文件／哈希与许可清单一致；无新增或升级依赖。真机输入／性能和实际学习时长仍未验收。
+
+### 6.7 P08显式映射与解析边界
+
+MappingPresenter直接消费lift／classify／boundary；Double数学坐标与固定实验→世界变换分离，输出稳定编号、目标与预测、混淆计数、解析边界和独立探针。MappingObjects在既有owner下分批创建有界原空间点／标记、72条边界线和映射预测标记，全部材质静态绑定，不在分类变化时解绑再复用。观察仅作用于映射组父变换，原空间始终固定。P07对象池、全局点材质持有／释放与ScenePublication继续复用。
+
+Stage沿用既有三个标题／结果附件槽位，按当前专题显示投影或映射内容；映射模型移到与已验收投影相同布局区域。增加固定id/tag的mapping-data WindowContainer（840×760dp），切步／专题关闭旧上下文。MappingInspection仅保存到唯一实时状态，SavedProgress排除，reset／Enter／Continue／ReturnHub清空；无schema迁移。core MappingAssessment按逐点实际classify检查，不用分类容差改变>=；MappingCompletion只汇总4道非可选核心题。
+
+本机公开6.1 mesh／Resource资料与既有Transform API为依据；托管Codegen入口实际返回Unsupported Editor Workflow input contract，没有托管通过声明。现有提供的design.md／plan与已运行架构作为增量设计依据，不另建JSON／HTML设计包或改成新ViewModel层。未增加／升级依赖、下载素材或重新setup工具。
+
+验证入口：先构建／安装当前debug与androidTest APK，再运行`python3 tools/verify_p08.py --device emulator-5554 --out app/build/reports/p08`；可加--smoke缩短为入口／中间表示检查。复用P06完整磁盘备份、Wi-Fi恢复、受保护版本退出与总结果合取，以及P07多根公共无障碍读取／动作／关闭屏障。仅模拟器，无真机指针／手柄／佩戴／性能结论。
+
+新增原生ANR保护将最新系统ANR的时间／Reason与本轮基线比较，检查结束及普通启动恢复均不得出现新的产品ANR；历史ANR与旧系统对话框单独保留。创建映射池和静态网格也在已让出主循环的suspend初始化序列内，不能只分批点池而保留同步网格构造。当前实际debug／release95个物理依赖哈希与许可清单一致，无新增依赖。

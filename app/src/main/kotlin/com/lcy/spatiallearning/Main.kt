@@ -1,6 +1,7 @@
 package com.lcy.spatiallearning
 
 import androidx.compose.ui.unit.dp
+import com.lcy.spatiallearning.feature.mapping.MappingDataPanel
 import com.lcy.spatiallearning.feature.hub.HubScene
 import com.lcy.spatiallearning.feature.projection.ProjectionDataPanel
 import com.lcy.spatiallearning.ui.*
@@ -20,5 +21,8 @@ fun mainApp(scope: SpatialAppScope) = with(scope) {
     }
     WindowContainer(LearningWindows.PROJECTION_DATA,form=Form.Planar,defaultSize=WindowContainerSize(820.dp,780.dp),enableMaterialBackground=false) {
         PicoTheme { LearningAccess { ProjectionDataPanel(it) } }
+    }
+    WindowContainer(LearningWindows.MAPPING_DATA,form=Form.Planar,defaultSize=WindowContainerSize(840.dp,760.dp),enableMaterialBackground=false) {
+        PicoTheme { LearningAccess { MappingDataPanel(it) } }
     }
 }

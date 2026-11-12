@@ -14,6 +14,7 @@ import com.lcy.spatiallearning.core.lesson.*
 import com.lcy.spatiallearning.state.*
 import com.lcy.spatiallearning.spatial.*
 import com.lcy.spatiallearning.feature.projection.*
+import com.lcy.spatiallearning.feature.mapping.*
 import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 import java.util.Locale
 
@@ -49,6 +50,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
         }
         Caption("已浏览 ${p.visited.size} 步 · 已通过 ${p.exercises.values.count { it.solved }} 道自检（不代表掌握认证）")
         if(id==LessonId.PROJECTION && step.id=="projection.debrief") ProjectionCompletionPanel(view)
+        if(id==LessonId.MAPPING && step.id=="mapping.debrief") MappingCompletionPanel(view)
     }
 }
 
@@ -76,11 +78,12 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
 }
 
 @Composable fun ExperimentControls(view: LearningView) {
-    val projection=remember(view.state) { ExperimentPresenter.present(view.service.reducer.catalog,view.state).projection }
+    val frame=remember(view.state) { ExperimentPresenter.present(view.service.reducer.catalog,view.state) }
+    val projection=frame.projection;val mapping=frame.mapping
     Panel(header={
         Heading("实验控制");CloseWindow("关闭控制",LearningWindows.CONTROLS)
         StorageNotice(view)
-        if(projection!=null) ProjectionResultFeedback(view,projection) else Feedback(view.state.feedback)
+        if(projection!=null) ProjectionResultFeedback(view,projection) else if(mapping!=null) MappingFeedback(view,mapping) else Feedback(view.state.feedback)
     }) {
         val id=view.state.currentLesson;val key=view.context
         if(id==null || key==null) Body("已返回中枢，请先进入一个专题。") else {
@@ -88,7 +91,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
             Body(stepTitle(step.id))
             var section by remember(step.id) { mutableStateOf(if(step.exerciseId!=null) 2 else 0) }
             SegmentControl {
-                (if(id==LessonId.PROJECTION) listOf("观察","参数","自检","对照") else listOf("观察","参数","自检")).forEachIndexed { index,label ->
+                listOf("观察","参数","自检","对照").forEachIndexed { index,label ->
                     SegmentItem(selected=section==index,title={Text(label,fontSize=20.sp,color=PicoTheme.colorScheme.labelPrimaryLight)},onClick={
                         section=index
                         if(view.enabled) view.send(InputIntent.Mode(if(index==1 && step.adjustable) ManipulationMode.PARAMETERS else ManipulationMode.OBSERVE,key))
@@ -155,7 +158,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
             }
                     if(step.exerciseId==null) Caption("本步没有自检，可以继续观察或切换步骤。")
                 }
-                else -> if(projection!=null) ProjectionComparisonControls(view,projection)
+                else -> if(projection!=null) ProjectionComparisonControls(view,projection) else if(mapping!=null) MappingComparisonControls(view,mapping)
             }
         }
     }

@@ -13,25 +13,26 @@ import time
 import xml.etree.ElementTree as ET
 from types import SimpleNamespace
 from progress_backup import ProgressBackup
-from native_layers import assign_layers
+from native_layers import assign_layers,new_product_anr
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--device',required=True)
 parser.add_argument('--out',type=Path,required=True)
 parser.add_argument('--all-panels',action='store_true',help='Read all native roots with the self-targeted P07 test probe')
 parser.add_argument('--accessibility-input',action='store_true',help='Use public Android accessibility actions; verify actual UI/state changes separately')
-parser.add_argument('--course-smoke',action='store_true',help='Only P07 entry/data-window smoke with the course case')
+parser.add_argument('--course-smoke',action='store_true',help='Short native course smoke with the selected course')
 cases=parser.add_mutually_exclusive_group()
 cases.add_argument('--protected-exit-only',action='store_true',help='Only verify future-version no-write exit and restoration')
 cases.add_argument('--layout-only',action='store_true',help='Capture the three native control sections and restore originals')
+cases.add_argument('--mapping-course',action='store_true',help='P08 native feature mapping course')
 cases.add_argument('--projection-course',action='store_true',help='P07 native course; normally invoked through verify_p07.py')
 args=parser.parse_args()
 if args.accessibility_input and not args.all_panels:
     parser.error('--accessibility-input requires --all-panels')
-if args.course_smoke and not args.projection_course:
-    parser.error('--course-smoke requires --projection-course')
-if args.projection_course and not (args.all_panels and args.accessibility_input):
-    parser.error('P07 course requires all-panel reading and verified native accessibility input')
+if args.course_smoke and not (args.projection_course or args.mapping_course):
+    parser.error('--course-smoke requires a native course mode')
+if (args.projection_course or args.mapping_course) and not (args.all_panels and args.accessibility_input):
+    parser.error('Native course requires all-panel reading and verified native accessibility input')
 if not args.device.startswith('emulator-'):
     raise SystemExit('Development emulator only.')
 args.out.mkdir(parents=True,exist_ok=True)
@@ -244,13 +245,18 @@ backup=ProgressBackup.capture(args.out,original)
 records.append({'originalBackup':str(backup.path)})
 try:
     if args.all_panels:
+        original_anr=shell('dumpsys','activity','lastanr').stdout
+        (args.out/'pre-existing-anr.txt').write_text(original_anr)
         (args.out/'pre-existing-crash.txt').write_text(shell('logcat','-b','crash','-d').stdout)
         shell('logcat','-b','crash','-c')
     reset_test_progress()
     shell('svc','wifi','disable')
     assert shell('settings','get','global','wifi_on').stdout.strip()=='0'
     launch_app()
-    if args.projection_course:
+    if args.mapping_course:
+        from verify_p08 import run_course
+        run_course(SimpleNamespace(**globals()),args.course_smoke)
+    elif args.projection_course:
         from verify_p07 import run_course
         run_course(SimpleNamespace(**globals()),args.course_smoke)
     elif args.layout_only:
@@ -360,6 +366,10 @@ try:
         records.append({'futureTextTransport':repr(transport),'exactBytesUnchanged':actual==future})
         assert actual==future
         records.append({'protectedVersionExit':True,'originalUnchanged':True})
+    if args.all_panels:
+        current_anr=shell('dumpsys','activity','lastanr').stdout
+        (args.out/'anr.txt').write_text(current_anr)
+        assert not new_product_anr(original_anr,current_anr,package),'New product ANR recorded during native checks'
     crash=shell('logcat','-b','crash','-d','-t','80').stdout
     (args.out/'crash.txt').write_text(crash)
     assert not crash.strip(),'Crash buffer is not empty'
@@ -401,12 +411,16 @@ finally:
             try:
                 if restored and wifi_restored:
                     launch_app()
+                    if args.all_panels:
+                        restored_anr=shell('dumpsys','activity','lastanr').stdout
+                        (args.out/'restored-anr.txt').write_text(restored_anr)
+                        assert not new_product_anr(original_anr,restored_anr,package),'New product ANR during restoration'
                     app_restored=True
             finally:
                 (args.out/'verification.json').write_text(json.dumps({
                     'passed':checks and restored and wifi_restored and app_restored,
-                    'case':('projection-smoke' if args.course_smoke else 'projection-course') if args.projection_course else 'layout' if args.layout_only else 'protected-exit' if args.protected_exit_only else 'full',
+                    'case':('mapping-smoke' if args.course_smoke else 'mapping-course') if args.mapping_course else ('projection-smoke' if args.course_smoke else 'projection-course') if args.projection_course else 'layout' if args.layout_only else 'protected-exit' if args.protected_exit_only else 'full',
                     'checksPassed':checks,'progressRestored':restored,'wifiRestored':wifi_restored,
                     'appRestored':app_restored,'backupPath':str(backup.path),'device':args.device,
                     'records':records},ensure_ascii=False,indent=2)+'\n')
-print(('P07' if args.projection_course else 'P06')+' native integration PASS; original progress and Wi-Fi restored',flush=True)
+print(('P08' if args.mapping_course else 'P07' if args.projection_course else 'P06')+' native integration PASS; original progress and Wi-Fi restored',flush=True)

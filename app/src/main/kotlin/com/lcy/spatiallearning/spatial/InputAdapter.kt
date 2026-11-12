@@ -111,7 +111,7 @@ class InputAdapter(private val service: LearningService, scope: CoroutineScope) 
                 if(exercise?.kind==com.lcy.spatiallearning.content.ExerciseKind.PROJECTION_PAIR) {
                     val old=state.lessons.getValue(intent.context.lesson).exercises[exercise.id]?.selectedSamples.orEmpty()
                     LearningAction.SelectSamples(if(intent.index in old) old-intent.index else if(old.size==2) listOf(intent.index) else old+intent.index)
-                } else if(intent.context.lesson==LessonId.PROJECTION) LearningAction.InspectSample(intent.index) else return false
+                } else LearningAction.InspectSample(intent.index)
             }
             is InputIntent.Mode -> { mutableMode.value=intent.mode;null }
             is InputIntent.Drag -> {

@@ -8,6 +8,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import com.lcy.spatiallearning.ui.LearningView
 import com.lcy.spatiallearning.feature.projection.*
+import com.lcy.spatiallearning.feature.mapping.*
 import com.lcy.spatiallearning.content.LessonId
 import com.pico.spatial.core.ecs.*
 import com.pico.spatial.core.ecs.resource.*
@@ -39,9 +40,9 @@ fun NativeLearningScene(view: LearningView,primary: @Composable ()->Unit) {
             },
         attachments={
             AttachmentPanel("learning-primary") { primary() }
-            AttachmentPanel("projection-original-title") { ProjectionTitle(false) }
-            AttachmentPanel("projection-record-title") { ProjectionTitle(true,frame.projection) }
-            AttachmentPanel("projection-readout") { ProjectionScene(view,frame.projection) }
+            AttachmentPanel("projection-original-title") { if(frame.lesson==LessonId.MAPPING) MappingTitle(false) else ProjectionTitle(false) }
+            AttachmentPanel("projection-record-title") { if(frame.lesson==LessonId.MAPPING) MappingTitle(true) else ProjectionTitle(true,frame.projection) }
+            AttachmentPanel("projection-readout") { if(frame.lesson==LessonId.MAPPING) MappingScene(view,frame.mapping) else ProjectionScene(view,frame.projection) }
         },
         initial=initial@{ content,attachments->
             if(holder.publication.disposed) return@initial
@@ -78,9 +79,9 @@ private class LearningSceneHolder {
     private var positioned=false
     fun place(id: LessonId?) {
         val active=id!=null
-        projectionPanels.forEach { it.enabled=id==LessonId.PROJECTION }
+        projectionPanels.forEach { it.enabled=id!=null }
         if(id==lesson && positioned) return
-        panel?.transform()?.setPosition(if(id==LessonId.PROJECTION) Vector3(-.95f,1.35f,-2.3f) else if(active) Vector3(-.85f,1.35f,-2.3f) else Vector3(0f,1.65f,-2.35f))
+        panel?.transform()?.setPosition(if(active) Vector3(-.95f,1.35f,-2.3f) else Vector3(0f,1.65f,-2.35f))
         if(panel!=null) { lesson=id;positioned=true }
     }
 }
@@ -100,6 +101,7 @@ private class LearningSceneObjects(private val capacity: Int) {
     private var applied: ExperimentFrame?=null
     private var destroyed=false
     private val projection: ProjectionObjects
+    private var mapping: MappingObjects?=null
     init {
         root.setName("learning_scene_owner")
         val stone=PhysicallyBasedMaterial.create().apply {
@@ -137,11 +139,14 @@ private class LearningSceneObjects(private val capacity: Int) {
             observation.addChild(point);points.add(point)
         }
         projection.populate(alive)
+        delay(16);if(!alive()) return
+        mapping=MappingObjects(capacity,observation,root)
+        mapping?.populate(alive)
     }
     fun apply(frame: ExperimentFrame) {
         if(frame==applied) return
         observation.enabled=frame.lesson!=null
-        observation.transform().setPosition(if(frame.lesson==LessonId.PROJECTION) Vector3(.20f,1.9f,-3.2f) else Vector3(.70f,1.65f,-3.1f))
+        observation.transform().setPosition(if(frame.lesson!=null) Vector3(.20f,1.9f,-3.2f) else Vector3(.70f,1.65f,-3.1f))
         observation.transform().setEulerAngles(EulerAngles(frame.observation.pitch.toFloat(),frame.observation.yaw.toFloat(),0f))
         frame.plane?.let { p->
             plane.transform().setPosition(Vector3(p.position.x.toFloat(),p.position.y.toFloat(),p.position.z.toFloat()))
@@ -160,6 +165,7 @@ private class LearningSceneObjects(private val capacity: Int) {
             }
         }
         projection.apply(frame.projection)
+        mapping?.apply(frame.mapping)
         applied=frame
         Log.i("P06","frame lesson=${frame.lesson} step=${frame.stepId} samples=${frame.samples.size} view=${frame.observation.yaw},${frame.observation.pitch} plane=${frame.plane} mse=${frame.mse} owner=1 capacity=$capacity")
     }

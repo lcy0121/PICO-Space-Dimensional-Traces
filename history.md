@@ -694,3 +694,21 @@ ProjectionAssessment按课程的最小保留比例／最大相对重构误差判
 本地收据：dd9ac2d为P07实现，daa1c2d为独立审查关闭屏障修复、保护测试及正式验收文档。完整课程和最终布局均通过后，卸载仅用于验证的com.lcy.spatiallearning.test，保留产品普通中枢和原进度。所有提交复用phase/p07-projection；没有merge、push、远端创建、PR或公开上传。
 
 卸载测试包后最终只读核对：产品进程仍在，普通中枢实际截图已查看；files下只有profileInstalled，无六种进度文件，与原不存在清单一致；Wi-Fi为原值1，crash为空，包列表只有产品包。main仍为43e8bbb6，未改动。
+
+## 2026-11-12：P08显式特征映射主专题（实施中）
+
+用户授权整个P08。初始工作区干净，固定分支尚不存在，从已验收429afd3首次创建phase/p08-feature-mapping，无merge／push。复核P／A后，A00-T02与P14仍为非阻断外部等待。沿用七文档、既有唯一服务／领域状态与Stage，临时ledger放/private/tmp，不新建草图包或.superpowers目录。现有设计4.2、plan10及P05脚本作为增量设计依据，不另建JSON／HTML设计或第二套存储／ViewModel架构；代价为专项追踪与行为验证。
+
+MCP先检索匹配BOM6.1.9／知识6.1的原生mesh／transform／材质生命周期，再读取本机公开mesh、Resource资料，复用已验证API。托管root入口先返回具体缺字段校验，按反馈补全mode／workspace／goal／acceptanceCriteria／previews后返回Unsupported Editor Workflow input contract；不虚报托管通过，不升级或setup工具。同一宿主工具未改变，复用既有doctor范围；项目无本地选择器配置，不声称其已对齐。
+
+MappingPresenter的5个契约实际RED（NotImplementedError）后GREEN，涵盖连续中间坐标、原始编号／固定尺度、24组t/h分类与计数、退化／超界边界、独立等号探针、迁移与防御快照。core MappingAssessment的5项实际RED后GREEN，严格>=含等号、错分比例、迁移阈值、退化混合标签与非法输入；4项状态测试中临时焦点与导航实际失败再修复，查看不落盘不替代答案，观察隔离与提示来源沿用既有规则。完成汇总3项先NotImplementedError再GREEN，浏览／解释／可选档案不替代四题成功。
+
+原生对象池静态绑定材质，只改位姿／enabled，避免已复现过的最后材质引用归零问题；72段边界与点池分批创建并检查owner存活，切专题不累积。Stage复用既有标题与读数槽位，新增主动打开的映射数据窗口；原空间与三维预测、原标签、当前查看样本与探针来自同一数学快照。首轮完整原生课程正在执行，仍未勾选P08。
+
+当前52项core＋103项app共155项JVM全部通过，15项Python工具保护测试通过；debug／androidTest构建成功，lint为0error、21warning、1hint。未把当前已通过的局部／构建结果作为原生整体验收或真机／学习效果证据。
+
+首轮p08-course在关闭设置时读不到目标根，failure现场仍见设置、crash为空，三项恢复均true。最初按探针连接窗口列表延迟调查，在动作前增加5秒只读获取等待（找不到不执行，保持唯一匹配，不重试动作）。随后p08-course-rerun截图实际出现“维迹没有响应”，普通启动恢复false，原进度与Wi-Fi仍true；没有忽略失败。读取系统lastanr、dropbox与exit-info确认FocusEvent等待5000ms，主线程在MappingObjects构造器的grid addChild；先前单凭读取失效的解释不足。将新增静态几何构造移入suspend populate，网格逐组让出主循环并检查owner存活，回归以真实启动／完整流程为准。旧ANR及系统crash_dump helper日志归档，不冒称应用crash为空就不存在ANR。
+
+启动修复候选APK为a97f9b9d568e3a419434e6ce48c125adee24b4d9dcea9a63b7f73ff80c8dae6d。最后一次失败画面仍为旧13:48:54 ANR系统窗口，lastanr时间未更新；重新安装／force-stop未自动移除该系统对话框。通过实际uiautomator导出的系统包、layer6577和“关闭应用”控件边界操作一次，核对该窗口消失及普通中枢画面，不使用FOV猜测。新增ANR检测保护先RED后GREEN：只比较最新ANR时间及Reason中的产品身份，不把其他应用或历史记录误认为本轮失败；检查末尾与普通启动恢复后都执行比对。
+
+当前debug／release各95个去重后的实际物理依赖坐标／文件／SHA-256均与P07及bundled legal/dependencies.json一致（原解析列表96条含重复物理项），无新增／升级运行时依赖。工具15项通过，155项JVM通过；最终原生整段流程继续执行，P08仍不勾选。

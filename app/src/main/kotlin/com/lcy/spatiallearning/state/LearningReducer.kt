@@ -24,8 +24,9 @@ class LearningReducer(val catalog: ContentCatalog) {
         return try { when(action) {
             is LearningAction.InspectSample -> {
                 val data=current?.let { catalog.datasets.getValue(it.datasetId) }
-                if(s.currentLesson!=LessonId.PROJECTION || data==null || action.index !in data.points.indices) invalid("Invalid sample")
-                else s.copy(projection=s.projection.copy(sample=action.index))
+                if(s.currentLesson !in setOf(LessonId.PROJECTION,LessonId.MAPPING) || data==null || action.index !in data.points.indices) invalid("Invalid sample")
+                else if(s.currentLesson==LessonId.PROJECTION) s.copy(projection=s.projection.copy(sample=action.index))
+                else s.copy(mapping=MappingInspection(action.index))
             }
             is LearningAction.PreviewPca -> {
                 if(s.currentLesson!=LessonId.PROJECTION || current==null) return invalid("PCA reference requires projection data")
@@ -40,13 +41,13 @@ class LearningReducer(val catalog: ContentCatalog) {
                 val st=if(action.stepId==null) l.steps.first() else l.steps.firstOrNull { it.id==action.stepId } ?: return invalid("Unknown step")
                 val old=s.lessons.getValue(l.id)
                 val visited=java.util.Collections.unmodifiableSet(old.visited+st.id)
-                commit(s.copy(currentLesson=l.id,lastLesson=l.id,observation=ObservationState(),projection=ProjectionInspection(),feedback=null,
+                commit(s.copy(currentLesson=l.id,lastLesson=l.id,observation=ObservationState(),projection=ProjectionInspection(),mapping=MappingInspection(),feedback=null,
                     lessons=immutable(s.lessons+(l.id to old.copy(stepId=st.id,parameters=st.initial,visited=visited)))))
             }
             is LearningAction.Continue -> {
                 val id=action.lesson ?: s.lastLesson ?: return s
                 if(catalog.lessons[id]?.available!=true) return invalid("Topic unavailable")
-                commit(s.copy(currentLesson=id,lastLesson=id,observation=ObservationState(),projection=ProjectionInspection(),feedback=null))
+                commit(s.copy(currentLesson=id,lastLesson=id,observation=ObservationState(),projection=ProjectionInspection(),mapping=MappingInspection(),feedback=null))
             }
             is LearningAction.Observe -> if(action.yaw.isFinite() && action.pitch.isFinite())
                 s.copy(observation=ObservationState(action.yaw.coerceIn(-60.0,60.0),action.pitch.coerceIn(-35.0,35.0))) else invalid("Invalid observation")
@@ -83,8 +84,8 @@ class LearningReducer(val catalog: ContentCatalog) {
             LearningAction.Retry -> changeExercise { it.copy(answer=null,selectedSamples=emptyList()) }
             LearningAction.Hint -> changeExercise { it.copy(hintsUsed=(it.hintsUsed+1).coerceAtMost(exercise!!.hints.size)) }
             LearningAction.Explain -> changeExercise { it.copy(explanationViewed=true) }
-            LearningAction.ResetExperiment -> if(current==null || progress==null) s else commit(update(progress.copy(parameters=current.initial)).copy(projection=ProjectionInspection()))
-            LearningAction.ReturnHub -> commit(s.copy(currentLesson=null,observation=ObservationState(),projection=ProjectionInspection(),feedback=null))
+            LearningAction.ResetExperiment -> if(current==null || progress==null) s else commit(update(progress.copy(parameters=current.initial)).copy(projection=ProjectionInspection(),mapping=MappingInspection()))
+            LearningAction.ReturnHub -> commit(s.copy(currentLesson=null,observation=ObservationState(),projection=ProjectionInspection(),mapping=MappingInspection(),feedback=null))
             is LearningAction.DiscoverClue -> if(action.id !in catalog.clues) invalid("Unknown clue") else commit(s.copy(clues=immutable(s.clues+(action.id to (s.clues[action.id]==true || action.viewed)))))
             is LearningAction.Configure -> commit(s.copy(settings=action.settings))
             LearningAction.ClearAll -> initial().copy(revision=Math.addExact(s.revision,1))
@@ -110,7 +111,7 @@ class LearningReducer(val catalog: ContentCatalog) {
                 assessProjectionTarget(d.points3(),p.basis,
                     if(e.kind==ExerciseKind.PROJECTION_RATIO) ProjectionTarget.MIN_RETAINED_RATIO else ProjectionTarget.MAX_RECONSTRUCTION_FRACTION,e.threshold!!)
             }
-            ExerciseKind.MAPPING_SEPARATION -> if(d.points2().map { classify(it,p.amount,p.height) }==d.labels) AssessmentResult.Correct else AssessmentResult.TryAgain(Feedback.PREDICTION_MISMATCH)
+            ExerciseKind.MAPPING_SEPARATION -> assessMappingSeparation(d.points2(),d.labels,p.amount,p.height)
             ExerciseKind.MAPPING_PREDICTION -> error("Handled above")
         }
     }

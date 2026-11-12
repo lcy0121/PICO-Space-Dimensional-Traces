@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 class VerificationModeTest(unittest.TestCase):
     def test_incomplete_course_or_accessibility_mode_cannot_relabel_a_partial_run(self):
-        for options in [['--course-smoke'],['--accessibility-input'],['--projection-course']]:
+        for options in [['--course-smoke'],['--accessibility-input'],['--projection-course'],['--mapping-course']]:
             with self.subTest(options=options), tempfile.TemporaryDirectory() as directory:
                 arguments=['verify_p06.py','--device','emulator-test','--out',directory,*options]
                 with patch.object(sys,'argv',arguments), patch('subprocess.run') as command, contextlib.redirect_stderr(io.StringIO()):
