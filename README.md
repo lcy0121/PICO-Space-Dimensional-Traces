@@ -2,67 +2,47 @@
 
 **机器学习的几何之旅**
 
-维迹（Dimensional Traces，暂定名）是面向 PICO OS 6 的空间学习产品，围绕投影、PCA 和非线性特征映射，让初学者观察、操作并理解公式背后的数据关系。项目源于 [PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/) 的 Spatial 空间应用创作赛道。
+面向PICO OS6的原生空间学习产品，用投影、PCA与显式非线性特征映射连接公式和数据关系，源于[PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/)。面向懂坐标／向量／基本函数的大学生，无需已有机器学习知识；提供精选直觉训练，不替代整门课程，不接受任意数据导入。
 
-私有仓库：[PICO-Space-Dimensional-Traces](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)。报名名：**维迹空间团队**；单人开发、AI辅助。
+私有[仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)，报名名“维迹空间团队”，单人开发、AI辅助。暂定产品名“维迹”。项目[MIT](LICENSE)，第三方遵循各自[许可告知](THIRD_PARTY_NOTICES.md)，仓库保持私有。
 
-**当前状态：P07投影／PCA专题已完成原生对照、四道主线自检和模拟器完整验收；中枢、续学和本机进度沿用P06。P08映射、原空间解析边界和四道自检也已完成模拟器整体验收；最终美术及真机验收仍待后续P项。**
+**当前P01–P08已完成：**黑石中枢、投影／PCA与特征映射两主专题、精确控件、自检、本机进度，已在PICO Emulator通过完整课程与存档恢复验收。P09档案／解谜、P10最终美术音频、P11学习试用及P14真机尚未完成。暂无发布APK下载。
 
-## 适合谁
+| 内容 | 当前可用／目标 |
+| --- | --- |
+| 投影／PCA | 8步主线＋2可选，4核心题＋零方差题；重叠、重构、指标、真实PCA、迁移 |
+| 显式特征映射 | 6步主线＋1可选，4核心题；连续表示、分隔平面、原空间解析边界、迁移 |
+| 距离／KNN、PCA分类反例 | P12待范围决定，当前不可用 |
+| 叙事／视觉／声音 | 有黑石原生基线与两条线索文案；完整档案谜题、最终美术与音频未交付 |
 
-正在学习第一门机器学习课程，理解坐标、向量和基本函数，希望把公式与数据空间联系起来的大学生。没有机器学习基础也可进入专题，产品将提供必要讲解。
+重点专题各10–15分钟是待试用目标；开发自动化走查耗时不代表学习时长或效果。
 
-它提供精选主题的空间直觉训练，不替代整门课程，也不提供任意数据集分析。
+## 当前如何使用
 
-## 可学到什么
+启动进入中枢，选择任一可用专题或继续最近步骤；目录可自由跳转，无答对／解谜前置锁。打开讲解、控制、设置或专题数据窗口；预置、编号、滑块／步进和检查共用同一学习状态。观察与调参分别重置，不自动移动镜头。探索显示客观变化，主动检查才记答题；可重试、取提示／看解释，回顾保留帮助来源，不将看解释称独立完成。
 
-| 专题 | 你将探索的问题 | 首版定位 |
-| --- | --- | --- |
-| 投影与 PCA | 压成二维时丢掉了什么？怎样选择保留方差的方向？ | 重点专题 |
-| 非线性特征映射 | 换一种表示，原本分不开的数据为何可能被平面分开？ | 重点专题 |
-| 距离与 KNN | 谁影响了预测？特征尺度为何改变邻居？ | 较短入门 |
-| PCA 与分类取舍 | 保留更多方差，为什么不一定更容易分类？ | 可选进阶 |
+投影同时显示原始实心点、空心重构、当前查看样本残差及二维记录板，区分8样本／4落点；数据窗可看均值、中心化、二维、重构与误差。真实PCA预览保留手动平面，返回手动后检查；精确与近似可接受有不同解释，零方差比例不适用。
 
-每个重点专题预计约 10–15 分钟，随后可继续自由探索。具体内容以实际交付版本为准。
+映射同步显示三维抬升、原空间、平面与解析圆／退化边界、逐点目标和预测，t表示变换程度，非训练SVM。原空间负类方块／正类球，预测正类有浅外框；边界探针单独计，不加入样本总数。
 
-## 一个可探索的知识世界
+核心离线、无账号，进度在本机；启动回中枢，继续恢复各专题步骤／参数。重置当前实验保留其他进度，清空全部需确认。保存失败维持上次确认状态并提示重试，未来版本存档受保护停止写入，退出仍可无写入离开。卸载／清数据可能移除进度。减少动态与声音开关已保存，当前无自动动画／镜头或音频播放，关声音不隐藏文字。
 
-你以探索者身份进入黑石中枢，在少量暖光指引下选择专题。关键概念通过数据和空间的变化展开；档案片段逐渐揭示背景。
+原地／坐姿与自然输入为设计目标，实际佩戴、手势／指针／手柄、字号深度与头显性能仍待真机；模拟器通过不能替代这些验收。
 
-- 讲解、演示、操作与解释相互对应。
-- 直接操作空间对象，也可使用精确控件。
-- 主动检查练习结果，获取提示、重试或查看解释。
-- 解谜不锁住课程，可自由进入任何已交付专题。
-- 原地或坐着即可完成核心任务，支持减少动态效果。
+## 开发版构建与运行
 
-视觉追求深邃、安静和清晰：黑石与空间具有可辨认的轮廓，知识对象和文字始终可读。电影与文学提供氛围参考，正式美术采用原创或适用授权资源。
+已验证工具线：Node≥20、PICO CLI0.6.1、JDK21、Android SDK35／BuildTools35.0.0，仓库Wrapper8.13；Android Studio／PDC非必装。详细路径、版本与官方无需NDA澄清见[技术栈](technology_stack.md)／[历史](history.md)。首次构建需联网取依赖。
 
-## 如何使用
-
-正式版本发布后，将提供兼容 PICO OS 6 设备可安装的 APK 及具体安装说明。预期流程是：
-
-1. 启动应用，进入中枢，选择投影或特征映射专题。
-2. 阅读必要概念，按照演示调整对象与参数。
-3. 主动检查练习，按提示再次尝试；也可直接探索其他专题。
-4. 自愿收集线索、查看档案；退出后在下次启动时继续。
-
-核心学习无需网络或账号，进度保存在本机。重新安装或清除应用数据可能移除本地进度；最终恢复行为以交付版本说明为准。
-
-上述是正式产品的目标流程，当前调试APK已提供中枢与投影／PCA原生专题；映射提供连续抬升、原空间边界、逐点对照与自检，并通过模拟器整段验收。PICO Emulator 用于开发期运行验证，不代表真机输入、舒适度和性能已通过测试。
-
-## 开发版构建与启动
-
-环境：Node.js≥20、PICO CLI0.6.1、JDK21、Android SDK35及Build Tools35.0.0；Gradle8.13由仓库Wrapper提供。Android Studio／PDC不是当前CLI路线的必装项。具体已验证版本和路径见[技术栈](technology_stack.md)。PICO官方已澄清公开工具链无需另签NDA，来源见[历史记录](history.md)。
-
-在已按官方路线配置好工具的本机终端，从仓库根目录执行：
+在配置好的本机终端、仓库根目录执行：
 
 ```sh
-./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
+./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
+python3 -m unittest discover -s tools -p 'test_*.py'
 pico-cli emulator start --avd Dimensional_Traces_6_1 --bundle-version 6.1.0 --source cn --yes
 pico-cli device list --format json
 ```
 
-首次使用、无该AVD时，先执行 `pico-cli emulator create --avd Dimensional_Traces_6_1 --bundle-version 6.1.0 --source cn --yes`。从设备列表确认目标ID后安装、启动；将下例 `emulator-5554` 替换为实际ID：
+若尚无该AVD，先运行`pico-cli emulator create --avd Dimensional_Traces_6_1 --bundle-version 6.1.0 --source cn --yes`。确认实际设备ID，再将下例emulator-5554替换为所选目标：
 
 ```sh
 pico-cli app install app/build/outputs/apk/debug/app-debug.apk --replace --device emulator-5554
@@ -70,35 +50,16 @@ pico-cli app stop com.lcy.spatiallearning --device emulator-5554
 pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 ```
 
-结束体验时执行 `pico-cli app stop com.lcy.spatiallearning --device emulator-5554`。
+体验结束用同一stop命令。stop→launch用于清理更新后旧任务状态。调试包0.1.0-dev、最低API35、arm64-v8a、本机debug签名；core纯Kotlin/JVM测试无需Android／头显。
 
-开发版versionName为 `0.1.0-dev`，最低Android API35，使用本机debug签名；不提供发布下载链接。初次构建需联网取得依赖。core是独立Kotlin/JVM模块，提供投影、PCA、特征映射及练习判定，测试不依赖Android或头显。P05的内容、状态、存档测试已接入同一命令。第三方组件与包内告知见[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+当前主机回归为159项JVM＋15项Python通过，debug／androidTest构建及lint通过（有警告）。原生验收入口：`python3 tools/verify_p07.py --device emulator-5554 --out app/build/reports/p07`／`verify_p08.py`（对应out改p08），可加--smoke但仅缩短路径。先构建并安装两份APK；脚本只允许开发模拟器，以公共Android无障碍操作原生控件，结束核对恢复原进度、Wi-Fi与普通启动，完整原件／不存在清单保留在输出目录；测试APK不属产品分发。P05为独立存储探针，P03旧实验台与P06单根脚本不替代当前多窗口课程验收；具体限制见技术栈。
 
-## 产品效果
+## 产品方向与开发资料
 
-启动于原生黑石中枢，可直接进入投影或特征映射，并继续各自最近步骤。通过目录任意跳转，独立打开讲解与控制窗口。编号选择、预置、滑块／步进和自检均消费同一学习状态；观察和实验参数分别重置，不自动移动镜头。
+深邃、安静、清楚的黑石中枢，以暖光和知识对象引导；后续少量档案揭示背景，解谜不锁课程。最终美术采用原创／适用授权资源，电影文学仅氛围参考，视觉与理解同等重要。
 
-投影专题包含原始实心点、空心重构、当前查看样本的残差与独立二维记录板；8个样本形成4个落点时会明确计数。可打开投影数据窗口检查均值、中心化、二维坐标、重构与残差。PCA参考来自当前数据的真实计算，往返查看保留手动平面；参考模式不能替你完成手动题设，查看算法参考会记录为参考解释。主线四题区分精确正确、容差内近似可接受与尚需调整，回顾保留提示／解释使用情况；另有零方差解释。
-
-设置支持减少动态与独立声音开关，当前无自动动画／镜头，音频内容尚未开放；关闭声音不隐藏文字。重置当前实验不清其他进度；清空全部另需确认。未知存档版本停止写入，保存失败提示重试，不把未确认操作发布为已保存。
-
-P07开发验收入口为`python3 tools/verify_p07.py --device emulator-5554 --out app/build/reports/p07`，可加`--smoke`核对入口、样本切换、数据窗口和PCA窗口关闭。先构建`:app:assembleDebug :app:assembleDebugAndroidTest`并在开发模拟器安装两份APK。脚本通过Android公共无障碍动作操作真实原生控件，另核对界面与保存，结束还原原进度与Wi-Fi；全部原件及不存在清单保留在输出目录。空间指针／手柄不由此通过，测试APK不属于产品分发包；完整环境和运行边界见技术栈。
-
-P03脚本是历史实验台入口；P05存储探针仍可独立运行。P06旧单根脚本不证明P07多附件图层定向输入。P08开发验收入口为`python3 tools/verify_p08.py --device emulator-5554 --out app/build/reports/p08`，同样需要当前两份APK并自动恢复原件；P09档案／解谜及P10最终美术仍未交付。10–15分钟为学习体验目标，开发自动化走查耗时不等于学习时长，理解效果留P11试用；模拟器不证明真实手势、佩戴或头显性能。
-
-## 面向开发者
-
-采用 Kotlin、Compose／SpatialUI 和 PICO Spatial SDK，生成原生 APK。数学计算与呈现分离，内容与进度本地处理。
-
-- [产品设计](design.md)：用户、内容、世界与交互。
-- [技术栈](technology_stack.md)：架构、工具和版本状态。
-- [开发计划](plan.md)：P项、T项、下一批待办和验收标准。
-- [第三方告知](THIRD_PARTY_NOTICES.md)：依赖与资源来源及许可。
-
-分支：每P项一个、每A项-T项各一个，修订复用；映射见开发计划。
-
-Stage工程与P03原生实验台已有模拟器验证；安装后的stop→launch顺序用于清理更新后旧任务状态。
-
-## 项目与许可状态
-
-项目采用 [MIT License](LICENSE)，仓库当前保持私有。第三方项目保留各自许可，实际使用情况以 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 为准。
+- [design.md](design.md)：用户、内容、体验与设计取舍。
+- [technology_stack.md](technology_stack.md)：真实架构、工具、数学／状态规格和验证边界。
+- [plan.md](plan.md)：全部P／A／T项、固定分支、验收与下一批。
+- [history.md](history.md)：实际过程、结果、失败／修复与可追溯原始记录。
+- [AGENTS.md](AGENTS.md)：单人AI辅助开发规则；每P项一个、每A项-T项各一个固定分支，修订复用。
