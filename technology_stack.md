@@ -375,3 +375,5 @@ Stage沿用既有三个标题／结果附件槽位，按当前专题显示投影
 验证入口：先构建／安装当前debug与androidTest APK，再运行`python3 tools/verify_p08.py --device emulator-5554 --out app/build/reports/p08`；可加--smoke缩短为入口／中间表示检查。复用P06完整磁盘备份、Wi-Fi恢复、受保护版本退出与总结果合取，以及P07多根公共无障碍读取／动作／关闭屏障。仅模拟器，无真机指针／手柄／佩戴／性能结论。
 
 新增原生ANR保护将最新系统ANR的时间／Reason与本轮基线比较，检查结束及普通启动恢复均不得出现新的产品ANR；历史ANR与旧系统对话框单独保留。创建映射池和静态网格也在已让出主循环的suspend初始化序列内，不能只分批点池而保留同步网格构造。当前实际debug／release95个物理依赖哈希与许可清单一致，无新增依赖。
+
+中断初始化清理：所有私有Resource在创建时注册InitializationCleanup，轻量实体在首次挂起前归入owner，owner销毁后对仍valid资源主动close。覆盖尚未绑定资源，避免只依赖正常ModelComponent引用计数；清理幂等，某个释放失败仍处理其他项。协议4项先RED后GREEN，实际SDK的valid／close语义依据匹配公开资料，不以协议测试冒称实测原生内存。当前完整159项JVM＋15项工具测试通过。

@@ -68,7 +68,7 @@ def run_course(d,smoke=False):
     layer=control('对照');set_value(layer,'t=0.500','原空间边界 r = 2.828')
     d.choose('参数',layer);d.choose('重置实验',layer);d.expect('显式映射 t = 1.000 · 平面 h = 4.000');close(layer)
     next_step('4 / 7 · 边界上的样本')
-    d.expect('十字探针（不计入样本）');d.expect('高度 2.000，预测正类（≥含等号）')
+    d.expect('原空间十字／映射亮球探针（不计入样本）');d.expect('高度 2.000，预测正类（≥含等号）')
     layer=control('自检');d.choose('负类',layer);d.choose('检查',layer);d.expect('探针高度等于平面时')
     d.choose('正类（含边界）',layer);d.choose('检查',layer);d.expect('本次检查正确');close(layer);picture('mapping-boundary-probe')
     next_step('5 / 7 · 换一组数据')

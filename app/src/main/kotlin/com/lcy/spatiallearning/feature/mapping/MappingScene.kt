@@ -35,8 +35,8 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
         Body("显式映射 t = ${metric(f.amount)} · 平面 h = ${metric(f.height)}")
         Body("预测正类 ${f.truePositive+f.falsePositive} / 负类 ${f.trueNegative+f.falseNegative} · 符合目标 ${f.correct}/${f.samples.size}")
         Caption(f.boundaryText())
-        Caption("方块为目标负类、球为目标正类；浅色外框表示预测正类。观察不改判定。")
-        f.probe?.let { Caption("十字探针（不计入样本）：(${metric(it.original.x)}, ${metric(it.original.y)}) → 高度 ${metric(it.lifted.z)}，预测${if(it.positive) "正" else "负"}类（≥含等号）") }
+        Caption("原空间：方块为目标负类、球为目标正类；浅色外框表示预测正类。观察不改判定。")
+        f.probe?.let { Caption("原空间十字／映射亮球探针（不计入样本）：(${metric(it.original.x)}, ${metric(it.original.y)}) → 高度 ${metric(it.lifted.z)}，预测${if(it.positive) "正" else "负"}类（≥含等号）") }
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             Action("映射数据") { nav.openWindowContainer(LearningWindows.MAPPING_DATA,LearningWindows.TAG) }
         }

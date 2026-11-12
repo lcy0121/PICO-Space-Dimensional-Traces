@@ -712,3 +712,13 @@ MappingPresenter的5个契约实际RED（NotImplementedError）后GREEN，涵盖
 启动修复候选APK为a97f9b9d568e3a419434e6ce48c125adee24b4d9dcea9a63b7f73ff80c8dae6d。最后一次失败画面仍为旧13:48:54 ANR系统窗口，lastanr时间未更新；重新安装／force-stop未自动移除该系统对话框。通过实际uiautomator导出的系统包、layer6577和“关闭应用”控件边界操作一次，核对该窗口消失及普通中枢画面，不使用FOV猜测。新增ANR检测保护先RED后GREEN：只比较最新ANR时间及Reason中的产品身份，不把其他应用或历史记录误认为本轮失败；检查末尾与普通启动恢复后都执行比对。
 
 当前debug／release各95个去重后的实际物理依赖坐标／文件／SHA-256均与P07及bundled legal/dependencies.json一致（原解析列表96条含重复物理项），无新增／升级运行时依赖。工具15项通过，155项JVM通过；最终原生整段流程继续执行，P08仍不勾选。
+
+P08实现候选本地提交dff1939，范围429afd3..dff1939。按executing-plans发起一次新上下文只读整分支审查，不分派实现、不操作正在验证的模拟器、不增加第二轮审查。当前原生带ANR保护流程已过中枢、映射优先进入、逐点查看、t=.5／1与对应圆半径；仍不先行宣布完整通过。AGENTS将既有分批规则补充到构造器／静态网格与资源，避免再次只分批点池。
+
+### 独立审查与修复
+
+对429afd3..dff1939的一次只读整分支审查完成，无Critical；确认1项Important：初始化挂起前创建的center／probe／probe3d尚未挂到owner，若此时释放场景，层级销毁不能覆盖；尚未绑定的cube／材质也需要主动close。依据本机公开entity/resource生命周期，修正为轻量节点在首次挂起前归属owner，所有私有mesh／material创建时登记清理，在root销毁后对仍valid资源close。InitializationCleanup的4项协议测试先NotImplementedError RED，再实现LIFO、幂等、已释放后登记立即清理、单项失败不中断其他清理后GREEN；这是纯所有权协议验证，不伪造SDK计数或声称实测内存增长。完整159项JVM与15项工具测试通过，构建／lint继续通过。
+
+审查另把图例范围列Minor，执行者按实际影响提升Important：核心分类目标可能被“映射负类球体旁写负类为方块”误教。明确形状图例适用原空间，并说明原空间十字对应映射亮球探针。按项目AGENTS第5节不为可逆文案写镜像测试，通过实际最终原生画面核对。没有延期Minor，也不再派第二轮审查。真机／学习效果、最终美术音频和可选扩展、托管Unsupported均继续保持原验收边界，不因代码审查改称通过。
+
+首个完整带ANR保护收据p08-anr-guarded-course为passed=true，检查／原件／Wi-Fi／普通启动四项均true，旧13:48:54 ANR未新增，crash为空；自动化走查525.446秒，包含CLI开销，不代表学习时长。直接先学映射、四道主线、等号探针／退化条件、不同半径迁移、提示／解释／独立来源、无声音／无线索、强停续学、P07往返与schema99原件不变均通过。审查后仅清理协议／图例改变，最终产品APK为cad0a9cca142c5c68c633aaaba86e141ee9d10e0707b4c59f1e7f4c5b9cb1aeb，正执行p08-final-course完整复验，未先行勾选。

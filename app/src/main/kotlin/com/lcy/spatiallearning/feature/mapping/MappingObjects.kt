@@ -2,6 +2,7 @@ package com.lcy.spatiallearning.feature.mapping
 
 import android.util.Log
 import com.lcy.spatiallearning.spatial.transform
+import com.lcy.spatiallearning.spatial.InitializationCleanup
 import com.lcy.spatiallearning.core.math.Boundary2D
 import com.pico.spatial.core.ecs.*
 import com.pico.spatial.core.ecs.resource.*
@@ -11,9 +12,10 @@ import kotlin.math.*
 
 /** Static-bound resource pools: toggling classification never unbinds the last material user. */
 class MappingObjects(private val capacity: Int,observation: Entity,owner: Entity) {
+    private val cleanup=InitializationCleanup()
     private val board=Entity();private val mapped=Entity()
-    private val cube=MeshResource.createBox(Vector3(1f,1f,1f))
-    private val sphere=MeshResource.createSphere(.022f)
+    private val cube=owned(MeshResource.createBox(Vector3(1f,1f,1f)))
+    private val sphere=owned(MeshResource.createSphere(.022f))
     private val cyan=ink(.30f,.83f,.95f);private val amber=ink(1f,.66f,.29f);private val pale=ink(1f,1f,.83f)
     private val grid=ink(.16f,.29f,.40f)
     private data class Point(val root: Entity,val negative: Entity,val positive: Entity,val predicted: Entity,val focus: Entity)
@@ -22,21 +24,21 @@ class MappingObjects(private val capacity: Int,observation: Entity,owner: Entity
     init {
         board.setName("mapping_original_space");board.transform().setPosition(Vector3(1.93f,1.9f,-3.75f));owner.addChild(board)
         mapped.setName("mapping_predictions");observation.addChild(mapped)
+        board.addChild(center);board.addChild(probe);mapped.addChild(probe3d)
         board.enabled=false;mapped.enabled=false
     }
     suspend fun populate(alive: ()->Boolean) {
         delay(16);if(!alive()) return
-        board.addChild(ModelEntity(MeshResource.createPlane(1.65f,1.65f),ink(.025f,.06f,.09f)).apply { transform().setPosition(Vector3(0f,0f,-.015f)) })
+        board.addChild(ModelEntity(owned(MeshResource.createPlane(1.65f,1.65f)),ink(.025f,.06f,.09f)).apply { transform().setPosition(Vector3(0f,0f,-.015f)) })
         for(i in -4..4) {
             delay(16);if(!alive()) return
             board.addChild(bar(Vector3(.003f,1.6f,.003f),Vector3(i*.2f,0f,0f),grid))
             board.addChild(bar(Vector3(1.6f,.003f,.003f),Vector3(0f,i*.2f,0f),grid))
         }
         center.addChild(bar(Vector3(.07f,.008f,.008f),Vector3(0f,0f,.008f),amber))
-        center.addChild(bar(Vector3(.008f,.07f,.008f),Vector3(0f,0f,.008f),amber));board.addChild(center)
+        center.addChild(bar(Vector3(.008f,.07f,.008f),Vector3(0f,0f,.008f),amber))
         probe.addChild(bar(Vector3(.06f,.008f,.008f),Vector3(0f,0f,0f),pale))
-        probe.addChild(bar(Vector3(.008f,.06f,.008f),Vector3(0f,0f,0f),pale));board.addChild(probe)
-        mapped.addChild(probe3d)
+        probe.addChild(bar(Vector3(.008f,.06f,.008f),Vector3(0f,0f,0f),pale))
         delay(16);if(!alive()) return
         for(i in 0 until 72) {
             if(i%4==0) delay(16)
@@ -89,5 +91,10 @@ class MappingObjects(private val capacity: Int,observation: Entity,owner: Entity
         }
     }
     private fun bar(size: Vector3,position: Vector3,material: Material)=ModelEntity(cube,material).apply { transform().setScaleVector(size);transform().setPosition(position) }
-    private fun ink(r: Float,g: Float,b: Float)=UnlitMaterial.create().apply { setBaseColor(Color4(r,g,b,1f));setApplyToneMapping(false);setCullingMode(MaterialCullingMode.NONE) }
+    fun close() { cleanup.close();Log.i("P08","mapping-resources-closed") }
+    private fun <T: Resource> owned(resource: T): T {
+        cleanup.register { if(resource.valid) resource.close() }
+        return resource
+    }
+    private fun ink(r: Float,g: Float,b: Float)=owned(UnlitMaterial.create().apply { setBaseColor(Color4(r,g,b,1f));setApplyToneMapping(false);setCullingMode(MaterialCullingMode.NONE) })
 }

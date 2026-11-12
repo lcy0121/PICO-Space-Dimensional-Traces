@@ -172,7 +172,7 @@ private class LearningSceneObjects(private val capacity: Int) {
     fun destroy() {
         if(destroyed) return
         destroyed=true
-        root.destroy();points.clear()
+        root.destroy();points.clear();mapping?.close();mapping=null
         listOf(cyan,amber,selected).forEach { it.close() }
         Log.i("P07","shared-palette-released valid=${listOf(cyan,amber,selected).any { it.valid }}")
         Log.i("P06","scene-destroyed owner=0")
