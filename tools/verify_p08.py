@@ -8,13 +8,15 @@ import runpy
 import struct
 import sys
 import time
+from native_state_log import NativeStateLog
 from verify_p07 import close_panel,wait_panel_absent
 
 
 def run_course(d,smoke=False):
     started=time.monotonic()
+    evidence=NativeStateLog(d,"P08",d.args.out/"mapping-native-state.txt")
     def picture(name):
-        time.sleep(3);d.capture(name)
+        time.sleep(3);evidence.capture(name);d.capture(name)
         data=(d.args.out/(name+'.png')).read_bytes();assert data[:8]==b'\x89PNG\r\n\x1a\n'
         w,h=struct.unpack('>II',data[16:24]);assert w>0 and h>0
         d.records.append({'screenshot':name,'width':w,'height':h})
@@ -27,7 +29,8 @@ def run_course(d,smoke=False):
     def close(layer): close_panel(d,'关闭控制',layer)
     def next_step(title):d.choose('下一步',primary());d.expect(title)
     def progress(key):return d.saved()['lessons']['MAPPING']['exercises'].get(key,{})
-    def set_value(layer,label,expected):d.choose(label,layer);d.expect(expected)
+    def set_value(layer,label,expected):
+        d.choose(label,layer);d.expect(expected);evidence.capture(label)
     d.expect('从这里开始')
     d.click('设置与进度');settings=d.wait_find('关闭设置')[0].get('layer-id')
     audio=[n for n in d.nodes() if n.get('content-desc')=='声音开关' and n.get('layer-id')==settings]
@@ -88,7 +91,7 @@ def run_course(d,smoke=False):
     assert not d.find('映射数据'),'Mapping attachment leaked into projection';picture('projection-regression')
     d.choose('返回中枢',primary());d.click('显式非线性特征映射  ·  继续探索');d.expect('6 / 7 · 回顾与自由探索')
     assert d.saved()['lessons']['MAPPING']==snapshot['lessons']['MAPPING']
-    log=d.shell('logcat','-d','-s','P08:I','*:S').stdout;(d.args.out/'mapping-native-state.txt').write_text(log)
+    log=evidence.capture('course-end')
     for text in ['t=0.0','t=0.5','t=1.0','WholePlane','Circle(radius=0.0)','None(positiveEverywhere=true)','points=4']:
         assert text in log,'Missing native mapping evidence: '+text
     d.records.append({'courseWalkthroughSeconds':round(time.monotonic()-started,3),'timingScope':'automated native checks including CLI overhead; not learner study time'})

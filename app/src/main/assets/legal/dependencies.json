@@ -1,7 +1,7 @@
 {
-  "snapshotDate": "2026-11-11",
+  "snapshotDate": "2026-11-15",
   "scope": "Resolved Gradle debug/release runtime artifacts; not a release compliance certificate",
-  "sdkBom": "com.pico.spatial:bom:6.1.9",
+  "sdkBom": "com.pico.spatial:bom:6.2.8",
   "dependencies": [
     {
       "coordinate": "androidx.activity:activity-compose:1.10.1",
@@ -597,8 +597,6 @@
       "coordinate": "androidx.core:core:1.16.0",
       "variants": [
         "debugRuntimeClasspath",
-        "debugRuntimeClasspath",
-        "releaseRuntimeClasspath",
         "releaseRuntimeClasspath"
       ],
       "artifactSha256": "6bf03d39dbe3744acce227d3b697374c3625aae1025fbec8ad9fd7bd58bce431",
@@ -1392,12 +1390,12 @@
       "licenseEvidence": "inherited from guava-parent:26.0-android"
     },
     {
-      "coordinate": "com.pico.spatial.core:core:6.1.9",
+      "coordinate": "com.pico.spatial.core:core:6.2.8",
       "variants": [
         "debugRuntimeClasspath",
         "releaseRuntimeClasspath"
       ],
-      "artifactSha256": "cec67e906bbe06515df3af189b12812da4d84e3e90b2125a668784665745d041",
+      "artifactSha256": "f80ba9e2bde5733622bb9f3deeb16def47d054a83c63844ca99528b71187af0d",
       "pomLicenses": [],
       "embeddedNotices": [
         {
@@ -1408,12 +1406,12 @@
       "additionalTerms": "PICO SDK License Terms; A00-T03 official clarification applies to legacy NDA text; preserve original notices"
     },
     {
-      "coordinate": "com.pico.spatial.foundation:foundation:6.1.9",
+      "coordinate": "com.pico.spatial.foundation:foundation:6.2.8",
       "variants": [
         "debugRuntimeClasspath",
         "releaseRuntimeClasspath"
       ],
-      "artifactSha256": "57e247d6d1d54b5bae8434fa6289084c88564e2047eb035259ff5ecb9a83f734",
+      "artifactSha256": "b9221f305c82eb62616e50809ed13f98798fde1803f72b3fa4c583c233529023",
       "pomLicenses": [],
       "embeddedNotices": [
         {
@@ -1424,12 +1422,12 @@
       "additionalTerms": "PICO SDK License Terms; A00-T03 official clarification applies to legacy NDA text; preserve original notices"
     },
     {
-      "coordinate": "com.pico.spatial.sense:sense:6.1.9",
+      "coordinate": "com.pico.spatial.sense:sense:6.2.8",
       "variants": [
         "debugRuntimeClasspath",
         "releaseRuntimeClasspath"
       ],
-      "artifactSha256": "c1f074f95be3c86e939023e7410fe4fd10f0ddc83a73affbdffd61042817bda0",
+      "artifactSha256": "0301c5a52ec12e78b558ef292cb0db0b13d6cb77c0d4fc0b7ccb017f97c1f45d",
       "pomLicenses": [],
       "embeddedNotices": [
         {
@@ -1440,12 +1438,12 @@
       "additionalTerms": "PICO SDK License Terms; A00-T03 official clarification applies to legacy NDA text; preserve original notices"
     },
     {
-      "coordinate": "com.pico.spatial.tracking:tracking:6.1.9",
+      "coordinate": "com.pico.spatial.tracking:tracking:6.2.8",
       "variants": [
         "debugRuntimeClasspath",
         "releaseRuntimeClasspath"
       ],
-      "artifactSha256": "19c827d15b91e2ca33e9933f96548a7ecd708408352a9c656c2d7634765596f1",
+      "artifactSha256": "104a81fcb85b0941d57bb2515dcbcd04c3b7ecfa03a4e6dd1ea148cc7a539450",
       "pomLicenses": [],
       "embeddedNotices": [
         {
@@ -1456,12 +1454,12 @@
       "additionalTerms": "PICO SDK License Terms; A00-T03 official clarification applies to legacy NDA text; preserve original notices"
     },
     {
-      "coordinate": "com.pico.spatial.ui.foundation:foundation-android:1.2.5",
+      "coordinate": "com.pico.spatial.ui.foundation:foundation-android:2.1.2",
       "variants": [
         "debugRuntimeClasspath",
         "releaseRuntimeClasspath"
       ],
-      "artifactSha256": "e8b564a5823938ba5d1ab21e565ffbf9f8c1f51e327564e5d27cb89be7b26143",
+      "artifactSha256": "d53135f5bdba2540fbef45e462c17b987efaef7dc518dabb7a6c4b446f698a5b",
       "pomLicenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1485,12 +1483,12 @@
       "additionalTerms": "PICO SDK License Terms; A00-T03 official clarification applies to legacy NDA text; preserve original notices"
     },
     {
-      "coordinate": "com.pico.spatial.ui:design:6.1.9",
+      "coordinate": "com.pico.spatial.ui:design:6.2.8",
       "variants": [
         "debugRuntimeClasspath",
         "releaseRuntimeClasspath"
       ],
-      "artifactSha256": "2a762b2aa8497ea70e0d5667a508694b19d9bb4a636e469807dd2410f80e61f1",
+      "artifactSha256": "557ef9a0d167e0375505cee81e7e3f13851ff1649f0c47c3b62b24a58436720e",
       "pomLicenses": [],
       "embeddedNotices": [
         {
@@ -1501,12 +1499,12 @@
       "additionalTerms": "PICO SDK License Terms; A00-T03 official clarification applies to legacy NDA text; preserve original notices"
     },
     {
-      "coordinate": "com.pico.spatial.ui:foundation:6.1.9",
+      "coordinate": "com.pico.spatial.ui:foundation:6.2.8",
       "variants": [
         "debugRuntimeClasspath",
         "releaseRuntimeClasspath"
       ],
-      "artifactSha256": "63c9c7bfd9ef6e7642e23fc142054a833c358f915ec0e9b9a31dace7596243c9",
+      "artifactSha256": "bd81ccbc554a67976597dacfc8ccbec3842267a672234f0bb4ca3b42f132c9bc",
       "pomLicenses": [],
       "embeddedNotices": [
         {
@@ -1517,12 +1515,12 @@
       "additionalTerms": "PICO SDK License Terms; A00-T03 official clarification applies to legacy NDA text; preserve original notices"
     },
     {
-      "coordinate": "com.pico.spatial.ui:platform:6.1.9",
+      "coordinate": "com.pico.spatial.ui:platform:6.2.8",
       "variants": [
         "debugRuntimeClasspath",
         "releaseRuntimeClasspath"
       ],
-      "artifactSha256": "7d523958da25075cfa85d1dcdd15cf439503d746da8778a5eb918ae6c48d4a0f",
+      "artifactSha256": "3f3f519e69f63e83eaef53f6c8a8a415da522128d8cb503c3d29903b868a2076",
       "pomLicenses": [],
       "embeddedNotices": [
         {
@@ -1533,12 +1531,12 @@
       "additionalTerms": "PICO SDK License Terms; A00-T03 official clarification applies to legacy NDA text; preserve original notices"
     },
     {
-      "coordinate": "com.pico.spatial.ui:ui-android:1.2.5",
+      "coordinate": "com.pico.spatial.ui:ui-android:2.1.2",
       "variants": [
         "debugRuntimeClasspath",
         "releaseRuntimeClasspath"
       ],
-      "artifactSha256": "391e4fbe746cc01a4e166b9ee964979fe40e2d7ba3314b729118ef6371a3caad",
+      "artifactSha256": "48efbe1c50fa89ddc4f7603fd51f87239651248a8ed522ca2b4cb27e45e23828",
       "pomLicenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1562,12 +1560,12 @@
       "additionalTerms": "PICO SDK License Terms; A00-T03 official clarification applies to legacy NDA text; preserve original notices"
     },
     {
-      "coordinate": "com.pico.spatial.ui:ui-graphics-android:1.2.5",
+      "coordinate": "com.pico.spatial.ui:ui-graphics-android:2.1.2",
       "variants": [
         "debugRuntimeClasspath",
         "releaseRuntimeClasspath"
       ],
-      "artifactSha256": "734ab87203db536f2e3d1e22db778d1430b1feefdaedb0634a243eb1f48e8aed",
+      "artifactSha256": "45a34a78c93341a2c26a3b10e612ed73078dcf3af4d30e3cb0a86b53becd6d66",
       "pomLicenses": [
         {
           "name": "The Apache Software License, Version 2.0",
@@ -1591,12 +1589,12 @@
       "additionalTerms": "PICO SDK License Terms; A00-T03 official clarification applies to legacy NDA text; preserve original notices"
     },
     {
-      "coordinate": "com.pico.spatial.ui:ui-text-android:1.2.5",
+      "coordinate": "com.pico.spatial.ui:ui-text-android:2.1.2",
       "variants": [
         "debugRuntimeClasspath",
         "releaseRuntimeClasspath"
       ],
-      "artifactSha256": "de4198f3e3c570b5553afe924d14bf859fc0f87a67c5742c107aa4a78aa56aea",
+      "artifactSha256": "741141bc50787a7ca73a1145609e568a4d0a8c79427ef823558ec246afed49a6",
       "pomLicenses": [
         {
           "name": "The Apache Software License, Version 2.0",

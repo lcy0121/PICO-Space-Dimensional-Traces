@@ -1,10 +1,10 @@
 # 技术栈与开发工具
 
-更新：2026-11-12。本文记录当前实现与已验证边界；产品／待办／历次过程分别见[design](design.md)、[plan](plan.md)、[history](history.md)。私有MIT项目“维迹 / Dimensional Traces”，namespace／applicationId实际均为`com.lcy.spatiallearning`，不是待选占位。
+更新：2026-11-15。本文记录当前实现与已验证边界；产品／待办／历次过程分别见[design](design.md)、[plan](plan.md)、[history](history.md)。私有MIT项目“维迹 / Dimensional Traces”，namespace／applicationId实际均为`com.lcy.spatiallearning`，不是待选占位。
 
 ## 1. 总体路线与边界
 
-原生Kotlin／Compose／PICO Spatial SDK，CLI编排、Gradle构建APK，目标兼容PICO OS6。产品核心离线、无账号／后端／在线推理／任意数据导入；开发下载依赖和文档需网络。HTML／生成图仅可作临时讨论参考，不是原生交付。
+原生Kotlin／Compose／PICO Spatial SDK，CLI编排、Gradle构建APK，目标兼容PICO OS6.2及更新版本。产品核心离线、无账号／后端／在线推理／任意数据导入；开发下载依赖和文档需网络。HTML／生成图仅可作临时讨论参考，不是原生交付。
 
 独立core负责Double数学／判定，app负责内容、唯一学习状态／协程Flow、AtomicFile版本存档与SpatialUI／三维适配；不嵌Python／PyTorch。当前只有投影／PCA与映射两专题，距离／KNN、档案谜题、音频仍待计划。运行时无INTERNET，allowBackup=false；Merged Manifest仅额外生成应用内部signature权限`com.lcy.spatiallearning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`。
 
@@ -12,7 +12,7 @@
 
 | 类别 | 当前路线与边界 |
 | --- | --- |
-| 开发／版本 | AI Agent＋PICO插件／6.1知识MCP、Node／npm、Git／私有GitHub；远端写入按AGENTS逐命令授权 |
+| 开发／版本 | AI Agent＋PICO插件／6.2知识MCP、Node／npm、Git／私有GitHub；远端写入按AGENTS逐命令授权 |
 | 编译 | JDK21、Android SDK／ADB、Gradle Wrapper8.13；Kotlin／Compose／SDK／协程／JSON由Gradle解析，不逐个装桌面软件 |
 | 三维／界面 | Spatial SDK Stage／Full Space、Compose／SpatialUI；Editor适用原生资源，当前场景为代码几何 |
 | 验证 | JVM独立数学／状态测试、Android探针、Emulator；各自不替代P14真机 |
@@ -31,38 +31,50 @@ Tripo为P10零现金素材候选：公告称每队5000积分／约200模型，[�
 
 飞书仅开发上下文工具：2026-11-10授权安装`@larksuite/cli@1.0.99`，`/opt/homebrew/bin/lark-cli`→全局`scripts/run.js`→包内Mach-O arm64二进制；新登录shell验证1.0.99。`lark-shared`1.1.0／`lark-im`1.0.0位于用户`~/.codex/skills/`，固定[官方提交8d8357d](https://github.com/larksuite/cli/tree/8d8357d39dd15ac5e9aa815d4ab2639d56bd3239/skills)并补同提交MIT全文，无额外hook／业务技能。用户自行授权后显式user读取指定问题及3回复complete=true；scope含写不等于授权代发，不降级钥匙串。npm跳过postinstall时仅执行已审阅的该包安装脚本。
 
-PICO Codex钩子来源为安装插件host-assets/codex/hooks/hooks.json：general0.1.1共5注册、spatial0.6.1共1，非本仓库Git hooks；注册／enabled不等于获批或完整隐私审计，不能承诺全本地。详见history与notices。
+PICO Codex钩子当前来自General0.2.0的host-assets/codex/hooks/hooks.json，共7注册（UserPromptSubmit1、PreToolUse2、PostToolUse2、PostToolUseFailure2）；Spatial0.7.0不另注册。旧General5＋Spatial1为历史状态。非仓库Git hooks，注册不等于单独批准或完整隐私审计；不据Workflow上传事件默认关闭推断全部CLI／Hook遥测关闭。详见history与notices。
 
 ## 4. 已验证版本与持久路径
 
-下表为2026-11-10安装／P03–P08使用记录，版本升级须重新验证，不把旧安装记录当任意时刻的探测结果。
+下表为2026-11-15 A00-T04实际安装／验证状态；P02–P08旧版本证据保留在history，不以当前版本追改旧验收。
 
 | 组件 | 实际版本／位置 | 证据范围 |
 | --- | --- | --- |
 | 宿主 | macOS26.6(25G72)、arm64 Apple M5、24GiB | 单模拟器，不推定设备性能 |
-| Node／npm／Git | 26.13.0／11.20.0／2.56.0，/opt/homebrew/bin | 复用已有安装 |
-| PICO CLI | public0.6.1，/opt/homebrew/bin/pico-cli | 固定版本；提示0.7.0未执行升级 |
-| SDK | BOM6.1.9，gradle/libs.versions.toml；缓存~/.gradle | 实际编译／模拟器运行 |
-| 知识库 | agent-vault6.1.2／knowledge6.1，~/Library/PICO/sdk/6.1/agent-vault/spatial | MCP初始化、工具列表、graph_stats及实际query_graph成功 |
+| Node／npm／Git | 26.13.1／11.20.0／2.56.1，/opt/homebrew/bin | 新登录shell实测；复用已有安装 |
+| PICO CLI | public0.7.0，/opt/homebrew/bin/pico-cli | 新登录shell版本／入口通过；官方更新器超时后的同包修复见history |
+| SDK | BOM6.2.8，gradle/libs.versions.toml；缓存~/.gradle | 用户明确选择；编译／159项JVM通过，匹配模拟器两专题完整回归通过，详见history |
+| 知识库 | agent-vault6.2.1／knowledge6.2，~/Library/PICO/sdk/6.2/agent-vault/spatial | pull／项目use固定6.2；活跃MCP显式激活→查询→恢复成功，5750节点／105121边 |
 | Graphify | 0.6.2，~/.local/bin/graphify，uv环境~/.local/share/uv/tools/graphify-vault | 持久安装，doctor／stdio服务通过 |
-| 插件 | spatial0.6.1／general0.1.1，~/.codex/plugins/cache/pico-xr/ | 官方安装修复、限定市场列表enabled，P03起真实Host知识调用通过 |
-| Editor | 6.1.9，~/Library/PICO/sdk/6.1/editor/Spatial Editor.app | headless backendConnected／mcpConnected／backendToolCallable=true；另GUI实际可见，ToolchainReadiness为临时验证项目 |
-| Emulator | 6.1.0，~/Library/PICO/sdk/6.1/emulator；AVD Dimensional_Traces_6_1在~/.pico/avd | emulator-5554、boot完成，镜像Android16/API36；应用仍API35 |
+| 插件 | General0.2.0用户级~/.codex/plugins/cache/pico-xr/；Spatial0.7.0项目级.agents/skills | 官方setup迁移旧全局Spatial，project configure成功；当前会话可读新技能，必需知识MCP实际可调用 |
+| Editor | 6.2.7，~/Library/PICO/sdk/6.2/editor/Spatial Editor.app | 安装校验通过，doctor SUCCESS／usableForBootstrap=true；本轮未启动Editor，旧6.1连接／GUI证据不冒记给6.2 |
+| Emulator | 6.2.1，~/Library/PICO/sdk/6.2/emulator；新AVD Dimensional_Traces_6_2在~/.pico/avd | emulator-5554、bootCompleted=true，客体ro.build.display.id=6.2.0，Android API36；应用API35。旧6.1 AVD保留 |
 | JDK | Homebrew21.0.13.0.3，注册~/Library/Java/JavaVirtualMachines/openjdk-21.jdk | 新登录shell与实际Gradle通过 |
 | Android | ~/Library/Android/sdk；cmdtools23.0（Android CLI1.1.16717390）、platform-tools37.0.1、API35r2、Sources35r1、BuildTools35.0.0 | 构建／ADB／签名／APK元数据通过 |
-| 模板／构建 | Stage templates6.1.0；AGP8.13.2、Kotlin2.1.20、Wrapper8.13及官方SHA | 实际模板替代早期AGP8.8／Gradle8.10.2参考；compile/target/min35、arm64-v8a、JVM11 |
+| 模板／构建 | 原始工程来自Stage templates6.1.0；AGP8.13.2、Kotlin2.1.20、Wrapper8.13及官方SHA | 实际模板替代早期AGP8.8／Gradle8.10.2参考；compile/target/min35、arm64-v8a、JVM11 |
 
 新`/bin/zsh -lc`曾验证JAVA_HOME／ANDROID_HOME／PICO_HOME／PATH；~/.pico/config.json的picoHome指向~/Library/PICO/sdk。Editor／Emulator来自官方中国区sdk_config；不是隔离／临时目录工具。
 
-**doctor边界：**完整诊断为PARTIAL、errors=[]；性能依赖未装及七文档约束导致context警告，未伪造PASS。P05全市场plugin list久候的诊断被终止；P06限定其他Host范围的not-installed不表示当前Codex缺插件。未建立项目.pico-env.json选择器。托管Codegen实际拒绝`Unsupported Editor Workflow input contract`，所称verify_spatial_ui_design.py不存在；后端ready不等于该工作流通过，工程走真实本地Wrapper／匹配API／设备验证。
+**诊断与作用域：**CLI0.7 root doctor通过代理完成，PARTIAL／errors=[]；真实返回General0.2.0、Spatial0.7.0、SDK6.2.8、知识6.2及Editor6.2.7。该次启动在模拟器安装完成前，overview仍报Emulator6.1.0；随后6.2.1安装／启动结果单独核实，不改写该快照。残留为perf依赖、非本项目所需Unity CLI探测，以及七文档约束导致的context警告。setup报告Unity CLI1.0.0安装，但新shell与doctor均未找到入口，未称其可用或为绿色诊断追加Unity工程。
 
-**构建标识：**versionCode1／versionName0.1.0-dev、本机debug签名，非发布候选。直接版本／BOM固定、Wrapper校验和固定；**没有Gradle依赖锁文件**。实际debug／release各95个唯一外部物理artifact的坐标／SHA-256／许可映射在assets/legal/dependencies.json（外部解析列表96条含1重复；连自有core为97条，不重复计BOM），P05从94新增JSON后P06–P08未变。P15仍需最终release APK／原生库／素材告知复核。
+新CLI有用户级General和项目级Spatial；工程`.pico-env.json`为本机生成、已忽略，包含platform=spatial、version=6.2、agentVaultWorkspace=6.2/agent-vault/spatial，knowledge use固定版本。`.agents/skills`及`.pico`等机器资源按CLI管理的gitignore排除；额外根目录指南已审阅、临时保全并移除，入口合入AGENTS，因此不重复configure去消除预期警告。pull只下载、use才选择；磁盘选择与活跃MCP激活分别验证。P03–P08托管Codegen旧契约失败仍是历史事实，本轮只读取0.7工作流list／describe，没有重跑Codegen或声称旧故障已解除。
 
-来源：[CLI0.6.1](https://www.npmjs.com/package/@picoxr/pico-cli/v/0.6.1)、[Stage模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)、[AGP8.13兼容要求](https://developer.android.com/build/releases/agp-8-13-0-release-notes)、[Gradle8.13校验和](https://services.gradle.org/distributions/gradle-8.13-bin.zip.sha256)。失败／恢复／安装摘要见history。
+**构建标识：**versionCode1／versionName0.1.0-dev、本机debug签名，非发布候选。直接版本／BOM固定、Wrapper校验和固定；**没有Gradle依赖锁文件**。实际debug／release各95个唯一外部物理artifact的坐标／SHA-256／许可映射在assets/legal/dependencies.json（外部解析列表96条含1重复；连自有core为97条，不重复计BOM），P05从94新增JSON后P06–P08未变；A00-T04升级11个PICO物理artifact（7项6.2.8、4项Compose衍生2.1.2），其余84项坐标／SHA不变，全文notice内容仍为原2份，逐项重审并更新快照。P15仍需最终release APK／原生库／素材告知复核。
+
+来源：[CLI0.7.0](https://www.npmjs.com/package/@picoxr/pico-cli/v/0.7.0)、[Stage模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)、[AGP8.13兼容要求](https://developer.android.com/build/releases/agp-8-13-0-release-notes)、[Gradle8.13校验和](https://services.gradle.org/distributions/gradle-8.13-bin.zip.sha256)。失败／恢复／安装摘要见history。
 
 ### 4.1 P03历史能力基线
 
 SceneHost／SceneObjects／PrototypeController／PrototypeState／PrototypeControls是旧实验台，当前启动不接入；不把旧面板脚本当现课程验收。8×4×4格点按cell=(i×37)%128，统一分批创建128实体，32／64／128仅enabled前缀。观察组(0.35,2.05,−3.1)m、球半径0.023m、平面1.45×1.1m／opacity0.20；PBR黑石roughness0.72／metallic0.12＋低emissive、单暖点光，无体积光。历史角度平面±90／±75、观察±60／±35，不能代替当前课程范围。原生构建、5状态测试、16检查和实测开销见history；场景deltaTime不是渲染FPS。
+
+### 4.2 CLI0.7的新功能与迁移边界
+
+实际dev describe契约4.0.0，workflow list返回6项：performance-workflow、spatial-3d-generation、spatial-app-dev-workflow、spatial-codegen-workflow、spatial-design-to-app、spatial-editor-workflow；describe可读取dev工作流契约。包内README仍有“public catalog empty”旧句，当前可调用命令／Schema优先；未启动Run，不宣称端到端托管通过。新技能允许直接执行，不再因“完整P项／改UI”就自动启动托管开发；托管角色完整工具权限、Token与耗时开销需在明确选择时说明，项目授权规则不被取代。
+
+Three.js技能只接收原生JS／TS three或three/addons重建新Kotlin／SpatialUI工程；React Three Fiber等封装不在准入内，复杂GLSL／多相机／GPU compute须逐能力评估，不保留Three.js/WebView运行时。当前工程无该输入，不迁移。
+
+setup准备CN托管CLI：APS0.1.7、Auth0.1.21、Release0.1.10、SGS0.1.13，持久入口~/.pico/bin，新增PATH在~/.zshenv，新shell可定位；tool list为4/4 ready。仅验证安装／目录，不做账号登录、积分查询／生成／上传／发布。SGS支持文本／图像到3D，在线生成与产品离线是两层；P10采用时先核输入、额度／费用、模型权利、几何／材质／尺寸与设备开销，不替代程序化数学对象。Tripo旧公告额度不等于SGS账户已授权或余额已确认。
+
+用户选择SDK6.2.8后，按实际Maven元数据（0.12.2／0.13.3／6.0.0／6.1.9／6.2.8）固定BOM；无理由升级AGP8.13.2／Kotlin2.1.20／Gradle8.13。6.2官方升级说明列backgroundMaterial签名、DatePicker参数、fixedSpacedBy包名及粒子字段等变化；当前源码不使用这些受影响调用，原源码已编译通过。Resource.toGlobal／valid／close、材料数组、DefaultStage／WindowContainer、SpatialView及Tap／Drag仍有匹配公开文档，保留已验证资源生命周期与输入隔离。未新增实验API／Manifest opt-in。SDK6.2.8在OS6.1不兼容，P14目标必须OS6.2或更新；本轮模拟器成功不替代头显证明。
 
 ## 5. 当前代码结构与入口
 
@@ -289,7 +301,7 @@ Stage沿用既有三个标题／结果附件槽位，按当前专题显示投影
 
 ## 7. 原生能力与验证边界
 
-已使用Stage／Full Space、原生几何材质、透明面、暖点光、SpatialUI窗口及Tap／Drag入口；基础控件／公共无障碍动作仅证实模拟器路线。真实手部／控制器／指针、坐姿佩戴、立体深度／暗部／字号和GPU帧时间留P14。体积光、雾散射、反射等未验证，概念图不作能力证据。[Welcome Space](https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-WelcomeSpace)、[6.1.9手势API](https://developer.picoxr.com/spatial-api/6.1.9/spatialui/foundation/com.pico.spatial.ui.foundation.gesture/index.html)、[SpotLightComponent](https://developer.picoxr.com/spatial-api/6.1.9/spatialpack/core/com.pico.spatial.core.ecs/-spot-light-component/index.html)、[Emulator指南](https://developer.picoxr.com/document/pico-cli/emulator-guide/)。
+已使用Stage／Full Space、原生几何材质、透明面、暖点光、SpatialUI窗口及Tap／Drag入口；基础控件／公共无障碍动作仅证实模拟器路线。真实手部／控制器／指针、坐姿佩戴、立体深度／暗部／字号和GPU帧时间留P14。体积光、雾散射、反射等未验证，概念图不作能力证据。匹配6.2的手势说明为第4节知识目录下`documentation/spatial-sdk_interaction_spatial-gesture.md`，灯光公开API在`api-reference/com.pico.spatial.core.ecs.md`；[Welcome Space](https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-WelcomeSpace)仍仅阅读参考，[Emulator指南](https://developer.picoxr.com/document/pico-cli/emulator-guide/)补充CLI说明。
 
 共享材质会解绑后再复用时，Kotlin引用不延长原生寿命；cyan／amber／selected用toGlobal持有，owner销毁后close。P07实测2→1→8→1曾复现closed UnlitMaterial后修复；P08中断初始化私有资源由InitializationCleanup覆盖，协议测试不冒称原生内存测量。实体／网格构造均须分批让出主循环，不只分批点池。
 
@@ -308,8 +320,8 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 
 设备需先安装当前debug／androidTest两份APK，再运行对应tools/verify_p05.py、verify_p07.py或verify_p08.py（参数--device emulator-5554 --out app/build/reports/对应目录）。P05是自定义Instrumentation Runner，依赖seed／verify等模式编排；直接connectedDebugAndroidTest不是通用JUnit套件。P07／P08的--smoke只证明缩短路径；P06单根脚本／P03旧实验台不替代现多根课程验收。测试APK不属产品分发。
 
-P06–P08正式进度验证只允许开发模拟器，修改前fsync完整六种进度文件字节／摘要／不存在清单，finally核验还原原件、Wi-Fi与普通启动；总passed为checksPassed、progressRestored、wifiRestored、appRestored全部true；P05仅操作自身probe目录，单独检查checks／cleanup／wifi合取。备份无法验证则不清设备，恢复失败保留整套本机原件。未知schema99原字节必须不变；crash与最新产品ANR基线分别检查。截图等待关闭淡出，关闭动作要见产品仍存活且目标根消失。无障碍ID随连接变化，以当前唯一根尺寸／文本定位，有界等根≤5秒后只做一次动作；不猜FOV、不以ACTION_CLICK接受当状态成功。P06有界启动重试仅用于已实证系统Full Space租约拒绝且crash为空，不掩盖产品崩溃。
+P06–P08正式进度验证只允许开发模拟器，修改前fsync完整六种进度文件字节／摘要／不存在清单，finally核验还原原件、Wi-Fi与普通启动；总passed为checksPassed、progressRestored、wifiRestored、appRestored全部true；P05仅操作自身probe目录，单独检查checks／cleanup／wifi合取。备份无法验证则不清设备，恢复失败保留整套本机原件。未知schema99原字节必须不变；crash与最新产品ANR基线分别检查。P07／P08在关键检查点按当前产品PID采集原生状态并立即存主机，跨设备日志环覆盖／产品重启保留本轮证据，新运行不复用旧成功日志；最终仍检查全部几何标志。3项日志保护回归加入后，当前工具测试18项。截图等待关闭淡出，关闭动作要见产品仍存活且目标根消失。无障碍ID随连接变化，以当前唯一根尺寸／文本定位，有界等根≤5秒后只做一次动作；不猜FOV、不以ACTION_CLICK接受当状态成功。P06有界启动重试仅用于已实证系统Full Space租约拒绝且crash为空，不掩盖产品崩溃。
 
-最新原生课程为P08-final-course，159＋15为主机测试计数，模拟器完整流程四标志true、无新增产品ANR；最终APK及历次不同范围SHA统一见history。本次仅文档变更，未重跑模拟器或声称新增设备验收。P13长稳定性、P11学习效果／时长和P14真机尚未完成。
+P08-final-course为旧6.1验收；2026-11-15 A00-T04在CLI0.7／SDK6.2.8／Emulator6.2.1重新验证：159项JVM＋18项Python、debug／androidTest构建及lint通过；投影与映射完整流程的checksPassed／progressRestored／wifiRestored／appRestored均true、crash为空、无新增ANR。报告目录app/build/reports/a00-t04-sdk628-p07-checkpoints与a00-t04-sdk628-p08，精确APK与失败后证据修复统一见history。测试APK已移除。P13长稳定性、P11学习效果／时长和P14真机尚未完成。
 
 发布需APK＋Commit ID可追溯，复核最终权限、依赖／传递闭包及资源许可；开发Python不随APK。第三方记录见THIRD_PARTY_NOTICES，发布／上传与分支同步遵守AGENTS。

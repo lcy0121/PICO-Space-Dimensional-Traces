@@ -12,6 +12,7 @@ import runpy
 import struct
 import sys
 import time
+from native_state_log import NativeStateLog
 
 
 def wait_panel_absent(d, text, timeout=15):
@@ -33,12 +34,14 @@ def close_panel(d, text, layer):
 
 def run_course(d, smoke=False):
     started=time.monotonic()
+    evidence=NativeStateLog(d,"P07",d.args.out/"projection-native-state.txt")
     def mark(step):
         d.records.append({'courseStep':step,'automatedElapsedSeconds':round(time.monotonic()-started,3)})
     def picture(name):
         # A closed root can disappear before the native compositor's fade finishes.
         # Root absence is checked separately; allow the observed transition to settle for capture.
         time.sleep(3)
+        evidence.capture(name)
         d.capture(name)
         data=(d.args.out/(name+'.png')).read_bytes()
         assert data[:8]==b'\x89PNG\r\n\x1a\n','Not a PNG'
@@ -124,6 +127,7 @@ def run_course(d, smoke=False):
     assert parameters()==manual
     d.choose('对照',layer);d.choose('斜向对照',layer)
     d.expect('保留 85.14% · 重构 MSE 2.080')
+    evidence.capture('tilt-comparison')
     d.choose('自检',layer);d.choose('保留相对中心的分散程度',layer);d.choose('检查',layer)
     d.expect('目标至少 92.00%');assert not progress('projection.retain_variance')['solved']
     d.choose('参数',layer);d.choose('XY平面',layer);d.choose('平面偏航 +',layer)
@@ -156,8 +160,7 @@ def run_course(d, smoke=False):
     picture('mapping-regression-no-projection-board');d.choose('返回中枢',primary())
     d.click('投影与PCA  ·  继续探索');d.expect('9 / 10 · 没有变化的样本')
     assert not d.saved()['settings']['audioEnabled']
-    log=d.shell('logcat','-d','-s','P07:I','*:S').stdout
-    (d.args.out/'projection-native-state.txt').write_text(log)
+    log=evidence.capture('course-end')
     for expected in ['points=8 landings=4','points=8 landings=8','preview=true','points=4 landings=3','points=4 landings=1']:
         assert expected in log,'Missing native geometry evidence: '+expected
     mark('mainline-and-regressions-complete')

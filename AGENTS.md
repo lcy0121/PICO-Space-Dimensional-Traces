@@ -1,6 +1,6 @@
 # 项目开发规则
 
-更新：2026-11-12。单人开发、AI辅助，不依赖队友或设置分工。P项指P01–P16，A项指A00，T项如P02-T01／A00-T03；沟通不用“阶段／小项”代称；历史事实不追改，编号不变；获用户要求整理时可压缩索引，原文须以不可变Git提交保全。
+更新：2026-11-15。单人开发、AI辅助，不依赖队友或设置分工。P项指P01–P16，A项指A00，T项如P02-T01／A00-T03；沟通不用“阶段／小项”代称；历史事实不追改，编号不变；获用户要求整理时可压缩索引，原文须以不可变Git提交保全。
 
 ## 1. 阅读与文档职责
 
@@ -84,5 +84,9 @@
 - 程序化大量Entity须分批创建并让出主循环，静态网格／资源与构造器也须覆盖，不能只分批点池；避免启动输入超时；网格／材质按场景复用。场景Update可降频，不把deltaTime直接写成渲染FPS；自动化动作返回成功仍须核对实际状态变化，空间层输入须使用镜像已证实的定向能力，不能套用FOV坐标。
 - WindowContainer顶部可能有系统标题命中区域；若按钮动作未生效，先核对监听日志与实际状态，将关键关闭动作放到可命中位置。UIAutomator导出前删除本次旧XML，防止空根／失败时读旧节点；缺layer-id只能按真实窗口记录唯一匹配，滚动后按当前视口核对命中，不用FOV坐标猜测。
 - npm若跳过生命周期脚本，核对二进制，必要时只执行已审阅的该包安装脚本；用新登录shell验证路径／架构／版本，不全局放开脚本。
+- 更新器超时可能留下缺失CLI入口：先读原错误与安装状态，修正已证实网络原因，必要时用已校验的同版本官方包恢复持久安装；新登录shell确认入口后再执行下游命令。代理仅按命令设置，不改永久配置。
+- 长设备验收不能只在末尾读取易覆盖的logcat环：关键状态按当前产品PID及时存主机，新运行清旧快照、重启继续记录本轮；UI／几何／磁盘与恢复仍各自断言，不因日志缺失降低通过门槛。
 
-遵守七文档约束，不保留setup额外根目录指南。SDK开发读本机 `~/.codex/plugins/cache/pico-xr/pico-spatial-agentic-tools/0.6.1/AGENTS.md` 及匹配技能；真实API为 `~/Library/PICO/sdk/6.1/agent-vault/spatial/`，通用检索规则见general0.1.1的AGENTS.md。插件指南不覆盖项目任务、分支、预算、权限；版本变化同步technology_stack。
+遵守七文档约束：configure后审查并移除新增根目录指南，把入口合入本文件。CLI0.7.0的General0.2.0在用户级（`~/.codex/plugins/cache/pico-xr/pico-general-agentic-tools/0.2.0/AGENTS.md`），Spatial0.7.0技能在本工程`.agents/skills/`；SDK迁移读`spatial-sdk-update/SKILL.md`，SDK/API读`spatial-sdk-guideline/SKILL.md`。当前SDK6.2.8，官方本地API为`~/Library/PICO/sdk/6.2/agent-vault/spatial/`；查询遵守General的knowledge-query激活／恢复协议，磁盘选择不证明活跃MCP版本。插件不得覆盖项目任务、固定分支、七文档、预算或Git授权；升级后同步technology_stack。
+
+CLI0.7的help是命令参数依据：知识pull仅下载，use才固定项目选择；模拟器用`--version`，不沿用0.6的`--bundle-version/--source`。长任务托管模式须明确选择，默认直接执行，不能用完整P项请求推定获授权启动额外Agent角色；在线SGS素材生成须在对应资源任务确认输入、预算与许可，工具安装不等于生成／登录／发布授权。

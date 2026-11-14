@@ -2,7 +2,7 @@
 
 **机器学习的几何之旅**
 
-面向PICO OS6的原生空间学习产品，用投影、PCA与显式非线性特征映射连接公式和数据关系，源于[PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/)。面向懂坐标／向量／基本函数的大学生，无需已有机器学习知识；提供精选直觉训练，不替代整门课程，不接受任意数据导入。
+面向PICO OS6.2及更新版本的原生空间学习产品，用投影、PCA与显式非线性特征映射连接公式和数据关系，源于[PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/)。面向懂坐标／向量／基本函数的大学生，无需已有机器学习知识；提供精选直觉训练，不替代整门课程，不接受任意数据导入。
 
 私有[仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)，报名名“维迹空间团队”，单人开发、AI辅助。暂定产品名“维迹”。项目[MIT](LICENSE)，第三方遵循各自[许可告知](THIRD_PARTY_NOTICES.md)，仓库保持私有。
 
@@ -31,18 +31,18 @@
 
 ## 开发版构建与运行
 
-已验证工具线：Node≥20、PICO CLI0.6.1、JDK21、Android SDK35／BuildTools35.0.0，仓库Wrapper8.13；Android Studio／PDC非必装。详细路径、版本与官方无需NDA澄清见[技术栈](technology_stack.md)／[历史](history.md)。首次构建需联网取依赖。
+当前工具线：Node≥20、PICO CLI0.7.0、JDK21、Android SDK35／BuildTools35.0.0，仓库Wrapper8.13；Android Studio／PDC非必装。SDK6.2.8、Editor6.2.7、Emulator6.2.1已安装；详细路径、版本与官方无需NDA澄清见[技术栈](technology_stack.md)／[历史](history.md)。首次构建需联网取依赖。
 
 在配置好的本机终端、仓库根目录执行：
 
 ```sh
 ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
 python3 -m unittest discover -s tools -p 'test_*.py'
-pico-cli emulator start --avd Dimensional_Traces_6_1 --bundle-version 6.1.0 --source cn --yes
+pico-cli emulator start --avd Dimensional_Traces_6_2 --version 6.2 --yes
 pico-cli device list --format json
 ```
 
-若尚无该AVD，先运行`pico-cli emulator create --avd Dimensional_Traces_6_1 --bundle-version 6.1.0 --source cn --yes`。确认实际设备ID，再将下例emulator-5554替换为所选目标：
+若尚无该AVD，先运行`pico-cli emulator create --avd Dimensional_Traces_6_2 --version 6.2 --yes`。确认实际设备ID，再将下例emulator-5554替换为所选目标：
 
 ```sh
 pico-cli app install app/build/outputs/apk/debug/app-debug.apk --replace --device emulator-5554
@@ -52,7 +52,13 @@ pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 
 体验结束用同一stop命令。stop→launch用于清理更新后旧任务状态。调试包0.1.0-dev、最低API35、arm64-v8a、本机debug签名；core纯Kotlin/JVM测试无需Android／头显。
 
-当前主机回归为159项JVM＋15项Python通过，debug／androidTest构建及lint通过（有警告）。原生验收入口：`python3 tools/verify_p07.py --device emulator-5554 --out app/build/reports/p07`／`verify_p08.py`（对应out改p08），可加--smoke但仅缩短路径。先构建并安装两份APK；脚本只允许开发模拟器，以公共Android无障碍操作原生控件，结束核对恢复原进度、Wi-Fi与普通启动，完整原件／不存在清单保留在输出目录；测试APK不属产品分发。P05为独立存储探针，P03旧实验台与P06单根脚本不替代当前多窗口课程验收；具体限制见技术栈。
+当前主机回归为159项JVM＋18项Python通过，debug／androidTest构建及lint通过（有警告）。原生验收入口：`python3 tools/verify_p07.py --device emulator-5554 --out app/build/reports/p07`／`verify_p08.py`（对应out改p08），可加--smoke但仅缩短路径。先构建并安装两份APK；脚本只允许开发模拟器，以公共Android无障碍操作原生控件，结束核对恢复原进度、Wi-Fi与普通启动，完整原件／不存在清单保留在输出目录；测试APK不属产品分发。P05为独立存储探针，P03旧实验台与P06单根脚本不替代当前多窗口课程验收；具体限制见技术栈。
+
+## CLI0.7／SDK6.2更新
+
+本轮A00-T04升级CLI0.7.0、General0.2.0／Spatial0.7.0、SDK6.2.8与匹配工具，运行目标为PICO OS6.2或更新版本。已有课程、数学、进度schema2和离线无账号路线继续沿用；迁移后两个专题完整模拟器回归均通过，原进度、Wi-Fi与正常启动已恢复；无崩溃／新增ANR，真机仍待P14。详细证据见[history](history.md)。本机debug APK仍为0.1.0-dev，不是发布包。
+
+CLI新增长任务编排是可选开发模式，本项目默认直接开发；Three.js迁移不用于当前原生工程；在线SGS生成仅作为P10候选，当前无生成素材／播放音频或在线功能加入应用。P09→P10后续顺序不变，完整视觉与真机目标继续保留。
 
 ## 产品方向与开发资料
 

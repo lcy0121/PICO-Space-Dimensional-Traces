@@ -183,3 +183,39 @@ p06-final全流程四检查／恢复标志true，schema99不变、crash空；最
 | 2026-11-12：P08显式特征映射主专题（实施中） | [L698–734](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/d5188bc159fbdc27bcd2b4dd29c1a71a36a51ba4/history.md#L698-L734) |
 
 新记录继续按日期追加实际动作／结果，范围与状态同步plan，版本／接口同步technology_stack、资源同步notices；不复制长日志或另建根目录报告。
+
+## 2026-11-14至15：A00-T04 CLI0.7与SDK6.2迁移、功能影响调研
+
+**授权／起点：**用户要求升级CLI及相关工具包、调研三项新功能并更新七文档；发现Maven新增6.2.8后，用户明确选择“同时迁移SDK到6.2.8并完成回归”。工作区起始干净、main=bbab125（上轮11分支push已成功核验），首次创建固定`issue/a00-t04`，不merge／push。A00-T02仍待线下条件，P14设备未落实，不以登记或工具升级替代真机验收。临时下载／日志／审计脚本在$TMPDIR/dt-a00-t04-20261114，设备证据在忽略的app/build/reports/a00-t04-*。
+
+**发布证据与版本选择：**用户给[微信更新文章](https://mp.weixin.qq.com/s/Y34Rb5THnHbgHg2Sg8O9dw)及官方群转录。浏览器检索无法打开、公开HTTP返回“环境异常／去验证”，未绕过或声称读到正文。改核[官方CLI文档](https://developer.picoxr.com/document/pico-cli/)、[0.7.0 npm发行](https://www.npmjs.com/package/@picoxr/pico-cli/v/0.7.0)、实际发布包与[官方插件仓库](https://github.com/Pico-Developer/PICO-Intelligent-Plugins)。npm tarball SHA-256=59b8f57a4f1d4c8e1b4d79d224351d9ac873c2e019b288dd8b94117c4db5add4，SHA512与registry integrity逐字匹配。调研用官方源快照2b60e4c362779a3ed97cde563c1d259662b07ec6，实际安装另按CLI返回版本核验，临时源码不当本机安装。
+
+工程真实[Volcengine BOM目录](https://artifact.bytedance.com/repository/Volcengine/com/pico/spatial/bom/maven-metadata.xml)列0.12.2、0.13.3、6.0.0、6.1.9、6.2.8；用户明确选择存在的6.2.8，而非因CLI数字推定SDK需同版本。CLI实际官方CN settings目录映射OS6.2→SDK6.2.8，给Apple Silicon Editor6.2.7与Emulator6.2.1，分别校验下载安装；SDK／Editor／ROM按major.minor配套，补丁号无需一致。6.2 Editor／Emulator／Agent Vault的pico-spatial-tools-license原文与旧6.1逐项同SHA-256=18543e029ade3532b71452deb047f1d601e3c3cf4cd57deea782ffd54398117a，未引入新NDA文本或修改上游条款。
+
+**CLI安装故障与修复：**起始public0.6.1，/opt/homebrew/bin/pico-cli，新shell为Node26.13.1／npm11.20.0／Git2.56.1／JDK21.0.13.0.3（Node／Git已有更新，非本任务升级它们）。官方`pico-cli update --check --format json`明确0.7.0可用。先执行`pico-cli update --yes --plugins skip --format json`，其npm阶段下载多平台Codex适配器依赖持续推进，但更新器600000ms超时，返回UPDATE_FAILED，入口暂时消失；保留失败而非称已升级。使用已校验的同一官方tarball，通过本机既有127.0.0.1:7897代理执行目标npm全局安装，15秒成功；无永久代理改动或全局脚本放行。新`/bin/zsh -lc`实际找到/opt/homebrew/bin/pico-cli并返回public0.7.0，随后update --check确认当前公开版本。新增npm Agent协议／适配器依赖仅开发使用，不进入APK，也未更换当前Codex桌面应用。
+
+**插件／知识／共享工具：**0.7命令已改变，先查实际help。按既有唯一Codex Host执行官方`setup --agent-tool codex --region cn --yes --format json`，由旧全局Spatial迁移为用户General0.2.0；无Unity平台切换。setup SUCCESS，安装CN托管APS0.1.7、Auth0.1.21、Release0.1.10、SGS0.1.13，新PATH写入~/.zshenv；新登录shell能定位4入口、tool list为4/4 ready。setup另报告Unity CLI1.0.0安装，但新shell／doctor未找到入口，作为非本项目所需的残留记录，不伪称可用或继续修Unity。Graphify0.6.2／uv0.13.8复用；服务账户未登录，未查询余额、生成、上传或发布。
+
+`knowledge pull 6.2 --projectRoot <本工程> --source cn`成功，agent-vault实际package.xml为6.2.1，含spatial／unity两份资料。原BOM单键改6.2.8，`project detect`确认既有Kotlin Spatial工程，官方`project configure --platform spatial --project <本工程> --agent-tool codex --knowledge-version 6.2 --yes`成功安装项目Spatial0.7.0；再`knowledge use 6.2 --project <本工程>`固定选择，project detect显示项目级6.2、graphExists=true。pull只下载／use才选择，未手写Host清单。AGENTS预先临时备份；configure只追加了托管context，审差异后恢复项目规则并合入0.7入口，额外PICO-SPATIAL-AGENTIC-TOOLS.AGENTS.md读完临时保全后移除，维持七文档。项目`.agents/skills`、`.pico-env.json`／`.pico`等生成资源按官方gitignore排除；不把本机绝对路径账本当可移植源码。
+
+General0.2.0当前Codex hooks共7注册：UserPromptSubmit1、PreToolUse2、PostToolUse2、PostToolUseFailure2；Spatial0.7不另注册。来源仍为host-assets/codex/hooks/hooks.json，新增／迁移包括Bash结果与上下文采集入口。安装／enabled不推定独立Hook审批或完整隐私行为审查；CLI基础遥测、Workflow事件是否上传与本机状态分别核对，不据某一路径默认关闭就承诺全部本地。
+
+**诊断边界：**升级前后不带代理的Codex root doctor久候无输出（第一次有界50秒；另一次超过3分钟终止本次进程树）。最终实际定位其子进程为插件缓存仓库`git fetch --all --tags --progress`直连GitHub，不是SDK无法编译。仅对诊断命令传现有HTTP／Git代理后完整返回PARTIAL／errors=[]：CLI0.7.0、General0.2.0、项目Spatial0.7.0、SDK6.2.8、知识6.2、Editor6.2.7。该快照在Emulator安装完成前启动，overview仍是6.1.0；6.2.1安装／启动结果另核，不追改原输出。剩余为perf依赖、无关Unity CLI入口、七文档约束的context警告；不运行全局fix或重复configure来伪造全绿。Editor doctor SUCCESS、usableForBootstrap=true、liveStartupVerified=false，0运行实例；本轮未启动GUI／headless Editor，不把旧6.1连接证明算给6.2。
+
+**匹配知识与代码兼容：**依General knowledge-query规定委派一次只读查询，health→显式激活~/Library/PICO/sdk/6.2/agent-vault/spatial→BFS depth3聚焦查询→恢复同一6.2均成功。5750节点／105121边／191 communities；图关系含推断，进一步读6.2本地官方正文确认，不把stats当workspace路径或语义保证。依据：documentation/spatial-sdk_upgrade-the-sdk.md、spatial-sdk_release-notes.md、spatial-sdk_resource-management_overview.md、spatial-sdk_content-layout-and-presentation_add-3d-content-in-spatialmodelview-and-spatialview.md、spatial-sdk_quickstart_create-and-run-a-spatial-project.md及api-reference/com.pico.spatial.core.ecs.md。明确破坏性变化涉及backgroundMaterial签名、DatePicker参数、fixedSpacedBy包名、粒子字段；当前源码未用这些调用。DefaultStage／WindowContainer、SpatialView initial/update、materials数组、toGlobal／valid／close、Tap／Drag仍有公开文档，保留现有资源持有／初始化清理及输入隔离；无需凭旧记忆重构。无新实验API／Manifest opt-in。官方兼容表明确SDK6.2.8在OS6.1不兼容、OS6.2兼容，故P14与README更新最低PICO OS6.2，Android compile/target/min仍35。
+
+**构建与依赖：**AGP8.13.2／Kotlin2.1.20／Gradle8.13／JVM11／arm64-v8a保留；原Stage模板来源仍6.1.0，不声称已复制新模板。6.2.8原源码首次编译／52core＋107app JVM／debug＋androidTest／lint全部通过；修订legal快照后最终构建15秒成功，lint仍0error、21warning、1hint，15项Python保护测试通过。实际debug／release外部各95个物理artifact：7个PICO运行时6.2.8、4个Compose衍生组件2.1.2替换旧11项，其余84坐标／SHA不变；完整重扫AAR／JAR及嵌套classes.jar／lint.jar、POM与全文notice，内容去重仍原2份、原字节不变。dependencies.json已更新日期／BOM／坐标／摘要／来源，无外部素材新增。产品包SHA-256=9fb1ab114063ec5694158637c2215bab732250903fb05fed6b9237e68e62a657，后续原生验收只归属此包，不混旧P08包。
+
+**原生迁移验收：**原6.1 AVD保留，正常停止其emulator-5554实例后创建／启动独立Dimensional_Traces_6_2；CLI返回bundleVersion6.2.1、bootCompleted=true，实际客体ro.build.display.id=6.2.0、ro.boot.qemu=1。产品与test APK均成功安装／启动。完整迁移回归最终通过，具体结果及首轮证据修复见下文；仅在原生结果完成后勾A00-T04验收，不以主机测试替代它。原生工具读取公共无障碍／实际窗口、图片及存档，保留完整原件／Wi-Fi／普通启动恢复协议；只有模拟器范围，无真机手势／佩戴／性能或学习效果结论。
+
+**三项功能的调研裁定：**实际`workflow list`列6项，dev describe契约为4.0.0；包内README旧“public catalog empty”不作当前依据。本轮不启动托管Run，默认保持直接开发；长任务模式可按明确选择使用，规划／设计／构建／评审及独立资源角色有Token、运行时间和完整工具权限成本，不能替代项目任务／Git授权或保证更优质量。Three.js技能只接原生three/three-addons重建新Kotlin SpatialUI工程，有Shader／渲染能力准入限制，R3F等不支持；当前原生项目无可迁移输入，不重写。SGS支持在线文本／图像到3D，工具安装不证明已登录、额度或分发许可；仅列P10背景／装饰候选，精确数学几何继续代码驱动，未来生成前核预算／输入权利，下载后审拓扑／材质／坐标／开销再离线打包。未把Tripo公告额度等同SGS余额。
+
+P09叙事→P10美术／声音→P11试用→P12范围决定→P13稳定性顺序不变，P14增加明确OS6.2兼容检查，P15复核最终依赖／素材；尚未使用的新相机／交互能力不冒称已替代旧探针／真机通路。七文档按各自职责同步；本轮不push、merge、发布、代发消息或接受收费。
+
+**迁移回归中的证据修复（验收仍未先行勾选）：**第一轮投影完整UI、自检、PCA、迁移／零方差及续学均走完，但最终几何日志断言缺points=8 landings=8／preview=true。实际projection-native-state.txt只剩后段9行、从迁移题开始，logcat -g显示main环2MiB；没有将UI通过当整体验收。报告passed=false、checksPassed=false，原件／Wi-Fi／普通启动恢复true，失败报告保留。修复为P07／P08关键检查点按当前唯一产品PID读取对应tag并立即保存在主机，跨设备环覆盖／产品重启累计本轮快照，保留全部最终几何断言；不扩大客体缓冲、不修改数学或降低通过门槛。NativeStateLog三项测试先ModuleNotFound RED，最小实现后GREEN：环覆盖与进程重启仍保早段、PID缺失／歧义拒绝采集、不同运行不继承旧成功日志；全部18项Python通过。工具修订不改变已构建产品APK9fb1ab…，随后用独立新报告目录重跑完整投影，再运行映射。
+
+**最终验收与收尾：**最终同一APK9fb1ab114063ec5694158637c2215bab732250903fb05fed6b9237e68e62a657在6.2模拟器emulator-5554下完成两个完整流程：`app/build/reports/a00-t04-sdk628-p07-checkpoints`（投影课程自动化路径299.203秒）与`app/build/reports/a00-t04-sdk628-p08`（映射314.804秒）。两份verification.json均passed／checksPassed／progressRestored／wifiRestored／appRestored=true；几何标志、PCA比较、四题来源、观察隔离、映射先学／双专题往返／续学、schema99原字节保护均通过，crash.txt为空，开始／结束／恢复均无ANR。耗时含CLI开销，不作用户学习时长；查看投影重构及映射分隔原生截图，点／框／边界／文字正常可辨，不声称完成P10美术或真机视觉。原6种进度文件字节／不存在清单与Wi-Fi已核对恢复，普通产品已重启；本轮测试包com.lcy.spatiallearning.test随后卸载Success，产品包保留。
+
+整体独立只读审查无Critical／Important／Minor：另核95物理artifact摘要、66条嵌入notice原文字节、11项更新POM许可及APK内legal一致，18项Python独立复验通过。Editor实时连接、真机输入／性能、SGS在线生成及托管Run按未验证保留，不转为延期代码缺陷。七文档、原49个T项编号／状态／标题及本地链接复核，新增A00-T04不改旧任务历史；95项debug／release坐标与文件SHA和包内快照一致。A00-T04关闭，A00仍因T02等待外部条件未完成；下一项P09未开始。
+
+本轮聚焦本地提交包含SDK约束、许可快照、日志保护工具／测试、托管资源忽略规则与七文档；不带本机技能／选择器／构建日志／账号配置。按既定范围保留issue/a00-t04与工作目录，不merge／push或清理固定分支；提交回执以Git当前记录为准。

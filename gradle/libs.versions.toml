@@ -2,7 +2,7 @@
 agp = "8.13.2"
 kotlin = "2.1.20"
 coreKtx = "1.13.0"
-spatialBom = "6.1.9"
+spatialBom = "6.2.8"
 annotation = "1.7.0"
 appcompat = "1.6.1"
 
