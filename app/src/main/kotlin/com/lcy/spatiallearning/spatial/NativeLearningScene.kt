@@ -7,25 +7,35 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import com.lcy.spatiallearning.ui.LearningView
+import com.lcy.spatiallearning.ui.number
+import com.lcy.spatiallearning.ui.stepTitle
 import com.lcy.spatiallearning.feature.projection.*
 import com.lcy.spatiallearning.feature.mapping.*
 import com.lcy.spatiallearning.content.LessonId
 import com.pico.spatial.core.ecs.*
 import com.pico.spatial.core.ecs.resource.*
 import com.pico.spatial.core.math.*
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import com.pico.spatial.core.container.SpatialViewContent
+import com.pico.spatial.ui.foundation.effect3d.scale3D
+import com.pico.spatial.ui.foundation.content.setAccessibilityActions
 import com.pico.spatial.ui.foundation.content.SpatialView
 import com.pico.spatial.ui.foundation.gesture.*
 import kotlinx.coroutines.delay
 
+// Compensated coordinate frame: 10 * 0.1 = identity in world space.
+private const val CONTENT_FRAME_SCALE=10f
+
 @Composable
-fun NativeLearningScene(view: LearningView,primary: @Composable ()->Unit) {
+fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
     val context=LocalContext.current
     val holder=remember { LearningSceneHolder() }
     val frame=remember(view.state) { ExperimentPresenter.present(view.service.reducer.catalog,view.state) }
+    holder.view=view
     val key=view.context
     DisposableEffect(Unit) { onDispose { holder.publication.dispose();holder.objects?.destroy();holder.objects=null;holder.panel=null;holder.projectionPanels.clear() } }
     SpatialView(
-        modifier=Modifier.fillMaxSize()
+        modifier=Modifier.fillMaxSize().scale3D(CONTENT_FRAME_SCALE)
             .pointerInput(key) {
                 detectSpatialTapGesture(context,TargetEntity.any { entity->key!=null && holder.objects?.points?.contains(entity)==true }) { value->
                     val index=holder.objects?.points?.indexOf(value.targetEntity) ?: -1
@@ -44,44 +54,70 @@ fun NativeLearningScene(view: LearningView,primary: @Composable ()->Unit) {
             AttachmentPanel("projection-record-title") { if(frame.lesson==LessonId.MAPPING) MappingTitle(true) else ProjectionTitle(true,frame.projection) }
             AttachmentPanel("projection-readout") { if(frame.lesson==LessonId.MAPPING) MappingScene(view,frame.mapping) else ProjectionScene(view,frame.projection) }
         },
-        initial=initial@{ content,attachments->
-            if(holder.publication.disposed) return@initial
-            holder.publication.seed(frame)
-            val objects=LearningSceneObjects(view.service.reducer.catalog.datasets.values.maxOf { it.points.size })
-            holder.objects=objects
-            content.addEntity(objects.root)
-            holder.panel=attachments.entity("learning-primary")
-            holder.panel?.let { it.transform().scaleBy(2.25f);content.addEntity(it) }
-            for((id,position) in listOf(
-                "projection-original-title" to Vector3(.20f,2.87f,-3.2f),
-                "projection-record-title" to Vector3(1.93f,2.87f,-3.75f),
-                "projection-readout" to Vector3(.65f,.70f,-2.7f))) {
-                attachments.entity(id)?.let {
-                    it.transform().setPosition(position);it.transform().scaleBy(if(id=="projection-readout") 2.6f else 3.0f)
-                    it.enabled=false;holder.projectionPanels.add(it);content.addEntity(it)
+        initial={ content,attachments->
+            if(!holder.publication.disposed) {
+                holder.publication.seed(frame)
+                val objects=LearningSceneObjects(view.service.reducer.catalog.datasets.values.maxOf { it.points.size })
+                holder.objects=objects
+                objects.root.transform().scaleBy(1f/CONTENT_FRAME_SCALE)
+                content.addEntity(objects.root)
+                attachments.entity("learning-primary")?.let { panel ->
+                    holder.panel=panel
+                    panel.transform().scaleBy(2.25f/CONTENT_FRAME_SCALE)
+                    panel.components.set(AccessibilityComponent(label="学习主面板",value="专题入口与精确控件").apply { isAccessibilityElement=true })
+                    content.setAccessibilityActions(panel,"learning.panel.primary") {}
+                    content.addEntity(panel)
+                }
+                attachments.entity("projection-original-title")?.let { panel ->
+                    panel.transform().setPosition(Vector3(0.20f,2.87f,-3.2f) * (1f/CONTENT_FRAME_SCALE));panel.transform().scaleBy(3.0f/CONTENT_FRAME_SCALE)
+                    panel.components.set(AccessibilityComponent(label="原始样本标题",value="只读学习信息").apply { isAccessibilityElement=true })
+                    content.setAccessibilityActions(panel,"learning.panel.original") {}
+                    panel.enabled=false;holder.projectionPanels.add(panel);content.addEntity(panel)
+                }
+                attachments.entity("projection-record-title")?.let { panel ->
+                    panel.transform().setPosition(Vector3(1.93f,2.87f,-3.75f) * (1f/CONTENT_FRAME_SCALE));panel.transform().scaleBy(3.0f/CONTENT_FRAME_SCALE)
+                    panel.components.set(AccessibilityComponent(label="表示结果标题",value="只读学习信息").apply { isAccessibilityElement=true })
+                    content.setAccessibilityActions(panel,"learning.panel.representation") {}
+                    panel.enabled=false;holder.projectionPanels.add(panel);content.addEntity(panel)
+                }
+                attachments.entity("projection-readout")?.let { panel ->
+                    panel.transform().setPosition(Vector3(0.65f,0.70f,-2.7f) * (1f/CONTENT_FRAME_SCALE));panel.transform().scaleBy(2.6f/CONTENT_FRAME_SCALE)
+                    panel.components.set(AccessibilityComponent(label="实验结果读数",value="只读学习信息").apply { isAccessibilityElement=true })
+                    content.setAccessibilityActions(panel,"learning.panel.readout") {}
+                    panel.enabled=false;holder.projectionPanels.add(panel);content.addEntity(panel)
+                }
+                objects.populate { !holder.publication.disposed }
+                val latest=holder.publication.ready()
+                if(latest!=null) {
+                    objects.apply(latest)
+                    holder.place(latest.lesson)
+                    objects.publishAccessibility(content,holder.view!!)
+                    Log.i("P06","scene-created owner=1 capacity=${objects.points.size} bounds=${objects.root.getVisualBounds(objects.root)}")
                 }
             }
-            objects.populate { !holder.publication.disposed }
-            val latest=holder.publication.ready() ?: return@initial
-            objects.apply(latest)
-            holder.place(latest.lesson)
-            Log.i("P06","scene-created owner=1 capacity=${objects.points.size} bounds=${objects.root.getVisualBounds(objects.root)}")
         },
-        update={ _,_->holder.publication.offer(frame)?.let { holder.objects?.apply(it) };holder.place(frame.lesson) }
+        update={ content,_->
+            holder.publication.offer(frame)?.let {
+                holder.objects?.apply(it)
+                holder.place(it.lesson)
+                holder.objects?.publishAccessibility(content,view)
+            }
+        }
     )
 }
 private class LearningSceneHolder {
-    val publication=ScenePublication<ExperimentFrame>()
+    val publication: ScenePublication<ExperimentFrame> = ScenePublication()
+    var view: LearningView?=null
     var objects: LearningSceneObjects?=null
     var panel: Entity?=null
-    val projectionPanels=mutableListOf<Entity>()
+    val projectionPanels: MutableList<Entity> = mutableListOf()
     private var lesson: LessonId?=null
     private var positioned=false
     fun place(id: LessonId?) {
         val active=id!=null
         projectionPanels.forEach { it.enabled=id!=null }
-        if(id==lesson && positioned) return
-        panel?.transform()?.setPosition(if(active) Vector3(-.95f,1.35f,-2.3f) else Vector3(0f,1.65f,-2.35f))
+        if(id==lesson && positioned) return;
+        panel?.transform()?.setPosition((if(active) Vector3(-0.95f,1.35f,-2.3f) else Vector3(0f,1.65f,-2.35f)) * (1f/CONTENT_FRAME_SCALE))
         if(panel!=null) { lesson=id;positioned=true }
     }
 }
@@ -91,13 +127,13 @@ private class LearningSceneObjects(private val capacity: Int) {
     val root=Entity()
     private val observation=Entity()
     val plane=Entity()
-    val points=mutableListOf<Entity>()
+    val points: MutableList<Entity> = mutableListOf()
     // Material slot swaps can temporarily leave zero native users. Kotlin fields do not retain them.
-    private val cyan=unlit(.30f,.83f,.95f).apply { toGlobal() }
-    private val amber=unlit(1f,.66f,.29f).apply { toGlobal() }
-    private val selected=unlit(1f,1f,.83f).apply { toGlobal() }
-    private val frameMaterial=unlit(.38f,.57f,.72f)
-    private val sphere=MeshResource.createSphere(.030f)
+    private val cyan=unlit(0.30f,0.83f,0.95f).apply { toGlobal() }
+    private val amber=unlit(1f,0.66f,0.29f).apply { toGlobal() }
+    private val selected=unlit(1f,1f,0.83f).apply { toGlobal() }
+    private val frameMaterial=unlit(0.38f,0.57f,0.72f)
+    private val sphere=MeshResource.createSphere(0.030f)
     private var applied: ExperimentFrame?=null
     private var destroyed=false
     private val projection: ProjectionObjects
@@ -105,33 +141,33 @@ private class LearningSceneObjects(private val capacity: Int) {
     init {
         root.setName("learning_scene_owner")
         val stone=PhysicallyBasedMaterial.create().apply {
-            setBaseColor(Color4(.10f,.13f,.18f,1f));setEmissiveColor(Color4(.035f,.055f,.085f,1f));setRoughness(.72f);setMetallic(.12f)
+            setBaseColor(Color4(0.10f,0.13f,0.18f,1f));setEmissiveColor(Color4(0.035f,0.055f,0.085f,1f));setRoughness(0.72f);setMetallic(0.12f)
         }
-        root.addChild(box(Vector3(.58f,1.75f,.30f),stone,Vector3(-1.35f,1.35f,-3.3f)))
-        root.addChild(box(Vector3(.025f,1.4f,.018f),amber,Vector3(-1.35f,1.35f,-3.13f)))
-        root.addChild(box(Vector3(.78f,.08f,.60f),frameMaterial,Vector3(-1.35f,.435f,-3.3f)))
-        root.addChild(box(Vector3(12f,10f,.05f),unlit(.015f,.023f,.043f),Vector3(0f,1.7f,-4.0f)))
+        root.addChild(box(Vector3(0.58f,1.75f,0.30f),stone,Vector3(-1.35f,1.35f,-3.3f)))
+        root.addChild(box(Vector3(0.025f,1.4f,0.018f),amber,Vector3(-1.35f,1.35f,-3.13f)))
+        root.addChild(box(Vector3(0.78f,0.08f,0.60f),frameMaterial,Vector3(-1.35f,0.435f,-3.3f)))
+        root.addChild(box(Vector3(12f,10f,0.05f),unlit(0.015f,0.023f,0.043f),Vector3(0f,1.7f,-4.0f)))
         root.addChild(Entity().apply {
-            components.set(PointLightComponent(Color4(1f,.80f,.55f,1f),2000f,5f));transform().setPosition(Vector3(-.3f,2.6f,-1.9f))
+            components.set(PointLightComponent(Color4(1f,0.80f,0.55f,1f),2000f,5f));transform().setPosition(Vector3(-0.3f,2.6f,-1.9f))
         })
         observation.setName("observation_only")
-        observation.transform().setPosition(Vector3(.70f,1.65f,-3.1f));root.addChild(observation)
+        observation.transform().setPosition(Vector3(0.70f,1.65f,-3.1f));root.addChild(observation)
         val material=UnlitMaterial.create(BlendingMode.TRANSPARENT).apply {
-            setBaseColor(Color4(.20f,.60f,.78f,1f));setOpacity(.16f);setCullingMode(MaterialCullingMode.NONE);setDepthTest(true);setDepthWrite(false)
+            setBaseColor(Color4(0.20f,0.60f,0.78f,1f));setOpacity(0.16f);setCullingMode(MaterialCullingMode.NONE);setDepthTest(true);setDepthWrite(false)
         }
         plane.addChild(ModelEntity(MeshResource.createPlane(1.65f,1.65f),material))
-        for(y in listOf(-.825f,.825f)) plane.addChild(box(Vector3(1.65f,.009f,.009f),frameMaterial,Vector3(0f,y,0f)))
-        for(x in listOf(-.825f,.825f)) plane.addChild(box(Vector3(.009f,1.65f,.009f),frameMaterial,Vector3(x,0f,0f)))
-        plane.components.set(InteractableComponent());plane.components.set(CollisionComponent(listOf(ShapeResource.createBox(Vector3(1.65f,1.65f,.025f))),PhysicsMaterialResource()))
+        for(y in listOf(-0.825f,0.825f)) plane.addChild(box(Vector3(1.65f,0.009f,0.009f),frameMaterial,Vector3(0f,y,0f)))
+        for(x in listOf(-0.825f,0.825f)) plane.addChild(box(Vector3(0.009f,1.65f,0.009f),frameMaterial,Vector3(x,0f,0f)))
+        plane.components.set(InteractableComponent());plane.components.set(CollisionComponent(listOf(ShapeResource.createBox(Vector3(1.65f,1.65f,0.025f))),PhysicsMaterialResource()))
         observation.addChild(plane);observation.enabled=false
         projection=ProjectionObjects(capacity,observation,root)
     }
     suspend fun populate(alive: ()->Boolean) {
-        val shape=ShapeResource.createSphere(.045f);val physics=PhysicsMaterialResource()
-        for(i in 0 until capacity) {
-            if(!alive()) return
+        val shape=ShapeResource.createSphere(0.045f);val physics=PhysicsMaterialResource()
+        for(i in 0.until(capacity)) {
+            if(!alive()) return;
             if(i%4==0) delay(16)
-            if(!alive()) return
+            if(!alive()) return;
             val point=ModelEntity(sphere,cyan).apply {
                 setName("learning_sample_${i+1}");enabled=false
                 components.set(InteractableComponent());components.set(CollisionComponent(listOf(shape),physics))
@@ -139,14 +175,14 @@ private class LearningSceneObjects(private val capacity: Int) {
             observation.addChild(point);points.add(point)
         }
         projection.populate(alive)
-        delay(16);if(!alive()) return
+        delay(16);if(!alive()) return;
         mapping=MappingObjects(capacity,observation,root)
         mapping?.populate(alive)
     }
     fun apply(frame: ExperimentFrame) {
-        if(frame==applied) return
+        if(frame==applied) return;
         observation.enabled=frame.lesson!=null
-        observation.transform().setPosition(if(frame.lesson!=null) Vector3(.20f,1.9f,-3.2f) else Vector3(.70f,1.65f,-3.1f))
+        observation.transform().setPosition(if(frame.lesson!=null) Vector3(0.20f,1.9f,-3.2f) else Vector3(0.70f,1.65f,-3.1f))
         observation.transform().setEulerAngles(EulerAngles(frame.observation.pitch.toFloat(),frame.observation.yaw.toFloat(),0f))
         frame.plane?.let { p->
             plane.transform().setPosition(Vector3(p.position.x.toFloat(),p.position.y.toFloat(),p.position.z.toFloat()))
@@ -169,8 +205,48 @@ private class LearningSceneObjects(private val capacity: Int) {
         applied=frame
         Log.i("P06","frame lesson=${frame.lesson} step=${frame.stepId} samples=${frame.samples.size} view=${frame.observation.yaw},${frame.observation.pitch} plane=${frame.plane} mse=${frame.mse} owner=1 capacity=$capacity")
     }
+    fun publishAccessibility(content: SpatialViewContent,view: LearningView) {
+        val key=view.context
+        val step=view.service.reducer.step(view.state)
+        val data=step?.let { view.service.reducer.catalog.datasets.getValue(it.datasetId) }
+        val topic=key?.let { view.service.reducer.catalog.lessons.getValue(it.lesson).title }.orEmpty()
+        val parameters=key?.let { view.state.lessons.getValue(it.lesson).parameters }
+        val viewDescription="观察水平${number(view.state.observation.yaw)}度，俯仰${number(view.state.observation.pitch)}度"
+        val planeDescription=if(parameters==null) "无当前实验" else if(key.lesson==LessonId.PROJECTION) {
+            val angles=ExperimentPresenter.angles(parameters.basis)
+            "手动平面水平${number(angles.first)}度，俯仰${number(angles.second)}度；${if(view.state.projection.previewPca) "正在显示PCA参考；调整将返回手动平面" else "显示手动平面"}"
+        } else "分隔高度h=${number(parameters.height)}，特征程度t=${number(parameters.amount)}"
+        plane.components.set(AccessibilityComponent(label="学习平面",value="$topic；$planeDescription；$viewDescription")
+            .apply { isAccessibilityElement=key!=null })
+        content.setAccessibilityActions(plane,"learning.plane") {
+            if(key!=null && view.enabled) {
+                customActions=listOf(
+                    CustomAccessibilityAction("观察向右5度") { view.input.offer(InputIntent.Nudge(Control.VIEW_YAW,5.0,key)) },
+                    CustomAccessibilityAction("重置观察") { view.input.offer(InputIntent.Act(com.lcy.spatiallearning.state.LearningAction.ResetObservation,key)) }
+                ) + if(step?.adjustable==true) {
+                    val control=if(key.lesson==LessonId.PROJECTION) Control.PLANE_YAW else Control.HEIGHT
+                    val delta=if(key.lesson==LessonId.PROJECTION) 5.0 else 0.25
+                    listOf(
+                        CustomAccessibilityAction("增加平面参数") { view.input.offer(InputIntent.Nudge(control,delta,key)) },
+                        CustomAccessibilityAction("减少平面参数") { view.input.offer(InputIntent.Nudge(control,-delta,key)) }
+                    )
+                } else emptyList()
+            }
+        }
+        points.forEachIndexed { index,point ->
+            val sample=applied?.samples?.getOrNull(index)
+            point.components.set(AccessibilityComponent(label="学习样本${index+1}",value=
+                "$topic · ${step?.id?.let(::stepTitle).orEmpty()}；${if(sample?.selected==true) "已查看或选中" else "未选中"}；原始坐标${data?.points?.getOrNull(index)?.joinToString { number(it) }}")
+                .apply { isAccessibilityElement=sample!=null && key!=null })
+            content.setAccessibilityActions(point,"learning.sample.${index+1}") {
+                if(sample!=null && key!=null && view.enabled) onClick(label="查看或选择样本") {
+                    view.input.offer(InputIntent.ToggleSample(index,key))
+                }
+            }
+        }
+    }
     fun destroy() {
-        if(destroyed) return
+        if(destroyed) return;
         destroyed=true
         root.destroy();points.clear();mapping?.close();mapping=null
         listOf(cyan,amber,selected).forEach { it.close() }

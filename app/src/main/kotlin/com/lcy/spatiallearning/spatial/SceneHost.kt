@@ -8,12 +8,17 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.lcy.spatiallearning.ui.PrototypeControls
+import com.pico.spatial.core.ecs.AccessibilityComponent
+import com.pico.spatial.ui.foundation.effect3d.scale3D
+import com.pico.spatial.ui.foundation.content.setAccessibilityActions
 import com.pico.spatial.core.ecs.event.SceneEvents
 import com.pico.spatial.core.lifecycle.Cancellable
 import com.pico.spatial.core.math.Vector3
 import com.pico.spatial.ui.foundation.content.SpatialView
 import com.pico.spatial.ui.foundation.gesture.*
 import java.util.Locale
+
+private const val PROTOTYPE_FRAME_SCALE=10f
 
 @Composable
 fun SceneHost(controller: PrototypeController) {
@@ -24,7 +29,7 @@ fun SceneHost(controller: PrototypeController) {
         onDispose { holder.subscription?.cancel(); holder.objects?.destroy(); holder.objects = null }
     }
     SpatialView(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize().scale3D(PROTOTYPE_FRAME_SCALE)
             .pointerInput(Unit) {
                 detectSpatialTapGesture(context, TargetEntity.any { entity ->
                     val objects = holder.objects
@@ -47,19 +52,23 @@ fun SceneHost(controller: PrototypeController) {
         initial = { content, attachments ->
             val objects = SceneObjects()
             holder.objects = objects
+            objects.root.transform().scaleBy(1f/PROTOTYPE_FRAME_SCALE)
             content.addEntity(objects.root)
             attachments.entity("controls")?.let {
-                it.transform().setPosition(Vector3(0f, 0.95f, -2.25f)).scaleBy(2f)
+                it.transform().setPosition(Vector3(0f, 0.95f, -2.25f) * (1f/PROTOTYPE_FRAME_SCALE)).scaleBy(2f/PROTOTYPE_FRAME_SCALE)
+                it.components.set(AccessibilityComponent(label="P03验证台控件",value="历史验证台，非正式课程入口").apply { isAccessibilityElement=true })
+                content.setAccessibilityActions(it,"prototype.panel.controls") {}
                 content.addEntity(it)
             }
             objects.populate()
             objects.apply(controller.state)
+            objects.publishAccessibility(content,controller)
             objects.logBounds()
             holder.subscription = content.subscribe(SceneEvents.Update::class.java) { event ->
                 holder.record(controller.state.pointCount, event.deltaTime)
             }
         },
-        update = { _, _ -> holder.objects?.apply(controller.state) }
+        update = { content, _ -> holder.objects?.apply(controller.state);holder.objects?.publishAccessibility(content,controller) }
     )
 }
 

@@ -4,7 +4,7 @@
 
 ## 1. 当前范围与原文
 
-当前P09开发工程源自Stage templates6.1.0，SDK已迁移至6.2.8，debug／release各**95个唯一物理运行时artifact**，包含直接与传递项，不重复计BOM或解析列表重复项。P02／P04历史为94，P05增加serialization-json-jvm后为95，P06–P08无新增／升级；A00-T04仅替换11个PICO组件，外部物理总数仍95，其他84项坐标／SHA不变；P09未新增或升级外部依赖。此为已构建开发变体登记，非P15最终release／原生库／资源完整分发验收。
+当前P09开发工程源自Stage templates6.1.0，SDK已迁移至6.2.8，debug／release各**95个唯一物理运行时artifact**，包含直接与传递项，不重复计BOM或解析列表重复项。P02／P04历史为94，P05增加serialization-json-jvm后为95，P06–P08无新增／升级；A00-T04仅替换11个PICO组件，外部物理总数仍95，其他84项坐标／SHA不变；P09与A00-T05未新增或升级外部依赖。此为已构建开发变体登记，非P15最终release／原生库／资源完整分发验收。
 
 完整坐标、版本、artifact SHA-256、POM许可与notice来源映射见[dependencies.json](app/src/main/assets/legal/dependencies.json)；取得的原始声明按内容去重保存在[legal/notices](app/src/main/assets/legal/notices/)，与[项目MIT副本](app/src/main/assets/legal/project-license.txt)、[PICO工具原许可](app/src/main/assets/legal/pico-spatial-tools-license.txt)一起进APK。原文不改写，不以SPDX／URL替代必须附带的文本。历史核验和来源原记录见history。
 
@@ -58,7 +58,7 @@ A00-T04未复制新模板／Three.js示例或引入生成素材；原Stage改编
 
 core数学／判定为原创MIT，自行实现投影、3×3 Jacobi PCA、映射；[Anderson报告](https://library.eecs.utk.edu/files/ut-cs-00-454.pdf)仅数学背景，未复制文献代码、未引数值运行时库。固定种子参考样本／TSV是原创数据和计算结果，不将文献／NumPy许可误套为项目源码许可。
 
-P05–P09加载／状态／存档／输入／Presenter／原生窗口、程序化黑石、点、方框、残差、网格、72段圆及标记均原创，复用PICO公开基础几何／材质API与SpatialUI。测试APK的P07HierarchyProbe只调用Android公共UiAutomation／Accessibility，不复制平台实现、无额外库，不随产品分发。未复制知识库示例业务／美术。P09的PanelSurfaceProbe仅在开发主机用既有JDK标准ImageIO只读PNG，无新外部包，不随APK分发。
+P05–P09加载／状态／存档／输入／Presenter／原生窗口、程序化黑石、点、方框、残差、网格、72段圆及标记均原创，复用PICO公开基础几何／材质API与SpatialUI。测试APK的P07HierarchyProbe只调用Android公共UiAutomation／Accessibility，不复制平台实现、无额外库，不随产品分发。未复制知识库示例业务／美术。A00-T05的语义绑定、输入受理及契约／ROM检查为项目原创，复用已登记SDK6.2.8与Android公开API；SDK解析器诊断及字节码只读研究留系统临时目录，没有复制进产品或替换第三方库。P09的PanelSurfaceProbe仅在开发主机用既有JDK标准ImageIO只读PNG，无新外部包，不随APK分发。
 
 ## 6. 资源与候选
 

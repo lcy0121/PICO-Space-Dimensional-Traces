@@ -310,7 +310,20 @@ ArchivePanel复用固定learning-archive／single原生WindowContainer，900×80
 
 `tools/verify_p09.py`只用CLI0.7的ROM公共interact query／act及实际当前节点与动作，无辅助APK／AccessibilityService／坐标猜测。用途字样也可能出现在源项stateDescription，纯文本会TARGET_AMBIGUOUS；定位本次快照中唯一实际Button，再使用返回node/action pair，performed后不重放；即使CLI因后续观察失败返回非零也不重放，另用UI／磁盘断言核结果。参数分段控件不套Button角色，目录／控制正文通过各自公开语义名滚动；4项ROM动作与4项PNG文件保护回归加入后共26项。正式进度修改前复用ProgressBackup完整六原件／不存在清单、fsync／摘要／finally恢复、Wi-Fi与普通启动／ANR／crash检查。P07／P08旧probe脚本保留其历史用途，不把其路线称为新ROM契约验收。
 
-全仓Spatial契约适配另列A00-T05：inventory／project-audit真实3error（NativeLearningScene／SceneObjects解析失败，未运行SceneHost旧attachment声明缺失），runtime-audit因未完成Contract拒绝；不等同Gradle失败，也不拿普通2D公共快照冒称完整3D覆盖。P09不新增3D owner／附件，新增二维控件语义单独验证，完整Spatial／真机辅助功能仍保留未验收。同一最终APK已通过完整收集／直接查看双顺序、零线索两专题浏览和受保护版本退出，详情见history；没有全Spatial审计通过声明。
+全仓Spatial契约适配已在A00-T05处理，见6.9。P09当时的3项错误及完整业务验收保持历史归属；普通2D控件成功本身仍不能证明3D或真机辅助能力。
+
+### 6.9 A00-T05 Spatial语义、可见性与动态实例
+
+SDK6.2.8／知识6.2保持。NativeLearningScene与SceneObjects的SOURCE_PARSE_FAILED来自CLI0.7自定义Kotlin解析器对前导小数点、泛型调用、infix until、函数类型注解、带标签lambda／return等合法写法的限制；改用等价语法，保留初始化就绪／销毁与主循环让出协议，不删除源码／移动业务逻辑或改已安装CLI。4个正式附件owner、当前样本池／平面及P03控件owner／样本池／平面均声明AccessibilityComponent和setAccessibilityActions。label／value为当前内容，动作随更新完整替换；禁用池槽位不发布，owner销毁由SDK清动作。样本ID为当前数据组槽位`learning.sample.1..8`，值含专题／步骤／原坐标，切步generation拒绝过期回调；P03为`prototype.sample.1..128`。这些不是跨数据组的不可变样本编号。
+
+样本点击调用同一ToggleSample；平面观察／重置与可调步骤的小步参数调用同一Nudge／Act。无直接move／rotate绕过数学状态。InputAdapter.offer同步返回是否已受理到共享队列，拒绝已知过期／受保护存档／关闭队列；true不保证落盘，后续原生状态与磁盘另核。解释、PCA显示／返回手动与锁定条件使用当前状态；新语义不记数学成绩或自动移镜头。
+
+实际发现SDK虚拟节点的根相对x/y线性边界不等于FOV投影：未处理时点1位于[261,-3143,412,-2992]、平面[-294,-6104,3854,-1956]，宿主2560×1440；runtime-audit能找到节点但普通query标hidden。不得调RestrictTo根、强设visible、用空几何代理或include-hidden过验收。采用文档公开Modifier.scale3D(10)及真实内容整树／附件位姿与尺寸的逆变换0.1，世界变换积恒等；原实验数据与观察不变。最终包原生1920×1080基准对照99.99769%像素完全一致、全部通道差≤10、平均绝对通道差0.000013；普通公开节点及动作实测通过。该框架仅经当前有限场景模拟器证明，新增场景或其他显示密度须重验，真机边界／命中仍留P14，不外推为SDK通用修复。
+
+`python3 tools/spatial_contract.py`调用官方inventory／contract init，再仅补两条已有真实SDK声明的计算ID家族，保留source anchor／digest、原unresolved与人工审看说明，不生成exemption。静态审计9候选：7直接推导、2由Contract完成，0error／0warning／0排除；inventory仍有2个计算ID提示不代表解析或编译失败。CLI每条动态声明只支持一个标量代表项（第1点），不冒称其自动覆盖全池。`verify_a00_t05.py`另核所有启用实例的唯一ID／描述／值／click、禁用槽位消失及公开动作后业务状态：正式8→4→8，P03 32→128→32。普通query最高100项，大池读取短时ROM公开spatial snapshot，拒绝空／截断／hidden；不读私有ECS。动作按新快照返回node/actionId绑定，不从本地化label猜key；数值化key不能作为`--action`字符串直接传入CLI0.7。
+
+正式产品6个声明与P03保留源码3个声明分别场景审计，合并覆盖全部9项；任一单场景的pending列表不被称为全仓单次绿灯。P03使用临时替换Main中DefaultStage内容的同包构建，入口为`SceneHost(remember { PrototypeController() })`，其余源码不变，构建后立即逐字恢复Main；无额外服务／伴随APK。该包仅验收保留owner／点池，不宣称正式课程或旧验证台所有独立窗口均在此包。随后重建／重装正式产品入口；精确包与恢复证据见history。原生二维控件及课程／档案仍走Android标准语义；TalkBack／Switch Access／Voice Access和头显操作未替代P14人工验收。P03全实例断言已运行，但原始ROM树和规范化快照会被恢复启动查询覆盖；当前报告可核代表项审计、节点数与流程成功，不能事后逐点重读全部128项原始属性。独立审查将分场景快照留存列非阻断Minor，留P13-T02；不把摘要冒作完整原树。
+
 
 ## 7. 原生能力与验证边界
 
@@ -337,6 +350,8 @@ P06–P08正式进度验证只允许开发模拟器，修改前fsync完整六种
 
 P08-final-course为旧6.1验收；2026-11-15 A00-T04在CLI0.7／SDK6.2.8／Emulator6.2.1重新验证：159项JVM＋18项Python、debug／androidTest构建及lint通过；投影与映射完整流程的checksPassed／progressRestored／wifiRestored／appRestored均true、crash为空、无新增ANR。报告目录app/build/reports/a00-t04-sdk628-p07-checkpoints与a00-t04-sdk628-p08，精确APK与失败后证据修复统一见history。测试APK已移除。P13长稳定性、P11学习效果／时长和P14真机尚未完成。
 
-P09当前为57core＋124app＝181项JVM、26项Python通过；debug／androidTest构建及lint通过（0error、21warning、1hint），新UI范围design-style 0error／6旧警告、实验API检查通过。最终APK 05e0d00b232d594460be5552044931a313d969de3fb5c82cbddda9a1304eee74；同包p09-verified-visual、p09-verified-full、p09-verified-learning三报告均passed与四项检查／恢复标志true，crash为空、无新增ANR。完整模式包含schema99原件保护，零线索模式完整浏览两专题核心主线。空间截图为1920×1080；只读JDK ImageIO保护核同色面与固定标题像素保留，阈值／边界见history。P09新ROM路径无需安装测试APK，旧probe只保留其各自历史用途。完整Spatial契约缺口仍为A00-T05；验证器备份准备阶段失败时的普通启动／失败报告收尾留P13-T02，不声称该异常路径已覆盖。
+P09验收时为57core＋124app＝181项JVM、26项Python通过；debug／androidTest构建及lint通过（0error、21warning、1hint），新UI范围design-style 0error／6旧警告、实验API检查通过。最终APK 05e0d00b232d594460be5552044931a313d969de3fb5c82cbddda9a1304eee74；同包p09-verified-visual、p09-verified-full、p09-verified-learning三报告均passed与四项检查／恢复标志true，crash为空、无新增ANR。完整模式包含schema99原件保护，零线索模式完整浏览两专题核心主线。空间截图为1920×1080；只读JDK ImageIO保护核同色面与固定标题像素保留，阈值／边界见history。P09新ROM路径无需安装测试APK，旧probe只保留其各自历史用途。A00-T05后续结果见6.9；验证器备份准备阶段失败时的普通启动／失败报告收尾留P13-T02，不声称该异常路径已覆盖。
+
+A00-T05当前为57core＋127app＝184 JVM、40 Python通过；正式debug／androidTest构建与lint通过（0error／21warning／1hint），无新增实验opt-in。最终产品APK e9e2d49e28cbaf349c11c030df4ccddb6332ff9b65b9dc0737e5b52d52c6b43e；同包a00-t05-spatial-accepted、a00-t05-learning-accepted、a00-t05-visual-accepted均passed及四个检查／恢复标志true，无崩溃／新增ANR。P03临时入口包独立记录，不借其成绩给产品包。P09验证器准备阶段异常收尾Minor仍属P13-T02，本轮新增验证器已将准备与报告纳入外层保护，并有恢复失败仍还原Wi-Fi的故障测试。
 
 发布需APK＋Commit ID可追溯，复核最终权限、依赖／传递闭包及资源许可；开发Python不随APK。第三方记录见THIRD_PARTY_NOTICES，发布／上传与分支同步遵守AGENTS。

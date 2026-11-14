@@ -257,3 +257,31 @@ p09-final-archive在收集／查看及跨步骤关闭都通过后，最后“返
 **最终修订包验收与本地交付：**产品APK SHA-256=05e0d00b232d594460be5552044931a313d969de3fb5c82cbddda9a1304eee74。`app/build/reports/p09-verified-visual`（spatial-visual，82.975秒）passed／checksPassed／progressRestored／wifiRestored／appRestored全部true；`app/build/reports/p09-verified-full`（archive-full，340.301秒）passed／checksPassed／progressRestored／wifiRestored／appRestored全部true；`app/build/reports/p09-verified-learning`（learning-only，142.512秒）passed／checksPassed／progressRestored／wifiRestored／appRestored全部true；三次均绑定同一最终包，六种进度原件／不存在状态、Wi-Fi与普通产品启动已恢复，crash／restored-crash为空，结束与恢复未新增产品ANR。完整收集复验包括重做后的幂等检查、双顺序、结尾、重启／重置保留、来源、跨步骤自动关窗与schema99无写入退出；零线索模式遍历映射6步／投影8步核心主线，无数学作答／收集。视觉目录、匹配、两级提示、紧凑片段与结尾的原PNG面／标题像素保护全部通过；不以像素阈值宣称全部视觉质量。耗时含CLI／ROM开销，不是学习时长。
 
 最终主机57core＋124app＝181 JVM、26 Python通过，debug／androidTest构建及lint0error／21warning／1hint；改动范围样式0error／6旧警告、实验API检查通过。当前包4份内容JSON及legal原字节与源码一致，无新增运行时依赖／联网权限／外部素材。原50个T项编号／标题保留，新增A00-T05，P09两T项关闭；P10以后未实施，A00-T02／T05及P13-T02非阻断工具Minor按计划保留。七文档完成本轮同步，聚焦提交在phase/p09-narrative；不merge／push，不带忽略的报告、原件或机器配置，提交回执以Git记录为准。
+
+## 2026-11-15：A00-T05 Spatial契约、可见性与公开动作
+
+用户明确指定开发A00-T05；起始phase/p09-narrative=22841e7干净，固定issue/a00-t05不存在，首次从该累计已验收提交建分支，无merge／push。按executing-plans直接实施；七文档约束优先，临时ledger／分析留$TMPDIR/dt-a00-t05-20261115，不建额外根文档或.superpowers。当前授权覆盖已登记语义源改动、构建安装与审计，不重复技能第一使用审批；远端写入不在授权内。
+
+**解析根因与语义：**原inventory／project-audit稳定复现2个SOURCE_PARSE_FAILED及旧SceneHost附件UNRESOLVED。只读临时复制CLI解析器用于错误节点诊断，未改安装CLI；分别确认前导小数点、泛型调用、infix until、带注解函数类型、标签lambda／return、解构for等合法Kotlin写法超出支持。改用等价语法：显式类型／括号／方法调用、显式语句界限、同条件嵌套守卫；初始化seed／ready／dispose和分批让出仍保留。匹配6.2知识查询完整health→激活→查询→恢复成功；官方assistive-3d-interactions／sample／API及实际6.2.8 AAR确认AccessibilityComponent、setAccessibilityActions／clear、主线程和配置全替换。图关系不作API保证，未调内部接口。
+
+为真实点／平面和5个附件owner补描述、稳定业务ID／当前值、实际支持的动作。正式样本click与手势走同一ToggleSample；平面观察／重置与允许步骤的参数小步走同一InputAdapter。offer的3项测试先缺API RED，最小共享enqueue后覆盖点对选择／过期上下文、参数与观察隔离、队列关闭；首次测试误在锁定mapping.entry期待参数变化，实际拒绝是正确行为，fixture改为可调mapping.separate。true只说明受理队列，原生状态／磁盘另证实落地。schema2、数学／评分、依赖和预算不变；内容描述不把内部数据类字符串暴露给用户。
+
+**真实可见性缺口与公开修复：**初次静态0error且正式runtime-audit找到6项，但普通query没有点／平面；验收仍失败，未用include-hidden算通过。失败报告及六原件／Wi-Fi／启动恢复保留。读取有界ROM公开spatial snapshot：宿主2560×1440；点1边界[261,-3143,412,-2992]、平面[-294,-6104,3854,-1956]，visibleToUser=false。第一次诊断extra-data key错误被ROM拒绝，随后使用CLI实际公开SPATIAL_NODE_DATA_V1；未将错误JSON当树。实际SDK字节码只读核对为root相对x/y线性换算，无FOV透视；附件1px中心fallback的visible不证明点云布局正确。getOrigin为RestrictTo，未调用或强设visible／空几何代理。
+
+采用文档公开Modifier.scale3D(10)＋真实内容根／所有附件位置与比例逆变换0.1；世界积恒等，数学、观察、镜头与最终大小不变。实验包普通query出现平面与全部8点，点8实际动作更新状态；最终产品与实验前同场1920×1080原PNG逐像素读比：2073600中2073552完全相同（99.99769%），其余通道差≤10，平均绝对通道差0.000013。只读ImageIO比较，不改图；不把单幅一致外推为全部场景或真机证明。8→4→8缩池／再启用、两个专题复用同ID的内容／动作刷新另测。当前有限场景有证据，未来密度／素材须重验。
+
+**契约与工具保护：**官方生成Contract保留9候选：7直接推导＋2计算ID家族由tools/spatial_contract.py按真实SDK声明与source anchor／digest完成，无exemption；原unresolved保留，project-audit仍0error／0warning。CLI仅支持每声明一个标量代表项，两个第1点不冒充完整点池；新检查另逐实例核描述／唯一ID／值／click、hidden／截断拒绝。契约补全4项、节点／审计3项、实际动作key解析2项、ROM公开树2项、恢复故障3项，各先缺接口RED再GREEN，全部40 Python通过。另将无线恢复返回false必须抛错的断言先RED（未抛错），修复为任何恢复标志非true均失败退出，避免JSON失败却打印成功；40项复验通过。query最高100项，128点用官方有界ROM快照而不减样本；未读私有ECS。
+
+运行工具曾在切步后重复关已自动关闭的讲解窗，TARGET_NOT_FOUND；修验证步骤，不改产品自动关闭。带数字的本地化动作“观察向右5度”被CLI映为key“5”，直接--action触发e.trim错误且未执行；按新快照的node/actionId直接受理，不重建／重放动作key。current-product源描述、人类可读值及共享输入刷新持续保持。各失败报告保存，不作为最终通过。
+
+**P03范围与临时入口：**保留SceneHost／SceneObjects源码没有从正式入口执行，不能把缺节点误报产品失败或伪造排除。仅构建期间将Main的DefaultStage内容替换为SceneHost(remember { PrototypeController() })，写下临时源码／产物并在finally逐字恢复Main；不提交测试入口、无伴随APK／服务。P03同包临时入口SHA-256=fe8b336a87b60d8010bcfe09a5972c90a6cb3abc77681518ae1689af7266785c，a00-t05-legacy-public为40.873秒；3项声明、32→128→32点、样本32／128及平面增量实际通过，四项检查／恢复true。该包只是保留owner／点池证明，非正式课程验收／旧验证台全部窗口。随后重建并重装正式入口，独立重新验收。
+
+**最终产品验收：**APK SHA-256=e9e2d49e28cbaf349c11c030df4ccddb6332ff9b65b9dc0737e5b52d52c6b43e。`app/build/reports/a00-t05-spatial-accepted`（a00-t05-current-product-spatial，76.683秒）passed／checksPassed／progressRestored／wifiRestored／appRestored均true；`app/build/reports/a00-t05-learning-accepted`（learning-only，71.377秒）passed／checksPassed／progressRestored／wifiRestored／appRestored均true；`app/build/reports/a00-t05-visual-accepted`（spatial-visual，56.0秒）passed／checksPassed／progressRestored／wifiRestored／appRestored均true；正式6项与P03 3项的场景并集覆盖全9声明，保留各自pending列表与APK归属，不称单场景全仓成功。正式流程另验证点对选择、PCA参考后新generation动作、参数回手动、只观察不改数学、两专题与档案开关；零线索浏览两核心主线及空间档案／结尾复验均为同一最终产品包。六种原件字节／不存在清单、Wi-Fi及普通正式入口启动全部恢复；crash／restored-crash空，无新增产品ANR。模拟器范围，不声称TalkBack／头显手势、性能或教学效果；P14保持人工验收。耗时含CLI／ROM，不作学习时长。
+
+最终57core＋127app＝184 JVM、40 Python、正式debug／androidTest构建与lint通过（0error／21warning／1hint），无实验opt-in。无新增运行时依赖／INTERNET／外部资源；4内容JSON及legal原字节与最终APK核对。七文档按职责同步，A00-T05关闭，A00仍因T02未完成；P10下一批，P09准备阶段异常收尾Minor仍属P13-T02。提交issue/a00-t05全部必要源码／工具测试与七文档，不带.pico生成Contract、临时launcher／APK、报告或原进度；未merge／push，Git记录为提交回执。
+
+**独立整分支审查：**按executing-plans／requesting-code-review仅委派一次只读整分支审查，无Critical／Important，1项Minor：PrototypeDriver.query的public-rom-tree.json／native-snapshot.json被恢复启动的expect查询覆盖；全池32→128→32断言确实已执行且通过，但最终目录不能重新逐点核128项原始属性。按实际影响维持Minor，列入既有P13-T02，补分场景原树／规范化快照和检查数记录；本轮不把审计摘要当完整原始快照，不以登记替代未来修复。审查独立运行新增14项Python全过，读JVM XML核184项零失败，未读私有进度或写设备；没有第二轮review。
+
+审查边界裁定：TalkBack／Switch Access／Voice Access与头显命中／舒适度仍P14，不能由模拟器替代；其他密度／新素材／未测布局须重验公开坐标框架；P03临时入口仅证保留owner／点池，不代验旧独立窗口或正式课程；P09准备失败Minor未改，仍P13-T02；私有原件不向审查者暴露，逐字／不存在校验由实际运行的备份恢复器及本机报告承担。风险分别是未来设备／布局效果未知、范围外窗口未测、旧准备失败仍缺收尾、独立审查不能自行读取用户私有原件，均未标通过。
+
+本轮保留issue/a00-t05固定分支和工作目录，按项目Git约定选择仅本地提交，不因收尾技能菜单引入未请求的merge／push；临时工作区置系统目录代替技能默认.superpowers。动态家族标量契约＋全实例公开检查、公开等价坐标框架、独立临时P03入口的取舍与代价如上：后续必须随源变化刷新和复验、其他密度／真机不可外推、重做旧owner验证需重建该临时入口。提交回执以Git记录为准。

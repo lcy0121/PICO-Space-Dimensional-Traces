@@ -1,6 +1,10 @@
 package com.lcy.spatiallearning.spatial
 
 import android.util.Log
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import com.pico.spatial.core.container.SpatialViewContent
+import com.pico.spatial.core.ecs.AccessibilityComponent
+import com.pico.spatial.ui.foundation.content.setAccessibilityActions
 import kotlinx.coroutines.delay
 import com.pico.spatial.core.ecs.Entity
 import com.pico.spatial.core.ecs.ModelEntity
@@ -16,7 +20,7 @@ class SceneObjects {
     val root = Entity()
     private val observation = Entity()
     val plane = Entity()
-    val points = mutableListOf<Entity>()
+    val points: MutableList<Entity> = mutableListOf()
     private val pointMesh = MeshResource.createSphere(0.023f)
     private val pointMaterial = unlit(0.30f, 0.83f, 0.95f)
     private val warmMaterial = unlit(1f, 0.66f, 0.29f)
@@ -68,7 +72,7 @@ class SceneObjects {
         val hitShape = ShapeResource.createSphere(0.035f)
         val physics = PhysicsMaterialResource()
         // Deterministic 8 x 4 x 4 lattice; prefixes keep a broad spread for all three counts.
-        for (i in 0 until 128) {
+        for (i in 0.until(128)) {
             if (i % 4 == 0) delay(16) // Return to the main loop between bounded native batches.
             val cell = (i * 37) % 128
             val x = (cell % 8 - 3.5f) * 0.15f
@@ -89,13 +93,28 @@ class SceneObjects {
     }
 
     fun apply(state: PrototypeState) {
-        if (state == applied) return
+        if (state == applied) return;
         val start = System.nanoTime()
         observation.transform().setEulerAngles(EulerAngles(state.viewPitch.toFloat(), state.viewYaw.toFloat(), 0f))
         plane.transform().setEulerAngles(EulerAngles(state.planePitch.toFloat(), state.planeYaw.toFloat(), 0f))
         points.forEachIndexed { i, point -> point.enabled = i < state.pointCount }
         applied = state
         Log.i("P03", "applied count=${state.pointCount} view=${state.viewYaw},${state.viewPitch} plane=${state.planeYaw},${state.planePitch} applyMs=${(System.nanoTime()-start)/1e6}")
+    }
+
+    fun publishAccessibility(content: SpatialViewContent,controller: PrototypeController) {
+        val state=controller.state
+        plane.components.set(AccessibilityComponent(label="P03验证平面",value="方向${state.planeYaw},${state.planePitch}").apply { isAccessibilityElement=true })
+        content.setAccessibilityActions(plane,"prototype.plane") {
+            onClick(label="查看平面") { controller.select("已选中平面：拖动调整方向，或使用精确控件");true }
+            customActions=listOf(CustomAccessibilityAction("增加平面方向") { controller.change(controller.state.adjustPlane(5.0,0.0));true })
+        }
+        points.forEachIndexed { index,point ->
+            point.components.set(AccessibilityComponent(label="P03样本${index+1}",value="固定数据，不可移动").apply { isAccessibilityElement=index<state.pointCount })
+            content.setAccessibilityActions(point,"prototype.sample.${index+1}") {
+                onClick(label="查看样本") { controller.select("已选中样本 ${index+1}（固定数据，不可移动）");true }
+            }
+        }
     }
 
     fun logBounds() {

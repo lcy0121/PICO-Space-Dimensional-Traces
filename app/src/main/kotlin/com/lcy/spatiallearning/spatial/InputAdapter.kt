@@ -73,28 +73,40 @@ class InputAdapter(private val service: LearningService, scope: CoroutineScope) 
     } }
     fun submit(intent: InputIntent): Deferred<Boolean> {
         val result=CompletableDeferred<Boolean>()
+        enqueue(intent,result)
+        return result
+    }
+    /** True means accepted into the shared queue, not that persistence has already completed. */
+    fun offer(intent: InputIntent): Boolean {
+        val expected=expectedContext(intent)
+        if(service.status.value !is LearningStatus.Ready || (expected!=null && expected!=context.value)) return false
+        return enqueue(intent,CompletableDeferred())
+    }
+    private fun enqueue(intent: InputIntent,result: CompletableDeferred<Boolean>): Boolean {
         count.incrementAndGet();mutableStatus.update { it.copy(pending=count.get()) }
         if(queue.trySend(Envelope(intent,result)).isFailure) {
             count.decrementAndGet();mutableStatus.update { it.copy(pending=count.get(),error="操作队列已关闭") };result.complete(false)
+            return false
         }
-        return result
+        return true
+    }
+    private fun expectedContext(intent: InputIntent): InputContext? = when(intent) {
+        is InputIntent.Set->intent.context
+        is InputIntent.Nudge->intent.context
+        is InputIntent.Step->intent.context
+        is InputIntent.ToggleSample->intent.context
+        is InputIntent.Mode->intent.context
+        is InputIntent.Drag->intent.context
+        is InputIntent.Cancel->intent.context
+        is InputIntent.Act->intent.context
+        else->null
     }
     private fun currentContext(): InputContext? {
         val s=service.state.value;val id=s.currentLesson ?: return null
         return InputContext(id,s.lessons.getValue(id).stepId,generation)
     }
     private suspend fun execute(intent: InputIntent): Boolean {
-        val expected=when(intent) {
-            is InputIntent.Set->intent.context
-            is InputIntent.Nudge->intent.context
-            is InputIntent.Step->intent.context
-            is InputIntent.ToggleSample->intent.context
-            is InputIntent.Mode->intent.context
-            is InputIntent.Drag->intent.context
-            is InputIntent.Cancel->intent.context
-            is InputIntent.Act->intent.context
-            else->null
-        }
+        val expected=expectedContext(intent)
         if(expected!=null && expected!=mutableContext.value) return false
         val before=currentContext()
         val action=when(intent) {

@@ -87,6 +87,7 @@
 - npm若跳过生命周期脚本，核对二进制，必要时只执行已审阅的该包安装脚本；用新登录shell验证路径／架构／版本，不全局放开脚本。
 - 更新器超时可能留下缺失CLI入口：先读原错误与安装状态，修正已证实网络原因，必要时用已校验的同版本官方包恢复持久安装；新登录shell确认入口后再执行下游命令。代理仅按命令设置，不改永久配置。
 - ROM公共文本选择器可能同时匹配控件标签和其他控件状态说明；发生歧义时按当前快照中的实际角色／名称定位唯一node与公开action，不猜坐标，不重放performed动作。全仓静态审计解析失败与编译失败须分别记录，旧Spatial契约缺口不能用2D读控件成功冒称已通过。
+- Spatial runtime-audit找到节点不等于普通操作可达；另核公开visibleToUser、真实边界、当前动作及业务变化。CLI0.7对动态声明只建一个代表项，完整点池须另逐实例核对；query最多100项，大池用有界ROM公开snapshot，不用hidden或排除伪造通过。SDK6.2.8在Full Stage按宿主根x/y线性换算A11Y边界；如用公开scale3D与内容逆变换调整坐标框架，必须证明世界变换积恒等、原图一致和实际动作有效，不调私有根或构造空几何代理。
 - 长设备验收不能只在末尾读取易覆盖的logcat环：关键状态按当前产品PID及时存主机，新运行清旧快照、重启继续记录本轮；UI／几何／磁盘与恢复仍各自断言，不因日志缺失降低通过门槛。
 
 遵守七文档约束：configure后审查并移除新增根目录指南，把入口合入本文件。CLI0.7.0的General0.2.0在用户级（`~/.codex/plugins/cache/pico-xr/pico-general-agentic-tools/0.2.0/AGENTS.md`），Spatial0.7.0技能在本工程`.agents/skills/`；SDK迁移读`spatial-sdk-update/SKILL.md`，SDK/API读`spatial-sdk-guideline/SKILL.md`。当前SDK6.2.8，官方本地API为`~/Library/PICO/sdk/6.2/agent-vault/spatial/`；查询遵守General的knowledge-query激活／恢复协议，磁盘选择不证明活跃MCP版本。插件不得覆盖项目任务、固定分支、七文档、预算或Git授权；升级后同步technology_stack。

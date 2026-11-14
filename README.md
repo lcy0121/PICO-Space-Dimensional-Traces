@@ -55,9 +55,11 @@ pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 
 体验结束用同一stop命令。stop→launch用于清理更新后旧任务状态。调试包0.1.0-dev、最低API35、arm64-v8a、本机debug签名；core纯Kotlin/JVM测试无需Android／头显。
 
-当前主机回归为181项JVM＋26项Python通过，debug／androidTest构建及lint通过（有警告）。原生验收入口：`python3 tools/verify_p07.py --device emulator-5554 --out app/build/reports/p07`／`verify_p08.py`（对应out改p08），可加--smoke但仅缩短路径。先构建并安装两份APK；脚本只允许开发模拟器，以公共Android无障碍操作原生控件，结束核对恢复原进度、Wi-Fi与普通启动，完整原件／不存在清单保留在输出目录；测试APK不属产品分发。P05为独立存储探针，P03旧实验台与P06单根脚本不替代当前多窗口课程验收；具体限制见技术栈。
+当前主机回归为184项JVM＋40项Python通过，debug／androidTest构建及lint通过（有警告）。原生验收入口：`python3 tools/verify_p07.py --device emulator-5554 --out app/build/reports/p07`／`verify_p08.py`（对应out改p08），可加--smoke但仅缩短路径。先构建并安装两份APK；脚本只允许开发模拟器，以公共Android无障碍操作原生控件，结束核对恢复原进度、Wi-Fi与普通启动，完整原件／不存在清单保留在输出目录；测试APK不属产品分发。P05为独立存储探针，P03旧实验台与P06单根脚本不替代当前多窗口课程验收；具体限制见技术栈。
 
-P09原生档案验收入口：`python3 tools/verify_p09.py --device emulator-5554 --out app/build/reports/p09`。只需安装当前产品APK，使用ROM公开控件／动作；同样先备份并在结束还原原进度、Wi-Fi与普通启动，不用测试APK；可加--visual-only／--learning-only分别验证空间截图与零线索学习。截图保护直接读取原PNG，不修改图片；其阈值仅覆盖明显面／标题缺失，不能代替内容及真机视觉验收。完整Spatial无障碍契约仍有A00-T05待适配，普通控件可操作不代表所有3D语义覆盖。
+P09原生档案验收入口：`python3 tools/verify_p09.py --device emulator-5554 --out app/build/reports/p09`。只需安装当前产品APK，使用ROM公开控件／动作；同样先备份并在结束还原原进度、Wi-Fi与普通启动，不用测试APK；可加--visual-only／--learning-only分别验证空间截图与零线索学习。截图保护直接读取原PNG，不修改图片；其阈值仅覆盖明显面／标题缺失，不能代替内容及真机视觉验收。A00-T05已完成当前源码Spatial契约适配：静态审计0error／0排除；正式Stage与保留P03验证台分别实测全部owner及动态点池。当前模拟器的公开点选／平面小步动作可用，详细作用域见技术栈；TalkBack、头显辅助输入与空间命中仍待P14。
+
+Spatial契约可用`python3 tools/spatial_contract.py`刷新，再运行`pico-cli accessibility project-audit --project . --format json`。当前产品原生回归：`python3 tools/verify_a00_t05.py --device emulator-5554 --out app/build/reports/a00-t05`，先安装当前产品APK；只用受信任模拟器及ROM公共接口，逐一核点池，不把代表项或hidden节点当全体通过。P03临时入口包与正式产品包分开记录，正式产品不提供验证台入口。
 
 ## CLI0.7／SDK6.2更新
 
