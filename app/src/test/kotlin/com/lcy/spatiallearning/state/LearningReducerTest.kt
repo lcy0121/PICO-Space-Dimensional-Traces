@@ -64,7 +64,7 @@ class LearningReducerTest {
     }
     @Test fun resetsAndReturnPreserveOtherLessonsAndClues() {
         var s=enter(LessonId.MAPPING,"mapping.transfer");val mapping=s.lessons.getValue(LessonId.MAPPING)
-        s=apply(s,LearningAction.DiscoverClue("mapping.annotation_01",true),LearningAction.Enter(LessonId.PROJECTION,"projection.orientation"),LearningAction.SetParameters(Parameters(basis("XY"))),LearningAction.ResetExperiment,LearningAction.ReturnHub)
+        s=apply(s,LearningAction.OpenArchiveClue("mapping.annotation_01"),LearningAction.DiscoverClue("mapping.annotation_01",true),LearningAction.Enter(LessonId.PROJECTION,"projection.orientation"),LearningAction.SetParameters(Parameters(basis("XY"))),LearningAction.ResetExperiment,LearningAction.ReturnHub)
         assertNull(s.currentLesson);assertEquals(mapping,s.lessons.getValue(LessonId.MAPPING));assertTrue(s.clues.getValue("mapping.annotation_01"))
         s=reducer.reduce(s,LearningAction.Continue());assertEquals("projection.orientation",s.lessons.getValue(LessonId.PROJECTION).stepId)
     }

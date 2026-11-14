@@ -40,6 +40,6 @@ class ContentRepository(private val read: (String)->String) {
             return immutable(items.associateBy(key))
         }
         if(clues.map { it.first }.distinct().size!=clues.size) throw ContentException("clues","Duplicate ID")
-        return ContentCatalog(index(lessons,{it.id},"lessons"),index(data,{it.id},"datasets"),index(exercises,{it.id},"exercises"),immutable(clues.toMap())).also(ContentValidator::validate)
+        return ContentCatalog(index(lessons,{it.id},"lessons"),index(data,{it.id},"datasets"),index(exercises,{it.id},"exercises"),immutable(clues.toMap()),loadArchive(read)).also(ContentValidator::validate)
     }
 }

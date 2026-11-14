@@ -6,7 +6,7 @@
 
 原生Kotlin／Compose／PICO Spatial SDK，CLI编排、Gradle构建APK，目标兼容PICO OS6.2及更新版本。产品核心离线、无账号／后端／在线推理／任意数据导入；开发下载依赖和文档需网络。HTML／生成图仅可作临时讨论参考，不是原生交付。
 
-独立core负责Double数学／判定，app负责内容、唯一学习状态／协程Flow、AtomicFile版本存档与SpatialUI／三维适配；不嵌Python／PyTorch。当前只有投影／PCA与映射两专题，距离／KNN、档案谜题、音频仍待计划。运行时无INTERNET，allowBackup=false；Merged Manifest仅额外生成应用内部signature权限`com.lcy.spatiallearning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`。
+独立core负责Double数学／判定，app负责内容、唯一学习状态／协程Flow、AtomicFile版本存档与SpatialUI／三维适配；不嵌Python／PyTorch。当前只有投影／PCA与映射两专题，距离／KNN、音频仍待计划；P09档案／可选匹配的原生验收已通过，详见plan／history。运行时无INTERNET，allowBackup=false；Merged Manifest仅额外生成应用内部signature权限`com.lcy.spatiallearning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`。
 
 ## 2. 工具选择与安装要求
 
@@ -42,7 +42,7 @@ PICO Codex钩子当前来自General0.2.0的host-assets/codex/hooks/hooks.json，
 | 宿主 | macOS26.6(25G72)、arm64 Apple M5、24GiB | 单模拟器，不推定设备性能 |
 | Node／npm／Git | 26.13.1／11.20.0／2.56.1，/opt/homebrew/bin | 新登录shell实测；复用已有安装 |
 | PICO CLI | public0.7.0，/opt/homebrew/bin/pico-cli | 新登录shell版本／入口通过；官方更新器超时后的同包修复见history |
-| SDK | BOM6.2.8，gradle/libs.versions.toml；缓存~/.gradle | 用户明确选择；编译／159项JVM通过，匹配模拟器两专题完整回归通过，详见history |
+| SDK | BOM6.2.8，gradle/libs.versions.toml；缓存~/.gradle | 用户明确选择；P09编译／181项JVM通过；SDK迁移时两专题原生验收见history |
 | 知识库 | agent-vault6.2.1／knowledge6.2，~/Library/PICO/sdk/6.2/agent-vault/spatial | pull／项目use固定6.2；活跃MCP显式激活→查询→恢复成功，5750节点／105121边 |
 | Graphify | 0.6.2，~/.local/bin/graphify，uv环境~/.local/share/uv/tools/graphify-vault | 持久安装，doctor／stdio服务通过 |
 | 插件 | General0.2.0用户级~/.codex/plugins/cache/pico-xr/；Spatial0.7.0项目级.agents/skills | 官方setup迁移旧全局Spatial，project configure成功；当前会话可读新技能，必需知识MCP实际可调用 |
@@ -82,7 +82,7 @@ setup准备CN托管CLI：APS0.1.7、Auth0.1.21、Release0.1.10、SGS0.1.13，持
 gradle/                         版本目录、Wrapper
 core/src/main/kotlin/com/lcy/spatiallearning/core/
   math/                         Geometry、ProjectionMath、Pca、FeatureMapping
-  lesson/                       通用／投影／映射判定（不管理存档进度）
+  lesson/                       通用／投影／映射／档案关系判定（不管理存档进度）
 core/src/test/                  数学／判定、独立参考TSV
 app/src/main/kotlin/com/lcy/spatiallearning/
   platform/                     Application、LaunchActivity
@@ -93,15 +93,16 @@ app/src/main/kotlin/com/lcy/spatiallearning/
   feature/hub/                  中枢／摘要
   feature/projection/           投影呈现、对象池、完成回顾
   feature/mapping/              映射呈现、对象池、完成回顾
+  feature/archive/              原生档案、关系匹配、可选结尾
   ui/                           窗口／设置／退出／主题及旧验证控件
-app/src/main/assets/            content三份JSON、legal许可与清单
+app/src/main/assets/            content四份JSON、legal许可与清单
 app/src/main/res/               原创图标、字符串、主题（无音频／外部图片）
 app/src/test/                   内容／状态／存储／输入／Presenter回归
 app/src/androidTest/            P05StorageProbe、P07HierarchyProbe
-tools/                         数学参考生成及P03／P05–P08验证／保护脚本
+tools/                         数学参考生成及P03／P05–P09验证／保护脚本
 ```
 
-SpatialApplication.launch(::mainApp)→Main.DefaultStage→LearningAccess→HubScene／NativeLearningScene。Main有5个WindowContainer：INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA；Stage有主内容＋两标题＋结果共4个附件槽，标题／结果按专题复用。Manifest为Full(style3)、immersion100。没有feature/distance、feature/archive或audio目录，未来任务路径是计划，不是已存在源码。
+SpatialApplication.launch(::mainApp)→Main.DefaultStage→LearningAccess→HubScene／NativeLearningScene。Main有6个WindowContainer：INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、ARCHIVE；Stage有主内容＋两标题＋结果共4个附件槽，标题／结果按专题复用。Manifest为Full(style3)、immersion100。没有feature/distance或audio目录，未来任务路径是计划，不是已存在源码。
 
 Double数据／平面／指标与最终Float渲染分离，单一领域状态驱动视图；练习直接用领域结果，不从画面反推答案。SDK手势签名有文档差异时核对实际AAR公开签名，不猜API。
 
@@ -246,7 +247,7 @@ Boundary2D描述**等值集合**`amount*(x²+y²)=height`，不混称为正类�
 
 ### 6.4 P05内容、学习状态与存档
 
-`ContentRepository.loadCatalog()`只读APK内3份schemaVersion=1 JSON；稳定LessonId为PROJECTION／MAPPING／DISTANCE。前两项有正式资源及原生专题，DISTANCE为不可用空占位。加载后一次性验证唯一ID、引用、维度、参数、题型／数据一致性与答案；任一失败返回可定位ContentException，不暴露半成品目录。数据、讲解、9题、两级提示和2条内嵌线索文案均原创（完整档案／谜题待P09），映射迁移半径0.5／1.5；无随机或外部数据依赖。
+`ContentRepository.loadCatalog()`只读APK内4份schemaVersion=1 JSON（P09加入独立archive.json）；稳定LessonId为PROJECTION／MAPPING／DISTANCE。前两项有正式资源及原生专题，DISTANCE为不可用空占位。加载后一次性验证唯一ID、引用、维度、参数、题型／数据一致性与答案；任一失败返回可定位ContentException，不暴露半成品目录。数据、讲解、9题、两级提示和2条内嵌线索文案均原创，P09完整档案／匹配见6.8，映射迁移半径0.5／1.5；无随机或外部数据依赖。
 
 `LearningReducer`消费core，`LearningState`维护每专题最近步骤／参数、浏览、答题帮助／结果、线索与设置。进入任意步骤无先修锁，只有Check判题；重叠题选择两个0起始样本索引并验证实际二维落点，接受全部4对；重试清本次选择，历史帮助／正确记录保留。独立正确、提示使用、解释后正确分别记录。ResetExperiment只复位当前参数／反馈，ClearAll清全进度；Observe／ResetObservation无持久化revision变化，不参与数学计算。
 
@@ -299,6 +300,18 @@ Stage沿用既有三个标题／结果附件槽位，按当前专题显示投影
 中断初始化清理：映射池所有私有Resource在创建时注册InitializationCleanup，轻量实体在首次挂起前归入owner，owner销毁后对仍valid资源主动close。覆盖尚未绑定资源，避免只依赖正常ModelComponent引用计数；清理幂等，某个释放失败仍处理其他项。协议4项先RED后GREEN，实际SDK的valid／close语义依据匹配公开资料，不以协议测试冒称实测原生内存。
 
 
+### 6.8 P09原生档案与可选关系匹配
+
+第四份内容archive.json（独立schema1）严格校验两条旧clueId、各自唯一可选步骤／专题、文本、行／候选ID及一一对应解。ArchiveRules独立判Incomplete／Mismatch（返回具体行）／Matched／InvalidSelection；结尾按两条指定ID齐备判断，不按数学成绩或任意计数。两份短档案与结尾为原创，用户审看后要求增加科幻悬念，稿件见design第6节。
+
+ArchiveInspection在唯一LearningState保存当前片段、匹配、当前提示级别、结果、重做与结尾路由；仅页面内源项焦点由Compose remember保存。Open／Match／Hint／Review不增加持久revision；两级提示可循环重看，Review仅重开匹配，不清收集来源；正确Check首次新增clues[id]=false，明确直接查看须匹配当前片段才写true，表示“曾直接查看”，后续再匹配不抹去该来源。重复收集幂等，存储确认后才发布；错误／过期档案输入保持当前数学反馈与匹配不变。Enter／Continue／ReturnHub及SavedProgress清临时档案，schema2／原clueId无需迁移。查看／匹配不替代数学练习、无先修锁，重置实验不清已收集片段。
+
+ArchivePanel复用固定learning-archive／single原生WindowContainer，900×800dp；顶部关闭／目录／收集数／反馈固定，正文滚动；未收集／重做时2列点选记录与用途，收集后切紧凑阅读页，可重做或明确查看对应说明。仅按片段／结尾／重做／来源切页复位滚动，不加入强制重绘或离屏合成。中枢与每专题摘要可打开，记录附注步骤直接定位相应片段，换步骤／专题关旧档案窗；开合场短文在主动打开的讲解内，虚构档案明确标注，保持既有实验摘要和镜头。所有新窗口在PicoTheme内，enableMaterialBackground=false，Panel沿用已验收暗蓝不透明单表面，Button／Text为SpatialUI内建，无自制hover。原色panel=#142235在LearningPalette保留并标注画面来源，不改原生ColorScheme；六处旧collectAsState警告来自Application拥有的StateFlow，未为此引入ViewModel／新依赖。P09改动范围design-style验证0error；旧Prototype控件的全仓字面颜色告警未冒称已消除。
+
+`tools/verify_p09.py`只用CLI0.7的ROM公共interact query／act及实际当前节点与动作，无辅助APK／AccessibilityService／坐标猜测。用途字样也可能出现在源项stateDescription，纯文本会TARGET_AMBIGUOUS；定位本次快照中唯一实际Button，再使用返回node/action pair，performed后不重放；即使CLI因后续观察失败返回非零也不重放，另用UI／磁盘断言核结果。参数分段控件不套Button角色，目录／控制正文通过各自公开语义名滚动；4项ROM动作与4项PNG文件保护回归加入后共26项。正式进度修改前复用ProgressBackup完整六原件／不存在清单、fsync／摘要／finally恢复、Wi-Fi与普通启动／ANR／crash检查。P07／P08旧probe脚本保留其历史用途，不把其路线称为新ROM契约验收。
+
+全仓Spatial契约适配另列A00-T05：inventory／project-audit真实3error（NativeLearningScene／SceneObjects解析失败，未运行SceneHost旧attachment声明缺失），runtime-audit因未完成Contract拒绝；不等同Gradle失败，也不拿普通2D公共快照冒称完整3D覆盖。P09不新增3D owner／附件，新增二维控件语义单独验证，完整Spatial／真机辅助功能仍保留未验收。同一最终APK已通过完整收集／直接查看双顺序、零线索两专题浏览和受保护版本退出，详情见history；没有全Spatial审计通过声明。
+
 ## 7. 原生能力与验证边界
 
 已使用Stage／Full Space、原生几何材质、透明面、暖点光、SpatialUI窗口及Tap／Drag入口；基础控件／公共无障碍动作仅证实模拟器路线。真实手部／控制器／指针、坐姿佩戴、立体深度／暗部／字号和GPU帧时间留P14。体积光、雾散射、反射等未验证，概念图不作能力证据。匹配6.2的手势说明为第4节知识目录下`documentation/spatial-sdk_interaction_spatial-gesture.md`，灯光公开API在`api-reference/com.pico.spatial.core.ecs.md`；[Welcome Space](https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-WelcomeSpace)仍仅阅读参考，[Emulator指南](https://developer.picoxr.com/document/pico-cli/emulator-guide/)补充CLI说明。
@@ -320,8 +333,10 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 
 设备需先安装当前debug／androidTest两份APK，再运行对应tools/verify_p05.py、verify_p07.py或verify_p08.py（参数--device emulator-5554 --out app/build/reports/对应目录）。P05是自定义Instrumentation Runner，依赖seed／verify等模式编排；直接connectedDebugAndroidTest不是通用JUnit套件。P07／P08的--smoke只证明缩短路径；P06单根脚本／P03旧实验台不替代现多根课程验收。测试APK不属产品分发。
 
-P06–P08正式进度验证只允许开发模拟器，修改前fsync完整六种进度文件字节／摘要／不存在清单，finally核验还原原件、Wi-Fi与普通启动；总passed为checksPassed、progressRestored、wifiRestored、appRestored全部true；P05仅操作自身probe目录，单独检查checks／cleanup／wifi合取。备份无法验证则不清设备，恢复失败保留整套本机原件。未知schema99原字节必须不变；crash与最新产品ANR基线分别检查。P07／P08在关键检查点按当前产品PID采集原生状态并立即存主机，跨设备日志环覆盖／产品重启保留本轮证据，新运行不复用旧成功日志；最终仍检查全部几何标志。3项日志保护回归加入后，当前工具测试18项。截图等待关闭淡出，关闭动作要见产品仍存活且目标根消失。无障碍ID随连接变化，以当前唯一根尺寸／文本定位，有界等根≤5秒后只做一次动作；不猜FOV、不以ACTION_CLICK接受当状态成功。P06有界启动重试仅用于已实证系统Full Space租约拒绝且crash为空，不掩盖产品崩溃。
+P06–P08正式进度验证只允许开发模拟器，修改前fsync完整六种进度文件字节／摘要／不存在清单，finally核验还原原件、Wi-Fi与普通启动；总passed为checksPassed、progressRestored、wifiRestored、appRestored全部true；P05仅操作自身probe目录，单独检查checks／cleanup／wifi合取。备份无法验证则不清设备，恢复失败保留整套本机原件。未知schema99原字节必须不变；crash与最新产品ANR基线分别检查。P07／P08在关键检查点按当前产品PID采集原生状态并立即存主机，跨设备日志环覆盖／产品重启保留本轮证据，新运行不复用旧成功日志；最终仍检查全部几何标志。A00-T04加入3项日志保护回归后当时为18项工具测试；P09增加4项ROM动作与4项PNG文件保护后当前26项。截图等待关闭淡出，关闭动作要见产品仍存活且目标根消失。无障碍ID随连接变化，以当前唯一根尺寸／文本定位，有界等根≤5秒后只做一次动作；不猜FOV、不以ACTION_CLICK接受当状态成功。P06有界启动重试仅用于已实证系统Full Space租约拒绝且crash为空，不掩盖产品崩溃。
 
 P08-final-course为旧6.1验收；2026-11-15 A00-T04在CLI0.7／SDK6.2.8／Emulator6.2.1重新验证：159项JVM＋18项Python、debug／androidTest构建及lint通过；投影与映射完整流程的checksPassed／progressRestored／wifiRestored／appRestored均true、crash为空、无新增ANR。报告目录app/build/reports/a00-t04-sdk628-p07-checkpoints与a00-t04-sdk628-p08，精确APK与失败后证据修复统一见history。测试APK已移除。P13长稳定性、P11学习效果／时长和P14真机尚未完成。
+
+P09当前为57core＋124app＝181项JVM、26项Python通过；debug／androidTest构建及lint通过（0error、21warning、1hint），新UI范围design-style 0error／6旧警告、实验API检查通过。最终APK 05e0d00b232d594460be5552044931a313d969de3fb5c82cbddda9a1304eee74；同包p09-verified-visual、p09-verified-full、p09-verified-learning三报告均passed与四项检查／恢复标志true，crash为空、无新增ANR。完整模式包含schema99原件保护，零线索模式完整浏览两专题核心主线。空间截图为1920×1080；只读JDK ImageIO保护核同色面与固定标题像素保留，阈值／边界见history。P09新ROM路径无需安装测试APK，旧probe只保留其各自历史用途。完整Spatial契约缺口仍为A00-T05；验证器备份准备阶段失败时的普通启动／失败报告收尾留P13-T02，不声称该异常路径已覆盖。
 
 发布需APK＋Commit ID可追溯，复核最终权限、依赖／传递闭包及资源许可；开发Python不随APK。第三方记录见THIRD_PARTY_NOTICES，发布／上传与分支同步遵守AGENTS。

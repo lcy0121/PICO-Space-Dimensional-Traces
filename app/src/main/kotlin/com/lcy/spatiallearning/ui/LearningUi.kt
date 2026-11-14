@@ -9,6 +9,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lcy.spatiallearning.platform.*
@@ -46,12 +48,12 @@ fun LearningAccess(content: @Composable (LearningView)->Unit) {
 }
 
 @Composable
-fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnScope.()->Unit={},content: @Composable ColumnScope.()->Unit) {
+fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnScope.()->Unit={},bodyLabel: String?=null,content: @Composable ColumnScope.()->Unit) {
     // design-style: opaque-root — Stage attachment has no glass; independent windows disable system glass.
     Column(modifier.clip(RoundedCornerShape(28.dp)).background(com.lcy.spatiallearning.ui.theme.LearningPalette.panel)
         .padding(28.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
         header()
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(14.dp),content=content)
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).semantics { if(bodyLabel!=null) contentDescription=bodyLabel },verticalArrangement=Arrangement.spacedBy(14.dp),content=content)
     }
 }
 @Composable fun Heading(text: String) { Text(text,fontSize=32.sp,color=PicoTheme.colorScheme.labelPrimaryLight) }
@@ -70,6 +72,7 @@ fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnSc
     Caption(if(view.inputStatus.pending>0) "正在确认本机保存…" else "本机进度已就绪")
 }
 object LearningWindows {
+    const val ARCHIVE="learning-archive"
     const val INFO="learning-info"
     const val CONTROLS="learning-controls"
     const val SETTINGS="learning-settings"

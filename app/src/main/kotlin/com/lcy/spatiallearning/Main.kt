@@ -1,6 +1,7 @@
 package com.lcy.spatiallearning
 
 import androidx.compose.ui.unit.dp
+import com.lcy.spatiallearning.feature.archive.ArchivePanel
 import com.lcy.spatiallearning.feature.mapping.MappingDataPanel
 import com.lcy.spatiallearning.feature.hub.HubScene
 import com.lcy.spatiallearning.feature.projection.ProjectionDataPanel
@@ -10,6 +11,9 @@ import com.pico.spatial.ui.foundation.dsl.*
 
 fun mainApp(scope: SpatialAppScope) = with(scope) {
     DefaultStage { PicoTheme { LearningAccess { HubScene(it) } } }
+    WindowContainer(LearningWindows.ARCHIVE,form=Form.Planar,defaultSize=WindowContainerSize(900.dp,800.dp),enableMaterialBackground=false) {
+        PicoTheme { LearningAccess { ArchivePanel(it) } }
+    }
     WindowContainer(LearningWindows.INFO,form=Form.Planar,defaultSize=WindowContainerSize(760.dp,720.dp),enableMaterialBackground=false) {
         PicoTheme { LearningAccess { ExplanationPanel(it) } }
     }

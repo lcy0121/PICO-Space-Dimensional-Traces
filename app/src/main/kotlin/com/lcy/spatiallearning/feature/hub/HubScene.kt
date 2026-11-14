@@ -17,6 +17,7 @@ fun HubScene(view: LearningView) {
     val step=lesson?.let { view.state.lessons.getValue(it).stepId }
     // Fixed id+tag reuses each native window. Context windows close when their data context leaves.
     LaunchedEffect(lesson,step) {
+        navigator.closeWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG)
         navigator.closeWindowContainer(LearningWindows.INFO,LearningWindows.TAG)
         navigator.closeWindowContainer(LearningWindows.CONTROLS,LearningWindows.TAG)
         navigator.closeWindowContainer(LearningWindows.PROJECTION_DATA,LearningWindows.TAG)
@@ -41,6 +42,7 @@ private fun HubPanel(view: LearningView) {
             Action("继续留在这里") { confirmExit=false }
             Action("离开学习空间",prompt.enabled) {
                 scope.launch {
+                    nav.closeWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG)
                     nav.closeWindowContainer(LearningWindows.SETTINGS,LearningWindows.TAG)
                     nav.closeStage()
                 }
@@ -59,6 +61,7 @@ private fun HubPanel(view: LearningView) {
             Action(lesson.title+(if(progress.visited.isEmpty()) "  ·  开始探索" else "  ·  继续探索"),view.enabled,Modifier.fillMaxWidth()) { view.send(InputIntent.Open(id)) }
             Caption(if(id==LessonId.PROJECTION) "压成二维时，保留了什么，又丢失了什么？" else "换一种表示，为什么更容易分开？")
         }
+        Action("中枢档案",view.enabled) { view.act(com.lcy.spatiallearning.state.LearningAction.OpenArchiveClue());nav.openWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG) }
         if(view.state.lastLesson!=null) Action("继续上次探索",view.enabled) { view.send(InputIntent.Resume) }
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             Action("设置与进度") { nav.openWindowContainer(LearningWindows.SETTINGS,LearningWindows.TAG) }

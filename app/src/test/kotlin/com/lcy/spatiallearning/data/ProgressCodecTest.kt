@@ -11,6 +11,7 @@ class ProgressCodecTest {
     fun sample(): SavedProgress {
         var s=reducer.reduce(reducer.initial(),LearningAction.Enter(LessonId.MAPPING,"mapping.transfer"))
         s=reducer.reduce(s,LearningAction.Configure(Settings(false,true)))
+        s=reducer.reduce(s,LearningAction.OpenArchiveClue("mapping.annotation_01"))
         s=reducer.reduce(s,LearningAction.DiscoverClue("mapping.annotation_01",true))
         s=reducer.reduce(s,LearningAction.Observe(30.0,20.0))
         return SavedProgress.from(s)

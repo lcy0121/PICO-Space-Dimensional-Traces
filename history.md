@@ -219,3 +219,41 @@ P09叙事→P10美术／声音→P11试用→P12范围决定→P13稳定性顺�
 整体独立只读审查无Critical／Important／Minor：另核95物理artifact摘要、66条嵌入notice原文字节、11项更新POM许可及APK内legal一致，18项Python独立复验通过。Editor实时连接、真机输入／性能、SGS在线生成及托管Run按未验证保留，不转为延期代码缺陷。七文档、原49个T项编号／状态／标题及本地链接复核，新增A00-T04不改旧任务历史；95项debug／release坐标与文件SHA和包内快照一致。A00-T04关闭，A00仍因T02等待外部条件未完成；下一项P09未开始。
 
 本轮聚焦本地提交包含SDK约束、许可快照、日志保护工具／测试、托管资源忽略规则与七文档；不带本机技能／选择器／构建日志／账号配置。按既定范围保留issue/a00-t04与工作目录，不merge／push或清理固定分支；提交回执以Git当前记录为准。
+
+## 2026-11-15：P09叙事、档案与可选线索
+
+用户指定开发整个P09；起始工作区干净、issue/a00-t04=f07a14b，phase/p09-narrative尚不存在，从该已验收累计提交首次建立固定分支，不需merge。核P系列／A00后，T02外部条件非阻断，T04已关闭，P09依赖满足。按既定设计增量实施，正文稿集中design第6节供用户审看；不重新选择引擎／世界观或启用托管Run。具体稿未获得逐字认可前据实标起草；规则／状态／存储工作可独立推进，不把AI提案写成用户原话。
+
+**稿件与实现：**将完整可审看稿集中design第6节，用户明确选择“增加一点科幻悬念”，据此增加未署名记录、共同“给下一位观察者”页脚与短结尾呼应；不宣称用户逐字确认，不增加角色／过场／镜头动画。archive.json作为第4份原创内容，旧两clueId／进度schema2保留。核心ArchiveRules先未实现编译RED→GREEN；状态／内容测试先缺API RED→GREEN，随后发现档案非法输入会覆盖数学反馈，专用测试RED；改为过期／非法档案动作无写入／不改当前状态后GREEN。结尾路由由UI remember移至ArchiveInspection，补“缺片段不可读／重开目录复位”RED→GREEN；SavedProgress不保存临时匹配／页面。保存失败回滚、并发重复查看只确认一次、双收集顺序及自由课程入口另有测试。
+
+**CLI0.7审计边界：**复用上轮有效环境doctor，只刷新目标列表，6.2模拟器emulator-5554在线。新原生2D档案直接使用ROM query／act，无辅助APK／服务／坐标。inventory与project-audit发现NativeLearningScene.kt、SceneObjects.kt的SOURCE_PARSE_FAILED及旧未运行SceneHost.kt attachment契约缺失，runtime-audit因3项unresolved拒绝；这些文件Gradle编译通过，未将解析器诊断当Kotlin语法失败或伪造排除／静态绿灯。跨P项完整Spatial语义适配登记A00-T05（影响P13／P15完整覆盖，不阻断P09独立2D功能）；本轮不在P09分支绕过固定A-T分支修旧3D系统。
+
+P09修改范围运行design-style脚本0error、6个旧collectAsState警告，Application StateFlow／既有生命周期管理保持，未增加依赖。全源首次包含旧PrototypeControls时另有硬编码色告警，未冒称全仓均绿；当前Panel原色在LearningPalette标注既有设计／已验收截图来源，玻璃已禁用，无ColorScheme替换。实验API检查通过，无新增实验opt-in。
+
+**首轮原生失败与恢复：**p09-native-first绑定APK343c9d9a05715069fc798d76c7dff098c2a0d6238551dbd88cf516eb12b16ac9，已走过映射直接进入、开场／关闭、0片段目录、漏项／错配反馈及提示；用途字样同时存在右侧按钮和左侧已选记录stateDescription，文本act返回TARGET_AMBIGUOUS（2节点）。保留失败报告passed=false／checksPassed=false，三个恢复标志均true；未以动作发出当通过。验证器修为从当前快照唯一实际Button选返回node/action pair，仍仅公共ROM路径，performed不重放；再次完整回归另设p09-native-final，不复用旧成功记录。
+
+**整体审查与修复：**一次独立只读审查评With fixes，无Critical、1 Important、1 Minor。Important为直接查看缺少当前片段guard：打开映射／目录后延迟收到投影viewed=true会错收／升级来源。新增aDelayedDirectViewCannotCollectAnotherFragmentOrUpgradeItsSource明确RED，再给DiscoverClue增加archive.clueId一致条件；覆盖目录、异片段、切课，旧Codec／存储probe及测试fixture先Open再View，保留旧schema语义；全部57core＋122app＝179 JVM GREEN，18工具测试通过。没有第二次审查，以失败复现、修复及完整回归证明。
+
+第二次原生p09-native-final绑定APK1f2a59fc637b042360f0815369e7e64b57cfa8c61ddcb825eaa6a1cc08f04f3c，已通过两片段匹配、幂等、结尾与重启重读，随后目录第6步处TARGET_NOT_FOUND：新增短文使按钮位于需要滚动的正文，不能猜坐标或把不可见动作当通过。报告false／三个恢复true保留。为讲解／实验控制正文增加原生语义名，验证器仅用当前公开ScrollView／scroll_forward后重定位按钮，完整重跑用p09-accepted。另增加独立--learning-only完整走过两专题核心主线，验证无答案／无片段仍可浏览开合场与自由导航，两模式不并发设备。
+
+审查Minor延期到既有P13-T02工具收尾：P09验证器停止应用／读取原件／建立持久备份在主体try/finally之前，若准备阶段失败会保持应用停止、报告仍为初始状态；此时尚未清进度，原件不会被修改。后续补外层失败原因落盘与可行普通启动恢复，不将本轮成功路径证明外推为准备失败保护已完成。该项不阻断已实现产品功能；不删除原件或伪造通过。审查未判断的真机辅助输入留P14；旧3D完整Spatial契约边界属A00-T05，当前仅声明P09原生2D公开操作与功能证据，风险是完整3D辅助通路仍缺覆盖，不宣称等价通过。
+
+同一当时产品包c320f98514ce65f282dac70653af21374e15f59ab11696eb64cbc00ff535ec44的p09-accepted已补过目录滚动／真实第6步，但后续“参数”被脚本误限role=Button，ROM报告TARGET_NOT_FOUND；该SegmentControl不应套普通按钮角色。保留该轮false／三个恢复true，改用其公开文本／click，下一完整目录p09-accepted-rom。新工具测试同时覆盖分段控件不限定Button、返回node配返回actionId、歧义不重放、performed后观察失败也不重放；最后一项以非零退出＋performed=true＋后读失败先RED，改为先保留已执行事实再独立核UI／磁盘后GREEN，22项Python通过。产品APK未因验证器修订改变。
+
+随后完整设备p09-accepted-rom在匹配／直接查看的双顺序、结尾与重启／重置之后，回顾页“中枢档案”位于滚动正文外，直接文本定位得到TARGET_NOT_FOUND；报告false／三个恢复true保留。同一APK未改，验证器为专题正文按真实ScrollView名称进行有界前／后滚动，避免把已接受动作重放。先独立跑p09-learning-only，149.424秒自动化、四标志均true，映射6步／投影8步核心主线全浏览、开合场重看、0线索0作答、回顾页开档案／跨步骤自动关闭／重开都通过；原件及Wi-Fi／普通启动恢复，crash空／无新增ANR。随后同一包完整收集复验用p09-final-archive。
+
+p09-final-archive在收集／查看及跨步骤关闭都通过后，最后“返回中枢”同样位于专题正文的上方，直接定位未命中；false／三个恢复true保留。把所有相关专题返回统一纳入同一公开ScrollView的有界前／后滚动，先以p09-protected-exit单独核验最后schema99无写入退出，27.856秒、四标志true；最终完整模式统一用p09-full-archive。没有用失败报告或已发出动作当通过。
+
+**首次完整业务验收（早于后续紧凑阅读／提示改进）：**产品APK SHA-256=c320f98514ce65f282dac70653af21374e15f59ab11696eb64cbc00ff535ec44。`app/build/reports/p09-full-archive`为archive-full、自动化总耗时346.617秒，passed／checksPassed／progressRestored／wifiRestored／appRestored均true。`app/build/reports/p09-learning-only`为learning-only、自动化总耗时149.424秒，passed／checksPassed／progressRestored／wifiRestored／appRestored均true。`app/build/reports/p09-protected-exit`为protected-exit、自动化总耗时27.856秒，passed／checksPassed／progressRestored／wifiRestored／appRestored均true。完整模式覆盖两片段匹配与反向直接查看、漏项／错配／提示、重复幂等、结尾、关闭／重开／重启、真实重置保留线索、跨步骤自动关闭与附注定位、schema99原字节无写入退出。零线索模式完整浏览映射6步／投影8步主线并重看开合场，clues与数学作答均为空；不以此宣称学习效果或新包全套PCA作答成绩。每次完整备份六种原件／摘要／不存在清单，finally逐字恢复、Wi-Fi还原、普通启动复验；crash.txt／restored-crash.txt为空，结束和恢复相对基线无新增产品ANR。耗时含CLI／ROM开销，不是学习者时长。查看最终档案、结尾及映射／投影浏览截图，原生文字／控件清楚，可滚动；真机字号／佩戴／输入／性能仍留P14。
+
+179项JVM（57core＋122app）、22项Python通过；debug／androidTest构建及lint通过，0error／21warning／1hint。实验API检查通过，P09改动范围样式0error／6旧警告已说明；95项外部依赖未改变，无外部资源／新增联网权限／音频／费用。APK内4份内容JSON及legal原文与工作区一致。七文档按职责更新，P09两T项关闭；A00因T02／T05仍未完成，P10以后未实施；编号不重排，Minor按原审查留P13-T02。
+
+本轮在phase/p09-narrative作聚焦本地提交，携带全部P09源码／原创内容、主机与ROM验证工具／测试、兼容旧probe的前置调整与七文档；不含.pico契约、机器选择器、技能副本、报告／进度原件或账号配置。不merge／push，保留固定分支与本机证据；提交回执以Git记录为准。
+
+**视觉调查与判断纠正：**内联图片预览看起来缺少固定标题／不透明背景，当时怀疑Compose局部缺绘，临时重新打开P09验收，并试验页面key、强制invalidate、离屏合成等。随后用主机JDK ImageIO直接读取原PNG，证实旧p09-spatial-visual目录／片段／结尾均含完整背景像素（328081／293179／375509），固定标题浅色像素1283／1652／1653；其他试验图也有完整像素。缺绘判断无依据，已向用户说明并致歉；不能从内联预览异常推断SDK渲染缺陷。全部无依据的强制重绘／离屏合成改动已撤回，Panel原clip／background恢复。上述试验报告只记录当时包，不借给最终包。保留紧凑阅读页、重做对应、可循环提示及页面切换复位滚动等独立可用性改进，并增加状态回归；当前181项JVM、26项Python通过。
+
+截图按已确认模拟器类型改用--spatial --size 1920x1080。新增开发期只读PanelSurfaceProbe.java／surface_guard.py：用已安装JDK的ImageIO读取原PNG，不安装图像包、不改图；固定相机验收比较同尺寸／同色面，基准暗面至少占FOV8%、后页保留至少60%基准像素，固定标题至少150像素、后页至少50%基准。该保护用于发现明显面／标题丢失，不能证明文字内容正确、所有视觉质量或真机舒适度；仍结合公开控件状态与实际原图核对。四项工具回归覆盖面丢失、坏基准、视口／色不一致、背景保留但标题丢失。
+
+**最终修订包验收与本地交付：**产品APK SHA-256=05e0d00b232d594460be5552044931a313d969de3fb5c82cbddda9a1304eee74。`app/build/reports/p09-verified-visual`（spatial-visual，82.975秒）passed／checksPassed／progressRestored／wifiRestored／appRestored全部true；`app/build/reports/p09-verified-full`（archive-full，340.301秒）passed／checksPassed／progressRestored／wifiRestored／appRestored全部true；`app/build/reports/p09-verified-learning`（learning-only，142.512秒）passed／checksPassed／progressRestored／wifiRestored／appRestored全部true；三次均绑定同一最终包，六种进度原件／不存在状态、Wi-Fi与普通产品启动已恢复，crash／restored-crash为空，结束与恢复未新增产品ANR。完整收集复验包括重做后的幂等检查、双顺序、结尾、重启／重置保留、来源、跨步骤自动关窗与schema99无写入退出；零线索模式遍历映射6步／投影8步核心主线，无数学作答／收集。视觉目录、匹配、两级提示、紧凑片段与结尾的原PNG面／标题像素保护全部通过；不以像素阈值宣称全部视觉质量。耗时含CLI／ROM开销，不是学习时长。
+
+最终主机57core＋124app＝181 JVM、26 Python通过，debug／androidTest构建及lint0error／21warning／1hint；改动范围样式0error／6旧警告、实验API检查通过。当前包4份内容JSON及legal原字节与源码一致，无新增运行时依赖／联网权限／外部素材。原50个T项编号／标题保留，新增A00-T05，P09两T项关闭；P10以后未实施，A00-T02／T05及P13-T02非阻断工具Minor按计划保留。七文档完成本轮同步，聚焦提交在phase/p09-narrative；不merge／push，不带忽略的报告、原件或机器配置，提交回执以Git记录为准。

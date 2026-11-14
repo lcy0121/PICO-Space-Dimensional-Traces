@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""P09 native archive acceptance through public ROM Accessibility; no helper APK.
+Development emulator only. Durable originals, Wi-Fi and normal app launch are restored.
+"""
+import argparse
+import base64
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import time
+from progress_backup import ProgressBackup
+from surface_guard import sample_surface,assert_surface
+from native_layers import new_product_anr
+
+PACKAGE='com.lcy.spatiallearning'
+FILES=['progress.json','progress.json.bak','progress.json.new','progress.json.recovery','progress.json.recovery.bak','progress.json.recovery.new']
+
+class ArchiveDriver:
+    def __init__(self,device,out):
+        self.device=device;self.out=out;self.records=[];self.surface=None
+    def cli(self,*args,allow_failure=False):
+        r=subprocess.run(['pico-cli',*args,'--device',self.device],capture_output=True,text=True,timeout=60)
+        if r.returncode and not allow_failure:raise RuntimeError(r.stdout+r.stderr)
+        return r
+    def shell(self,*args,**kwargs):return self.cli('shell',*args,**kwargs)
+    def query(self):
+        result=json.loads(self.cli('interact','query','--package',PACKAGE,'--compact','--format','json').stdout)
+        assert result.get('package')==PACKAGE and ('controls' in result or 'content' in result),result
+        assert not result.get('truncated') and not result.get('meta',{}).get('truncated'),'Truncated public snapshot'
+        (self.out/'native-snapshot.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+        return result
+    def names(self):
+        d=self.query();return [n.get('name','') for group in ['controls','content'] for n in d.get(group,[])]
+    def expect(self,text):
+        for _ in range(5):
+            if any(text in name for name in self.names()):
+                self.records.append({'expect':text,'passed':True});print('PASS',text,flush=True);return
+            time.sleep(.3)
+        raise AssertionError('Missing native content: '+text)
+    def absent(self,text):assert not any(text==n for n in self.names()),'Still present: '+text
+    def act(self,text,action='click',role='Button',node=None):
+        click_actions=[a for a in node.get('actions',[]) if a.get('key')=='click'] if node else []
+        if node:assert len(click_actions)==1,('No unique public click action',node)
+        r=self.cli('interact','act','--package',PACKAGE,*(['--node',node['node'],'--action-id',str(click_actions[0]['id'])] if node else []),'--text',text,*(['--role',role] if role else []),'--action',action,'--refresh','auto','--compact','--format','json',allow_failure=True)
+        data=json.loads(r.stdout)
+        # A post-action read can fail after the action already happened. Preserve that
+        # fact regardless of the CLI exit code; callers verify outcome separately.
+        if not data.get('performed'):
+            self.records.append({'notPerformed':text,'action':action,'result':data})
+            return False,data
+        self.records.append({'publicAction':text,'action':action,'performed':True,'result':data});return True,data
+    def click(self,text,scroll=False,role='Button'):
+        # A performed action is never replayed. Re-resolve only after TARGET_NOT_FOUND and a real scroll.
+        scroll_label='档案正文' if scroll is True else scroll
+        direction='scroll_forward'
+        for _ in range(10 if scroll else 1):
+            # Option text also appears in each source button's current state. Bind an exact
+            # current public Button before acting; never reuse node IDs across commands.
+            option_names={target for _,target in PROJECTION+MAPPING}
+            if text.startswith('档案记录：') or text in option_names:
+                q=self.query()
+                candidates=[n for n in q.get('controls',[]) if n.get('role')=='Button' and
+                    (n.get('name')==text or (text.startswith('档案记录：') and n.get('name','').startswith(text+' ')))]
+                assert len(candidates)<=1,('Ambiguous exact public button',text,candidates)
+                if candidates:ok,data=self.act(candidates[0]['name'],node=candidates[0])
+                else:ok,data=False,{'errors':[{'code':'TARGET_NOT_FOUND'}]}
+            else:ok,data=self.act(text,role=role)
+            if ok:time.sleep(.15);return
+            codes=[x.get('code') for x in data.get('errors',[])]
+            if not scroll or 'TARGET_NOT_FOUND' not in codes:raise AssertionError(data)
+            q=self.query();views=[n for n in q.get('controls',[]) if n.get('role')=='ScrollView' and scroll_label in n.get('name','')]
+            assert len(views)==1,('No unique native archive scroll owner',q)
+            v=views[0];actions=[a for a in v.get('actions',[]) if a.get('key')==direction]
+            if not actions and direction=='scroll_forward':
+                direction='scroll_backward';actions=[a for a in v.get('actions',[]) if a.get('key')==direction]
+            assert len(actions)==1,('No published scroll in the remaining direction',v)
+            r=self.cli('interact','act','--package',PACKAGE,'--node',v['node'],'--action-id',str(actions[0]['id']),'--text',v['name'],'--action',direction,'--refresh','auto','--compact','--format','json')
+            result=json.loads(r.stdout);assert result.get('performed'),result
+            time.sleep(.2)
+        raise AssertionError('Could not reveal '+text)
+    def saved(self):return json.loads(self.shell('run-as',PACKAGE,'cat','files/progress.json').stdout)
+    def read(self,name):
+        r=self.shell('run-as',PACKAGE,'base64','files/'+name,allow_failure=True)
+        if r.returncode:
+            assert name not in self.shell('run-as',PACKAGE,'ls','files').stdout.split(),'Unreadable original'
+            return None
+        return base64.b64decode(''.join(r.stdout.split()),validate=True)
+    def clear(self):self.shell('run-as',PACKAGE,'rm','-f',*['files/'+n for n in FILES])
+    def install_file(self,name,path):
+        self.cli('files','push',str(path.resolve()),'/data/local/tmp/dt-p09-restore')
+        self.shell('run-as',PACKAGE,'cp','/data/local/tmp/dt-p09-restore','files/'+name)
+    def stop(self):self.cli('app','stop',PACKAGE);time.sleep(1)
+    def launch(self):
+        self.cli('app','launch',PACKAGE);self.expect('从这里开始')
+    def picture(self,name):
+        time.sleep(3)
+        self.cli('capture','screenshot','--spatial','--size','1920x1080','--out',str((self.out/(name+'.png')).resolve()),'--replace')
+        path=self.out/(name+'.png')
+        assert path.read_bytes()[:8]==b'\x89PNG\r\n\x1a\n'
+        if 'archive' in name:
+            current=sample_surface(path,self.surface['color'] if self.surface else None)
+            if self.surface is None:self.surface=current
+            assert_surface(self.surface,current)
+            self.records.append({'spatialSurface':name,**current,'baselinePixels':self.surface['pixels']})
+    def directory(self):self.click('档案目录');self.expect('阅读附注：留下空白')
+    def fragment(self,title):self.click('阅读附注：'+title);self.expect(title)
+    def match(self,relations):
+        for source,target in relations:
+            self.click('档案记录：'+source,scroll=True);self.click(target,scroll=True)
+        self.click('检查对应',scroll=True);self.expect('对应成立，附注已收集。')
+
+PROJECTION=[('二维坐标','保存平面内位置'),('中心与基','解释平面代表的三维位置'),('原始样本','对照省略的法向差异')]
+MAPPING=[('原坐标(x,y)','保持原空间位置'),('新增特征t(x²+y²)','决定映射高度'),('平面h','对应t(x²+y²)≥h的原空间区域')]
+
+def course(d):
+    # Directly enter mapping, keep all archive and mathematical work optional.
+    d.click('显式非线性特征映射  ·  开始探索');d.expect('1 / 7 · 开始观察')
+    d.click('讲解与目录');d.expect('虚构档案 · 可选');d.click('关闭讲解')
+    assert d.saved()['clues']=={} and all(not p['exercises'] for p in d.saved()['lessons'].values())
+    d.click('返回中枢',scroll='显式非线性特征映射');d.click('中枢档案');d.expect('已收集 0/2');d.picture('archive-directory')
+    d.fragment('留下空白');before=d.saved()
+    d.click('检查对应',scroll=True);d.expect('请先对应：');assert d.saved()==before
+    d.click('档案记录：二维坐标',scroll=True);d.click('对照省略的法向差异',scroll=True)
+    # Complete a wrong answer before checking, so mismatch feedback has the actual row labels.
+    d.click('档案记录：中心与基',scroll=True);d.click('保存平面内位置',scroll=True)
+    d.click('档案记录：原始样本',scroll=True);d.click('解释平面代表的三维位置',scroll=True)
+    d.click('检查对应',scroll=True);d.expect('请重新比较：');assert d.saved()==before
+    d.click('提示关系',scroll=True);assert d.saved()==before
+    d.match(PROJECTION);first=d.saved();assert first['clues']=={'projection.annotation_01':False}
+    assert first['lessons']==before['lessons']
+    d.picture('projection-archive-collected')
+    d.click('重做对应');d.click('检查对应',scroll=True);assert d.saved()==first
+    d.directory();d.fragment('换一种写法');d.match(MAPPING)
+    assert d.saved()['clues']=={'projection.annotation_01':False,'mapping.annotation_01':False}
+    d.directory();d.click('阅读短结尾',scroll=True);d.expect('为何留下');d.picture('archive-ending')
+    d.click('关闭档案');d.absent('关闭档案')
+    snapshot=d.saved();d.stop();d.launch();d.click('中枢档案');d.expect('已收集 2/2');assert d.saved()==snapshot
+    d.absent('档案目录')
+    d.fragment('留下空白');d.expect('来源：匹配收集');d.click('关闭档案')
+    d.click('投影与PCA  ·  开始探索');d.click('讲解与目录');d.click('6. 寻找方向',scroll='讲解正文');d.expect('6 / 10 · 寻找方向')
+    d.click('实验控制');d.click('参数',role=None);d.click('重置实验',scroll='实验控制正文')
+    d.click('关闭控制');assert d.saved()['clues']==snapshot['clues'];d.click('返回中枢',scroll='投影与PCA')
+    # Reverse collection order, using explicit viewing. Course scores remain independent.
+    d.stop();d.clear();d.launch();d.click('中枢档案');d.fragment('换一种写法')
+    d.click('直接查看',scroll=True);d.expect('来源：曾直接查看');assert d.saved()['clues']=={'mapping.annotation_01':True}
+    d.directory();d.fragment('留下空白');d.click('提示关系',scroll=True);d.click('直接查看',scroll=True)
+    d.expect('来源：曾直接查看');d.directory();d.click('阅读短结尾',scroll=True);d.expect('为何留下')
+    viewed=d.saved();assert all(not p['exercises'] for p in viewed['lessons'].values())
+    assert viewed['clues']=={'mapping.annotation_01':True,'projection.annotation_01':True}
+    d.click('关闭档案');d.click('显式非线性特征映射  ·  开始探索');d.expect('1 / 7 · 开始观察')
+    assert d.saved()['clues']==viewed['clues'];d.click('中枢档案');d.click('关闭档案');d.absent('关闭档案')
+    # Opening a route does not collect and entering a new step closes the archive context.
+    d.click('讲解与目录');d.click('6. 回顾与自由探索',scroll='讲解正文');d.expect('6 / 7 · 回顾与自由探索')
+    d.click('中枢档案',scroll='显式非线性特征映射');d.expect('已收集 2/2');d.click('下一步',scroll='显式非线性特征映射');d.expect('7 / 7 · 可选记录附注');d.absent('关闭档案')
+    d.click('中枢档案',scroll='显式非线性特征映射');d.expect('换一种写法');d.picture('mapping-archive-direct-view')
+    d.click('关闭档案');d.click('返回中枢',scroll='显式非线性特征映射')
+    protected_exit(d)
+
+
+def protected_exit(d):
+    # Future save remains byte-identical when leaving the app.
+    d.stop();d.clear();future=b'{"schemaVersion":99,"sentinel":"p09-exit"}'
+    path=d.out/'future-probe.json';path.write_bytes(future);d.install_file('progress.json',path)
+    d.launch();d.expect('不支持存档版本 99');d.click('退出应用',scroll='从这里开始');d.expect('原始存档将保持不变');d.click('离开学习空间',scroll='离开学习空间')
+    assert d.read('progress.json')==future
+    d.records.append({'protectedVersionExit':True,'exactBytesUnchanged':True})
+
+def learning_only_course(d):
+    for title,steps in [
+        ('显式非线性特征映射',['开始观察','改变特征表示','寻找分隔平面','边界上的样本','换一组数据','回顾与自由探索']),
+        ('投影与PCA',['开始观察','同一个落点','中心与平面','记录与重构','保留与丢失','寻找方向','换一组数据','回顾与自由探索'])]:
+        d.click(title+'  ·  开始探索')
+        for i,step in enumerate(steps):
+            d.expect(f'{i+1} / '+('7' if title.startswith('显式') else '10')+' · '+step)
+            if i<len(steps)-1:d.click('下一步')
+        d.click('讲解与目录');d.expect('虚构档案 · 可选');d.click('关闭讲解')
+        state=d.saved();assert state['clues']=={} and all(not p['exercises'] for p in state['lessons'].values())
+        d.picture('mapping-learning-only' if title.startswith('显式') else 'projection-learning-only')
+        if title.startswith('显式'):
+            d.click('中枢档案',scroll=title);d.expect('已收集 0/2')
+            d.click('下一步',scroll=title);d.expect('7 / 7 · 可选记录附注');d.absent('关闭档案')
+            d.click('中枢档案',scroll=title);d.expect('换一种写法');d.click('关闭档案')
+            assert d.saved()['clues']=={}
+        d.click('返回中枢',scroll=title)
+    d.records.append({'bothTopicsLearningWithoutCluesOrAnswers':True})
+
+def visual_course(d):
+    d.click('中枢档案');d.expect('已收集 0/2');d.picture('archive-directory')
+    d.fragment('留下空白');d.picture('archive-matching');d.click('提示关系',scroll=True);d.click('提示关系',scroll=True);d.picture('archive-two-hints')
+    d.click('直接查看',scroll=True);d.expect('来源：曾直接查看');d.picture('archive-fragment')
+    d.directory();d.fragment('换一种写法');d.click('直接查看',scroll=True);d.expect('来源：曾直接查看')
+    d.directory();d.click('阅读短结尾',scroll=True);d.expect('为何留下');d.picture('archive-ending')
+    assert d.saved()['clues']=={'projection.annotation_01':True,'mapping.annotation_01':True}
+    assert all(not p['exercises'] for p in d.saved()['lessons'].values())
+    d.click('关闭档案');d.absent('关闭档案')
+    d.records.append({'spatialCapture':True,'size':'1920x1080','publicArchiveReadingAndEnding':True})
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--learning-only',action='store_true');parser.add_argument('--protected-only',action='store_true');parser.add_argument('--visual-only',action='store_true');parser.add_argument('--device',required=True);parser.add_argument('--out',type=Path,required=True);args=parser.parse_args()
+    if not args.device.startswith('emulator-'):raise SystemExit('Development emulator only')
+    args.out.mkdir(parents=True,exist_ok=True);d=ArchiveDriver(args.device,args.out)
+    apk=Path(__file__).resolve().parent.parent/'app/build/outputs/apk/debug/app-debug.apk'
+    apk_digest=hashlib.sha256(apk.read_bytes()).hexdigest()
+    result={'passed':False,'checksPassed':False,'progressRestored':False,'wifiRestored':False,'appRestored':False,'device':args.device,'apkSha256':apk_digest,'case':'spatial-visual' if args.visual_only else 'protected-exit' if args.protected_only else 'learning-only' if args.learning_only else 'archive-full','records':d.records}
+    report=args.out/'verification.json';report.write_text(json.dumps(result)+'\n')
+    wifi=d.shell('settings','get','global','wifi_on').stdout.strip();assert wifi in ('0','1')
+    anr=d.shell('dumpsys','activity','lastanr').stdout;(args.out/'pre-existing-anr.txt').write_text(anr)
+    (args.out/'pre-existing-crash.txt').write_text(d.shell('logcat','-b','crash','-d').stdout)
+    d.stop();original={n:d.read(n) for n in FILES};backup=ProgressBackup.capture(args.out,original);result['backupPath']=str(backup.path)
+    start=time.monotonic()
+    try:
+        d.shell('logcat','-b','crash','-c');d.clear();d.shell('svc','wifi','disable');assert d.shell('settings','get','global','wifi_on').stdout.strip()=='0';d.launch()
+        if args.visual_only:visual_course(d)
+        elif args.protected_only:protected_exit(d)
+        elif args.learning_only:learning_only_course(d)
+        else:course(d)
+        final_anr=d.shell('dumpsys','activity','lastanr').stdout;(args.out/'anr.txt').write_text(final_anr);assert not new_product_anr(anr,final_anr,PACKAGE)
+        crash=d.shell('logcat','-b','crash','-d').stdout;(args.out/'crash.txt').write_text(crash);assert not crash.strip()
+        result['checksPassed']=True
+    except BaseException as e:
+        result['error']=repr(e)
+        try:(args.out/'failure-snapshot.json').write_text(json.dumps(d.query(),ensure_ascii=False,indent=2)+'\n')
+        except Exception as snapshot_error:result['snapshotError']=str(snapshot_error)
+        try:d.picture('failure-native')
+        except Exception as capture_error:result['captureError']=str(capture_error)
+        raise
+    finally:
+        try:
+            d.stop();backup.restore(d.clear,d.install_file,d.read);result['progressRestored']=True
+            d.shell('rm','-f','/data/local/tmp/dt-p09-restore')
+        finally:
+            try:
+                d.shell('svc','wifi','enable' if wifi=='1' else 'disable');assert d.shell('settings','get','global','wifi_on').stdout.strip()==wifi;result['wifiRestored']=True
+            finally:
+                try:
+                    if result['progressRestored'] and result['wifiRestored']:
+                        d.launch();last=d.shell('dumpsys','activity','lastanr').stdout;(args.out/'restored-anr.txt').write_text(last);assert not new_product_anr(anr,last,PACKAGE)
+                        crash=d.shell('logcat','-b','crash','-d').stdout;(args.out/'restored-crash.txt').write_text(crash);assert not crash.strip()
+                        result['appRestored']=True
+                finally:
+                    result['automatedElapsedSeconds']=round(time.monotonic()-start,3)
+                    result['passed']=all(result[k] for k in ['checksPassed','progressRestored','wifiRestored','appRestored'])
+                    report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+    print('P09 native archive PASS; original progress, Wi-Fi and normal launch restored',flush=True)
+
+if __name__=='__main__':main()

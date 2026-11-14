@@ -58,6 +58,7 @@ object ContentValidator {
             if(ratio) requireAt(project(d.points3(),basis("XY")).totalVariance>0.0,e.id,"Ratio question cannot use zero variance")
             if(e.kind==ExerciseKind.MAPPING_SEPARATION) requireAt(d.labels.size==d.points.size && d.labels.toSet()==setOf(false,true),e.id,"Separation requires both labels")
         }
+        validateArchive(c)
         c.clues.forEach { (key,value)->requireAt(id.matches(key) && value.isNotBlank(),key,"Invalid clue") }
     }
 }

@@ -42,6 +42,7 @@ class P05StorageProbe : Instrumentation() {
                 service.dispatch(LearningAction.Enter(LessonId.MAPPING,"mapping.transfer"))
                 service.dispatch(LearningAction.SetParameters(Parameters(amount=0.7,height=2.0)))
                 service.dispatch(LearningAction.Configure(Settings(false,true)))
+                service.dispatch(LearningAction.OpenArchiveClue("mapping.annotation_01"))
                 service.dispatch(LearningAction.DiscoverClue("mapping.annotation_01",true))
                 service.dispatch(LearningAction.Observe(30.0,20.0))
                 expected.writeBytes(codec.encode(SavedProgress.from(service.state.value)))

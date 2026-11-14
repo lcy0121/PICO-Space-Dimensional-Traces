@@ -13,6 +13,7 @@ class LearningReducer(val catalog: ContentCatalog) {
     fun reduce(s: LearningState,action: LearningAction): LearningState {
         fun invalid(message: String)=s.copy(feedback=AssessmentResult.InvalidInput(MathError.PARAMETER_OUT_OF_RANGE,message))
         fun commit(next: LearningState)=if(next==s) s else next.copy(revision=Math.addExact(s.revision,1))
+        fun archiveInvalid()=s
         fun update(progress: LessonProgress)=s.copy(lessons=immutable(s.lessons+(s.currentLesson!! to progress)),feedback=null)
         val current=step(s)
         val progress=s.currentLesson?.let { s.lessons.getValue(it) }
@@ -41,13 +42,13 @@ class LearningReducer(val catalog: ContentCatalog) {
                 val st=if(action.stepId==null) l.steps.first() else l.steps.firstOrNull { it.id==action.stepId } ?: return invalid("Unknown step")
                 val old=s.lessons.getValue(l.id)
                 val visited=java.util.Collections.unmodifiableSet(old.visited+st.id)
-                commit(s.copy(currentLesson=l.id,lastLesson=l.id,observation=ObservationState(),projection=ProjectionInspection(),mapping=MappingInspection(),feedback=null,
+                commit(s.copy(currentLesson=l.id,lastLesson=l.id,observation=ObservationState(),projection=ProjectionInspection(),mapping=MappingInspection(),archive=ArchiveInspection(),feedback=null,
                     lessons=immutable(s.lessons+(l.id to old.copy(stepId=st.id,parameters=st.initial,visited=visited)))))
             }
             is LearningAction.Continue -> {
                 val id=action.lesson ?: s.lastLesson ?: return s
                 if(catalog.lessons[id]?.available!=true) return invalid("Topic unavailable")
-                commit(s.copy(currentLesson=id,lastLesson=id,observation=ObservationState(),projection=ProjectionInspection(),mapping=MappingInspection(),feedback=null))
+                commit(s.copy(currentLesson=id,lastLesson=id,observation=ObservationState(),projection=ProjectionInspection(),mapping=MappingInspection(),archive=ArchiveInspection(),feedback=null))
             }
             is LearningAction.Observe -> if(action.yaw.isFinite() && action.pitch.isFinite())
                 s.copy(observation=ObservationState(action.yaw.coerceIn(-60.0,60.0),action.pitch.coerceIn(-35.0,35.0))) else invalid("Invalid observation")
@@ -85,8 +86,35 @@ class LearningReducer(val catalog: ContentCatalog) {
             LearningAction.Hint -> changeExercise { it.copy(hintsUsed=(it.hintsUsed+1).coerceAtMost(exercise!!.hints.size)) }
             LearningAction.Explain -> changeExercise { it.copy(explanationViewed=true) }
             LearningAction.ResetExperiment -> if(current==null || progress==null) s else commit(update(progress.copy(parameters=current.initial)).copy(projection=ProjectionInspection(),mapping=MappingInspection()))
-            LearningAction.ReturnHub -> commit(s.copy(currentLesson=null,observation=ObservationState(),projection=ProjectionInspection(),mapping=MappingInspection(),feedback=null))
-            is LearningAction.DiscoverClue -> if(action.id !in catalog.clues) invalid("Unknown clue") else commit(s.copy(clues=immutable(s.clues+(action.id to (s.clues[action.id]==true || action.viewed)))))
+            LearningAction.ReturnHub -> commit(s.copy(currentLesson=null,observation=ObservationState(),projection=ProjectionInspection(),mapping=MappingInspection(),archive=ArchiveInspection(),feedback=null))
+            is LearningAction.ReviewArchive -> if(s.archive.clueId==action.id && action.id in s.clues)
+                s.copy(archive=s.archive.copy(review=true,result=null)) else s
+            LearningAction.ReadArchiveEnding -> if(archiveComplete(catalog.archive.fragments.keys,s.clues.keys)) s.copy(archive=ArchiveInspection(showEnding=true)) else s
+            is LearningAction.OpenArchiveClue -> if(action.id!=null && action.id !in catalog.archive.fragments) archiveInvalid()
+                else s.copy(archive=ArchiveInspection(action.id))
+            is LearningAction.MatchArchive -> {
+                val f=catalog.archive.fragments[action.id]
+                if(s.archive.clueId!=action.id || f==null || f.rows.none { it.id==action.row } || f.choices.none { it.id==action.option }) archiveInvalid()
+                else s.copy(archive=s.archive.copy(matches=immutable(s.archive.matches+(action.row to action.option)),result=null))
+            }
+            is LearningAction.CheckArchive -> {
+                val f=catalog.archive.fragments[action.id]
+                if(s.archive.clueId!=action.id || f==null) archiveInvalid() else {
+                    val result=assessArchiveMatches(f.rows.associate { it.id to it.optionId },s.archive.matches)
+                    val next=s.copy(archive=s.archive.copy(result=result,review=if(result==ArchiveMatchResult.Matched) false else s.archive.review))
+                    if(result==ArchiveMatchResult.Matched && action.id !in s.clues) commit(next.copy(clues=immutable(s.clues+(action.id to false)))) else next
+                }
+            }
+            is LearningAction.HintArchive -> {
+                val f=catalog.archive.fragments[action.id]
+                if(s.archive.clueId!=action.id || f==null) archiveInvalid()
+                else s.copy(archive=s.archive.copy(hintsUsed=(s.archive.hintsUsed%f.hints.size)+1))
+            }
+            is LearningAction.DiscoverClue -> if(action.id !in catalog.clues || !action.viewed || s.archive.clueId!=action.id) archiveInvalid()
+                else {
+                    val next=s.copy(archive=s.archive.copy(review=false))
+                    if(s.clues[action.id]==true) next else commit(next.copy(clues=immutable(s.clues+(action.id to true))))
+                }
             is LearningAction.Configure -> commit(s.copy(settings=action.settings))
             LearningAction.ClearAll -> initial().copy(revision=Math.addExact(s.revision,1))
         } } catch(e: MathInputException) { s.copy(feedback=AssessmentResult.InvalidInput(e.code,e.message.orEmpty())) }

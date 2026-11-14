@@ -48,6 +48,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
             Action("上一步",view.enabled && index>0) { view.context?.let { view.send(InputIntent.Step(lesson.steps[index-1].id,it)) } }
             Action("下一步",view.enabled && index<lesson.steps.lastIndex) { view.context?.let { view.send(InputIntent.Step(lesson.steps[index+1].id,it)) } }
         }
+        Action("中枢档案",view.enabled) { view.act(LearningAction.OpenArchiveClue(step.clueId));nav.openWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG) }
         Caption("已浏览 ${p.visited.size} 步 · 已通过 ${p.exercises.values.count { it.solved }} 道自检（不代表掌握认证）")
         if(id==LessonId.PROJECTION && step.id=="projection.debrief") ProjectionCompletionPanel(view)
         if(id==LessonId.MAPPING && step.id=="mapping.debrief") MappingCompletionPanel(view)
@@ -55,12 +56,24 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
 }
 
 @Composable fun ExplanationPanel(view: LearningView) {
-    Panel(header={ Heading("讲解与目录");CloseWindow("关闭讲解",LearningWindows.INFO) }) {
+    val archiveNavigator=LocalSpatialNavigator.current
+    Panel(bodyLabel="讲解正文",header={ Heading("讲解与目录");CloseWindow("关闭讲解",LearningWindows.INFO) }) {
         val id=view.state.currentLesson
         if(id==null) Body("已返回中枢，请先进入一个专题。") else {
             val lesson=view.service.reducer.catalog.lessons.getValue(id);val p=view.state.lessons.getValue(id)
             val step=lesson.steps.first { it.id==p.stepId }
             Body(stepTitle(step.id));Body(step.text)
+            val archive=view.service.reducer.catalog.archive.fragments.values.single { it.lesson==id }
+            if(step.id.endsWith(".entry") || step.id.endsWith(".debrief")) {
+                Caption("虚构档案 · 可选")
+                Body(if(step.id.endsWith(".entry")) archive.opening else archive.closing)
+            }
+            step.clueId?.let { key ->
+                Action("打开本题记录附注",view.enabled) {
+                    view.act(LearningAction.OpenArchiveClue(key))
+                    archiveNavigator.openWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG)
+                }
+            }
             step.exerciseId?.let { key ->
                 val e=view.service.reducer.catalog.exercises.getValue(key);val progress=p.exercises[key]
                 Body(e.prompt)
@@ -80,7 +93,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
 @Composable fun ExperimentControls(view: LearningView) {
     val frame=remember(view.state) { ExperimentPresenter.present(view.service.reducer.catalog,view.state) }
     val projection=frame.projection;val mapping=frame.mapping
-    Panel(header={
+    Panel(bodyLabel="实验控制正文",header={
         Heading("实验控制");CloseWindow("关闭控制",LearningWindows.CONTROLS)
         StorageNotice(view)
         if(projection!=null) ProjectionResultFeedback(view,projection) else if(mapping!=null) MappingFeedback(view,mapping) else Feedback(view.state.feedback)

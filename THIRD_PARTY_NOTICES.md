@@ -4,7 +4,7 @@
 
 ## 1. 当前范围与原文
 
-当前A00-T04开发工程源自Stage templates6.1.0，SDK已迁移至6.2.8，debug／release各**95个唯一物理运行时artifact**，包含直接与传递项，不重复计BOM或解析列表重复项。P02／P04历史为94，P05增加serialization-json-jvm后为95，P06–P08无新增／升级；A00-T04仅替换11个PICO组件，外部物理总数仍95，其他84项坐标／SHA不变。此为已构建开发变体登记，非P15最终release／原生库／资源完整分发验收。
+当前P09开发工程源自Stage templates6.1.0，SDK已迁移至6.2.8，debug／release各**95个唯一物理运行时artifact**，包含直接与传递项，不重复计BOM或解析列表重复项。P02／P04历史为94，P05增加serialization-json-jvm后为95，P06–P08无新增／升级；A00-T04仅替换11个PICO组件，外部物理总数仍95，其他84项坐标／SHA不变；P09未新增或升级外部依赖。此为已构建开发变体登记，非P15最终release／原生库／资源完整分发验收。
 
 完整坐标、版本、artifact SHA-256、POM许可与notice来源映射见[dependencies.json](app/src/main/assets/legal/dependencies.json)；取得的原始声明按内容去重保存在[legal/notices](app/src/main/assets/legal/notices/)，与[项目MIT副本](app/src/main/assets/legal/project-license.txt)、[PICO工具原许可](app/src/main/assets/legal/pico-spatial-tools-license.txt)一起进APK。原文不改写，不以SPDX／URL替代必须附带的文本。历史核验和来源原记录见history。
 
@@ -58,11 +58,11 @@ A00-T04未复制新模板／Three.js示例或引入生成素材；原Stage改编
 
 core数学／判定为原创MIT，自行实现投影、3×3 Jacobi PCA、映射；[Anderson报告](https://library.eecs.utk.edu/files/ut-cs-00-454.pdf)仅数学背景，未复制文献代码、未引数值运行时库。固定种子参考样本／TSV是原创数据和计算结果，不将文献／NumPy许可误套为项目源码许可。
 
-P05–P08加载／状态／存档／输入／Presenter／原生窗口、程序化黑石、点、方框、残差、网格、72段圆及标记均原创，复用PICO公开基础几何／材质API与SpatialUI。测试APK的P07HierarchyProbe只调用Android公共UiAutomation／Accessibility，不复制平台实现、无额外库，不随产品分发。未复制知识库示例业务／美术。
+P05–P09加载／状态／存档／输入／Presenter／原生窗口、程序化黑石、点、方框、残差、网格、72段圆及标记均原创，复用PICO公开基础几何／材质API与SpatialUI。测试APK的P07HierarchyProbe只调用Android公共UiAutomation／Accessibility，不复制平台实现、无额外库，不随产品分发。未复制知识库示例业务／美术。P09的PanelSurfaceProbe仅在开发主机用既有JDK标准ImageIO只读PNG，无新外部包，不随APK分发。
 
 ## 6. 资源与候选
 
-已使用：[原创XML图标](app/src/main/res/drawable/ic_launcher.xml)、中文说明／提示／解释与两条内嵌线索、[assets/content](app/src/main/assets/content/)三份JSON及有限确定性枚举数据，均项目原创MIT；无外部字体、模型、纹理、音频或课程数据。正式档案／谜题仍待P09。许可告知本身是第三方原文。
+已使用：[原创XML图标](app/src/main/res/drawable/ic_launcher.xml)、中文说明／提示／解释与两条内嵌线索、[assets/content](app/src/main/assets/content/)四份JSON及有限确定性枚举数据，均项目原创MIT；无外部字体、模型、纹理、音频或课程数据。P09新增archive.json、关系匹配与结尾为本项目AI辅助原创，2026-11-15按用户“增加一点科幻悬念”反馈修订，随项目MIT分发；未复制影视／课程原文或引入外部素材。许可告知本身是第三方原文。
 
 每项新资源登记作者／来源URL、版本／取得日期、具体文件、许可／授权证据、修改、随APK分发权、署名与告知位置；自制随机数据写生成方法／种子，枚举注明无随机。课件、影视、音乐或网络图片可访问不等于可打包。生成产物另记工具、日期、提示词、输入来源、后续修改与项目路径，不自动标开源许可或冒称外部开源项目。
 
