@@ -134,3 +134,7 @@ e9e2d49e…最终产品spatial76.683秒（含PCA后generation／动作刷新、�
 GitHub只读核仓库私有、默认main；经本机既有127.0.0.1:7897代理fetch origin，无新远端差异，未改永久配置。全部14本地分支及已取回远端引用均为当前累计HEAD祖先，无tags；因此预定在文档提交后由main执行一次`git merge --ff-only issue/a00-t05`，覆盖所有分支历史，不删分支／强移引用／rebase／cherry-pick。随后预定单次`git -c http.proxy=http://127.0.0.1:7897 push --atomic --set-upstream origin --all`同步同一私有origin的全部14分支，不force／删远端／公开或发布。每条单独完整执行，成功或失败均耗尽该条授权，不自动重试；实际合并／推送收据后续以Git与本轮回执核对，不预记成功。
 
 审计提交前七文档共178414字节（原238418字节，减少25.17%）；所有51任务编号／标题／状态及验收句核对，21个未完成任务正文逐字保留，30个完成项的原步骤区间／摘要逐项校验。全部原文可从312d68a精确恢复，非七文档文件SHA均不变；本地链接／归档行号／XML及Git对象完整性检查通过。
+
+**本轮本地提交／整合收据：**第1项审计提交d006ce9fa3852c7d8e15a3205d19a854a48652a6仅改七文档；随后在干净main单独执行一次获授权`git merge --ff-only issue/a00-t05`，bbab125→d006ce9快进成功，该次merge授权已耗尽。全部14本地分支及已取回远端tip均是main祖先，两个--no-merged与`git log --all --not main`均空，main与审计分支树相同；Git对象无缺失／损坏，不清理未引用blob。无分支删除／强移引用／强推。
+
+本main收据提交只同步plan当前分支和实际整合结果，源码与已验证树一致。本收据先于第3项push，不预记远端成功；单次同步命令为`git -c http.proxy=http://127.0.0.1:7897 push --atomic --set-upstream origin --all`，目标14个本地分支、同一私有origin，无tags／删除／可见性改变。执行结果由本轮终端回执、远端逐ref SHA与GitHub私有／默认main核验闭合；失败不自动重试，不为在提交中记录其自身上传再追加push。
