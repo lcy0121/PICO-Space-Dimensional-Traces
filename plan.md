@@ -1,5 +1,7 @@
 # 维迹 / Dimensional Traces Implementation Plan（开发计划）
 
+> 完成项的步骤按用户本轮无损整理要求转为固定Git行号索引；未完成项仍保留全部步骤／验收。归档基准与七文档SHA见history；不删除编号／原文。
+>
 > **For agentic workers:** 执行时使用 `superpowers:executing-plans`，按任务推进并核对设计；不据此增加人员分工或擅自开始实现。步骤用复选框跟踪。用户指定本文件固定为根目录 plan.md。
 
 ## [x] 1. 产品内容与开发工具
@@ -75,7 +77,7 @@ P01–P09及A00-T01／T03／T04／T05固定分支均已存在；旧重复分支�
 
 ## [ ] 2. 下一批待办
 
-**状态：**P01–P09、A00-T01／T03／T04／T05完成。A00-T05静态审计0error／0排除，正式产品与P03保留owner分场景覆盖，全部动态实例／公开动作及课程／档案回归通过；184 JVM＋40 Python、构建／lint通过。**当前分支：**`issue/a00-t05`，本地提交；未merge／push。
+**状态：**P01–P09、A00-T01／T03／T04／T05完成。A00-T05静态审计0error／0排除，正式产品与P03保留owner分场景覆盖，全部动态实例／公开动作及课程／档案回归通过；184 JVM＋40 Python、构建／lint通过。**当前分支：**`issue/a00-t05`，执行七文档审计整理；完成本地提交后按本轮授权将全部分支汇入main并同步origin，实际收据见history。
 
 - [ ] **P10-T01／T02／T03：**下一批为美术定稿、零预算声音与可读性；首次从最新已验证累计提交建立固定`phase/p10-art-audio`，依原范围及用户后续指定执行。
 
@@ -87,31 +89,19 @@ P01–P09及A00-T01／T03／T04／T05固定分支均已存在；旧重复分支�
 
 ### [x] P01-T01 — 初始化本地版本基线
 
-产出：根目录七文档与本地 Git 元数据；不引入应用代码。
-
-- [x] 检查目录并初始化本地 Git，以远程已有 MIT 初始提交为基础建立 `phase/p01-foundation`，保留原始历史和 LICENSE。
-- [x] 核对 design／technology／plan 与规则一致，提交七文档；commit 可自主执行。
-- [x] 检查当前分支、提交文件和工作区，确认保留原始历史，无未授权远端操作；本次获授权推送的结果单独核对，不把上传当作本地提交验收。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L88–97](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L88-L97)。
 
 验收：可从首次内容提交读回七文档，当前分支正确，远程 MIT 初始提交仍为祖先，未授权外部写入为零。记录：history 只记实际提交和检查结论。
 
 ### [x] P01-T02 — 必要配置与证据约定
 
-文件：创建实际需的 `.gitignore`，维护 AGENTS.md／history.md。
-
-- [x] 忽略构建输出、本机 SDK 配置、IDE 用户状态、签名材料和临时数据，不忽略源码、锁定信息或必需的许可文本。
-- [x] 确定 `app/build/reports/` 等构建证据位置与临时目录；不再创建多层文档／草图目录。
-- [x] 用实际样例验证忽略规则，不用一个过宽模式遮蔽正式资源。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L98–107](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L98-L107)。
 
 验收：必需文件可追踪，私人配置与构建噪声不进入提交；没有为了空目录创建一堆占位文件。
 
 ### [x] P01-T03 — 时间与真机条件核对
 
-文件：history.md；赛程变更时同步本计划。
-
-- [x] 查当时官网报名、提交、调试安排，确认日期、时区和截止时刻。
-- [x] 查可公开获得的免费调试／借用渠道与所需条件，列出可执行下一步，不猜测设备型号兼容性。
-- [x] 将“渠道未确认”作为独立风险；需联系、预约、账号或出行决定时给用户具体事项，不自行发送消息。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L108–119](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L108-L119)。
 
 验收：日期与渠道都有来源和核对日期；没有把尚不可预约的机会写成已落实，也没有新增支出。
 
@@ -123,11 +113,7 @@ P01–P09及A00-T01／T03／T04／T05固定分支均已存在；旧重复分支�
 
 ### [x] P02-T01 — 当前环境预检与版本选择
 
-文件：technology_stack.md 的实际版本表、history.md。
-
-- [x] 只读检查 macOS／芯片／内存／磁盘、Node／npm／Git／Java、Android SDK／ADB 和已安装 PICO 组件，不依赖历史安装结论。
-- [x] 对照当前官方要求，选定一条兼容 SDK／知识库／Editor／Emulator 版本线及其 JDK／AGP／Gradle 配套。
-- [x] 列出缺失组件和实际安装路径，优先复用兼容组件；不为可选 Studio／PDC 自动扩大安装范围。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L124–135](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L124-L135)。
 
 验收：每个必需组件都有实际状态和可核实的兼容来源；未选版本与实际安装分开，不以“最新版”代替兼容结论。
 
@@ -135,11 +121,7 @@ P01–P09及A00-T01／T03／T04／T05固定分支均已存在；旧重复分支�
 
 ### [x] P02-T02 — 安装、Agent 接入与诊断
 
-产出：必要本地工具及实际诊断记录，不添加无需的开发软件。
-
-- [x] 根据 T01 安装缺失的必需组件，执行 CLI setup；保留并核对已有 AGENTS.md，把 SDK 上下文合并而非覆盖项目规则，必要时按官方方式接入桌面 Agent 插件／MCP。
-- [x] 查实际 `--help`，运行适用的 doctor 与插件／知识库检查，修复阻断项；单列警告和跳过项。
-- [x] 下载并启动兼容 Emulator，确认只运行所需实例；接入 Editor 所需能力。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L136–147](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L136-L147)。
 
 验收：CLI 可调用，Agent 能查询匹配 SDK 的真实 API，模拟器在线，关键 doctor 无阻断错误；安装来源和版本已写入技术文档，第三方工具登记状态同步。
 
@@ -147,11 +129,7 @@ P01–P09及A00-T01／T03／T04／T05固定分支均已存在；旧重复分支�
 
 ### [x] P02-T03 — 导入模板与构建闭环
 
-文件：官方模板必需入口、`settings.gradle.kts`、构建文件、Wrapper、`app/`，按需建立 `core/`。
-
-- [x] 核对 CLI 创建工程命令，在临时目录生成 Stage 模板后审查导入；不对已有七文档的根目录使用破坏性的强制覆盖。
-- [x] 采用 `com.lcy.spatiallearning`，对齐 `app`／`core` 模块、版本集中管理与官方许可文件；实际 SDK 入口写入 technology_stack。
-- [x] 构建 debug APK，明确目标模拟器后安装启动，采集画面和崩溃日志。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L148–159](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L148-L159)。
 
 验收：从当前提交可重复构建，APK 确实存在且能启动／退出，无启动崩溃；核心源码与 SDK 版本可定位。同步 notices 中实际已引入条目，不把模板资源授权遗漏。
 
@@ -163,31 +141,19 @@ P01–P09及A00-T01／T03／T04／T05固定分支均已存在；旧重复分支�
 
 ### [x] P03-T01 — 最小黑石、点云与平面
 
-文件：`app/spatial/SceneHost.kt`、`SceneObjects.kt`；本项采用代码创建几何，无Editor资源包。
-
-- [x] 用实际 SDK 创建简单黑石几何、有限照明、固定样本点和投影平面，不用整张概念图冒充三维场景。
-- [x] 验证材质、可见性、透明面与深度顺序，试运行 32／64／128 点配置并记录开销。
-- [x] 给黑石明确轮廓对比，保留少量暖光；同时显示一段可读的知识说明。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L164–173](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L164-L173)。
 
 验收：原生画面中主体、点和面可辨，点云不是一张假图片；有实际截图与运行条件。此项不证明真机效果或完整数学计算。
 
 ### [x] P03-T02 — 输入与窗口通路
 
-文件：`app/spatial/SceneHost.kt`、`PrototypeController.kt`、`PrototypeState.kt`、`app/ui/PrototypeControls.kt`及`tools/verify_p03.py`。
-
-- [x] 验证点选、拖动、滑块／步进、重置、空间对象变换及两个可独立打开的说明／控制窗口。
-- [x] 确认哪些操作能在模拟器验证，哪些需真机；直接抓取／旋转先作为增强，不成为唯一通路。
-- [x] 验证观察姿态与数学参数分别控制，场景默认原地可用，不自动移动镜头。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L174–183](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L174-L183)。
 
 验收：靠基础控件可完成一次调整和重置，窗口开关不丢数据；输入适配不把鼠标事件当作已验证手势体验。
 
 ### [x] P03-T03 — 视觉门槛与实现风险决定
 
-文件：technology_stack.md、history.md；必要时更新 design.md。
-
-- [x] 在原生版本检查黑石对比、文本大小、数据显著性及减少动态选项，取得一次实际画面核对。
-- [x] 验证可用灯光／材质路线，区别照明与空气可见光束；不为未证实体积光继续扩展课程。
-- [x] 若关键表现不可行，列证据与替代效果；改变平台、降低重点视觉或删主专题时交用户决定。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L184–195](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L184-L195)。
 
 验收：有可用于后续开发的场景和控件基线，风险被明确接受或解决；未过此门不全面制作课程与昂贵场景资源。
 
@@ -199,37 +165,19 @@ P01–P09及A00-T01／T03／T04／T05固定分支均已存在；旧重复分支�
 
 ### [x] P04-T01 — 向量、平面投影与指标
 
-文件：`core/math/Geometry.kt`、`ProjectionMath.kt`；`coreTest/math/ProjectionMathTest.kt`。
-
-接口：`Vec2(x: Double,y: Double)`、`Vec3(x: Double,y: Double,z: Double)`、`PlaneBasis(u: Vec3,v: Vec3)`；`project(points: List<Vec3>, basis: PlaneBasis): ProjectionResult`。结果包含投影点、保留方差、重构 MSE 和可空的保留比例。
-
-- [x] 先定义解析平面、正负法向／旋转等价基、中心化、非正交基、NaN、空输入的预期测试；区分可修正输入和拒绝输入。
-- [x] 最小实现正交投影、总体协方差和残差指标，固定数值约定，零总方差返回“不适用”。
-- [x] 运行目标测试与 `:core:test`；用手算／独立公式核对，不用同一实现生成自己的期望值。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L200–211](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L200-L211)。
 
 验收：等价基结果一致，平面内点重构误差近零；非法输入不悄悄给分；计算不依赖 Android、相机或实体变换。
 
 ### [x] P04-T02 — PCA 与等价解
 
-文件：`core/math/Pca.kt`、`coreTest/math/PcaTest.kt`、参考 fixtures。
-
-接口：`fitPca(points: List<Vec3>): PcaResult`，包含 mean、降序 eigenvalues、可用的主平面、零方差与非唯一解标记；异常输入明确定义。
-
-- [x] 用已知协方差 `diag(9,4,1)` 定义保留方差 13、比例 13/14、最优重构 MSE 1 的测试，构造不依赖待测求解器的数据。
-- [x] 实现／选择经授权的三维对称特征分解，测试平移不变、正交性、特征残差、符号等价、截止处特征值相等和全相同样本。
-- [x] 与至少一套独立计算路径比较；若引入库，同步固定依赖与 notices，不能只看画面像不像。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L212–223](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L212-L223)。
 
 验收：解析值在技术文档容差内，退化不会导致假唯一答案；所有方向比较基于子空间或目标值。
 
 ### [x] P04-T03 — 特征映射、边界与题目容差
 
-文件：`core/math/FeatureMapping.kt`、`core/lesson/Assessment.kt`；对应测试。
-
-接口：`lift(points: List<Vec2>, amount: Double): List<Vec3>`；`classify(point: Vec2, amount: Double, height: Double): Boolean`；`boundary(amount: Double,height: Double): Boundary2D`，区分圆、全平面和无边界。判别约定统一使用映射高度 `>= height`。
-
-- [x] 定义 amount=0／1、边界点、负阈值、同心圆内外样本、非法 amount 和非有限数的预期。
-- [x] 实现连续映射及解析边界，不在 amount=0 时除零；把数值误差和用户可操作容差分开配置。
-- [x] 验证原空间判断与映射空间判断逐点一致，并定义练习返回的正确／可提示／输入无效等结果。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L224–237](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L224-L237)。
 
 验收：动画参数与实际分类一致，退化状态有说明；同一个判定供界面、自检与测试使用。
 
@@ -241,37 +189,19 @@ P01–P09及A00-T01／T03／T04／T05固定分支均已存在；旧重复分支�
 
 ### [x] P05-T01 — 内容模型与精选案例
 
-文件：`app/content/ContentRepository.kt`、`ContentValidator.kt`、`assets/content/lessons.json`、`datasets.json`、`exercises.json`；`appTest/content/ContentValidatorTest.kt`。
-
-接口：`LessonId` 固定为 PROJECTION／MAPPING／DISTANCE；内容使用稳定 stepId、exerciseId、clueId 和 schemaVersion，`loadCatalog(): ContentCatalog` 只读本地资源。
-
-- [x] 编写两个主专题的步骤骨架、原创短讲解和固定种子案例，术语与数学结果对应。
-- [x] 定义资源引用、参数范围、答案规则和提示层级；区分主体验／可选进阶／未交付内容。
-- [x] 测试重复 ID、缺失引用、非法范围、未知类型和资源损坏；坏内容给可定位错误，不半加载成可选章节。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L242–253](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L242-L253)。
 
 验收：两个主专题引用闭合，每个数据与练习可追溯；没有照搬课件图或未授权素材。
 
 ### [x] P05-T02 — 学习状态与动作
 
-文件：`app/state/LearningState.kt`、`LearningReducer.kt`；`appTest/state/LearningReducerTest.kt`。
-
-接口：`reduce(state: LearningState, action: LearningAction): LearningState`；动作覆盖进入专题、更新参数、主动检查、重试、查看解释、收集线索、重置实验、返回中枢。状态包含当前步骤、每专题进度／最近参数、线索与设置；观察状态不混入数学参数。
-
-- [x] 先测试从任意专题进入、答错后重试、查看解释、跳过线索、跨专题返回和重置的转移。
-- [x] 接入 P04 的纯计算与判定，探索期间不主动弹出“错误”。
-- [x] 验证一份状态驱动所有视图，没有界面和场景各自保存另一套答案。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L254–265](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L254-L265)。
 
 验收：未按序学习也可完成主流程；重置当前实验不清其他进度；查看解释不假记成独立作答正确。
 
 ### [x] P05-T03 — 保存、恢复与损坏处理
 
-文件：`app/data/ProgressRepository.kt`、`SavedProgress.kt`；`appTest/data/ProgressCodecTest.kt` 与设备存储测试。
-
-接口：`suspend load(): LoadResult`、`suspend save(snapshot: SavedProgress)`；LoadResult 区分首次、正常恢复、已恢复异常与不支持版本。采用带版本的事务状态，最近参数只保留必要值。
-
-- [x] 测试序列化往返、连续更新、旧版本、未知未来版本、损坏字节和越界参数；先明确恢复及原始数据保留策略。
-- [x] 实现本地存储与设置，启动回中枢；继续时恢复步骤和参数，使用稳定默认观察位置。
-- [x] 设备上验证关闭／强停／重新打开，已确认保存内容可恢复；异常有提示，不静默覆盖未知版本。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L266–279](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L266-L279)。
 
 验收：无线网络关闭仍可保存恢复；没有账号、云同步或无限历史；重置实验与清空全部进度是不同动作。
 
@@ -283,31 +213,19 @@ P01–P09及A00-T01／T03／T04／T05固定分支均已存在；旧重复分支�
 
 ### [x] P06-T01 — 中枢、导航与上下文窗口
 
-文件：`app/feature/hub/HubScene.kt`、`app/ui/LessonPanels.kt`、`SettingsPanel.kt`。
-
-- [x] 接入稳定中枢、进入专题、返回、继续上次探索和设置，只显示实际可用内容。
-- [x] 支持独立打开的讲解／控制空间窗口，默认仅呈现当前需的信息，避免固定大面板遮挡世界。
-- [x] 切换专题时保留各自参数和进度，清理不再使用的场景对象与窗口。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L284–293](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L284-L293)。
 
 验收：两章均可直接进入，来回切换不产生重复窗口、残留对象或状态丢失；控件与内容一致。
 
 ### [x] P06-T02 — 观察、参数与精确操作分离
 
-文件：`app/spatial/InputAdapter.kt`、`ExperimentPresenter.kt`、复用`app/state/LearningState.kt`中的`ObservationState`；适配层与状态测试。
-
-- [x] 将实际输入转换成领域动作，提供点选、拖动、步进／滑块与重置通路。
-- [x] 为观察角度、投影平面和映射参数提供明确不同的操作对象／提示，直接抓取增强调用相同动作。
-- [x] 测试只转动观察时结果和判分不变，输入取消／丢失后可再次操作，滑块高频变化不阻塞或产生旧结果覆盖新结果。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L294–303](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L294-L303)。
 
 验收：不用高精度手势也能完成全部主任务，状态与三维实体同步；观察重置与实验重置含义清楚。
 
 ### [x] P06-T03 — 舒适度和反馈基线
 
-文件：共享 UI 主题、场景布局与设置。
-
-- [x] 原地／坐姿可完成任务；主动切换视角，提供减少动态和独立声音开关。
-- [x] 验证焦点、命中范围、打开／关闭窗口、提示和错误说明；对极端参数有边界反馈。
-- [x] 在模拟器检查布局并记录无法实测的佩戴、手势和字号项供 P14 复核。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L304–315](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L304-L315)。
 
 验收：没有强制行走／自动镜头，操作可取消与重置；不把模拟器核对标为真机舒适度通过。
 
@@ -319,31 +237,19 @@ P01–P09及A00-T01／T03／T04／T05固定分支均已存在；旧重复分支�
 
 ### [x] P07-T01 — 发现丢失的可交互案例
 
-文件：`app/feature/projection/ProjectionScene.kt`、`ProjectionPresenter.kt`、对应内容资源和测试。
-
-- [x] 使用经过验证的样本呈现原始点、投影点与必要连接；选择会出现重叠的方向。
-- [x] 按短讲解、演示、尝试组织步骤；原始数据始终是对照，不宣称从投影唯一恢复。
-- [x] 用实际坐标验证重叠条件、显示标签和重置；切换观察不改变投影结果。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L320–329](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L320-L329)。
 
 验收：用户能主动造成与解除投影重叠，解释对应真实数据；画面遮挡不使任务只能猜。
 
 ### [x] P07-T02 — 寻找主平面与 PCA 对照
 
-文件：投影专题、指标面板、PCA 内容及状态适配。
-
-- [x] 接入手动平面调整、实时保留方差／重构误差和 PCA 对照操作。
-- [x] 用原平面与 PCA 结果的空间变化解释保留方向，标清手动值和算法结果。
-- [x] 用 P04 fixtures 验证指标与几何一致，零方差／非唯一方向有正确说明。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L330–339](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L330-L339)。
 
 验收：实际计算决定平面和指标；用户能往返比较，不以相机旋转冒充 PCA 求解。
 
 ### [x] P07-T03 — 自检、提示与迁移案例
 
-文件：`core/lesson/ProjectionAssessment.kt`、对应测试与练习资源。
-
-- [x] 至少覆盖信息损失判断、投影操作和一个不同种子的新案例；判定目标写明为保留方差，不混入分类准确率。
-- [x] 正确／近似可接受／需调整分别给解释；同一子空间的等价基不误判。
-- [x] 通过一次完整主流程，记录实际时长与卡点，修正文案和步骤密度。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L340–351](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L340-L351)。
 
 验收：主动检查后才给判断，提示可帮助重试；语音关闭和跳过解谜仍可独立完成。时长目标由实际体验检查，不伪造统计。
 
@@ -355,31 +261,19 @@ P01–P09及A00-T01／T03／T04／T05固定分支均已存在；旧重复分支�
 
 ### [x] P08-T01 — 连续映射与原空间对照
 
-文件：`app/feature/mapping/MappingScene.kt`、`MappingPresenter.kt`、本地内容及测试。
-
-- [x] 同一组二维同心圆样本从 amount=0 连续变换到 1，原空间视图保持对照。
-- [x] 解释新增特征，展示必要公式，区分数据变换和观察操作；动画由实际 P04 坐标驱动。
-- [x] 检查中间状态、重置、切换和继续恢复，样本标识在两种表示中一致。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L356–365](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L356-L365)。
 
 验收：数据确实沿新特征分离，amount 不被称作训练进度；没有切换成不对应原样本的预制动画。
 
 ### [x] P08-T02 — 分隔平面与原空间边界
 
-文件：映射专题、边界视图与参数控件。
-
-- [x] 调整平面高度，联动三维分类结果、原空间边界与逐类计数。
-- [x] 处理 amount=0、负／零阈值、边界点等条件，不出现除零、坏圆或错误成功状态。
-- [x] 对精选样本逐点核对解析结果与界面标签，平面和边界来自同一状态。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L366–375](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L366-L375)。
 
 验收：完全映射时正确呈现平面与圆形边界的关系，退化情况有清楚说明；不引入自动 SVM 训练。
 
 ### [x] P08-T03 — 操作题与解释闭环
 
-文件：`core/lesson/MappingAssessment.kt`、测试与题目资源。
-
-- [x] 编写调整平面以分开样本的操作题，以及判断原空间边界的迁移题。
-- [x] 提供逐级提示和可查看解释，明确该体验是显式特征映射，不把所有非线性问题都宣称可由当前映射解决。
-- [x] 通过两章交替进入、离开恢复、直接先学映射的全流程。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L376–387](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L376-L387)。
 
 验收：不依赖先完成 PCA；没有训练过程也能讲清当前学习目标；分类判定与数学测试一致。
 
@@ -391,21 +285,13 @@ P01–P09及A00-T01／T03／T04／T05固定分支均已存在；旧重复分支�
 
 ### [x] P09-T01 — 最小叙事脚本与档案
 
-文件：`assets/content/archive.json`、专题开合场短文、`app/feature/archive/ArchivePanel.kt`。
-
-- [x] 起草探索者身份、中枢引导、每主专题一个档案片段及短结尾，交用户审看语气与背景。
-- [x] 术语说明与虚构记录分开，避免故事把不可逆投影说成可凭空恢复信息。
-- [x] 允许快速重看／关闭，不制作人物、长过场、复杂物品栏或分支结局。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L392–401](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L392-L401)。
 
 验收：脚本短且原创，背景有逐步揭示；从任意专题进入都能理解当前任务。
 
 ### [x] P09-T02 — 可选线索谜题与存档
 
-文件：档案界面、线索规则、`coreTest/lesson/ArchiveRulesTest.kt`。
-
-- [x] 每个主专题设置一个可选线索任务，用已解释的关系解决，具有合理候选和可解释判定，不靠随机点击或未说明机关。
-- [x] 收集片段更新本地存档，重复收集幂等；重置实验不丢线索。
-- [x] 测试两种收集顺序、只学不解谜、查看提示和直接先学后章。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L402–413](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L402-L413)。
 
 验收：线索顺序不锁课、不损坏进度；最终背景揭示只依赖明示的线索条件，不悄悄形成学习前置要求。
 
@@ -667,11 +553,7 @@ P01-T03 风险核对（2026-11-09）：官方三城预约未开放；FAQ 的入�
 
 ### [x] A00-T01 — GitHub HTTPS 连接超时导致首次推送失败
 
-发现于 P01-T01 后的获授权远端同步；影响本次上传及后续 P16-T02，不影响已验收的本地版本基线。状态：已完成；通过 API 完成首次同步，当时未证明Git HTTPS恢复；2026-11-12已验证现有代理可fetch，见history。证据见 history 对应记录。
-
-- [x] 只读确认 gh CLI 认证与 GitHub API 可达，核对远程 main 仍为 MIT 初始提交；采用 API 替代超时的 Git HTTPS。
-- [x] 根据新授权，在 A00 对应分支准备现有文件，用一条 `gh api graphql` 的原子提交更新远程 main，使用 expectedHeadOid 防止覆盖新修改；失败不自动重试。
-- [x] 核对远程文件树与本地待上传内容一致、采用对应提交，私有性及 MIT 初始历史保留，关闭此问题。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L668–677](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L668-L677)。
 
 验收：远程引用与预期提交一致，实际成功回执可核对；不绕过单命令授权或使用强制推送。
 
@@ -687,21 +569,13 @@ P01-T03 风险核对（2026-11-09）：官方三城预约未开放；FAQ 的入�
 
 ### [x] A00-T03 — 确认官方工具及数据包许可中的 NDA 前置条件
 
-发现于P02-T01，涉及P02-T02／T03；2026-11-10官方在用户列明具体包版本的原话题中确认工具链正式外发，无需签署NDA，并确认遗留文本未移除。许可阻碍解除，旧package.xml保留原样。具体原话、时间及链接见history。
-
-- [x] 核对实际agent-vault6.1.2／templates6.1.0许可文本及用户情形，未推定用户已签署NDA。
-- [x] 读取官方针对原话题的全部回复，保留包版本及可追溯来源。
-- [x] 明确继续采用官方CLI获取路线，同步技术文档、notices及P02-T02状态。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L688–697](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L688-L697)。
 
 验收：实际采用的工具有明确适用的许可依据；不自行接受未知条件，不因元数据文本就断言参赛者必定不具资格，也不绕过条件继续使用。
 
 ### [x] A00-T04 — CLI0.7.0／SDK6.2.8与配套工具版本对齐
 
-2026-11-14用户指定；影响P02工具链及P09–P16后续工作。起始CLI0.6.1，官方检查0.7.0可用；用户随后选择同步迁移SDK6.1.9→6.2.8；新工作流／Three.js迁移／3D生成须核对实际能力、预算、隐私与原生路线。分支`issue/a00-t04`首次从bbab125建立，无merge；不阻断已验收P01–P08，升级期间暂停依赖同一工具的并行执行。
-
-- [x] 核对官方发布证据、本机版本与命令，升级公开CLI及匹配已采用的插件／知识／Editor／Emulator，保留项目规则与原始许可；用户追加明确选择SDK6.2.8；按实际兼容证据迁移SDK、知识及工具，不无依据升级AGP／Kotlin。
-- [x] 新登录shell、诊断／MCP、现有工程测试／构建和适用模拟器回归取得实际证据，区分本机安装、Host需重启与真机未测。
-- [x] 调研三项功能的接入／费用／数据流与既有架构影响，明确后续P项采用条件，更新七文档与实际依赖告知并本地提交。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L698–709](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L698-L709)。
 
 验收：本机持久安装版本与兼容性证据可追溯，已有核心无回归；未测试能力和外部条件如实保留，不以工具升级替代课程／美术／真机验收。源代码与任务范围变化由实际证据决定；无push／merge授权延伸。
 
@@ -709,11 +583,7 @@ P01-T03 风险核对（2026-11-09）：官方三城预约未开放；FAQ 的入�
 
 ### [x] A00-T05 — CLI0.7全仓Spatial无障碍契约适配
 
-发现于P09新原生2D档案验证；影响P03旧实验台、P06–P08现有3D owner与P13／P15的完整Spatial无障碍验收。CLI inventory／project-audit实际报告NativeLearningScene.kt及SceneObjects.kt的SOURCE_PARSE_FAILED、未运行的旧SceneHost.kt attachment声明缺失；Gradle编译成功，不能把静态解析器诊断冒作Kotlin编译失败。runtime-audit因契约未完成拒绝执行；普通ROM interact query已读到当前原生2D控件，不等于整套Spatial契约通过。
-
-- [x] 在固定issue/a00-t05核对CLI解析器与实际6.2 API／活跃owner，区分解析限制、未运行旧实验台与真实语义缺口；不为过审删除源码／伪造排除。
-- [x] 按实际作用域补公开语义／状态／动作，妥善记录旧代码范围并刷新本机Contract；符合项目规则后完成project-audit零error。
-- [x] 新包模拟器非空／不截断runtime-audit及公共动作通过，回归原有点选／参数／窗口和核心课程；真机辅助功能另保留人工验收。
+- [x] 原3项步骤全部验收；[逐字步骤／产出／证据 L710–721](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/312d68a2c990b45235f7ecd6785ce6a4fe812221/plan.md#L710-L721)。
 
 验收：静态／运行时完整契约与实际应用一致，问题有确定原因和回归，不把2D读控件当3D语义覆盖。此项不阻断P09独立原生2D功能／存档验收，阻断“完整Spatial无障碍通过”的声明；P13／P15前处理，不能由登记代替解决。详见history本次证据。
 

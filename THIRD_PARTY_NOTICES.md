@@ -1,10 +1,10 @@
 # Third-Party Notices
 
-更新：2026-11-15。本项目[MIT License](LICENSE)，Copyright (c) 2026 lcy0121；第三方各自条款独立适用，MIT不改变仓库私有性。结构参考[dsh-plugin-compat-check的告知](https://github.com/lcy0121/dsh-plugin-compat-check/blob/main/THIRD_PARTY_NOTICES.md)，未复制其依赖／项目许可。
+更新：2026-11-15。本项目[MIT License](LICENSE)，Copyright (c) 2026 lcy0121；第三方各自条款独立适用，MIT不改变仓库私有性。告知结构参考[dsh-plugin-compat-check](https://github.com/lcy0121/dsh-plugin-compat-check/blob/main/THIRD_PARTY_NOTICES.md)，未复制其依赖／许可。
 
 ## 1. 当前范围与原文
 
-当前P09开发工程源自Stage templates6.1.0，SDK已迁移至6.2.8，debug／release各**95个唯一物理运行时artifact**，包含直接与传递项，不重复计BOM或解析列表重复项。P02／P04历史为94，P05增加serialization-json-jvm后为95，P06–P08无新增／升级；A00-T04仅替换11个PICO组件，外部物理总数仍95，其他84项坐标／SHA不变；P09与A00-T05未新增或升级外部依赖。此为已构建开发变体登记，非P15最终release／原生库／资源完整分发验收。
+当前工程源自Stage templates6.1.0，SDK6.2.8；debug／release各**95个唯一外部物理运行时artifact**，含直接／传递项，不重复计BOM／重复解析行。A00-T04替换11个PICO组件（7项6.2.8、4项Compose衍生2.1.2），其余84项不变；P09／A00-T05未增加或升级外部依赖。历史94→95及逐轮证据归history，不代表P15最终release／原生库／资源分发验收。
 
 完整坐标、版本、artifact SHA-256、POM许可与notice来源映射见[dependencies.json](app/src/main/assets/legal/dependencies.json)；取得的原始声明按内容去重保存在[legal/notices](app/src/main/assets/legal/notices/)，与[项目MIT副本](app/src/main/assets/legal/project-license.txt)、[PICO工具原许可](app/src/main/assets/legal/pico-spatial-tools-license.txt)一起进APK。原文不改写，不以SPDX／URL替代必须附带的文本。历史核验和来源原记录见history。
 
@@ -29,7 +29,6 @@
 许可来源已核对实际缓存POM和AAR／JAR内文本。Guava ListenableFuture1.0从父POM `guava-parent:26.0-android`继承Apache-2.0；不能因子POM没列许可证就标记未知或无许可。PICO的4个Compose衍生组件 `com.pico.spatial.ui.foundation:foundation-android:2.1.2` 与 `com.pico.spatial.ui:ui-android`／`ui-graphics-android`／`ui-text-android:2.1.2` 的POM列Apache-2.0，AAR内还附PICO专有声明，原文均保留，不能只登记Apache。其余7个PICO6.2.8运行时组件按SDK条款登记，不从空POM许可推断为MIT。
 
 原始PICO声明仍含旧NDA文字，包括部分AAR内部文本；2026-11-10官方针对原话题明确CLI、Spatial SDK及工具链已正式外发、无需签NDA，并确认文字未删除，A00-T03已关闭。原始文本及[官方答复来源](history.md)同时保留；这不改写其他SDK条款或授予所有独立素材的任意分发权。发布前继续按P15复核最终APK依赖及各原生组件的完整告知。
-
 
 ## 4. 仅开发／构建工具
 
@@ -70,7 +69,7 @@ P05–P09加载／状态／存档／输入／Presenter／原生窗口、程序�
 
 ## 7. A00-T04实际依赖复核
 
-2026-11-15对SDK6.2.8 debug／release完整解析文件、POM与所有AAR／JAR（含嵌套classes.jar／lint.jar）逐项复核，更新dependencies.json的日期、BOM、11项坐标／SHA／notice来源。7个PICO运行时改为6.2.8，4个PICO Compose衍生组件改2.1.2；全文告知仍去重为原2份，原字节未变，无新外部字体／纹理／模型／声音。APK仍保留项目MIT与原PICO工具许可全文。发布前P15仍须按最终变体／原生库／素材重新核对。
+A00-T04逐项重审SDK6.2.8 debug／release闭包、POM、AAR／JAR及嵌套classes.jar／lint.jar，更新清单日期／BOM／11项坐标／SHA／来源；全文notice仍为原2份、字节未变。本轮文档审计再次核对两变体95项坐标／artifact SHA、66条内嵌notice映射和APK内legal一致，未新增素材。APK保留项目MIT及PICO原许可；P15按最终release／原生库／素材重审。
 
 SGS仅候选制作通路：官方工具可生成不代表当前账户额度／输入授权／输出分发权已确认；Tripo旧赛事公告与SGS不能直接等同。采用时登记实际服务／账号条件、任务ID、输入／生成记录、下载原件摘要、修改和具体署名／分发要求，离线打包前完成授权核对。
 

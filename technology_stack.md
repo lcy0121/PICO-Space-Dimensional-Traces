@@ -23,13 +23,11 @@ CLI setup不等于SDK／Editor／Emulator已装或Agent已加载；执行前备�
 
 ## 3. 外部资源、许可及Agent工具
 
-2026-11-09用户转录赛事公告推荐CLI setup并给出Unity／OpenXR／Unreal及Tripo入口，未据此改引擎或升级。[Unity路线](https://developer.picoxr.com/document/pico-cli/quickstart-unity/)、[Unity文档](https://developer.picoxr.com/document/?platform=unity)、[SDK路线](https://developer.picoxr.com/document/discover/pico-sdks/)、[Unreal资源](https://developer.picoxr.com/resources/?platform=unreal)仅参考。
+官方初始化与匹配工具来源、早期安装／咨询细节见history原文索引；PICO工具正式外发无需NDA的2026-11-10具体澄清关闭A00-T03，遗留许可原文不改，其他SDK／独立资源条款仍适用，详见[许可告知](THIRD_PARTY_NOTICES.md)。
 
-Tripo为P10零现金素材候选：公告称每队5000积分／约200模型，[教程](https://my.feishu.cn/docx/A6mPdVeUeo7VR2xCCs9c9SS6nPb?from=from_copylink)正文未能读取且公开HTTP重定向循环；无到账、有效期、调用／下载／许可证据。采用须按用户指令处理注册领额及服务条件，核对输入／生成／模型分发权后本地打包；核心离线不变，免费不等于可分发。
+Tripo赛事公告的每队5000积分／约200模型仍是未验证候选：教程正文未读到，无到账／有效期／调用下载或分发许可证据，不能等同SGS余额。采用前核输入、预算、生成／模型权利，成品离线打包，不改变核心离线。
 
-2026-11-10直接读取[官方原话题](https://applink.feishu.cn/client/thread/open?open_chat_id=oc_5e41befe5c910b51230a7fe336532d25&open_thread_id=omt_1997217e728e1ba2)：付龙15:20确认CLI／Spatial SDK／工具链正式外发、无需NDA；娄帅15:22确认遗留文字未删除。A00-T03关闭，按具体版本恢复，不修改上游许可／推定用户已签／等待重复邮件／臆测0.7.0修复；其他SDK和独立资源条款仍适用。原始答复ID与授权咨询见history。
-
-飞书仅开发上下文工具：2026-11-10授权安装`@larksuite/cli@1.0.99`，`/opt/homebrew/bin/lark-cli`→全局`scripts/run.js`→包内Mach-O arm64二进制；新登录shell验证1.0.99。`lark-shared`1.1.0／`lark-im`1.0.0位于用户`~/.codex/skills/`，固定[官方提交8d8357d](https://github.com/larksuite/cli/tree/8d8357d39dd15ac5e9aa815d4ab2639d56bd3239/skills)并补同提交MIT全文，无额外hook／业务技能。用户自行授权后显式user读取指定问题及3回复complete=true；scope含写不等于授权代发，不降级钥匙串。npm跳过postinstall时仅执行已审阅的该包安装脚本。
+飞书仅开发上下文：本机lark-cli1.0.99（/opt/homebrew/bin）、lark-shared1.1.0／lark-im1.0.0固定官方提交8d8357d39dd15ac5e9aa815d4ab2639d56bd3239，MIT全文随本机保留。用户自行授权后仅只读指定话题；写scope不等于发言授权，不降级钥匙串，跳过postinstall时只执行已审阅的该包安装脚本。安装／回复ID证据见history，不进入APK。
 
 PICO Codex钩子当前来自General0.2.0的host-assets/codex/hooks/hooks.json，共7注册（UserPromptSubmit1、PreToolUse2、PostToolUse2、PostToolUseFailure2）；Spatial0.7.0不另注册。旧General5＋Spatial1为历史状态。非仓库Git hooks，注册不等于单独批准或完整隐私审计；不据Workflow上传事件默认关闭推断全部CLI／Hook遥测关闭。详见history与notices。
 
@@ -42,7 +40,7 @@ PICO Codex钩子当前来自General0.2.0的host-assets/codex/hooks/hooks.json，
 | 宿主 | macOS26.6(25G72)、arm64 Apple M5、24GiB | 单模拟器，不推定设备性能 |
 | Node／npm／Git | 26.13.1／11.20.0／2.56.1，/opt/homebrew/bin | 新登录shell实测；复用已有安装 |
 | PICO CLI | public0.7.0，/opt/homebrew/bin/pico-cli | 新登录shell版本／入口通过；官方更新器超时后的同包修复见history |
-| SDK | BOM6.2.8，gradle/libs.versions.toml；缓存~/.gradle | 用户明确选择；P09编译／181项JVM通过；SDK迁移时两专题原生验收见history |
+| SDK | BOM6.2.8，gradle/libs.versions.toml；缓存~/.gradle | 用户明确选择；当前184项JVM及构建通过；迁移与原生包归属见history |
 | 知识库 | agent-vault6.2.1／knowledge6.2，~/Library/PICO/sdk/6.2/agent-vault/spatial | pull／项目use固定6.2；活跃MCP显式激活→查询→恢复成功，5750节点／105121边 |
 | Graphify | 0.6.2，~/.local/bin/graphify，uv环境~/.local/share/uv/tools/graphify-vault | 持久安装，doctor／stdio服务通过 |
 | 插件 | General0.2.0用户级~/.codex/plugins/cache/pico-xr/；Spatial0.7.0项目级.agents/skills | 官方setup迁移旧全局Spatial，project configure成功；当前会话可读新技能，必需知识MCP实际可调用 |
@@ -54,9 +52,9 @@ PICO Codex钩子当前来自General0.2.0的host-assets/codex/hooks/hooks.json，
 
 新`/bin/zsh -lc`曾验证JAVA_HOME／ANDROID_HOME／PICO_HOME／PATH；~/.pico/config.json的picoHome指向~/Library/PICO/sdk。Editor／Emulator来自官方中国区sdk_config；不是隔离／临时目录工具。
 
-**诊断与作用域：**CLI0.7 root doctor通过代理完成，PARTIAL／errors=[]；真实返回General0.2.0、Spatial0.7.0、SDK6.2.8、知识6.2及Editor6.2.7。该次启动在模拟器安装完成前，overview仍报Emulator6.1.0；随后6.2.1安装／启动结果单独核实，不改写该快照。残留为perf依赖、非本项目所需Unity CLI探测，以及七文档约束导致的context警告。setup报告Unity CLI1.0.0安装，但新shell与doctor均未找到入口，未称其可用或为绿色诊断追加Unity工程。
+**本机诊断范围：**A00-T04 root doctor通过现有代理返回PARTIAL、errors=[]：perf依赖、非本项目Unity CLI入口、七文档context警告保留；当时overview旧Emulator信息与随后6.2.1启动分别记录。Editor doctor为usableForBootstrap=true、liveStartupVerified=false，未用旧6.1 GUI证据证明6.2已启动。setup报告Unity CLI1.0.0而后续未找到入口，不追加Unity工程或重跑configure伪造全绿。
 
-新CLI有用户级General和项目级Spatial；工程`.pico-env.json`为本机生成、已忽略，包含platform=spatial、version=6.2、agentVaultWorkspace=6.2/agent-vault/spatial，knowledge use固定版本。`.agents/skills`及`.pico`等机器资源按CLI管理的gitignore排除；额外根目录指南已审阅、临时保全并移除，入口合入AGENTS，因此不重复configure去消除预期警告。pull只下载、use才选择；磁盘选择与活跃MCP激活分别验证。P03–P08托管Codegen旧契约失败仍是历史事实，本轮只读取0.7工作流list／describe，没有重跑Codegen或声称旧故障已解除。
+`.pico-env.json`为忽略的本机选择：platform=spatial、knowledge6.2、agentVaultWorkspace=6.2/agent-vault/spatial；pull只下载、use才固定选择，磁盘选择与活跃MCP激活分别确认。`.agents/skills`／`.pico`按CLI管理gitignore排除；configure新增根指南已审阅后移除并合入AGENTS。P03–P08旧Codegen契约失败保持历史；0.7只读list／describe不等于托管通过。
 
 **构建标识：**versionCode1／versionName0.1.0-dev、本机debug签名，非发布候选。直接版本／BOM固定、Wrapper校验和固定；**没有Gradle依赖锁文件**。实际debug／release各95个唯一外部物理artifact的坐标／SHA-256／许可映射在assets/legal/dependencies.json（外部解析列表96条含1重复；连自有core为97条，不重复计BOM），P05从94新增JSON后P06–P08未变；A00-T04升级11个PICO物理artifact（7项6.2.8、4项Compose衍生2.1.2），其余84项坐标／SHA不变，全文notice内容仍为原2份，逐项重审并更新快照。P15仍需最终release APK／原生库／素材告知复核。
 
@@ -99,7 +97,7 @@ app/src/main/assets/            content四份JSON、legal许可与清单
 app/src/main/res/               原创图标、字符串、主题（无音频／外部图片）
 app/src/test/                   内容／状态／存储／输入／Presenter回归
 app/src/androidTest/            P05StorageProbe、P07HierarchyProbe
-tools/                         数学参考生成及P03／P05–P09验证／保护脚本
+tools/                         数学参考生成、P03／P05–P09及A00-T05验证／保护脚本
 ```
 
 SpatialApplication.launch(::mainApp)→Main.DefaultStage→LearningAccess→HubScene／NativeLearningScene。Main有6个WindowContainer：INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、ARCHIVE；Stage有主内容＋两标题＋结果共4个附件槽，标题／结果按专题复用。Manifest为Full(style3)、immersion100。没有feature/distance或audio目录，未来任务路径是计划，不是已存在源码。
@@ -108,7 +106,7 @@ Double数据／平面／指标与最终Float渲染分离，单一领域状态驱
 
 ## 6. 数学与状态约定
 
-- 固定种子、有限数值和有界精选数据；拒绝 NaN／Infinity，不将退化情形静默算成成功。
+- 课程用有界确定性枚举，随机数学参考固定种子；拒绝NaN／Infinity，不把退化静默算成功。
 - PCA 使用中心化总体协方差 `C = Σ(x-μ)(x-μ)ᵀ / N`，参考结果采用同一约定。主方向按特征值降序，比较子空间而非向量符号。
 - 基础数值测试默认绝对／相对容差 `1e-9 / 1e-8`；退化阈值和题目通过阈值独立配置，不能把机器误差当作操作精度。
 - 手动投影使用经过数据均值的正交平面，只调整方向；保留方差为 `trace(BᵀCB)`，重构误差来自实际残差。全零方差时比例显示“不适用”，不除以零。移动世界中的显示对象不改变数学平面的定义。
@@ -120,7 +118,7 @@ Double数据／平面／指标与最终Float渲染分离，单一领域状态驱
 
 ### 6.1 P04-T01准备：正交投影规格与解析参考
 
-状态：2026-11-09建立规格，2026-11-10已在纯Kotlin/JVM的core模块完成实现与测试。以下保留投影规格和自行推导的解析参考；PCA与特征映射的正式接口见6.2／6.3。课程已由P05／P07／P08接入，历次实施证据见history。
+2026-11-10已在core实现／测试，现由P05／P07／P08课程消费；以下保留数学规格和独立解析参考，PCA／映射见6.2／6.3，实施过程见history。
 
 #### 坐标、中心化与结果含义
 
@@ -308,7 +306,7 @@ ArchiveInspection在唯一LearningState保存当前片段、匹配、当前提�
 
 ArchivePanel复用固定learning-archive／single原生WindowContainer，900×800dp；顶部关闭／目录／收集数／反馈固定，正文滚动；未收集／重做时2列点选记录与用途，收集后切紧凑阅读页，可重做或明确查看对应说明。仅按片段／结尾／重做／来源切页复位滚动，不加入强制重绘或离屏合成。中枢与每专题摘要可打开，记录附注步骤直接定位相应片段，换步骤／专题关旧档案窗；开合场短文在主动打开的讲解内，虚构档案明确标注，保持既有实验摘要和镜头。所有新窗口在PicoTheme内，enableMaterialBackground=false，Panel沿用已验收暗蓝不透明单表面，Button／Text为SpatialUI内建，无自制hover。原色panel=#142235在LearningPalette保留并标注画面来源，不改原生ColorScheme；六处旧collectAsState警告来自Application拥有的StateFlow，未为此引入ViewModel／新依赖。P09改动范围design-style验证0error；旧Prototype控件的全仓字面颜色告警未冒称已消除。
 
-`tools/verify_p09.py`只用CLI0.7的ROM公共interact query／act及实际当前节点与动作，无辅助APK／AccessibilityService／坐标猜测。用途字样也可能出现在源项stateDescription，纯文本会TARGET_AMBIGUOUS；定位本次快照中唯一实际Button，再使用返回node/action pair，performed后不重放；即使CLI因后续观察失败返回非零也不重放，另用UI／磁盘断言核结果。参数分段控件不套Button角色，目录／控制正文通过各自公开语义名滚动；4项ROM动作与4项PNG文件保护回归加入后共26项。正式进度修改前复用ProgressBackup完整六原件／不存在清单、fsync／摘要／finally恢复、Wi-Fi与普通启动／ANR／crash检查。P07／P08旧probe脚本保留其历史用途，不把其路线称为新ROM契约验收。
+`tools/verify_p09.py`只用CLI0.7的ROM公共interact query／act及实际当前节点与动作，无辅助APK／AccessibilityService／坐标猜测。用途字样也可能出现在源项stateDescription，纯文本会TARGET_AMBIGUOUS；定位本次快照中唯一实际Button，再使用返回node/action pair，performed后不重放；即使CLI因后续观察失败返回非零也不重放，另用UI／磁盘断言核结果。参数分段控件不套Button角色，目录／控制正文通过各自公开语义名滚动；P09当时新增4项ROM动作与4项PNG保护，工具测试26项；当前总数见第8节。正式进度修改前复用ProgressBackup完整六原件／不存在清单、fsync／摘要／finally恢复、Wi-Fi与普通启动／ANR／crash检查。P07／P08旧probe脚本保留其历史用途，不把其路线称为新ROM契约验收。
 
 全仓Spatial契约适配已在A00-T05处理，见6.9。P09当时的3项错误及完整业务验收保持历史归属；普通2D控件成功本身仍不能证明3D或真机辅助能力。
 
@@ -342,16 +340,16 @@ SDK6.2.8／知识6.2保持。NativeLearningScene与SceneObjects的SOURCE_PARSE_F
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
-2026-11-12本轮文档审计以--offline --rerun-tasks重新执行：52core＋107app＝159项JVM、15项Python通过，debug／androidTest构建及lint通过；lint为0error、21warning、1hint。忽略的报告在core/build/reports/tests/test、app/build/reports/tests/testDebugUnitTest及lint-results-debug.html。依赖已缓存才能offline构建。
+当前主机验证为57core＋127app＝184 JVM、40 Python，debug／androidTest构建与lint0error／21warning／1hint；报告在core/build/reports/tests/test、app/build/reports/tests/testDebugUnitTest及app/build/reports/lint-results-debug.*。缓存完整时可加--offline，--rerun-tasks可强制重跑；历次成绩与精确APK只按history对应日期使用。
 
 设备需先安装当前debug／androidTest两份APK，再运行对应tools/verify_p05.py、verify_p07.py或verify_p08.py（参数--device emulator-5554 --out app/build/reports/对应目录）。P05是自定义Instrumentation Runner，依赖seed／verify等模式编排；直接connectedDebugAndroidTest不是通用JUnit套件。P07／P08的--smoke只证明缩短路径；P06单根脚本／P03旧实验台不替代现多根课程验收。测试APK不属产品分发。
 
-P06–P08正式进度验证只允许开发模拟器，修改前fsync完整六种进度文件字节／摘要／不存在清单，finally核验还原原件、Wi-Fi与普通启动；总passed为checksPassed、progressRestored、wifiRestored、appRestored全部true；P05仅操作自身probe目录，单独检查checks／cleanup／wifi合取。备份无法验证则不清设备，恢复失败保留整套本机原件。未知schema99原字节必须不变；crash与最新产品ANR基线分别检查。P07／P08在关键检查点按当前产品PID采集原生状态并立即存主机，跨设备日志环覆盖／产品重启保留本轮证据，新运行不复用旧成功日志；最终仍检查全部几何标志。A00-T04加入3项日志保护回归后当时为18项工具测试；P09增加4项ROM动作与4项PNG文件保护后当前26项。截图等待关闭淡出，关闭动作要见产品仍存活且目标根消失。无障碍ID随连接变化，以当前唯一根尺寸／文本定位，有界等根≤5秒后只做一次动作；不猜FOV、不以ACTION_CLICK接受当状态成功。P06有界启动重试仅用于已实证系统Full Space租约拒绝且crash为空，不掩盖产品崩溃。
+P06–P08正式进度验证只允许开发模拟器，修改前fsync完整六种进度文件字节／摘要／不存在清单，finally核验还原原件、Wi-Fi与普通启动；总passed为checksPassed、progressRestored、wifiRestored、appRestored全部true；P05仅操作自身probe目录，单独检查checks／cleanup／wifi合取。备份无法验证则不清设备，恢复失败保留整套本机原件。未知schema99原字节必须不变；crash与最新产品ANR基线分别检查。P07／P08在关键检查点按当前产品PID采集原生状态并立即存主机，跨设备日志环覆盖／产品重启保留本轮证据，新运行不复用旧成功日志；最终仍检查全部几何标志。工具测试由A00-T04的18项增至P09的26项，再至当前40项；历史数量不作当前总数。截图等待关闭淡出，关闭动作要见产品仍存活且目标根消失。无障碍ID随连接变化，以当前唯一根尺寸／文本定位，有界等根≤5秒后只做一次动作；不猜FOV、不以ACTION_CLICK接受当状态成功。P06有界启动重试仅用于已实证系统Full Space租约拒绝且crash为空，不掩盖产品崩溃。
 
-P08-final-course为旧6.1验收；2026-11-15 A00-T04在CLI0.7／SDK6.2.8／Emulator6.2.1重新验证：159项JVM＋18项Python、debug／androidTest构建及lint通过；投影与映射完整流程的checksPassed／progressRestored／wifiRestored／appRestored均true、crash为空、无新增ANR。报告目录app/build/reports/a00-t04-sdk628-p07-checkpoints与a00-t04-sdk628-p08，精确APK与失败后证据修复统一见history。测试APK已移除。P13长稳定性、P11学习效果／时长和P14真机尚未完成。
+原生证据按确切包归属：A00-T04在SDK6.2.8重跑两专题完整流程；P09完成完整收集／零线索学习／空间视觉；A00-T05最终产品e9e2d49e…的spatial／learning／visual三报告全部passed及检查／原件／Wi-Fi／普通启动恢复true，无crash／新增ANR。P03临时入口fe8b336a…只验其保留owner／点池，随后恢复正式入口，不借其成绩给产品。报告路径、完整SHA与自动化耗时见history。
 
-P09验收时为57core＋124app＝181项JVM、26项Python通过；debug／androidTest构建及lint通过（0error、21warning、1hint），新UI范围design-style 0error／6旧警告、实验API检查通过。最终APK 05e0d00b232d594460be5552044931a313d969de3fb5c82cbddda9a1304eee74；同包p09-verified-visual、p09-verified-full、p09-verified-learning三报告均passed与四项检查／恢复标志true，crash为空、无新增ANR。完整模式包含schema99原件保护，零线索模式完整浏览两专题核心主线。空间截图为1920×1080；只读JDK ImageIO保护核同色面与固定标题像素保留，阈值／边界见history。P09新ROM路径无需安装测试APK，旧probe只保留其各自历史用途。A00-T05后续结果见6.9；验证器备份准备阶段失败时的普通启动／失败报告收尾留P13-T02，不声称该异常路径已覆盖。
+P13-T02仍有两项非阻断工具Minor：P09准备失败的普通启动／失败报告收尾，及A00-T05 P03全池原始快照分场景保留。A00-T05新增工具的准备／报告已纳入外层保护，任何恢复非true都失败退出，含恢复失败仍还原Wi-Fi测试。P13长稳定性、P11学习效果／时长、P14真机／屏幕阅读器未完成。
 
-A00-T05当前为57core＋127app＝184 JVM、40 Python通过；正式debug／androidTest构建与lint通过（0error／21warning／1hint），无新增实验opt-in。最终产品APK e9e2d49e28cbaf349c11c030df4ccddb6332ff9b65b9dc0737e5b52d52c6b43e；同包a00-t05-spatial-accepted、a00-t05-learning-accepted、a00-t05-visual-accepted均passed及四个检查／恢复标志true，无崩溃／新增ANR。P03临时入口包独立记录，不借其成绩给产品包。P09验证器准备阶段异常收尾Minor仍属P13-T02，本轮新增验证器已将准备与报告纳入外层保护，并有恢复失败仍还原Wi-Fi的故障测试。
+本轮2026-11-15文档审计重新构建APK为a14db5f57c7cac63dc0631b5ef2e1488f1b687c9e6b7b4b3665c05f357bd0ac0；仅主机重建，未安装／重跑此包的模拟器验收，不混同已验收e9e2d49e…。
 
 发布需APK＋Commit ID可追溯，复核最终权限、依赖／传递闭包及资源许可；开发Python不随APK。第三方记录见THIRD_PARTY_NOTICES，发布／上传与分支同步遵守AGENTS。
