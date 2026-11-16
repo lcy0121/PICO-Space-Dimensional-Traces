@@ -4,7 +4,7 @@
 
 面向PICO OS6.2及更新版本的原生空间学习产品：用投影、PCA与显式非线性特征映射连接公式与数据关系。适合懂坐标／向量／基本函数、刚接触机器学习的大学生；提供精选直觉训练，不替代整门课程或接受任意数据导入。
 
-源于[PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/)，报名名“维迹空间团队”，单人开发、AI辅助。[仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)保持私有；项目[MIT](LICENSE)，第三方遵循各自[告知](THIRD_PARTY_NOTICES.md)。
+源于[PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/)，报名名“维迹空间团队”，以用户与AI辅助开发为主，P10由用户指定的一位同伴负责。[仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)保持私有；项目[MIT](LICENSE)，第三方遵循各自[告知](THIRD_PARTY_NOTICES.md)。
 
 **当前P01–P09已完成：**黑石中枢、两主专题、自检、精确控件、本机进度及可选叙事档案已通过模拟器验收。P10最终美术／音频、P11学习试用、P14真机未完成；暂无发布APK下载。重点专题各10–15分钟只是待试用目标，自动化耗时不代表学习时长或效果。
 
