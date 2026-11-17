@@ -102,7 +102,7 @@ tools/                         数学参考生成、P03／P05–P09及A00-T05验
 
 SpatialApplication.launch(::mainApp)→Main.DefaultStage→LearningAccess→HubScene／NativeLearningScene。Main有6个WindowContainer：INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、ARCHIVE；Stage有主内容＋两标题＋结果共4个附件槽，标题／结果按专题复用。Manifest为Full(style3)、immersion100。没有feature/distance或audio目录，未来任务路径是计划，不是已存在源码。
 
-P10美术（phase/p10-art-audio，未构建／未上模拟器）：spatial/SceneArt列6个GLB的场景米制位置与角色；NativeLearningScene在initial完成课程对象与无障碍发布后，另用rememberCoroutineScope逐个`Entity.loadSuspend("asset://models/<id>.glb")`（6.2.8 core AAR字节码已核签名，官方文档列asset://与.glb），挂到root后再设局部位置；成功才停用对应程序化替身（黑石＋光缝、底座），失败只记P10日志并保留替身。巨构常显；三入口标记仅Hub显示、无碰撞／无障碍节点，不是入口。替身黑石底色改为素材包stoneBase(0.14,0.175,0.235)。UI图标经Button.leadingIcon＋Icon(painterResource)装饰，contentDescription=null，按钮文字仍为可访问名称；PICO ui-android2.1.2含painterResource，design6.2.8含Button(leadingIcon)／Icon(Painter)。未核：KHR_materials_unlit、ORM／色彩空间、加载耗时与内存、PNG内嵌贴图（SDK建议ASTC/ETC2）。
+P10美术（phase/p10-art-audio，本机构建与模拟器检查已做，视觉方向待用户核对）：spatial/SceneArt列6个GLB的场景米制位置与角色，Hub标记y=0.75（原0.95被面板挡住）；NativeLearningScene在initial完成课程对象与无障碍发布后，另用rememberCoroutineScope逐个`Entity.loadSuspend("asset://models/<id>.glb")`（6.2.8 core AAR字节码已核签名，官方文档列asset://与.glb），挂到root后再设局部位置；成功才停用对应程序化替身（黑石＋光缝、底座），失败只记P10日志并保留替身。巨构常显；三入口标记仅Hub显示、无碰撞／无障碍节点，不是入口。替身黑石底色改为素材包stoneBase(0.14,0.175,0.235)。UI图标经Button.leadingIcon＋Icon(painterResource)装饰，contentDescription=null，按钮文字仍为可访问名称；PICO ui-android2.1.2含painterResource，design6.2.8含Button(leadingIcon)／Icon(Painter)。dress()日志带每个模型及总耗时（ms）。2026-11-17模拟器结果（Emulator6.2.1，非真机）：`Entity.loadSuspend`加载6个GLB均成功，冷启动单模型18–53ms、合计179–210ms，缺文件时`ResourceLoadingException NO_ENTRY`且替身保留；KHR_materials_unlit生效（光缝／边框沿长度颜色完全均匀），但显示值比glTF因子换算值暗且灰，原因未查；ORM通道与设计值一致（遮蔽≈0.95／粗糙≈0.71／金属≈0.12），未见色彩空间错位；模型版黑石因贴图底色约线性0.02–0.045、自发光近零，在模拟器几乎与背景同色。debug APK比main增6.17MB（+18.2%），22张512×512 PNG内嵌贴图中stone一套重复4份约4.44MB，仍为PNG（SDK建议ASTC/ETC2），本轮只记录不优化。仍未核：内存、GPU帧时间、真机色彩与亮度。数据见history。
 
 Double数据／平面／指标与最终Float渲染分离，单一领域状态驱动视图；练习直接用领域结果，不从画面反推答案。SDK手势签名有文档差异时核对实际AAR公开签名，不猜API。
 
@@ -342,7 +342,7 @@ SDK6.2.8／知识6.2保持。NativeLearningScene与SceneObjects的SOURCE_PARSE_F
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
-当前主机验证为57core＋127app＝184 JVM、40 Python，debug／androidTest构建与lint0error／21warning／1hint；报告在core/build/reports/tests/test、app/build/reports/tests/testDebugUnitTest及app/build/reports/lint-results-debug.*。缓存完整时可加--offline，--rerun-tasks可强制重跑；历次成绩与精确APK只按history对应日期使用。
+当前主机验证为57core＋127app＝184 JVM、40 Python，debug／androidTest构建与lint0error／21warning／1hint（lint为P10前main结果；P10分支lint因Maven Central封禁当前代理出口IP未能解析lint依赖，尚未跑）；报告在core/build/reports/tests/test、app/build/reports/tests/testDebugUnitTest及app/build/reports/lint-results-debug.*。缓存完整时可加--offline，--rerun-tasks可强制重跑；历次成绩与精确APK只按history对应日期使用。
 
 设备需先安装当前debug／androidTest两份APK，再运行对应tools/verify_p05.py、verify_p07.py或verify_p08.py（参数--device emulator-5554 --out app/build/reports/对应目录）。P05是自定义Instrumentation Runner，依赖seed／verify等模式编排；直接connectedDebugAndroidTest不是通用JUnit套件。P07／P08的--smoke只证明缩短路径；P06单根脚本／P03旧实验台不替代现多根课程验收。测试APK不属产品分发。
 

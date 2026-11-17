@@ -1,5 +1,6 @@
 package com.lcy.spatiallearning.spatial
 
+import android.os.SystemClock
 import android.util.Log
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.*
@@ -191,11 +192,14 @@ private class LearningSceneObjects(private val capacity: Int) {
     }
     /** Loads P10 GLB art one model at a time and retires the matching stand-in only after the model is attached. */
     suspend fun dress(alive: ()->Boolean) {
+        val dressStart=SystemClock.elapsedRealtime()
         for(art in SceneArt.all) {
             if(!alive() || destroyed) return;
+            val loadStart=SystemClock.elapsedRealtime()
             val entity=try { Entity.loadSuspend(art.uri) } catch(e: CancellationException) { throw e } catch(e: Exception) {
-                Log.w("P10","art-load-failed id=${art.id} ${e.javaClass.simpleName}: ${e.message}");null
+                Log.w("P10","art-load-failed id=${art.id} ms=${SystemClock.elapsedRealtime()-loadStart} ${e.javaClass.simpleName}: ${e.message}");null
             } ?: continue
+            val loadMs=SystemClock.elapsedRealtime()-loadStart
             if(!alive() || destroyed) { entity.destroy();return }
             entity.setName("art_${art.id}")
             if(art.role==ArtRole.HUB_MARKER) entity.enabled=applied?.lesson==null
@@ -208,8 +212,9 @@ private class LearningSceneObjects(private val capacity: Int) {
                 ArtRole.HUB_MARKER -> hubMarkers.add(entity)
                 ArtRole.BACKDROP -> Unit
             }
-            Log.i("P10","art-loaded id=${art.id} bounds=${entity.getVisualBounds(root)}")
+            Log.i("P10","art-loaded id=${art.id} ms=$loadMs bounds=${entity.getVisualBounds(root)}")
         }
+        Log.i("P10","art-dress-done ms=${SystemClock.elapsedRealtime()-dressStart}")
     }
     fun apply(frame: ExperimentFrame) {
         if(frame==applied) return;

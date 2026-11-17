@@ -150,3 +150,31 @@ GitHub只读核仓库私有、默认main；经本机既有127.0.0.1:7897代理fe
 **API核对：**PICO 6.2.8在线文档（Entity.loadSuspend支持asset://、.glb；Button.leadingIcon；Icon(Painter)）及Volcengine仓库下载的core6.2.8、design6.2.8、ui-android2.1.2 AAR字节码（javap）确认实际签名与painterResource存在；未调用私有API。
 
 **验证：**仓库40项Python测试在沙盒副本通过。沙盒aapt2（Linux x86_64，经qemu-user运行）`compile`整套res成功；6个图标转换前后经cairosvg栅格比较，平均alpha差≤0.061%。沙盒Gradle因代理对repo.maven.apache.org返回403无法解析依赖，未用镜像绕过，故**Kotlin未编译、JVM单测／lint未跑、未上模拟器**，Spatial契约（含NativeLearningScene源码哈希）须本机`python3 tools/spatial_contract.py`刷新后重审。P10-T01保持未勾选。
+
+## 2026-11-17：P10-T01本机构建与模拟器验收（视觉方向待用户核对）
+
+接上节4555770，分支`phase/p10-art-audio`开工时干净。本节只记模拟器emulator-5554（Emulator6.2.1、AVD Dimensional_Traces_6_2）与本机主机结果，不代表真机。
+
+**构建与网络：**首次完整命令编译、184 JVM（57core＋127app）与debug／androidTest打包均通过，仅`lintAnalyzeDebug`解析lint-gradle31.13.2依赖（groovy3.0.22、kotlin-stdlib2.2.0等，缓存中没有）失败。原因已证实：会话与macOS系统代理127.0.0.1:7890出口IP被Maven Central以403拒绝，响应正文为Sonatype“IP因过量／自动化消费被封”说明，并写明换IP、改UA或绕代理会升级处理。因此不再尝试任何绕过、不改镜像或永久配置，**lint本轮未跑**，待用户换用正常网络后执行原命令。其余任务用`--offline`完成。Desktop在iCloud同步，构建目录反复出现“名称 2.ext”冲突副本，AGP在parseDebugLocalResources拒绝`ic_launcher 2.xml`；只删除app/build、core/build下这类副本后重建，源码树与APK条目均无带空格文件名。
+
+**最小修正与新增日志：**Kotlin首次编译即通过，无API修正。`dress()`按SystemClock.elapsedRealtime记录每个模型`ms=`及`art-dress-done ms=`，失败日志也带耗时。Hub首测（4555770位置y=0.95）截图`app/build/reports/p10-t01/hub-markers-y095.png`显示0.26m高标记上半部被面板下沿挡住；按投影反算面板下沿约y≈1.10m，三标记只改SceneArt的y：0.95→0.75（x、z不变），复测顶部低于面板下沿约25px，不重叠、不遮挡。其余布局、替身回退、协程加载、装饰属性均未改。
+
+**静态契约：**`python3 tools/spatial_contract.py`＋`pico-cli accessibility project-audit --project . --format json`：0error／0warning／0info，passed=true，候选9＝直接7＋动态家族2，排除0，与A00-T05一致（加耗时日志后再次刷新同结果）。
+
+**最终包e1f3f1b3ef0553e387f5851fd8b0f43b8675a67b946ce54e36379e02c5998f4a**（`--offline --rerun-tasks`重建，184 JVM、40 Python通过）上：`verify_a00_t05.py`（62.652秒）、`verify_p09.py --learning-only`（71.017秒）、`--visual-only`（50.77秒）均passed，四个检查／原件／Wi-Fi／普通启动标志true，报告在`app/build/reports/p10-t01-{a00t05-spatial,p09-learning,p09-visual}`。`verify_p09.py`完整收集在中间包8dca05cf…上连续两次、在main f3b4c45的APK（71c2976d…，同脚本）上一次，均在第141行进入投影后点“讲解与目录”报TARGET_AMBIGUOUS（未执行动作，三次恢复标志均true）；只读探针证实进入专题后约0.6秒公共快照有两个同名Button，约1.0秒后只剩一个。问题早于P10，登记A00-T06，不在P10改脚本或产品。注意main对照报告的apkSha256字段读的是仓库路径APK，不是实际安装的main包。
+
+**模型与画面（emulator）：**6个GLB全部`art-loaded`，无失败。场景局部bounds：monolith中心(−1.35,1.35,−3.2855)半宽(0.29,0.875,0.1645)；plinth(−1.35,0.435,−3.30)／(0.39,0.04,0.30)；megastructure(−0.0375,2.755,−3.875)／(5.7125,3.755,0.095)；三标记中心(±0.30或0,0.88,−2.45)／(0.1016,0.13,0.1016)。Hub只见模型版黑石／底座，无新旧双份；缺monolith时替身出现，证明加载成功后替身确已停用。巨构只在画面两侧呈比背景更暗的轮廓（RGB≈2,2,2对背景4,6,10），可见但很弱，不挡Hub面板、记录板、学习平面、标题或读数。投影／映射中标记隐藏。专题走查脚本（/tmp，复用仓库ArchiveDriver与ProgressBackup，原件／Wi-Fi／启动恢复true）完成投影1／3／6步、实验控制、参数“平面偏航 +”（frame yaw=5、mse=4.0）、重置实验与映射1／3步；点选与平面公开动作由上面A00-T05报告覆盖。拖动手势在模拟器不可直接验证。
+
+**黑石明显偏暗（待用户决定，未改素材或颜色）：**模型版黑石正面RGB≈(4,6,9)，与背景(4,6,10)几乎相同，只剩光缝和底座边框可辨；旧替身为(50,65,87)。原因在素材：stone_basecolor均值sRGB(36,45,60)，约线性0.017–0.045，旧替身底色0.14–0.235；emissiveFactor仅0.0027–0.0079。ORM通道均值R242／G180／B32，对应遮蔽≈0.95、粗糙≈0.71、金属≈0.12，与设计值一致，未见ORM错位。不符合AGENTS“暗色仍须看清黑石轮廓”。
+
+**unlit观察：**光缝沿1.4m高度69个采样完全一致(201,155,80)，底座边框、标记环同样均匀，说明KHR_materials_unlit未受点光照影响；但颜色比glTF因子按sRGB换算的值暗且灰（光缝(255,168,74)→(201,155,80)，nodeLine(76,210,242)→(108,182,199)，边框(97,145,184)→(83,123,158)），旧替身光缝为(243,172,92)；色差原因未查明，是否调亮由用户决定。
+
+**图标：**6个VectorDrawable显示为与按钮文字一致的白色，按钮高度、Hub与面板布局与main截图一致；首次启动Hub面板最下一行按钮被滚动区截断，main截图同样如此，非P10引入。
+
+**开销（emulator）：**debug APK main 33,916,824字节→P10 40,085,249字节（+6,168,425，+18.2%）；6个GLB原始6,243,364字节、APK内压缩后6,146,904字节（PNG几乎不可再压）。三角面合计990（黑石54、底座94、巨构602、标记各80）。贴图共22张全为512×512 PNG，去重后10张；同一套stone贴图（basecolor185,850＋ORM312,908＋normal611,505＝1,110,263字节）嵌在黑石、底座和三个标记共5个GLB里，重复4份约4.44MB。冷启动各5次（ActivityTaskManager START→P06 scene-created）：main均值1644.8ms（1626–1665），P10均值1714.6ms（1695–1746），约+70ms；P10到全部美术就绪均值1906.2ms，dress总耗时179–210ms；单模型18–53ms。安装后第一次启动monolith为128ms、dress 368ms。日志在`app/build/reports/p10-t01/timing/`。未测内存与GPU帧时间。
+
+**截图基线（原件，未加工）：**`app/build/reports/p10-t01/baseline/`下hub、hub-return、projection-step1／3／6、projection-controls、mapping-step1／3（最终包、--spatial 1920×1080）；对照图main-f3b4c45-hub.png、hub-markers-y095.png、fallback-no-monolith.png。
+
+**失败回退：**本地临时把monolith.glb移到/tmp后构建0cbd92ad…，日志`art-load-failed id=monolith ms=3 ResourceLoadingException NO_ENTRY`，替身黑石与光缝显示，其余5个模型照常加载，同一走查passed且恢复true。随后原样移回，SHA-256仍为5f756d3c…，工作树无残留，回退包不提交。
+
+P10-T01保持未勾选，等待用户核对视觉方向。
