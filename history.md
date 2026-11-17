@@ -138,3 +138,15 @@ GitHub只读核仓库私有、默认main；经本机既有127.0.0.1:7897代理fe
 **本轮本地提交／整合收据：**第1项审计提交d006ce9fa3852c7d8e15a3205d19a854a48652a6仅改七文档；随后在干净main单独执行一次获授权`git merge --ff-only issue/a00-t05`，bbab125→d006ce9快进成功，该次merge授权已耗尽。全部14本地分支及已取回远端tip均是main祖先，两个--no-merged与`git log --all --not main`均空，main与审计分支树相同；Git对象无缺失／损坏，不清理未引用blob。无分支删除／强移引用／强推。
 
 本main收据提交只同步plan当前分支和实际整合结果，源码与已验证树一致。本收据先于第3项push，不预记远端成功；单次同步命令为`git -c http.proxy=http://127.0.0.1:7897 push --atomic --set-upstream origin --all`，目标14个本地分支、同一私有origin，无tags／删除／可见性改变。执行结果由本轮终端回执、远端逐ref SHA与GitHub私有／默认main核验闭合；失败不自动重试，不为在提交中记录其自身上传再追加push。
+
+## 2026-11-17：P10-T01美术素材接入（未构建）
+
+用户提供本地素材包`Dimensional-Traces-P10-Art`（与仓库同级，未入库），先审内容是否够用，再按用户三项选择接入：入口标记只做装饰、UI图标转换并用于对应按钮、先尝试在Agent沙盒编译。分支`phase/p10-art-audio`自干净main f3b4c45首次建立；沙盒git切换分支时残留空`.git/index.lock`，经用户授权删除，工作树无其他改动。
+
+**接入内容：**GLB原样复制到`app/src/main/assets/models/`，SHA-256：monolith 5f756d3c142aae11479a73c8f844345965e161bfb9ef3be8aa7992944f2d5abd；plinth 950b7f592d696a7c7328018b9ea422afdc45c87d838ec1383e5c0dd417b2a927；megastructure 364c73ed73e2ac326dad778e010716f71d02bbd16da2517999d227ea00803df5；marker_projection a023acdf35e9b53f0c9fd8d5951c73539b56810410f1e4a7e2640b6e6fe76dd3；marker_mapping 2b6192adbac83d44d54582424da0f0eccac4b66e79923c13664cb34059680371；marker_archive f9d2fff537e4780d1ea6a48c7c83b1078b12c856fc63ab198c5267e1e03c258d。合计约6.0MB；三个标记各自内嵌同一套stone贴图（与monolith／plinth共4份重复），后续开销优化可先去重或改ASTC/ETC2。三角面：黑石54、底座94、巨构602、标记各80。启动图标原样替换；6个UI SVG手工转VectorDrawable，ic_projection虚线按dasharray 1.5／2展开。
+
+**方法与取舍：**模型在课程对象与无障碍发布之后另起协程加载，避免模型I/O拖住initial／update；任一模型失败只记`P10 art-load-failed`并保留程序化替身，因此不会因资源问题丢失黑石或学习对象。标记位于Hub面板下方(±0.30,0.95,−2.45)，比面板平面退后0.1m，防止0.2m深的标记穿到面板前；面板实际米制尺寸未知，是否与面板重叠须模拟器确认。未引入P10Palette.kt：除黑石底色外色值与现有一致，无消费者时不新增重复主题对象；黑石替身底色同步提亮。
+
+**API核对：**PICO 6.2.8在线文档（Entity.loadSuspend支持asset://、.glb；Button.leadingIcon；Icon(Painter)）及Volcengine仓库下载的core6.2.8、design6.2.8、ui-android2.1.2 AAR字节码（javap）确认实际签名与painterResource存在；未调用私有API。
+
+**验证：**仓库40项Python测试在沙盒副本通过。沙盒aapt2（Linux x86_64，经qemu-user运行）`compile`整套res成功；6个图标转换前后经cairosvg栅格比较，平均alpha差≤0.061%。沙盒Gradle因代理对repo.maven.apache.org返回403无法解析依赖，未用镜像绕过，故**Kotlin未编译、JVM单测／lint未跑、未上模拟器**，Spatial契约（含NativeLearningScene源码哈希）须本机`python3 tools/spatial_contract.py`刷新后重审。P10-T01保持未勾选。

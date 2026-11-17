@@ -3,6 +3,7 @@ package com.lcy.spatiallearning.feature.hub
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import com.lcy.spatiallearning.R
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import com.lcy.spatiallearning.content.LessonId
@@ -58,10 +59,11 @@ private fun HubPanel(view: LearningView) {
         for(id in listOf(LessonId.PROJECTION,LessonId.MAPPING)) {
             val lesson=view.service.reducer.catalog.lessons.getValue(id)
             val progress=view.state.lessons.getValue(id)
-            Action(lesson.title+(if(progress.visited.isEmpty()) "  ·  开始探索" else "  ·  继续探索"),view.enabled,Modifier.fillMaxWidth()) { view.send(InputIntent.Open(id)) }
+            Action(lesson.title+(if(progress.visited.isEmpty()) "  ·  开始探索" else "  ·  继续探索"),view.enabled,Modifier.fillMaxWidth(),
+                icon=if(id==LessonId.PROJECTION) R.drawable.ic_projection else R.drawable.ic_mapping) { view.send(InputIntent.Open(id)) }
             Caption(if(id==LessonId.PROJECTION) "压成二维时，保留了什么，又丢失了什么？" else "换一种表示，为什么更容易分开？")
         }
-        Action("中枢档案",view.enabled) { view.act(com.lcy.spatiallearning.state.LearningAction.OpenArchiveClue());nav.openWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG) }
+        Action("中枢档案",view.enabled,icon=R.drawable.ic_archive) { view.act(com.lcy.spatiallearning.state.LearningAction.OpenArchiveClue());nav.openWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG) }
         if(view.state.lastLesson!=null) Action("继续上次探索",view.enabled) { view.send(InputIntent.Resume) }
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             Action("设置与进度") { nav.openWindowContainer(LearningWindows.SETTINGS,LearningWindows.TAG) }

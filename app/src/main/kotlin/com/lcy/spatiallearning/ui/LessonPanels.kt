@@ -8,6 +8,7 @@ import com.pico.spatial.ui.design.SegmentItem
 import com.pico.spatial.ui.design.Text
 import com.pico.spatial.ui.design.PicoTheme
 import androidx.compose.ui.Modifier
+import com.lcy.spatiallearning.R
 import androidx.compose.ui.unit.dp
 import com.lcy.spatiallearning.content.*
 import com.lcy.spatiallearning.core.lesson.*
@@ -32,7 +33,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
     val p=view.state.lessons.getValue(id);val step=lesson.steps.first { it.id==p.stepId };val index=lesson.steps.indexOf(step)
     Panel(Modifier.width(620.dp).height(510.dp)) {
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            Action("返回中枢",view.enabled) { view.act(LearningAction.ReturnHub) }
+            Action("返回中枢",view.enabled,icon=R.drawable.ic_hub) { view.act(LearningAction.ReturnHub) }
             Action("设置") { nav.openWindowContainer(LearningWindows.SETTINGS,LearningWindows.TAG) }
         }
         Heading(lesson.title)
@@ -48,7 +49,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
             Action("上一步",view.enabled && index>0) { view.context?.let { view.send(InputIntent.Step(lesson.steps[index-1].id,it)) } }
             Action("下一步",view.enabled && index<lesson.steps.lastIndex) { view.context?.let { view.send(InputIntent.Step(lesson.steps[index+1].id,it)) } }
         }
-        Action("中枢档案",view.enabled) { view.act(LearningAction.OpenArchiveClue(step.clueId));nav.openWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG) }
+        Action("中枢档案",view.enabled,icon=R.drawable.ic_archive) { view.act(LearningAction.OpenArchiveClue(step.clueId));nav.openWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG) }
         Caption("已浏览 ${p.visited.size} 步 · 已通过 ${p.exercises.values.count { it.solved }} 道自检（不代表掌握认证）")
         if(id==LessonId.PROJECTION && step.id=="projection.debrief") ProjectionCompletionPanel(view)
         if(id==LessonId.MAPPING && step.id=="mapping.debrief") MappingCompletionPanel(view)
@@ -120,7 +121,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
                 Action("向右看",view.enabled) { view.nudge(Control.VIEW_YAW,15.0) }
                 Action("俯视",view.enabled) { view.nudge(Control.VIEW_PITCH,-10.0) }
                 Action("仰视",view.enabled) { view.nudge(Control.VIEW_PITCH,10.0) }
-                Action("重置观察",view.enabled) { view.act(LearningAction.ResetObservation) }
+                Action("重置观察",view.enabled,icon=R.drawable.ic_reset) { view.act(LearningAction.ResetObservation) }
             }
                 }
                 1 -> {
@@ -137,7 +138,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
                     Parameter(view,"平面 h",Control.HEIGHT,p.parameters.height,-1f..12f,0.25)
                 }
                 Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                    Action("重置实验",view.enabled) { view.act(LearningAction.ResetExperiment) }
+                    Action("重置实验",view.enabled,icon=R.drawable.ic_reset) { view.act(LearningAction.ResetExperiment) }
                     Action("停止调整",view.enabled) { view.send(InputIntent.Cancel(key)) }
                 }
                 Caption("停止调整保留已确认参数；重置实验恢复题设。")

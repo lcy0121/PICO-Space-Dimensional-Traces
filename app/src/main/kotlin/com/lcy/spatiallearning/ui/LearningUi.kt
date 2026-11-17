@@ -8,8 +8,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.annotation.DrawableRes
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.semantics
+import com.lcy.spatiallearning.R
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -59,8 +62,10 @@ fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnSc
 @Composable fun Heading(text: String) { Text(text,fontSize=32.sp,color=PicoTheme.colorScheme.labelPrimaryLight) }
 @Composable fun Body(text: String) { Text(text,fontSize=22.sp,color=PicoTheme.colorScheme.labelPrimaryLight) }
 @Composable fun Caption(text: String) { Text(text,fontSize=18.sp,color=PicoTheme.colorScheme.labelPrimaryLight) }
-@Composable fun Action(text: String,enabled: Boolean=true,modifier: Modifier=Modifier,onClick: ()->Unit) {
-    Button(onClick={android.util.Log.i("P06","ui-action=$text");onClick()},enabled=enabled,modifier=modifier.heightIn(min=54.dp)) { Text(text,fontSize=20.sp) }
+/** [icon] is a decorative P10 line icon; the button text stays the accessible name. */
+@Composable fun Action(text: String,enabled: Boolean=true,modifier: Modifier=Modifier,@DrawableRes icon: Int?=null,onClick: ()->Unit) {
+    val leading: (@Composable ()->Unit)?=if(icon==null) null else {{ Icon(painterResource(icon),contentDescription=null,modifier=Modifier.size(22.dp)) }}
+    Button(onClick={android.util.Log.i("P06","ui-action=$text");onClick()},enabled=enabled,modifier=modifier.heightIn(min=54.dp),leadingIcon=leading) { Text(text,fontSize=20.sp) }
 }
 @Composable fun StorageNotice(view: LearningView) {
     val message=when(val s=view.storage) {
@@ -82,5 +87,5 @@ object LearningWindows {
 }
 @Composable fun CloseWindow(text: String,id: String) {
     val navigator=LocalSpatialNavigator.current
-    Action(text) { navigator.closeWindowContainer(id,LearningWindows.TAG) }
+    Action(text,icon=R.drawable.ic_close) { navigator.closeWindowContainer(id,LearningWindows.TAG) }
 }

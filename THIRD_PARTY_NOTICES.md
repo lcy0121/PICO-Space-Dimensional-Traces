@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-更新：2026-11-15。本项目[MIT License](LICENSE)，Copyright (c) 2026 lcy0121；第三方各自条款独立适用，MIT不改变仓库私有性。告知结构参考[dsh-plugin-compat-check](https://github.com/lcy0121/dsh-plugin-compat-check/blob/main/THIRD_PARTY_NOTICES.md)，未复制其依赖／许可。
+更新：2026-11-17。本项目[MIT License](LICENSE)，Copyright (c) 2026 lcy0121；第三方各自条款独立适用，MIT不改变仓库私有性。告知结构参考[dsh-plugin-compat-check](https://github.com/lcy0121/dsh-plugin-compat-check/blob/main/THIRD_PARTY_NOTICES.md)，未复制其依赖／许可。
 
 ## 1. 当前范围与原文
 
@@ -61,7 +61,9 @@ P05–P09加载／状态／存档／输入／Presenter／原生窗口、程序�
 
 ## 6. 资源与候选
 
-已使用：[原创XML图标](app/src/main/res/drawable/ic_launcher.xml)、中文说明／提示／解释与两条内嵌线索、[assets/content](app/src/main/assets/content/)四份JSON及有限确定性枚举数据，均项目原创MIT；无外部字体、模型、纹理、音频或课程数据。P09新增archive.json、关系匹配与结尾为本项目AI辅助原创，2026-11-15按用户“增加一点科幻悬念”反馈修订，随项目MIT分发；未复制影视／课程原文或引入外部素材。许可告知本身是第三方原文。
+已使用：[原创XML图标](app/src/main/res/drawable/ic_launcher.xml)、中文说明／提示／解释与两条内嵌线索、[assets/content](app/src/main/assets/content/)四份JSON及有限确定性枚举数据，均项目原创MIT；无外部字体、音频或课程数据。P10新增的模型、纹理与图标见下一段，同属项目原创。P09新增archive.json、关系匹配与结尾为本项目AI辅助原创，2026-11-15按用户“增加一点科幻悬念”反馈修订，随项目MIT分发；未复制影视／课程原文或引入外部素材。许可告知本身是第三方原文。
+
+**P10原创美术（2026-11-17接入）：**来源为用户提供的本地素材包`Dimensional-Traces-P10-Art`，其README记载全部由包内tools脚本（Python3＋numpy／Pillow／cairosvg，仅开发生成、不随APK）程序化生成、未使用第三方素材。随APK分发、按项目MIT：`assets/models/`下monolith、plinth、megastructure、marker_projection、marker_mapping、marker_archive六个GLB（内嵌原创PNG贴图，未修改；SHA-256依次5f756d3c…、950b7f59…、364c73ed…、a023acdf…、2b6192ad…、f9d2fff5…，完整值见history）；`res/drawable/ic_launcher.xml`原样替换；`ic_projection／ic_mapping／ic_archive／ic_hub／ic_reset／ic_close.xml`由同名SVG手工转为VectorDrawable，ic_projection的虚线按原dasharray展开为分段（VectorDrawable不支持虚线），其余路径等价。素材包本身、palette、previews与生成脚本未进仓库。
 
 每项新资源登记作者／来源URL、版本／取得日期、具体文件、许可／授权证据、修改、随APK分发权、署名与告知位置；自制随机数据写生成方法／种子，枚举注明无随机。课件、影视、音乐或网络图片可访问不等于可打包。生成产物另记工具、日期、提示词、输入来源、后续修改与项目路径，不自动标开源许可或冒称外部开源项目。
 

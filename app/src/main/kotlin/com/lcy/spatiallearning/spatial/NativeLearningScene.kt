@@ -22,6 +22,8 @@ import com.pico.spatial.ui.foundation.content.setAccessibilityActions
 import com.pico.spatial.ui.foundation.content.SpatialView
 import com.pico.spatial.ui.foundation.gesture.*
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlin.coroutines.cancellation.CancellationException
 
 // Compensated coordinate frame: 10 * 0.1 = identity in world space.
 private const val CONTENT_FRAME_SCALE=10f
@@ -29,6 +31,7 @@ private const val CONTENT_FRAME_SCALE=10f
 @Composable
 fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
     val context=LocalContext.current
+    val artScope=rememberCoroutineScope()
     val holder=remember { LearningSceneHolder() }
     val frame=remember(view.state) { ExperimentPresenter.present(view.service.reducer.catalog,view.state) }
     holder.view=view
@@ -94,6 +97,8 @@ fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
                     objects.publishAccessibility(content,holder.view!!)
                     Log.i("P06","scene-created owner=1 capacity=${objects.points.size} bounds=${objects.root.getVisualBounds(objects.root)}")
                 }
+                // Art loads after the learning scene is usable and outside initial, so updates are never held back by model I/O.
+                artScope.launch { objects.dress { !holder.publication.disposed } }
             }
         },
         update={ content,_->
@@ -138,14 +143,19 @@ private class LearningSceneObjects(private val capacity: Int) {
     private var destroyed=false
     private val projection: ProjectionObjects
     private var mapping: MappingObjects?=null
+    // Procedural stand-ins stay until the matching P10 model has loaded; a failed load keeps them visible.
+    // P10 brightens the stone base from (0.10,0.13,0.18) to the art pack's stoneBase for a clearer outline.
+    private val stoneBox=box(Vector3(0.58f,1.75f,0.30f),PhysicallyBasedMaterial.create().apply {
+        setBaseColor(Color4(0.14f,0.175f,0.235f,1f));setEmissiveColor(Color4(0.035f,0.055f,0.085f,1f));setRoughness(0.72f);setMetallic(0.12f)
+    },Vector3(-1.35f,1.35f,-3.3f))
+    private val seamBox=box(Vector3(0.025f,1.4f,0.018f),amber,Vector3(-1.35f,1.35f,-3.13f))
+    private val plinthBox=box(Vector3(0.78f,0.08f,0.60f),frameMaterial,Vector3(-1.35f,0.435f,-3.3f))
+    private val hubMarkers: MutableList<Entity> = mutableListOf()
     init {
         root.setName("learning_scene_owner")
-        val stone=PhysicallyBasedMaterial.create().apply {
-            setBaseColor(Color4(0.10f,0.13f,0.18f,1f));setEmissiveColor(Color4(0.035f,0.055f,0.085f,1f));setRoughness(0.72f);setMetallic(0.12f)
-        }
-        root.addChild(box(Vector3(0.58f,1.75f,0.30f),stone,Vector3(-1.35f,1.35f,-3.3f)))
-        root.addChild(box(Vector3(0.025f,1.4f,0.018f),amber,Vector3(-1.35f,1.35f,-3.13f)))
-        root.addChild(box(Vector3(0.78f,0.08f,0.60f),frameMaterial,Vector3(-1.35f,0.435f,-3.3f)))
+        root.addChild(stoneBox)
+        root.addChild(seamBox)
+        root.addChild(plinthBox)
         root.addChild(box(Vector3(12f,10f,0.05f),unlit(0.015f,0.023f,0.043f),Vector3(0f,1.7f,-4.0f)))
         root.addChild(Entity().apply {
             components.set(PointLightComponent(Color4(1f,0.80f,0.55f,1f),2000f,5f));transform().setPosition(Vector3(-0.3f,2.6f,-1.9f))
@@ -179,9 +189,32 @@ private class LearningSceneObjects(private val capacity: Int) {
         mapping=MappingObjects(capacity,observation,root)
         mapping?.populate(alive)
     }
+    /** Loads P10 GLB art one model at a time and retires the matching stand-in only after the model is attached. */
+    suspend fun dress(alive: ()->Boolean) {
+        for(art in SceneArt.all) {
+            if(!alive() || destroyed) return;
+            val entity=try { Entity.loadSuspend(art.uri) } catch(e: CancellationException) { throw e } catch(e: Exception) {
+                Log.w("P10","art-load-failed id=${art.id} ${e.javaClass.simpleName}: ${e.message}");null
+            } ?: continue
+            if(!alive() || destroyed) { entity.destroy();return }
+            entity.setName("art_${art.id}")
+            if(art.role==ArtRole.HUB_MARKER) entity.enabled=applied?.lesson==null
+            if(!root.addChild(entity)) { Log.w("P10","art-attach-failed id=${art.id}");entity.destroy();continue }
+            // Local position under the scaled root, set after re-parenting so it is relative to root.
+            entity.transform().setPosition(art.position)
+            when(art.role) {
+                ArtRole.MONOLITH -> { stoneBox.enabled=false;seamBox.enabled=false }
+                ArtRole.PLINTH -> plinthBox.enabled=false
+                ArtRole.HUB_MARKER -> hubMarkers.add(entity)
+                ArtRole.BACKDROP -> Unit
+            }
+            Log.i("P10","art-loaded id=${art.id} bounds=${entity.getVisualBounds(root)}")
+        }
+    }
     fun apply(frame: ExperimentFrame) {
         if(frame==applied) return;
         observation.enabled=frame.lesson!=null
+        hubMarkers.forEach { it.enabled=frame.lesson==null }
         observation.transform().setPosition(if(frame.lesson!=null) Vector3(0.20f,1.9f,-3.2f) else Vector3(0.70f,1.65f,-3.1f))
         observation.transform().setEulerAngles(EulerAngles(frame.observation.pitch.toFloat(),frame.observation.yaw.toFloat(),0f))
         frame.plane?.let { p->
@@ -248,7 +281,7 @@ private class LearningSceneObjects(private val capacity: Int) {
     fun destroy() {
         if(destroyed) return;
         destroyed=true
-        root.destroy();points.clear();mapping?.close();mapping=null
+        root.destroy();points.clear();hubMarkers.clear();mapping?.close();mapping=null
         listOf(cyan,amber,selected).forEach { it.close() }
         Log.i("P07","shared-palette-released valid=${listOf(cyan,amber,selected).any { it.valid }}")
         Log.i("P06","scene-destroyed owner=0")

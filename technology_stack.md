@@ -93,14 +93,16 @@ app/src/main/kotlin/com/lcy/spatiallearning/
   feature/mapping/              映射呈现、对象池、完成回顾
   feature/archive/              原生档案、关系匹配、可选结尾
   ui/                           窗口／设置／退出／主题及旧验证控件
-app/src/main/assets/            content四份JSON、legal许可与清单
-app/src/main/res/               原创图标、字符串、主题（无音频／外部图片）
+app/src/main/assets/            content四份JSON、legal许可与清单、models六个P10原创GLB
+app/src/main/res/               原创启动图标、6个P10线性UI图标、字符串、主题（无音频／外部图片）
 app/src/test/                   内容／状态／存储／输入／Presenter回归
 app/src/androidTest/            P05StorageProbe、P07HierarchyProbe
 tools/                         数学参考生成、P03／P05–P09及A00-T05验证／保护脚本
 ```
 
 SpatialApplication.launch(::mainApp)→Main.DefaultStage→LearningAccess→HubScene／NativeLearningScene。Main有6个WindowContainer：INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、ARCHIVE；Stage有主内容＋两标题＋结果共4个附件槽，标题／结果按专题复用。Manifest为Full(style3)、immersion100。没有feature/distance或audio目录，未来任务路径是计划，不是已存在源码。
+
+P10美术（phase/p10-art-audio，未构建／未上模拟器）：spatial/SceneArt列6个GLB的场景米制位置与角色；NativeLearningScene在initial完成课程对象与无障碍发布后，另用rememberCoroutineScope逐个`Entity.loadSuspend("asset://models/<id>.glb")`（6.2.8 core AAR字节码已核签名，官方文档列asset://与.glb），挂到root后再设局部位置；成功才停用对应程序化替身（黑石＋光缝、底座），失败只记P10日志并保留替身。巨构常显；三入口标记仅Hub显示、无碰撞／无障碍节点，不是入口。替身黑石底色改为素材包stoneBase(0.14,0.175,0.235)。UI图标经Button.leadingIcon＋Icon(painterResource)装饰，contentDescription=null，按钮文字仍为可访问名称；PICO ui-android2.1.2含painterResource，design6.2.8含Button(leadingIcon)／Icon(Painter)。未核：KHR_materials_unlit、ORM／色彩空间、加载耗时与内存、PNG内嵌贴图（SDK建议ASTC/ETC2）。
 
 Double数据／平面／指标与最终Float渲染分离，单一领域状态驱动视图；练习直接用领域结果，不从画面反推答案。SDK手势签名有文档差异时核对实际AAR公开签名，不猜API。
 
