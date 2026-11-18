@@ -40,7 +40,7 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
     val showMetrics=step.id.substringAfter('.') in setOf("metrics","orientation","transfer","debrief","optional_zero")
     Panel(Modifier.width(980.dp).height(330.dp),bodyKey=view.context?.stepId,footer={
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            Action("投影数据") { nav.openWindowContainer(LearningWindows.PROJECTION_DATA,LearningWindows.TAG) }
+            Action("投影数据") { LearningWindows.open(nav,LearningWindows.PROJECTION_DATA) }
             if(step.adjustable) Action(if(f.isPcaPreview) "返回手动结果" else "查看PCA结果",view.enabled && f.pcaProjection!=null) {
                 view.act(LearningAction.PreviewPca(!f.isPcaPreview))
             }
@@ -170,5 +170,5 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
     else if(f.pca.nonUniquePrincipalPlane) Body("多个平面同样最优，图中是其中一个。")
     else if(f.pca.nonUniqueAxes) Caption("平面内的两条主轴可以旋转，保留方差始终相同。")
     val nav=LocalSpatialNavigator.current
-    Action("投影数据") { nav.openWindowContainer(LearningWindows.PROJECTION_DATA,LearningWindows.TAG) }
+    Action("投影数据") { LearningWindows.open(nav,LearningWindows.PROJECTION_DATA) }
 }

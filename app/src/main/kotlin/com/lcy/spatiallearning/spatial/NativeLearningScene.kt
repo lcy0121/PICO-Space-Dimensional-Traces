@@ -7,6 +7,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import com.lcy.spatiallearning.ui.LearningWindows
 import com.lcy.spatiallearning.ui.LearningView
 import com.lcy.spatiallearning.ui.number
 import com.lcy.spatiallearning.ui.stepTitle
@@ -26,8 +27,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.coroutines.cancellation.CancellationException
 
-// Compensated coordinate frame: 10 * 0.1 = identity in world space.
-private const val CONTENT_FRAME_SCALE=10f
+// The expanded two-column layout needs a wider SDK accessibility frame.
+// Root and content transforms cancel in world space (20 * 0.05 = 1).
+private const val CONTENT_FRAME_SCALE=20f
 
 @Composable
 fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
@@ -35,9 +37,11 @@ fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
     val artScope=rememberCoroutineScope()
     val holder=remember { LearningSceneHolder() }
     val frame=remember(view.state) { ExperimentPresenter.present(view.service.reducer.catalog,view.state) }
+    val layout = LessonStageLayout.forView(frame.lesson, LearningWindows.hasWindow)
     holder.view=view
+    holder.layout=layout
     val key=view.context
-    DisposableEffect(Unit) { onDispose { holder.publication.dispose();holder.objects?.destroy();holder.objects=null;holder.panel=null;holder.projectionPanels.clear() } }
+    DisposableEffect(Unit) { onDispose { holder.publication.dispose();holder.objects?.destroy();holder.objects=null;holder.panel=null } }
     SpatialView(
         modifier=Modifier.fillMaxSize().scale3D(CONTENT_FRAME_SCALE)
             .pointerInput(key) {
@@ -73,22 +77,22 @@ fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
                     content.addEntity(panel)
                 }
                 attachments.entity("projection-original-title")?.let { panel ->
-                    panel.transform().setPosition(Vector3(0.20f,2.87f,-3.2f) * (1f/CONTENT_FRAME_SCALE));panel.transform().scaleBy(3.0f/CONTENT_FRAME_SCALE)
+                    panel.transform().scaleBy(3.0f/CONTENT_FRAME_SCALE)
                     panel.components.set(AccessibilityComponent(label="原始样本标题",value="原空间图例").apply { isAccessibilityElement=true })
                     content.setAccessibilityActions(panel,"learning.panel.original") {}
-                    panel.enabled=false;holder.projectionPanels.add(panel);content.addEntity(panel)
+                    panel.enabled=false;holder.modelTitle=panel;content.addEntity(panel)
                 }
                 attachments.entity("projection-record-title")?.let { panel ->
-                    panel.transform().setPosition(Vector3(1.93f,2.87f,-3.75f) * (1f/CONTENT_FRAME_SCALE));panel.transform().scaleBy(3.0f/CONTENT_FRAME_SCALE)
+                    panel.transform().scaleBy(3.0f/CONTENT_FRAME_SCALE)
                     panel.components.set(AccessibilityComponent(label="表示结果标题",value="变换后的坐标图例").apply { isAccessibilityElement=true })
                     content.setAccessibilityActions(panel,"learning.panel.representation") {}
-                    panel.enabled=false;holder.projectionPanels.add(panel);content.addEntity(panel)
+                    panel.enabled=false;holder.boardTitle=panel;content.addEntity(panel)
                 }
                 attachments.entity("projection-readout")?.let { panel ->
-                    panel.transform().setPosition(Vector3(0.65f,0.70f,-2.7f) * (1f/CONTENT_FRAME_SCALE));panel.transform().scaleBy(2.6f/CONTENT_FRAME_SCALE)
+                    panel.transform().scaleBy(2.6f/CONTENT_FRAME_SCALE)
                     panel.components.set(AccessibilityComponent(label="实验结果读数",value="当前实验的计算结果").apply { isAccessibilityElement=true })
                     content.setAccessibilityActions(panel,"learning.panel.readout") {}
-                    panel.enabled=false;holder.projectionPanels.add(panel);content.addEntity(panel)
+                    panel.enabled=false;holder.readout=panel;content.addEntity(panel)
                 }
                 objects.populate { !holder.publication.disposed }
                 val latest=holder.publication.ready()
@@ -105,7 +109,7 @@ fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
         update={ content,_->
             holder.publication.offer(frame)?.let {
                 holder.objects?.apply(it)
-                holder.place(it.lesson)
+                holder.place(it.lesson, layout)
                 holder.objects?.publishAccessibility(content,view)
             }
         }
@@ -116,15 +120,27 @@ private class LearningSceneHolder {
     var view: LearningView?=null
     var objects: LearningSceneObjects?=null
     var panel: Entity?=null
-    val projectionPanels: MutableList<Entity> = mutableListOf()
+    var modelTitle: Entity?=null
+    var boardTitle: Entity?=null
+    var readout: Entity?=null
+    var layout=LessonStageLayout.forView(null, false)
+    private var placedLayout: LessonStageLayout?=null
     private var lesson: LessonId?=null
-    private var positioned=false
-    fun place(id: LessonId?) {
-        val active=id!=null
-        projectionPanels.forEach { it.enabled=id!=null }
-        if(id==lesson && positioned) return;
-        panel?.transform()?.setPosition((if(active) Vector3(-0.95f,1.35f,-2.3f) else Vector3(0f,1.65f,-2.35f)) * (1f/CONTENT_FRAME_SCALE))
-        if(panel!=null) { lesson=id;positioned=true }
+
+    fun place(id: LessonId?, layout: LessonStageLayout = this.layout) {
+        if (id == lesson && placedLayout === layout) return
+        val active = id != null
+        fun placePanel(entity: Entity?, position: Vector3, visible: Boolean) {
+            entity?.transform()?.setPosition(position * (1f / CONTENT_FRAME_SCALE))
+            entity?.enabled = visible
+        }
+        placePanel(panel, if (active) layout.summary else layout.hub, true)
+        placePanel(modelTitle, layout.modelTitle, active)
+        placePanel(boardTitle, layout.boardTitle, active)
+        placePanel(readout, layout.readout, active)
+        objects?.place(layout, active)
+        lesson = id
+        placedLayout = layout
     }
 }
 
@@ -152,19 +168,21 @@ private class LearningSceneObjects(private val capacity: Int) {
     private val seamBox=box(Vector3(0.025f,1.4f,0.018f),amber,Vector3(-1.35f,1.35f,-3.13f))
     private val plinthBox=box(Vector3(0.78f,0.08f,0.60f),frameMaterial,Vector3(-1.35f,0.435f,-3.3f))
     // Dark instrument baffle behind the point cloud keeps the skyline out of its reading area.
-    private val baffle=box(Vector3(2.5f,2.18f,0.04f),unlit(0.036f,0.077f,0.11f),Vector3(0.20f,1.88f,-4.52f))
-    private val hubMarkers: MutableList<Entity> = mutableListOf()
+    private val baffle=box(Vector3(2.5f,2.18f,0.04f),unlit(0.036f,0.077f,0.11f),Vector3(0f,0f,0f))
+    private val hubArt = Entity()
+    private var backdrop: Entity? = null
     init {
         root.setName("learning_scene_owner")
         root.addChild(baffle);baffle.enabled=false
-        root.addChild(stoneBox)
-        root.addChild(seamBox)
-        root.addChild(plinthBox)
+        root.addChild(hubArt)
+        hubArt.addChild(stoneBox)
+        hubArt.addChild(seamBox)
+        hubArt.addChild(plinthBox)
         root.addChild(Entity().apply {
             components.set(PointLightComponent(Color4(1f,0.80f,0.55f,1f),2000f,5f));transform().setPosition(Vector3(-0.3f,2.6f,-1.9f))
         })
         observation.setName("observation_only")
-        observation.transform().setPosition(Vector3(0.70f,1.65f,-3.1f));root.addChild(observation)
+        root.addChild(observation)
         val material=UnlitMaterial.create(BlendingMode.TRANSPARENT).apply {
             setBaseColor(Color4(0.20f,0.60f,0.78f,1f));setOpacity(0.16f);setCullingMode(MaterialCullingMode.NONE);setDepthTest(true);setDepthWrite(false)
         }
@@ -204,26 +222,38 @@ private class LearningSceneObjects(private val capacity: Int) {
             val loadMs=SystemClock.elapsedRealtime()-loadStart
             if(!alive() || destroyed) { entity.destroy();return }
             entity.setName("art_${art.id}")
-            if(art.role==ArtRole.HUB_MARKER) entity.enabled=applied?.lesson==null
-            if(!root.addChild(entity)) { Log.w("P10","art-attach-failed id=${art.id}");entity.destroy();continue }
+            val parent = if (art.role == ArtRole.BACKDROP) root else hubArt
+            if(!parent.addChild(entity)) { Log.w("P10","art-attach-failed id=${art.id}");entity.destroy();continue }
             // Local position under the scaled root, set after re-parenting so it is relative to root.
             entity.transform().setPosition(art.position)
             when(art.role) {
                 ArtRole.MONOLITH -> { stoneBox.enabled=false;seamBox.enabled=false }
                 ArtRole.PLINTH -> plinthBox.enabled=false
-                ArtRole.HUB_MARKER -> hubMarkers.add(entity)
-                ArtRole.BACKDROP -> Unit
+                ArtRole.HUB_MARKER -> Unit
+                ArtRole.BACKDROP -> { backdrop=entity; placeBackdrop(applied?.lesson != null) }
             }
             Log.i("P10","art-loaded id=${art.id} ms=$loadMs bounds=${entity.getVisualBounds(root)}")
         }
         Log.i("P10","art-dress-done ms=${SystemClock.elapsedRealtime()-dressStart}")
     }
+    private fun placeBackdrop(active: Boolean) {
+        // Keep the observatory on the same sightlines while putting its near dial behind the instruments.
+        val scale = if (active) 3f else 1f
+        backdrop?.transform()?.setScaleVector(Vector3(scale, scale, scale))
+        backdrop?.transform()?.setPosition(Vector3(0f, LessonStageLayout.EYE_HEIGHT * (1f - scale), 0f))
+    }
+    fun place(layout: LessonStageLayout, active: Boolean) {
+        hubArt.enabled = !active
+        placeBackdrop(active)
+        observation.transform().setPosition(layout.model)
+        baffle.transform().setPosition(layout.baffle)
+        projection.placeBoard(layout.board)
+        mapping?.placeBoard(layout.board)
+    }
     fun apply(frame: ExperimentFrame) {
         if(frame==applied) return;
         baffle.enabled=frame.lesson!=null
         observation.enabled=frame.lesson!=null
-        hubMarkers.forEach { it.enabled=frame.lesson==null }
-        observation.transform().setPosition(if(frame.lesson!=null) Vector3(0.20f,1.9f,-3.2f) else Vector3(0.70f,1.65f,-3.1f))
         observation.transform().setEulerAngles(EulerAngles(frame.observation.pitch.toFloat(),frame.observation.yaw.toFloat(),0f))
         frame.plane?.let { p->
             plane.transform().setPosition(Vector3(p.position.x.toFloat(),p.position.y.toFloat(),p.position.z.toFloat()))
@@ -289,7 +319,7 @@ private class LearningSceneObjects(private val capacity: Int) {
     fun destroy() {
         if(destroyed) return;
         destroyed=true
-        root.destroy();points.clear();hubMarkers.clear();mapping?.close();mapping=null
+        root.destroy();points.clear();mapping?.close();mapping=null
         listOf(cyan,amber,selected).forEach { it.close() }
         Log.i("P07","shared-palette-released valid=${listOf(cyan,amber,selected).any { it.valid }}")
         Log.i("P06","scene-destroyed owner=0")

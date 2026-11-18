@@ -262,6 +262,8 @@ Boundary2D描述**等值集合**`amount*(x²+y²)=height`，不混称为正类�
 
 ### 6.5 P06中枢、输入队列与原生工作区
 
+两专题的原生实体与Compose附件共用`LessonStageLayout`。按视线和各自的深度放置图、标题与读数。正式课程宿主scale3D(20)配合内容／附件逆比例0.05，覆盖宽布局中两侧的原生交互节点。打开辅助窗切换宽间距，切窗按公开id/tag复用中央位置，关窗恢复。观察节点的旋转只作用于实验几何。
+
 当前控件范围：观察yaw±60°／pitch±35°，实验平面yaw±180°／pitch±90°，t∈[0,1]、h∈[−1,12]；与4.1的历史P03平面范围不同。
 
 Application在加载LearningService后创建唯一InputAdapter；所有正式窗口只采集这份StateFlow并提交类型化InputIntent，不创建Repository或各自答案。InputAdapter是非阻塞邮箱，串行消费动作；Set值按控件和InputContext合并，Drag累计增量合并，检查／重置／导航是顺序屏障。Context含lesson／step／generation，导航、重置和停止当前调整后拒绝旧上下文输入。Nudge读取处理时的最新参数；各设置字段分别按最新设置更新，避免不同窗口覆盖彼此。保存失败不发布新领域状态，输入队列保留错误后仍可重试。
@@ -321,7 +323,7 @@ SDK6.2.8／知识6.2保持。NativeLearningScene与SceneObjects的SOURCE_PARSE_F
 
 样本点击调用同一ToggleSample；平面观察／重置与可调步骤的小步参数调用同一Nudge／Act。无直接move／rotate绕过数学状态。InputAdapter.offer同步返回是否已受理到共享队列，拒绝已知过期／受保护存档／关闭队列；true不保证落盘，后续原生状态与磁盘另核。解释、PCA显示／返回手动与锁定条件使用当前状态；新语义不记数学成绩或自动移镜头。
 
-实际发现SDK虚拟节点的根相对x/y线性边界不等于FOV投影：未处理时点1位于[261,-3143,412,-2992]、平面[-294,-6104,3854,-1956]，宿主2560×1440；runtime-audit能找到节点但普通query标hidden。不得调RestrictTo根、强设visible、用空几何代理或include-hidden过验收。采用文档公开Modifier.scale3D(10)及真实内容整树／附件位姿与尺寸的逆变换0.1，世界变换积恒等；原实验数据与观察不变。最终包原生1920×1080基准对照99.99769%像素完全一致、全部通道差≤10、平均绝对通道差0.000013；普通公开节点及动作实测通过。该框架仅经当前有限场景模拟器证明，新增场景或其他显示密度须重验，真机边界／命中仍留P14，不外推为SDK通用修复。
+实际发现SDK虚拟节点的根相对x/y线性边界不等于FOV投影：未处理时点1位于[261,-3143,412,-2992]、平面[-294,-6104,3854,-1956]，宿主2560×1440；runtime-audit能找到节点但普通query标hidden。不得调RestrictTo根、强设visible、用空几何代理或include-hidden过验收。A00-T05当时采用文档公开Modifier.scale3D(10)及真实内容整树／附件位姿与尺寸的逆变换0.1，世界变换积恒等；原实验数据与观察不变。最终包原生1920×1080基准对照99.99769%像素完全一致、全部通道差≤10、平均绝对通道差0.000013；普通公开节点及动作实测通过。该框架仅经当前有限场景模拟器证明，新增场景或其他显示密度须重验，真机边界／命中仍留P14，不外推为SDK通用修复。
 
 `python3 tools/spatial_contract.py`调用官方inventory／contract init，再仅补两条已有真实SDK声明的计算ID家族，保留source anchor／digest、原unresolved与人工审看说明，不生成exemption。静态审计9候选：7直接推导、2由Contract完成，0error／0warning／0排除；inventory仍有2个计算ID提示不代表解析或编译失败。CLI每条动态声明只支持一个标量代表项（第1点），不冒称其自动覆盖全池。`verify_a00_t05.py`另核所有启用实例的唯一ID／描述／值／click、禁用槽位消失及公开动作后业务状态：正式8→4→8，P03 32→128→32。普通query最高100项，大池读取短时ROM公开spatial snapshot，拒绝空／截断／hidden；不读私有ECS。动作按新快照返回node/actionId绑定，不从本地化label猜key；数值化key不能作为`--action`字符串直接传入CLI0.7。
 
@@ -345,7 +347,7 @@ SDK6.2.8／知识6.2保持。NativeLearningScene与SceneObjects的SOURCE_PARSE_F
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
-当前主机验证为57core＋130app＝187 JVM、40 Python，debug／androidTest构建与lint 0 error／13 warning／1 hint；报告在core/build/reports/tests/test、app/build/reports/tests/testDebugUnitTest及app/build/reports/lint-results-debug.*。缓存完整时可加--offline，--rerun-tasks可强制重跑；历次成绩与精确APK只按history对应日期使用。
+当前主机验证为57core＋132app＝189 JVM、40 Python，debug／androidTest构建与lint 0 error／13 warning／1 hint；报告在core/build/reports/tests/test、app/build/reports/tests/testDebugUnitTest及app/build/reports/lint-results-debug.*。缓存完整时可加--offline，--rerun-tasks可强制重跑；历次成绩与精确APK只按history对应日期使用。
 
 设备需先安装当前debug／androidTest两份APK，再运行对应tools/verify_p05.py、verify_p07.py或verify_p08.py（参数--device emulator-5554 --out app/build/reports/对应目录）。P05是自定义Instrumentation Runner，依赖seed／verify等模式编排；直接connectedDebugAndroidTest不是通用JUnit套件。P07／P08的--smoke只证明缩短路径；P06单根脚本／P03旧实验台不替代现多根课程验收。测试APK不属产品分发。
 

@@ -34,13 +34,13 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
     Panel(Modifier.width(620.dp).height(510.dp),bodyKey=step.id,header={
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             Action("返回中枢",view.enabled,icon=R.drawable.ic_hub) { view.act(LearningAction.ReturnHub) }
-            Action("设置") { nav.openWindowContainer(LearningWindows.SETTINGS,LearningWindows.TAG) }
+            Action("设置") { LearningWindows.open(nav,LearningWindows.SETTINGS) }
         }
     },footer={
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            Action("讲解与目录") { nav.openWindowContainer(LearningWindows.INFO,LearningWindows.TAG) }
-            Action("实验控制") { nav.openWindowContainer(LearningWindows.CONTROLS,LearningWindows.TAG) }
-            Action("中枢档案",view.enabled,icon=R.drawable.ic_archive) { view.act(LearningAction.OpenArchiveClue(step.clueId));nav.openWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG) }
+            Action("讲解与目录") { LearningWindows.open(nav,LearningWindows.INFO) }
+            Action("实验控制") { LearningWindows.open(nav,LearningWindows.CONTROLS) }
+            Action("中枢档案",view.enabled,icon=R.drawable.ic_archive) { view.act(LearningAction.OpenArchiveClue(step.clueId));LearningWindows.open(nav,LearningWindows.ARCHIVE) }
         }
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             Action("上一步",view.enabled && index>0) { view.context?.let { view.send(InputIntent.Step(lesson.steps[index-1].id,it)) } }
@@ -77,7 +77,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
             step.clueId?.let { key ->
                 Action("打开本题记录附注",view.enabled) {
                     view.act(LearningAction.OpenArchiveClue(key))
-                    archiveNavigator.openWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG)
+                    LearningWindows.open(archiveNavigator,LearningWindows.ARCHIVE)
                 }
             }
             step.exerciseId?.let { key ->

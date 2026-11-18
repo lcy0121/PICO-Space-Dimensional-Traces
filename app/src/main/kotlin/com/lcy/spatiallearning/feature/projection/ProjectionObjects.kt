@@ -27,7 +27,6 @@ class ProjectionObjects(private val capacity: Int,private val observation: Entit
         center.addChild(bar(Vector3(.006f,.006f,.09f),Vector3(0f,0f,0f),pale))
         reconstructionRoot.addChild(center)
         recordRoot.setName("projection_2d_record_pool");owner.addChild(recordRoot)
-        recordRoot.transform().setPosition(Vector3(1.93f,1.9f,-3.75f))
         val surface=UnlitMaterial.create().apply { setBaseColor(Color4(.025f,.06f,.09f,1f));setApplyToneMapping(false);setCullingMode(MaterialCullingMode.NONE) }
         recordRoot.addChild(ModelEntity(MeshResource.createPlane(1.65f,1.65f),surface).apply { transform().setPosition(Vector3(0f,0f,-.012f)) })
         // Fixed .2m grid; the UI reports its data-unit spacing. Never refit to projected extents.
@@ -38,6 +37,7 @@ class ProjectionObjects(private val capacity: Int,private val observation: Entit
         }
         reconstructionRoot.enabled=false;recordRoot.enabled=false
     }
+    fun placeBoard(position: Vector3) { recordRoot.transform().setPosition(position) }
     suspend fun populate(alive: ()->Boolean) {
         for(i in 0 until capacity) {
             if(!alive()) return

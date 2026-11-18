@@ -18,6 +18,7 @@ import com.lcy.spatiallearning.platform.*
 import com.lcy.spatiallearning.state.*
 import com.lcy.spatiallearning.spatial.*
 import com.pico.spatial.ui.design.*
+import com.pico.spatial.ui.platform.containers.SpatialNavigator
 import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 
 /** Immutable frame of the application-owned state, never a second answer/parameter store. */
@@ -86,6 +87,28 @@ object LearningWindows {
     const val MAPPING_DATA="mapping-data"
     const val PROJECTION_DATA="learning-projection-data"
     const val TAG="single"
+
+    private val displayed = mutableStateMapOf<Any, String>()
+    private var requested: String? = null
+    val hasWindow: Boolean get() = displayed.isNotEmpty()
+
+    @Composable
+    fun Content(id: String, content: @Composable () -> Unit) {
+        DisposableEffect(id) {
+            val instance = Any()
+            displayed[instance] = id
+            onDispose { displayed.remove(instance) }
+        }
+        content()
+    }
+
+    fun open(navigator: SpatialNavigator, id: String) {
+        val previous = (displayed.values + listOfNotNull(requested)).toSet() - id
+        requested = id
+        navigator.openWindowContainer(id, TAG)
+        previous.forEach { navigator.closeWindowContainer(it, TAG) }
+    }
+
 }
 @Composable fun CloseWindow(text: String,id: String) {
     val navigator=LocalSpatialNavigator.current

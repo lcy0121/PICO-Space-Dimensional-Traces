@@ -84,6 +84,7 @@ def course(d):
     action(d,'learning.plane','重置观察');action(d,'learning.plane','增加平面参数')
     assert d.saved()['lessons']['PROJECTION']['parameters']!=before['PROJECTION']['parameters']
     d.click('实验控制');d.click('参数',role=None)
+    nodes(d,'projection-with-controls',8)
     d.click('查看PCA结果',scroll='实验控制正文')
     q=d.query();plane=next(n for g in ['controls','content'] for n in q.get(g,[]) if n.get('semanticId')=='learning.plane')
     assert '正在显示PCA参考' in plane['value'],plane
@@ -100,7 +101,9 @@ def course(d):
     after=d.saved()['lessons'];assert after['MAPPING']['parameters']['height']==before['MAPPING']['parameters']['height']+.25
     assert after['MAPPING']['parameters']['amount']==before['MAPPING']['parameters']['amount']
     action(d,'learning.sample.8','click');nodes(d,'mapping-selected-eight',8)
-    d.click('中枢档案');d.expect('已收集 0/2');d.click('关闭档案')
+    d.click('中枢档案');d.expect('已收集 0/2')
+    nodes(d,'mapping-with-archive',8);action(d,'learning.sample.1','click')
+    d.click('关闭档案')
     d.click('返回中枢',scroll='显式非线性特征映射');audit(d,'hub-final',['learning.panel.primary'])
 
 

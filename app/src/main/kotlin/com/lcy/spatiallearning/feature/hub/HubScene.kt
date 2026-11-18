@@ -59,14 +59,14 @@ private fun HubPanel(view: LearningView) {
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             Action("中枢档案",view.enabled,icon=R.drawable.ic_archive) {
                 view.act(com.lcy.spatiallearning.state.LearningAction.OpenArchiveClue())
-                nav.openWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG)
+                LearningWindows.open(nav,LearningWindows.ARCHIVE)
             }
             if(view.state.lastLesson!=null) {
                 Action("继续上次探索",view.enabled) { view.send(InputIntent.Resume) }
             }
         }
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            Action("设置与进度") { nav.openWindowContainer(LearningWindows.SETTINGS,LearningWindows.TAG) }
+            Action("设置与进度") { LearningWindows.open(nav,LearningWindows.SETTINGS) }
             Action("退出应用") { confirmExit=true }
         }
     }) {

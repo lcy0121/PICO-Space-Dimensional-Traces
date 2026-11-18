@@ -34,7 +34,7 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
     val nav=LocalSpatialNavigator.current
     Panel(Modifier.width(980.dp).height(330.dp),bodyKey=view.context?.stepId,footer={
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            Action("映射数据") { nav.openWindowContainer(LearningWindows.MAPPING_DATA,LearningWindows.TAG) }
+            Action("映射数据") { LearningWindows.open(nav,LearningWindows.MAPPING_DATA) }
         }
     }) {
         Body("显式映射 t = ${metric(f.amount)} · 平面 h = ${metric(f.height)}")
@@ -103,7 +103,7 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
     } else Caption("本步参数固定；其他步骤可调t与h。")
     Body(f.boundaryText())
     val nav=LocalSpatialNavigator.current
-    Action("映射数据") { nav.openWindowContainer(LearningWindows.MAPPING_DATA,LearningWindows.TAG) }
+    Action("映射数据") { LearningWindows.open(nav,LearningWindows.MAPPING_DATA) }
 }
 @Composable fun MappingCompletionPanel(view: LearningView) {
     val summary=mappingCompletion(view.service.reducer.catalog,view.state)

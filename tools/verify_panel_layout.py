@@ -125,7 +125,15 @@ def walkthrough(d):
         d.picture(topic+'-exercise-feedback')
         d.click('观察',role=None)
         d.expect('向左看')
-        d.click('关闭控制')
+        # Switch auxiliary windows directly from the still-visible Stage menu.
+        d.click('设置')
+        d.expect('关闭设置')
+        for _ in range(8):
+            if '关闭控制' not in d.names():
+                break
+            time.sleep(.2)
+        d.absent('关闭控制')
+        d.click('关闭设置')
         d.click('返回中枢')
     d.expect('继续上次探索')
 

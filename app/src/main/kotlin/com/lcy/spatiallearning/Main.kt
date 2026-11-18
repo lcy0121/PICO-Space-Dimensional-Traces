@@ -12,21 +12,21 @@ import com.pico.spatial.ui.foundation.dsl.*
 fun mainApp(scope: SpatialAppScope) = with(scope) {
     DefaultStage { PicoTheme { LearningAccess { HubScene(it) } } }
     WindowContainer(LearningWindows.ARCHIVE,form=Form.Planar,defaultSize=WindowContainerSize(900.dp,800.dp),enableMaterialBackground=false) {
-        PicoTheme { LearningAccess { ArchivePanel(it) } }
+        LearningWindows.Content(LearningWindows.ARCHIVE) { PicoTheme { LearningAccess { ArchivePanel(it) } } }
     }
     WindowContainer(LearningWindows.INFO,form=Form.Planar,defaultSize=WindowContainerSize(760.dp,720.dp),enableMaterialBackground=false) {
-        PicoTheme { LearningAccess { ExplanationPanel(it) } }
+        LearningWindows.Content(LearningWindows.INFO) { PicoTheme { LearningAccess { ExplanationPanel(it) } } }
     }
     WindowContainer(LearningWindows.CONTROLS,form=Form.Planar,defaultSize=WindowContainerSize(800.dp,760.dp),enableMaterialBackground=false) {
-        PicoTheme { LearningAccess { ExperimentControls(it) } }
+        LearningWindows.Content(LearningWindows.CONTROLS) { PicoTheme { LearningAccess { ExperimentControls(it) } } }
     }
     WindowContainer(LearningWindows.SETTINGS,form=Form.Planar,defaultSize=WindowContainerSize(720.dp,660.dp),enableMaterialBackground=false) {
-        PicoTheme { LearningAccess { SettingsPanel(it) } }
+        LearningWindows.Content(LearningWindows.SETTINGS) { PicoTheme { LearningAccess { SettingsPanel(it) } } }
     }
     WindowContainer(LearningWindows.PROJECTION_DATA,form=Form.Planar,defaultSize=WindowContainerSize(820.dp,780.dp),enableMaterialBackground=false) {
-        PicoTheme { LearningAccess { ProjectionDataPanel(it) } }
+        LearningWindows.Content(LearningWindows.PROJECTION_DATA) { PicoTheme { LearningAccess { ProjectionDataPanel(it) } } }
     }
     WindowContainer(LearningWindows.MAPPING_DATA,form=Form.Planar,defaultSize=WindowContainerSize(840.dp,760.dp),enableMaterialBackground=false) {
-        PicoTheme { LearningAccess { MappingDataPanel(it) } }
+        LearningWindows.Content(LearningWindows.MAPPING_DATA) { PicoTheme { LearningAccess { MappingDataPanel(it) } } }
     }
 }
