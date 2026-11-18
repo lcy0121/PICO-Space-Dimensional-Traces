@@ -44,7 +44,7 @@ import com.lcy.spatiallearning.ui.*
             ending && complete -> { Heading(content.endingTitle);Body(content.ending);Caption("两份附注已收集，可随时返回任一专题。") }
             fragment==null -> {
                 Body(content.introduction)
-                Caption("每份附注可尝试对应关系，或直接查看；都不影响专题与数学自检。")
+                Caption("选一份附注，试着匹配记录，或直接查看内容。")
                 for(f in content.fragments.values) {
                     Action("阅读附注：${f.title}",view.enabled,Modifier.fillMaxWidth()) { view.act(LearningAction.OpenArchiveClue(f.clueId)) }
                     Caption(if(f.clueId !in view.state.clues) "尚未收集" else if(view.state.clues[f.clueId]==true) "已收集 · 曾直接查看" else "已收集 · 匹配收集")
@@ -88,7 +88,6 @@ import com.lcy.spatiallearning.ui.*
                 }
                 for(row in fragment.rows) Caption("${row.label} → ${fragment.choices.firstOrNull { it.id==view.state.archive.matches[row.id] }?.text ?: "尚未对应"}")
 
-                Caption("匹配与查看均不记录为数学自检正确；重置实验不会清除已收集附注。")
             }
         }
     }

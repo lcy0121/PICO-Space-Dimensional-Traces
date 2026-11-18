@@ -57,10 +57,10 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
         } else if(step.id=="projection.reconstruction") {
             Body("二维 ${f.points[focus].coordinates.label()} → 重构 ${f.points[focus].reconstructed.label()}")
         }
-        Caption(if(landing.indices.size>1) "${landing.indices.size}个样本同一落点：${landing.indices.joinToString("、") { (it+1).toString() }}；原始样本仍完整保留。" else "当前查看样本${focus+1} · 二维 ${f.points[focus].coordinates.label()}")
-        if(p.zeroVariance) Caption("总方差为0，保留比例不适用；PCA没有有意义的主平面。")
+        Caption(if(landing.indices.size>1) "${landing.indices.size}个样本同一落点：${landing.indices.joinToString("、") { (it+1).toString() }}。" else "当前查看样本${focus+1} · 二维 ${f.points[focus].coordinates.label()}")
+        if(p.zeroVariance) Caption("总方差为0，保留比例不适用。所有经过样本点的平面都能精确重构。")
 
-        if(step.adjustable && !f.isPcaPreview) Caption("查看PCA参考会记录为参考解释，不计独立作答。")
+        if(step.adjustable && !f.isPcaPreview) Caption("查看PCA参考后答对，会记为“参考解释后正确”。")
     }
 }
 
@@ -77,7 +77,7 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
         }
         Body(if(f.isPcaPreview) "正在查看 PCA 参考" else "正在查看手动结果")
         Caption("实心点是原始样本，空心方框是重构；右侧二维记录只保存平面内的两个坐标。")
-        Body("查看样本（仅查看，不代替答题选择）")
+        Body("查看样本坐标")
         f.points.indices.chunked(4).forEach { group -> Row(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
             group.forEach { i->Action("查看${i+1}",view.enabled) { view.act(LearningAction.InspectSample(i)) } }
         } }
@@ -88,18 +88,18 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
         Body("二维坐标 y = (u·q, v·q) = ${point.coordinates.label()}")
         Body("重构 x̂ = μ + u·y₁ + v·y₂ = ${point.reconstructed.label()}")
         Body("残差 x − x̂ = ${point.residual.label()}；长度 ${metric(point.residual.norm())}，平方 ${metric(point.residual.dot(point.residual))}")
-        Caption("重构是平面上的代表；仅凭二维记录、中心和方向，不能唯一恢复丢失的法向信息。")
+        Caption("从原始点垂直走向平面，落脚处就是重构点。两点之间的距离就是残差的长度。")
         val p=f.displayed
         Body("当前保留方差 ${metric(p.retainedVariance)} · 总方差 ${metric(p.totalVariance)} · 比例 ${percentage(p.retainedRatio)}")
-        Body("当前重构 MSE ${metric(p.reconstructionMse)}（所有样本三维平方误差的平均，不再除以3）")
-        Caption("比例描述相对中心的分散量，不是样本比例，也不是分类准确率。")
+        Body("当前重构 MSE ${metric(p.reconstructionMse)}（各样本到重构点的距离平方，再取平均）")
+        Caption("保留比例 = 保留方差 ÷ 总方差。")
         Body("手动平面：${percentage(f.manual.retainedRatio)} / MSE ${metric(f.manual.reconstructionMse)}")
         Body("PCA 参考：${percentage(f.pcaProjection?.retainedRatio)}${f.pcaProjection?.let { " / MSE ${metric(it.reconstructionMse)}" } ?: ""}")
         Caption(when {
-            f.pca.zeroVariance -> "零方差：没有可保留的变化，比例不适用，主平面没有方向意义。"
-            f.pca.nonUniquePrincipalPlane -> "主平面不唯一：当前只显示一个最优代表；其他等价最优平面也成立。"
-            f.pca.nonUniqueAxes -> "主轴不唯一：平面内方向可换，但主子空间与最优目标值不变。"
-            else -> "PCA在中心化数据上求解保留方差最大的主平面；向量符号不代表不同答案。"
+            f.pca.zeroVariance -> "所有样本重合，总方差为0。经过这个点的每个平面都能精确重构，保留比例没有定义。"
+            f.pca.nonUniquePrincipalPlane -> "多个平面都能保留同样多的方差。图中展示了其中一个最优平面。"
+            f.pca.nonUniqueAxes -> "平面内两个主轴的方差相同，旋转这对轴仍得到同一个最优平面。"
+            else -> "PCA寻找保留方差最大的平面。把基向量反向，得到的仍是同一个平面。"
         })
         Caption("当前单位基 u = ${p.basis.u.label()}；v = ${p.basis.v.label()}")
 
@@ -113,21 +113,21 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
     val progress=exercise?.let { view.state.lessons.getValue(LessonId.PROJECTION).exercises[it.id] }
     val text=when(result) {
         AssessmentResult.Correct -> "本次检查正确。当前平面或判断符合题设。"
-        is AssessmentResult.AcceptedApproximation -> "达到本题容差，近似结果可接受；这不表示误差为0或平面唯一。"
+        is AssessmentResult.AcceptedApproximation -> "近似解已达到本题目标。"
         is AssessmentResult.TryAgain -> if(result.feedback==com.lcy.spatiallearning.core.lesson.Feedback.VARIANCE_LOSS) {
             if(exercise?.kind==ExerciseKind.RECONSTRUCTION_RATIO)
                 "当前 MSE / 总方差 = ${percentage(frame.manual.reconstructionMse/frame.manual.totalVariance)}，目标不超过 ${percentage(exercise.threshold)}。请按新数据继续调节。"
             else "当前保留 ${percentage(frame.manual.retainedRatio)}，目标至少 ${percentage(exercise?.threshold)}；还差 ${percentage(result.normalizedGap)}（比例差）。"
         } else when(exercise?.id) {
-            "projection.overlap_pair" -> if(progress?.answer!=exercise.correctChoice) "落点相同不代表原始样本相同；法向分量没有被记录。" else "所选两点的二维位置还不相同。可查看坐标，再选择一对。"
-            "projection.reconstruction" -> "二维记录只确定平面上的重构点，不能唯一选择原样本位于平面的哪一侧。"
-            "projection.retain_variance" -> "本题优化保留方差，分类准确率是另一个目标；请重新选择依据。"
-            "projection.transfer_plane" -> "请使用本组数据的结构判断方向，不能每次照搬同一个轴平面。"
-            "projection.zero_variance" -> "这里是0/0，保留比例不适用；零误差不等于100%。"
+            "projection.overlap_pair" -> if(progress?.answer!=exercise.correctChoice) "这两个坐标记录了平面内的位置。再比较原始样本沿法向的坐标。" else "所选两点的二维位置还不相同。可查看坐标，再选择一对。"
+            "projection.reconstruction" -> "平面两侧的样本可以投到同一个重构点。"
+            "projection.retain_variance" -> "看看哪个选项描述了投影后保留下来的方差。"
+            "projection.transfer_plane" -> "这一组的y坐标恒定。哪个平面能保留x和z的变化？"
+            "projection.zero_variance" -> "总方差为0，保留比例是0/0，没有定义。"
             else -> "当前选择尚未对应题意，请重试或查看提示。"
         }
         is AssessmentResult.InvalidInput -> if(view.state.projection.previewPca) "请返回手动结果后检查自己的平面。" else "请先完成本题所需的点对或选项，再检查。"
-        AssessmentResult.NotApplicable -> "总方差为0，保留比例不适用，不能自动记为正确。"
+        AssessmentResult.NotApplicable -> "总方差为0，保留比例没有定义。"
     }
     Body(text)
 }
@@ -142,22 +142,22 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
             p.independentCorrect -> "曾独立正确"
             p.afterExplanationCorrect -> "参考解释后正确"
             p.solved && p.hintsUsed>0 -> "提示后正确"
-            p.solved -> "已正确（帮助记录不完整）"
+            p.solved -> "已答对"
             p.explanationViewed -> "已查看解释，尚未正确作答"
             p.attempts>0 -> "尝试未达标"
             else -> "尚未尝试"
         }
         Caption("${names[index]}：$status · 检查${p.attempts}次 / 提示${p.hintsUsed}次${if(p.explanationViewed) " / 已看解释" else ""}")
     }
-    Caption("记录描述学习行为，不代表掌握认证；可跳过自检、档案或声音继续探索。")
+
 }
 
 @Composable fun ProjectionComparisonControls(view: LearningView,f: ProjectionFrame) {
     Body("手动平面与算法参考")
     Body("手动：保留 ${percentage(f.manual.retainedRatio)} · MSE ${metric(f.manual.reconstructionMse)}")
     Body("PCA：保留 ${percentage(f.pcaProjection?.retainedRatio)}${f.pcaProjection?.let { " · MSE ${metric(it.reconstructionMse)}" } ?: ""}")
-    Caption("PCA来自当前数据的中心化协方差求解；不改手动参数，也不自动完成自检。查看参考计为参考解释，之后答对不计独立作答。")
-    Caption("关闭控制窗口可查看完整空间对照；观察模型不会改变两种结果。")
+    Caption("上下两行分别显示你的平面和PCA平面。查看参考后答对，会记为“参考解释后正确”。")
+    Caption("关闭控制窗口，可看清空间中的样本和平面。")
     Action(if(f.isPcaPreview) "返回手动结果" else "查看PCA结果",view.enabled && f.pcaProjection!=null) {
         view.act(LearningAction.PreviewPca(!f.isPcaPreview))
     }
@@ -166,9 +166,9 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
         val parameters=view.state.lessons.getValue(LessonId.PROJECTION).parameters
         view.act(LearningAction.SetParameters(parameters.copy(basis=PlaneBasis(Vec3.X,Vec3(0.0,.8,-.6)))))
     }
-    if(f.pca.zeroVariance) Body("零方差：保留比例不适用，没有有意义的主平面。")
-    else if(f.pca.nonUniquePrincipalPlane) Body("主平面不唯一；当前只是一个最优代表。")
-    else if(f.pca.nonUniqueAxes) Caption("平面内主轴可不唯一，比较子空间与目标值，不比较向量符号。")
+    if(f.pca.zeroVariance) Body("所有点都重合。经过这个点的每个平面都能精确重构。")
+    else if(f.pca.nonUniquePrincipalPlane) Body("多个平面同样最优，图中是其中一个。")
+    else if(f.pca.nonUniqueAxes) Caption("平面内的两条主轴可以旋转，保留方差始终相同。")
     val nav=LocalSpatialNavigator.current
     Action("投影数据") { nav.openWindowContainer(LearningWindows.PROJECTION_DATA,LearningWindows.TAG) }
 }

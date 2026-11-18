@@ -162,7 +162,7 @@ def protected_exit(d):
     # Future save remains byte-identical when leaving the app.
     d.stop();d.clear();future=b'{"schemaVersion":99,"sentinel":"p09-exit"}'
     path=d.out/'future-probe.json';path.write_bytes(future);d.install_file('progress.json',path)
-    d.launch();d.expect('不支持存档版本 99');d.click('退出应用',scroll='从这里开始');d.expect('原始存档将保持不变');d.click('离开学习空间',scroll='离开学习空间')
+    d.launch();d.expect('存档版本 99 无法读取');d.click('退出应用',scroll='从这里开始');d.expect('已保留原始存档');d.click('离开学习空间',scroll='离开学习空间')
     assert d.read('progress.json')==future
     d.records.append({'protectedVersionExit':True,'exactBytesUnchanged':True})
 

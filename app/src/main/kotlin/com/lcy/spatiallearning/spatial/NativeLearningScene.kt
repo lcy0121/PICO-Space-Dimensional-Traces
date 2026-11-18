@@ -74,19 +74,19 @@ fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
                 }
                 attachments.entity("projection-original-title")?.let { panel ->
                     panel.transform().setPosition(Vector3(0.20f,2.87f,-3.2f) * (1f/CONTENT_FRAME_SCALE));panel.transform().scaleBy(3.0f/CONTENT_FRAME_SCALE)
-                    panel.components.set(AccessibilityComponent(label="原始样本标题",value="只读学习信息").apply { isAccessibilityElement=true })
+                    panel.components.set(AccessibilityComponent(label="原始样本标题",value="原空间图例").apply { isAccessibilityElement=true })
                     content.setAccessibilityActions(panel,"learning.panel.original") {}
                     panel.enabled=false;holder.projectionPanels.add(panel);content.addEntity(panel)
                 }
                 attachments.entity("projection-record-title")?.let { panel ->
                     panel.transform().setPosition(Vector3(1.93f,2.87f,-3.75f) * (1f/CONTENT_FRAME_SCALE));panel.transform().scaleBy(3.0f/CONTENT_FRAME_SCALE)
-                    panel.components.set(AccessibilityComponent(label="表示结果标题",value="只读学习信息").apply { isAccessibilityElement=true })
+                    panel.components.set(AccessibilityComponent(label="表示结果标题",value="变换后的坐标图例").apply { isAccessibilityElement=true })
                     content.setAccessibilityActions(panel,"learning.panel.representation") {}
                     panel.enabled=false;holder.projectionPanels.add(panel);content.addEntity(panel)
                 }
                 attachments.entity("projection-readout")?.let { panel ->
                     panel.transform().setPosition(Vector3(0.65f,0.70f,-2.7f) * (1f/CONTENT_FRAME_SCALE));panel.transform().scaleBy(2.6f/CONTENT_FRAME_SCALE)
-                    panel.components.set(AccessibilityComponent(label="实验结果读数",value="只读学习信息").apply { isAccessibilityElement=true })
+                    panel.components.set(AccessibilityComponent(label="实验结果读数",value="当前实验的计算结果").apply { isAccessibilityElement=true })
                     content.setAccessibilityActions(panel,"learning.panel.readout") {}
                     panel.enabled=false;holder.projectionPanels.add(panel);content.addEntity(panel)
                 }

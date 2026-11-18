@@ -208,3 +208,11 @@ emulator-5554保留数据安装debug APK（42,941,137字节），设备base.apk�
 离线assembleDebug、130项app JVM测试、40项主机工具测试通过，lint为0 error／13 warning／1 hint。Spatial静态契约含9项、零排除，project-audit为0 error／0 warning。头显的佩戴与操作验收仍在P14。
 
 同一APK亦通过P10美术与声音回归（报告位于`app/build/reports/p10-panel-pages/final-course/`），覆盖课程切步、播放与静音、映射参数、设置和退出；原进度、Wi-Fi与普通启动再次恢复，无新增产品ANR或崩溃。
+
+## 2026-11-18 · P10-T03 程序文案与讲解
+
+逐页检查两门课程的17个步骤、9道自检、两份虚构附注，以及中枢、辅助窗口、空间读数和无障碍说明、存档与退出提示和保留的实验台。删除摘要与回顾中重复的认证说明，反馈直接写观察结果、公式或下一步。平面重构用具体点解释，方差比例写明分子与分母，映射围绕样本高度和阈值展开。保留答题选项、独立／提示／参考后的记录和清空确认。
+
+10个步骤改了讲解，已按新文字用原离线CMN音色重新生成10段旁白。核对课程／练习ID、答案、阈值、数据及其顺序；逐字节比对APK中的4份内容JSON与19个音频，并逐个解码。最终安装包SHA-256为`f345b3c22f11b7703b574df1754b6a3296b1260d448f52f70867af8aae68bed1`。离线构建、57项core／130项app JVM测试、40项主机工具测试通过；lint为0 error／13 warning／1 hint，Spatial静态审计为0 error／0 warning。
+
+模拟器逐窗回归在文案首包`17fa5aa1…`通过。对照原生可点选对象后，把投影入口说明改为“点一个原始样本”，并同步入口旁白。最终包在emulator-5554复验两专题正文、统计、回顾、字幕与声音，以及未知版本存档提示、退出和原件字节。报告在`app/build/reports/p10-direct-copy/{windows,release-wording,release-course}/`；三轮均恢复原进度、Wi-Fi和普通启动。README首页图同步为最终包的模拟器视场。

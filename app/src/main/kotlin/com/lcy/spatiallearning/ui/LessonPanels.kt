@@ -51,8 +51,8 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
         Body("${index+1} / ${lesson.steps.size} · ${stepTitle(step.id)}")
         Body(step.text)
         StorageNotice(view)
-        Caption("原始样本与当前平面 · 观察不改变数学结果")
-        Caption("已浏览 ${p.visited.size} 步 · 已通过 ${p.exercises.values.count { it.solved }} 道自检（不代表掌握认证）")
+
+        Caption("已浏览 ${p.visited.size} 步 · 已通过 ${p.exercises.values.count { it.solved }} 道自检")
         if(id==LessonId.PROJECTION && step.id=="projection.debrief") ProjectionCompletionPanel(view)
         if(id==LessonId.MAPPING && step.id=="mapping.debrief") MappingCompletionPanel(view)
     }
@@ -202,10 +202,10 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
 @Composable private fun Feedback(result: AssessmentResult?) {
     val text=when(result) {
         AssessmentResult.Correct->"本次检查正确。可以继续探索或查看解释。"
-        is AssessmentResult.AcceptedApproximation->"达到本题容差，近似结果可接受。可以继续探索或查看解释。"
+        is AssessmentResult.AcceptedApproximation->"近似解已达到本题目标。"
         is AssessmentResult.TryAgain->"尚未达到本题目标，请检查选择与当前参数；可重试或查看提示。"
         is AssessmentResult.InvalidInput->"请先完成本题选择，再检查。"
-        AssessmentResult.NotApplicable->"当前比例不适用，不能当作自动正确。"
+        AssessmentResult.NotApplicable->"当前比例没有定义。"
         null->null
     }
     if(text!=null) Body(text)

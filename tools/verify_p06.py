@@ -357,9 +357,9 @@ try:
         future_file=args.out/'future-probe.json';future_file.write_bytes(future)
         cli('files','push',str(future_file.resolve()),'/data/local/tmp/dt-p06-restore')
         shell('run-as',package,'cp','/data/local/tmp/dt-p06-restore','files/progress.json')
-        launch_app();expect('不支持存档版本 99')
+        launch_app();expect('存档版本 99 无法读取')
         hub=wait_find('维迹')[0].get('layer-id')
-        choose('退出应用',hub);expect('原始存档将保持不变')
+        choose('退出应用',hub);expect('已保留原始存档')
         click('离开学习空间')
         transport=shell('run-as',package,'cat','files/progress.json').stdout
         actual=base64.b64decode(''.join(shell('run-as',package,'base64','files/progress.json').stdout.split()),validate=True)

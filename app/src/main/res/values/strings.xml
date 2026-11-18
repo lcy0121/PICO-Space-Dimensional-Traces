@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name">维迹</string>
     <string name="bootstrap_title">维迹 / Dimensional Traces</string>
-    <string name="bootstrap_status">原生空间工程已启动
-工具链验证版 · 课程尚未开放</string>
+    <string name="bootstrap_status">正在打开维迹…</string>
 </resources>

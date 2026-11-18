@@ -19,7 +19,7 @@ import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 
 fun MappingFrame.boundaryText(): String=when(val b=boundary) {
     is Boundary2D.Circle -> if(b.radius==0.0) "等值边界退化为原点；所有位置均判为正类。"
-        else "原空间边界 r = ${metric(b.radius)}；圆上及圆外为正类。"+if(circleVisible) "" else " 超出显示半径4，不缩小或伪造圆。"
+        else "原空间边界 r = ${metric(b.radius)}；圆上及圆外为正类。"+if(circleVisible) "" else " 圆的半径超出图中显示范围（4）。"
     Boundary2D.WholePlane -> "等值集合为整个原空间；所有位置均判为正类。"
     is Boundary2D.None -> "没有等值边界；所有位置均判为${if(b.positiveEverywhere) "正" else "负"}类。"
 }
@@ -40,8 +40,8 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
         Body("显式映射 t = ${metric(f.amount)} · 平面 h = ${metric(f.height)}")
         Body("预测正类 ${f.truePositive+f.falsePositive} / 负类 ${f.trueNegative+f.falseNegative} · 符合目标 ${f.correct}/${f.samples.size}")
         Caption(f.boundaryText())
-        Caption("原空间：方块为目标负类、球为目标正类；浅色外框表示预测正类。观察不改判定。")
-        f.probe?.let { Caption("原空间十字／映射亮球探针（不计入样本）：(${metric(it.original.x)}, ${metric(it.original.y)}) → 高度 ${metric(it.lifted.z)}，预测${if(it.positive) "正" else "负"}类（≥含等号）") }
+        Caption("原空间：方块为目标负类、球为目标正类；浅色外框表示预测正类。")
+        f.probe?.let { Caption("探针（原空间十字、映射空间亮球）：(${metric(it.original.x)}, ${metric(it.original.y)}) → 高度 ${metric(it.lifted.z)}，预测${if(it.positive) "正" else "负"}类") }
 
     }
 }
@@ -56,7 +56,7 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
             f.samples.forEach { Caption("样本${it.index+1}：(${metric(it.original.x)}, ${metric(it.original.y)}) → z=${metric(it.lifted.z)}，目标${if(it.expected) "+" else "−"} / 预测${if(it.positive) "+" else "−"}") }
             return@Panel
         }
-        Body("φₜ(x,y) = (x,y,t(x²+y²))；t是表示程度，不是训练进度。")
+        Body("φₜ(x,y) = (x,y,t(x²+y²))；t控制样本抬升的高度。")
         Body("统一判别：t(x²+y²) ≥ h 为正类，等号包含在内。")
         f.samples.indices.chunked(4).forEach { group->Row(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
             group.forEach { i->Action("查看${i+1}",view.enabled) { view.act(LearningAction.InspectSample(i)) } }
@@ -65,13 +65,12 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
         Body("样本${p.index+1} · 原坐标 (${metric(p.original.x)}, ${metric(p.original.y)})")
         Body("映射坐标 (${metric(p.lifted.x)}, ${metric(p.lifted.y)}, ${metric(p.lifted.z)})")
         Body("目标${if(p.expected) "正" else "负"}类 · 预测${if(p.positive) "正" else "负"}类 · ${if(p.expected==p.positive) "符合目标" else "与目标不同"}")
-        Body("内外圈标签是题设；变换与阈值只改变表示和预测，不改变原标签。")
+        Body("目标类别由内外圈决定，预测类别由样本高度和平面高度决定。")
         Body("目标正→预测正 ${f.truePositive}；目标负→预测负 ${f.trueNegative}")
         Body("目标负→预测正 ${f.falsePositive}；目标正→预测负 ${f.falseNegative}")
         Body(f.boundaryText())
-        Caption("原空间固定0.18米/数据单位，映射空间固定0.13米/数据单位；不通过自动缩放夸大分离。三维采用(x,z,−y)显示，第三特征向上。")
-        f.probe?.let { Body("十字探针不是新增训练样本：(${metric(it.original.x)}, ${metric(it.original.y)})，映射高度 ${metric(it.lifted.z)}，平面 ${metric(f.height)}，预测${if(it.positive) "正" else "负"}类。") }
-        Caption("这演示显式特征映射与解析判别，不是自动训练SVM，也不保证当前映射能分开所有数据。")
+        Caption("原空间固定0.18米/数据单位，映射空间固定0.13米/数据单位。图中向上是第三个特征的方向。")
+        f.probe?.let { Body("探针坐标：(${metric(it.original.x)}, ${metric(it.original.y)})，映射高度 ${metric(it.lifted.z)}，平面 ${metric(f.height)}，预测${if(it.positive) "正" else "负"}类。") }
 
     }
 }
@@ -81,9 +80,9 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
     Body(when(result) {
         AssessmentResult.Correct -> "本次检查正确。表示、判别与当前题设一致。"
         is AssessmentResult.TryAgain -> when(e?.kind) {
-            ExerciseKind.MAPPING_SEPARATION -> if(f.correct<f.samples.size) "当前仍有${f.samples.size-f.correct}个样本与目标不同；请依据本组映射高度调整t与h，再解释原因。" else "样本已分开，请再核对原因：改变的是表示与阈值，观察位置不改变类别。"
+            ExerciseKind.MAPPING_SEPARATION -> if(f.correct<f.samples.size) "当前仍有${f.samples.size-f.correct}个样本与目标不同；请依据本组映射高度调整t与h，再解释原因。" else "两圈已经分开。看看内外圈到圆心的距离怎样影响高度。"
             ExerciseKind.MAPPING_PREDICTION -> "探针高度等于平面时，≥规则将边界计入正类；请核对实际高度。"
-            else -> "高度来自新特征t(x²+y²)，t描述表示变化，不是训练完成度。"
+            else -> "高度来自新特征t(x²+y²)。固定t，比较内外圈的平方半径。"
         }
         is AssessmentResult.InvalidInput -> "请先选择本题依据，再主动检查。"
         is AssessmentResult.AcceptedApproximation -> "达到本题要求。"
@@ -92,7 +91,7 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
 }
 @Composable fun MappingComparisonControls(view: LearningView,f: MappingFrame) {
     Body("表示与边界")
-    Caption("连续调节t使用实际映射坐标；重置恢复当前题设，观察不会改变t、h或判定。")
+    Caption("调节t改变样本高度，调节h移动分隔平面。重置实验可恢复题设。")
     if(view.service.reducer.step(view.state)?.adjustable==true) {
         val p=view.state.lessons.getValue(LessonId.MAPPING).parameters
         Row(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
@@ -111,5 +110,5 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
     Body(if(summary.completed) "本专题自检完成" else "本专题自检记录")
     summary.checks.forEach { check->val p=check.progress
         Caption("${view.service.reducer.catalog.exercises.getValue(check.id).prompt}：${when { p.independentCorrect->"曾独立正确";p.afterExplanationCorrect->"参考解释后正确";p.solved->"提示后正确";else->"尚未正确作答" }}") }
-    Caption("记录描述学习行为，不代表掌握认证；档案与声音可跳过。")
+
 }

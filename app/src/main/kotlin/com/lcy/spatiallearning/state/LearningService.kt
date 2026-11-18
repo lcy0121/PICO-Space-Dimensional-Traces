@@ -27,8 +27,8 @@ class LearningService(val reducer: LearningReducer, private val repository: Prog
             is LoadResult.First -> { mutableState.value = loaded.progress.state; mutableStatus.value = LearningStatus.Ready(emptyList()) }
             is LoadResult.Restored -> { mutableState.value = loaded.progress.state; mutableStatus.value = LearningStatus.Ready(emptyList()) }
             is LoadResult.Recovered -> { mutableState.value = loaded.progress.state; mutableStatus.value = LearningStatus.Ready(loaded.notices) }
-            is LoadResult.UnsupportedVersion -> mutableStatus.value = LearningStatus.Blocked("不支持存档版本 ${loaded.version}，原始文件已保留，停止写入。")
-            is LoadResult.Failed -> mutableStatus.value = LearningStatus.Blocked("无法读取存档，停止写入：${loaded.detail}")
+            is LoadResult.UnsupportedVersion -> mutableStatus.value = LearningStatus.Blocked("存档版本 ${loaded.version} 无法读取。已保留原文件并暂停保存。")
+            is LoadResult.Failed -> mutableStatus.value = LearningStatus.Blocked("读取存档失败，已暂停保存：${loaded.detail}")
         }
         initialized.complete(Unit)
         Unit
@@ -46,7 +46,7 @@ class LearningService(val reducer: LearningReducer, private val repository: Prog
                     mutableState.value = next
                     mutableStatus.value = ready.copy(saveError = null)
                 } catch (e: Exception) {
-                    mutableStatus.value = ready.copy(saveError = "保存失败，本次改动未确认：${e.message}")
+                    mutableStatus.value = ready.copy(saveError = "本次修改保存失败：${e.message}")
                     throw e
                 }
             }

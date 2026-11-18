@@ -76,7 +76,7 @@ fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnSc
         is LearningStatus.Ready -> s.saveError ?: view.inputStatus.error ?: if(s.notices.isNotEmpty() && s.notices.all { it.startsWith("MIGRATED_") }) "已读取旧版进度，声音设置已就绪。" else if(s.notices.isNotEmpty()) "存档已恢复，异常原件已保留；部分记录或参数已调整。" else null
     }
     if(message!=null) Text(message,fontSize=20.sp,color=PicoTheme.colorScheme.alert)
-    Caption(if(view.inputStatus.pending>0) "正在确认本机保存…" else "本机进度已就绪")
+    if (view.inputStatus.pending > 0) Caption("正在保存…")
 }
 object LearningWindows {
     const val ARCHIVE="learning-archive"

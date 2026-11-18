@@ -11,13 +11,13 @@ class ExitPromptTest {
     }
     @Test fun acknowledgedStateCanLeaveWithoutAnotherWrite() {
         val p=exitPrompt(LearningStatus.Ready(emptyList()),0)
-        assertTrue(p.enabled);assertTrue(p.message.contains("已确认"))
+        assertTrue(p.enabled);assertTrue(p.message.contains("已保存在本机"))
     }
     @Test fun pendingCommitMustFinishBeforeLeaving() {
         assertFalse(exitPrompt(LearningStatus.Ready(emptyList()),1).enabled)
     }
     @Test fun failedSaveIsExplainedInsteadOfClaimingEverythingWasSaved() {
         val p=exitPrompt(LearningStatus.Ready(emptyList(),"disk error"),0)
-        assertTrue(p.enabled);assertTrue(p.message.contains("未确认"))
+        assertTrue(p.enabled);assertTrue(p.message.contains("保存失败"))
     }
 }
