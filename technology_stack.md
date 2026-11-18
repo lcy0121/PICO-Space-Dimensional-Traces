@@ -1,12 +1,12 @@
 # 技术栈与开发工具
 
-更新：2026-11-15。本文记录当前实现与已验证边界；产品／待办／历次过程分别见[design](design.md)、[plan](plan.md)、[history](history.md)。私有MIT项目“维迹 / Dimensional Traces”，namespace／applicationId实际均为`com.lcy.spatiallearning`，不是待选占位。
+更新：2026-11-18。本文记录当前实现与已验证边界；产品／待办／历次过程分别见[design](design.md)、[plan](plan.md)、[history](history.md)。私有MIT项目“维迹 / Dimensional Traces”，namespace／applicationId实际均为`com.lcy.spatiallearning`，不是待选占位。
 
 ## 1. 总体路线与边界
 
 原生Kotlin／Compose／PICO Spatial SDK，CLI编排、Gradle构建APK，目标兼容PICO OS6.2及更新版本。产品核心离线、无账号／后端／在线推理／任意数据导入；开发下载依赖和文档需网络。HTML／生成图仅可作临时讨论参考，不是原生交付。
 
-独立core负责Double数学／判定，app负责内容、唯一学习状态／协程Flow、AtomicFile版本存档与SpatialUI／三维适配；不嵌Python／PyTorch。当前只有投影／PCA与映射两专题，距离／KNN、音频仍待计划；P09档案／可选匹配的原生验收已通过，详见plan／history。运行时无INTERNET，allowBackup=false；Merged Manifest仅额外生成应用内部signature权限`com.lcy.spatiallearning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`。
+独立core负责Double数学／判定，app负责内容、唯一学习状态／协程Flow、AtomicFile版本存档与SpatialUI／三维适配；不嵌Python／PyTorch。当前只有投影／PCA与映射两专题，两专题音频已随包交付，距离／KNN待试用决定；P09档案／可选匹配的原生验收已通过，详见plan／history。运行时无INTERNET，allowBackup=false；Merged Manifest仅额外生成应用内部signature权限`com.lcy.spatiallearning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`。
 
 ## 2. 工具选择与安装要求
 
@@ -14,10 +14,10 @@
 | --- | --- |
 | 开发／版本 | AI Agent＋PICO插件／6.2知识MCP、Node／npm、Git／私有GitHub；远端写入按AGENTS逐命令授权 |
 | 编译 | JDK21、Android SDK／ADB、Gradle Wrapper8.13；Kotlin／Compose／SDK／协程／JSON由Gradle解析，不逐个装桌面软件 |
-| 三维／界面 | Spatial SDK Stage／Full Space、Compose／SpatialUI；Editor适用原生资源，当前场景为代码几何 |
+| 三维／界面 | Spatial SDK Stage／Full Space、Compose／SpatialUI；Editor适用原生资源，实验为代码几何，场景装饰从包内GLB加载 |
 | 验证 | JVM独立数学／状态测试、Android探针、Emulator；各自不替代P14真机 |
 | 可选软件 | Android Studio、Studio插件、PDC未安装，CLI路线不强制；免费建模／音频工具有实际任务时才评估 |
-| 内容／资源 | APK内原创JSON／确定性枚举，无外部数据；音频拟用授权清楚的离线资源，不用在线TTS |
+| 内容／资源 | APK内原创JSON／确定性枚举，无外部数据；音频为包内19段AAC，系统MediaPlayer解码 |
 
 CLI setup不等于SDK／Editor／Emulator已装或Agent已加载；执行前备份AGENTS到临时目录，选作用域，执行后审差异合并入口，保持七文档约束。[官方初始化](https://developer.picoxr.com/document/pico-cli/quickstart-common/)、[Spatial原生路线](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/)、[PDC说明](https://developer-cn.picoxr.com/document/pico-unity-quickstart/pdc-basic-info/)。命令先查本版本help，禁止把`/usr/bin/pico`文本编辑器当CLI或Java占位启动器当JDK。
 
@@ -86,23 +86,26 @@ app/src/main/kotlin/com/lcy/spatiallearning/
   platform/                     Application、LaunchActivity
   content/                      JSON目录与严格校验、旧HomeStage
   state/                        唯一学习状态、Reducer、Service
-  data/                         schema2 Codec、Repository、AtomicFile
+  data/                         schema3 Codec、Repository、AtomicFile
   spatial/                      场景／输入／生命周期及旧Prototype验证源
   feature/hub/                  中枢／摘要
   feature/projection/           投影呈现、对象池、完成回顾
   feature/mapping/              映射呈现、对象池、完成回顾
   feature/archive/              原生档案、关系匹配、可选结尾
+  audio/                        AudioController与前后台资源释放
   ui/                           窗口／设置／退出／主题及旧验证控件
-app/src/main/assets/            content四份JSON、legal许可与清单、models六个P10原创GLB
-app/src/main/res/               原创启动图标、6个P10线性UI图标、字符串、主题（无音频／外部图片）
+app/src/main/assets/            content四份JSON、legal许可与清单、models六个P10原创GLB、audio十九段本地录音／合成音
+app/src/main/res/               原创启动图标、6个P10线性UI图标、字符串、主题
 app/src/test/                   内容／状态／存储／输入／Presenter回归
 app/src/androidTest/            P05StorageProbe、P07HierarchyProbe
-tools/                         数学参考生成、P03／P05–P09及A00-T05验证／保护脚本
+tools/                         数学参考生成、美术／声音生成、P03／P05–P10及A00-T05验证／保护脚本
 ```
 
-SpatialApplication.launch(::mainApp)→Main.DefaultStage→LearningAccess→HubScene／NativeLearningScene。Main有6个WindowContainer：INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、ARCHIVE；Stage有主内容＋两标题＋结果共4个附件槽，标题／结果按专题复用。Manifest为Full(style3)、immersion100。没有feature/distance或audio目录，未来任务路径是计划，不是已存在源码。
+SpatialApplication.launch(::mainApp)→Main.DefaultStage→LearningAccess→HubScene／NativeLearningScene。Main有6个WindowContainer：INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、ARCHIVE；Stage有主内容＋两标题＋结果共4个附件槽，标题／结果按专题复用。Manifest为Full(style3)、immersion100。feature/distance仍为后续候选。
 
-P10美术（phase/p10-art-audio，本机构建与模拟器检查已做，视觉方向待用户核对）：spatial/SceneArt列6个GLB的场景米制位置与角色，Hub标记y=0.75（原0.95被面板挡住）；NativeLearningScene在initial完成课程对象与无障碍发布后，另用rememberCoroutineScope逐个`Entity.loadSuspend("asset://models/<id>.glb")`（6.2.8 core AAR字节码已核签名，官方文档列asset://与.glb），挂到root后再设局部位置；成功才停用对应程序化替身（黑石＋光缝、底座），失败只记P10日志并保留替身。巨构常显；三入口标记仅Hub显示、无碰撞／无障碍节点，不是入口。替身黑石底色改为素材包stoneBase(0.14,0.175,0.235)。UI图标经Button.leadingIcon＋Icon(painterResource)装饰，contentDescription=null，按钮文字仍为可访问名称；PICO ui-android2.1.2含painterResource，design6.2.8含Button(leadingIcon)／Icon(Painter)。dress()日志带每个模型及总耗时（ms）。2026-11-17模拟器结果（Emulator6.2.1，非真机）：`Entity.loadSuspend`加载6个GLB均成功，冷启动单模型18–53ms、合计179–210ms，缺文件时`ResourceLoadingException NO_ENTRY`且替身保留；KHR_materials_unlit生效（光缝／边框沿长度颜色完全均匀），但显示值比glTF因子换算值暗且灰，原因未查；ORM通道与设计值一致（遮蔽≈0.95／粗糙≈0.71／金属≈0.12），未见色彩空间错位；模型版黑石因贴图底色约线性0.02–0.045、自发光近零，在模拟器几乎与背景同色。debug APK比main增6.17MB（+18.2%），22张512×512 PNG内嵌贴图中stone一套重复4份约4.44MB，仍为PNG（SDK建议ASTC/ETC2），本轮只记录不优化。仍未核：内存、GPU帧时间、真机色彩与亮度。数据见history。
+P10同伴首稿（以下为2026-11-17版本记录）：spatial/SceneArt列6个GLB的场景米制位置与角色，Hub标记y=0.75（原0.95被面板挡住）；NativeLearningScene在initial完成课程对象与无障碍发布后，另用rememberCoroutineScope逐个`Entity.loadSuspend("asset://models/<id>.glb")`（6.2.8 core AAR字节码已核签名，官方文档列asset://与.glb），挂到root后再设局部位置；成功才停用对应程序化替身（黑石＋光缝、底座），失败只记P10日志并保留替身。巨构常显；三入口标记仅Hub显示、无碰撞／无障碍节点，不是入口。替身黑石底色改为素材包stoneBase(0.14,0.175,0.235)。UI图标经Button.leadingIcon＋Icon(painterResource)装饰，contentDescription=null，按钮文字仍为可访问名称；PICO ui-android2.1.2含painterResource，design6.2.8含Button(leadingIcon)／Icon(Painter)。dress()日志带每个模型及总耗时（ms）。2026-11-17模拟器结果（Emulator6.2.1，非真机）：`Entity.loadSuspend`加载6个GLB均成功，冷启动单模型18–53ms、合计179–210ms，缺文件时`ResourceLoadingException NO_ENTRY`且替身保留；KHR_materials_unlit生效（光缝／边框沿长度颜色完全均匀），但显示值比glTF因子换算值暗且灰，原因未查；ORM通道与设计值一致（遮蔽≈0.95／粗糙≈0.71／金属≈0.12），未见色彩空间错位；模型版黑石因贴图底色约线性0.02–0.045、自发光近零，在模拟器几乎与背景同色。debug APK比main增6.17MB（+18.2%），22张512×512 PNG内嵌贴图中stone一套重复4份约4.44MB，仍为PNG（SDK建议ASTC/ETC2），本轮只记录不优化。仍未核：内存、GPU帧时间、真机色彩与亮度。数据见history。
+
+当前P10以observatory.glb替换megastructure，保留其余五个模型的造型，调整黑石与底座材质，新增金边与带刻度轨道。观测站106,286三角形、130,164个局部顶点、7图元、2个无光照材质及一张256²甲板纹理；装饰不占实验点池。程序化源在tools/generate_observatory.py。AudioController复用系统MediaPlayer，响应整个产品的Activity与Stage离开，依次管理环境循环、短提示及当前步骤旁白；独立音量0–4档。离线制音脚本为tools/generate_station_audio.py。没有新增运行时依赖。
 
 Double数据／平面／指标与最终Float渲染分离，单一领域状态驱动视图；练习直接用领域结果，不从画面反推答案。SDK手势签名有文档差异时核对实际AAR公开签名，不猜API。
 
@@ -253,7 +256,7 @@ Boundary2D描述**等值集合**`amount*(x²+y²)=height`，不混称为正类�
 
 `SpatialApplication`在IO协程中加载一次目录及应用唯一LearningService／ProgressRepository。服务用Mutex串行化动作，写入确认后才发布StateFlow；失败保留旧状态并产生saveError，取消不能落在“磁盘成功、内存未发布”的间隙。正式大厅／课程窗口由LearningAccess消费同一服务及加载／恢复／保护提示；P03验证台自身角度不冒充课程存档。
 
-存档位于Android内部filesDir/progress.json，schemaVersion=2，单份完整状态；AtomicFile＋回读确认，Repository自身加锁，必须每路径只用一个实例。只存必要步骤／参数、选择、帮助／结果、线索和设置；不存当前路由、观察和反馈。启动领域状态回中枢，Continue恢复最近参数并重置默认观察。v1是明确规定的未发布旧格式，迁移平铺声音／动态设置；不虚构历史发布版本。未知版本停止写入，且每次save重新检查原文件。损坏／可恢复越界先保留一份最新progress.json.recovery，恢复有notice，首次读取不立即覆盖原件；超过1MiB或I/O失败保留原件并阻止操作。过期／冲突revision拒绝覆盖；正常更新不保留无限历史。
+存档位于Android内部filesDir/progress.json，schemaVersion=3，单份完整状态；AtomicFile＋回读确认，Repository自身加锁，必须每路径只用一个实例。只存必要步骤／参数、选择、帮助／结果、线索和设置；不存当前路由、观察和反馈。启动领域状态回中枢，Continue恢复最近参数并重置默认观察。v1迁移平铺声音／动态设置，v2保留总开关并补齐三轨默认音量；健康迁移不改异常原件副本。不虚构历史发布版本。未知版本停止写入，且每次save重新检查原文件。损坏／可恢复越界先保留一份最新progress.json.recovery，恢复有notice，首次读取不立即覆盖原件；超过1MiB或I/O失败保留原件并阻止操作。过期／冲突revision拒绝覆盖；正常更新不保留无限历史。
 
 验证入口：`./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug`。报告脚本故障测试为`python3 -m unittest discover -s tools -p test_verify_p05.py`，清理／无线恢复失败时总结果必须为失败。Android原生P05StorageProbe只用filesDir/p05-storage-probe；安装测试APK后运行`python3 tools/verify_p05.py --device emulator-5554 --out app/build/reports/p05`，Wi-Fi临时关闭并在finally恢复，测试目录清理，证据留构建目录。不声称头显真机、课程教学效果或最终视觉已通过；过程与实际成绩见history。
 
@@ -261,13 +264,13 @@ Boundary2D描述**等值集合**`amount*(x²+y²)=height`，不混称为正类�
 
 当前控件范围：观察yaw±60°／pitch±35°，实验平面yaw±180°／pitch±90°，t∈[0,1]、h∈[−1,12]；与4.1的历史P03平面范围不同。
 
-Application在加载LearningService后创建唯一InputAdapter；所有正式窗口只采集这份StateFlow并提交类型化InputIntent，不创建Repository或各自答案。InputAdapter是非阻塞邮箱，串行消费动作；Set值按控件和InputContext合并，Drag累计增量合并，检查／重置／导航是顺序屏障。Context含lesson／step／generation，导航、重置和停止当前调整后拒绝旧上下文输入。Nudge读取处理时的最新参数；两个设置字段分别按最新设置更新，避免不同窗口覆盖彼此。保存失败不发布新领域状态，输入队列保留错误后仍可重试。
+Application在加载LearningService后创建唯一InputAdapter；所有正式窗口只采集这份StateFlow并提交类型化InputIntent，不创建Repository或各自答案。InputAdapter是非阻塞邮箱，串行消费动作；Set值按控件和InputContext合并，Drag累计增量合并，检查／重置／导航是顺序屏障。Context含lesson／step／generation，导航、重置和停止当前调整后拒绝旧上下文输入。Nudge读取处理时的最新参数；各设置字段分别按最新设置更新，避免不同窗口覆盖彼此。保存失败不发布新领域状态，输入队列保留错误后仍可重试。
 
 `ExperimentPresenter`为纯Kotlin，计算当前场景快照与Euler法向适配；PICO仅接收最终Float坐标。投影以均值为中心按固定原始数据尺度显示，改变平面不缩放点云；映射使用固定0.13m／实验单位及(x,y,z)→(x,z,−y)，第三特征沿世界上方向。观察是整组父变换，平面是其子变换；原样本、数学基和判定不从渲染反读。原始／抬升点和当前平面沿用公共场景，完整投影／映射对照见6.6／6.7。
 
 `NativeLearningScene`在SpatialView.initial建立一份owner和按目录最大数据量分配的点池（当前8点），共享网格／材质／碰撞形状，更新只设enabled、位姿和材质槽。切专题复用池，离开组合销毁owner，无每次进入累积对象或伪FPS统计。ScenePublication在整池就绪前只保留最新快照，初始闭包不覆盖较新更新，释放后拒绝发布；分批让出前后检查存活，不依赖未确认的initial／update回调顺序。交互复用已验证的Tap／Drag及Collision＋Interactable，直接空间手势仍待真机；编号按钮、预置、滑块／步进与重置提供基础通路。
 
-`HubScene`承载中枢和学习摘要；控制窗口的观察／参数／自检以官方SegmentControl分组，分组仅为界面状态，切组通过同一Mode意图选择拖动对象，不复制答案／参数。讲解／控制／设置通过稳定id和tag=single打开，使用官方SpatialNavigator的id/tag定向关闭，路由变化关闭旧上下文窗口。Main保持薄入口，不更换Full Stage或SDK。P03原验证源保留但不在产品路径；正式操作不读PrototypeController。独立窗口采用明确关闭系统底材的单层暗蓝表面，PicoTheme、原生Button／Slider／Switch与主题前景，未导入Material／Material3或HTML。
+`HubScene`承载中枢和学习摘要；控制窗口的观察／参数／自检以官方SegmentControl分组，分组仅为界面状态，切组通过同一Mode意图选择拖动对象，不复制答案／参数。讲解／控制／设置通过稳定id和tag=single打开，使用官方SpatialNavigator的id/tag定向关闭，路由变化关闭旧上下文窗口。Main保持薄入口，不更换Full Stage或SDK。P03原验证源保留但不在产品路径；正式操作不读PrototypeController。独立窗口关闭系统底材，使用单层不透明石墨表面，PicoTheme、原生Button／Slider／Switch与主题前景，未导入Material／Material3或HTML。
 
 退出确认区分已确认保存、保存失败与受保护原档；pending归零后均可离开，Blocked不禁用无写入的退出。
 
@@ -304,9 +307,9 @@ Stage沿用既有三个标题／结果附件槽位，按当前专题显示投影
 
 第四份内容archive.json（独立schema1）严格校验两条旧clueId、各自唯一可选步骤／专题、文本、行／候选ID及一一对应解。ArchiveRules独立判Incomplete／Mismatch（返回具体行）／Matched／InvalidSelection；结尾按两条指定ID齐备判断，不按数学成绩或任意计数。两份短档案与结尾为原创，用户审看后要求增加科幻悬念，稿件见design第6节。
 
-ArchiveInspection在唯一LearningState保存当前片段、匹配、当前提示级别、结果、重做与结尾路由；仅页面内源项焦点由Compose remember保存。Open／Match／Hint／Review不增加持久revision；两级提示可循环重看，Review仅重开匹配，不清收集来源；正确Check首次新增clues[id]=false，明确直接查看须匹配当前片段才写true，表示“曾直接查看”，后续再匹配不抹去该来源。重复收集幂等，存储确认后才发布；错误／过期档案输入保持当前数学反馈与匹配不变。Enter／Continue／ReturnHub及SavedProgress清临时档案，schema2／原clueId无需迁移。查看／匹配不替代数学练习、无先修锁，重置实验不清已收集片段。
+ArchiveInspection在唯一LearningState保存当前片段、匹配、当前提示级别、结果、重做与结尾路由；仅页面内源项焦点由Compose remember保存。Open／Match／Hint／Review不增加持久revision；两级提示可循环重看，Review仅重开匹配，不清收集来源；正确Check首次新增clues[id]=false，明确直接查看须匹配当前片段才写true，表示“曾直接查看”，后续再匹配不抹去该来源。重复收集幂等，存储确认后才发布；错误／过期档案输入保持当前数学反馈与匹配不变。Enter／Continue／ReturnHub及SavedProgress清临时档案，P09当时沿用schema2，P10保留原clueId。查看／匹配不替代数学练习、无先修锁，重置实验不清已收集片段。
 
-ArchivePanel复用固定learning-archive／single原生WindowContainer，900×800dp；顶部关闭／目录／收集数／反馈固定，正文滚动；未收集／重做时2列点选记录与用途，收集后切紧凑阅读页，可重做或明确查看对应说明。仅按片段／结尾／重做／来源切页复位滚动，不加入强制重绘或离屏合成。中枢与每专题摘要可打开，记录附注步骤直接定位相应片段，换步骤／专题关旧档案窗；开合场短文在主动打开的讲解内，虚构档案明确标注，保持既有实验摘要和镜头。所有新窗口在PicoTheme内，enableMaterialBackground=false，Panel沿用已验收暗蓝不透明单表面，Button／Text为SpatialUI内建，无自制hover。原色panel=#142235在LearningPalette保留并标注画面来源，不改原生ColorScheme；六处旧collectAsState警告来自Application拥有的StateFlow，未为此引入ViewModel／新依赖。P09改动范围design-style验证0error；旧Prototype控件的全仓字面颜色告警未冒称已消除。
+ArchivePanel复用固定learning-archive／single原生WindowContainer，900×800dp；顶部关闭／目录／收集数／反馈固定，正文滚动；未收集／重做时2列点选记录与用途，收集后切紧凑阅读页，可重做或明确查看对应说明。仅按片段／结尾／重做／来源切页复位滚动，不加入强制重绘或离屏合成。中枢与每专题摘要可打开，记录附注步骤直接定位相应片段，换步骤／专题关旧档案窗；开合场短文在主动打开的讲解内，虚构档案明确标注，保持既有实验摘要和镜头。所有新窗口在PicoTheme内，enableMaterialBackground=false，P09时Panel沿用已验收暗蓝不透明单表面，Button／Text为SpatialUI内建，无自制hover。P09原色panel=#142235；P10在LearningPalette改为#1D1E21并增加香槟金细边，不改原生ColorScheme；六处旧collectAsState警告来自Application拥有的StateFlow，未为此引入ViewModel／新依赖。P09改动范围design-style验证0error；旧Prototype控件的全仓字面颜色告警未冒称已消除。
 
 `tools/verify_p09.py`只用CLI0.7的ROM公共interact query／act及实际当前节点与动作，无辅助APK／AccessibilityService／坐标猜测。用途字样也可能出现在源项stateDescription，纯文本会TARGET_AMBIGUOUS；定位本次快照中唯一实际Button，再使用返回node/action pair，performed后不重放；即使CLI因后续观察失败返回非零也不重放，另用UI／磁盘断言核结果。参数分段控件不套Button角色，目录／控制正文通过各自公开语义名滚动；P09当时新增4项ROM动作与4项PNG保护，工具测试26项；当前总数见第8节。正式进度修改前复用ProgressBackup完整六原件／不存在清单、fsync／摘要／finally恢复、Wi-Fi与普通启动／ANR／crash检查。P07／P08旧probe脚本保留其历史用途，不把其路线称为新ROM契约验收。
 
@@ -342,7 +345,7 @@ SDK6.2.8／知识6.2保持。NativeLearningScene与SceneObjects的SOURCE_PARSE_F
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
-当前主机验证为57core＋127app＝184 JVM、40 Python，debug／androidTest构建与lint0error／21warning／1hint（lint为P10前main结果；P10分支lint因Maven Central封禁当前代理出口IP未能解析lint依赖，尚未跑）；报告在core/build/reports/tests/test、app/build/reports/tests/testDebugUnitTest及app/build/reports/lint-results-debug.*。缓存完整时可加--offline，--rerun-tasks可强制重跑；历次成绩与精确APK只按history对应日期使用。
+当前主机验证为57core＋130app＝187 JVM、40 Python，debug／androidTest构建与lint 0 error／13 warning／1 hint；报告在core/build/reports/tests/test、app/build/reports/tests/testDebugUnitTest及app/build/reports/lint-results-debug.*。缓存完整时可加--offline，--rerun-tasks可强制重跑；历次成绩与精确APK只按history对应日期使用。
 
 设备需先安装当前debug／androidTest两份APK，再运行对应tools/verify_p05.py、verify_p07.py或verify_p08.py（参数--device emulator-5554 --out app/build/reports/对应目录）。P05是自定义Instrumentation Runner，依赖seed／verify等模式编排；直接connectedDebugAndroidTest不是通用JUnit套件。P07／P08的--smoke只证明缩短路径；P06单根脚本／P03旧实验台不替代现多根课程验收。测试APK不属产品分发。
 

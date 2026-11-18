@@ -21,7 +21,12 @@ import com.pico.spatial.ui.design.Switch
             Body("声音")
             SettingSwitch("声音开关",view.state.settings.audioEnabled,view.enabled) { view.send(InputIntent.Configure(audio=it)) }
         }
-        Caption("设置自动保存在本机。当前没有自动镜头或动画，音频内容尚未开放。关闭声音不会隐藏讲解。")
+        val mix=view.state.settings
+        val active=view.enabled && mix.audioEnabled
+        VolumeRow("环境音",mix.ambientLevel,active) { view.send(InputIntent.Configure(ambient=it)) }
+        VolumeRow("反馈音",mix.cueLevel,active) { view.send(InputIntent.Configure(cue=it)) }
+        VolumeRow("讲解旁白",mix.voiceLevel,active) { view.send(InputIntent.Configure(voice=it)) }
+        Caption("音量为零时静音。在讲解窗口可朗读或重播当前文字。")
         Body("本机学习记录")
         view.service.reducer.catalog.lessons.values.filter { it.available }.forEach { lesson ->
             val p=view.state.lessons.getValue(lesson.id)
@@ -35,6 +40,14 @@ import com.pico.spatial.ui.design.Switch
             }
         } else Action("清空全部进度",view.enabled) { confirmClear=true }
         Caption("重置当前实验只复位参数；清空全部会移除所有专题记录。")
+    }
+}
+
+@Composable private fun VolumeRow(label: String,level: Int,enabled: Boolean,change: (Int)->Unit) {
+    Row(horizontalArrangement=Arrangement.spacedBy(12.dp),verticalAlignment=androidx.compose.ui.Alignment.CenterVertically) {
+        Body("$label  ${level*25}%")
+        Action("调低$label",enabled && level>0) { change(level-1) }
+        Action("调高$label",enabled && level<4) { change(level+1) }
     }
 }
 

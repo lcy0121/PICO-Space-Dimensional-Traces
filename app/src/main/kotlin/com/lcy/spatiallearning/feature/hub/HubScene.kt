@@ -16,6 +16,10 @@ fun HubScene(view: LearningView) {
     val navigator=LocalSpatialNavigator.current
     val lesson=view.state.currentLesson
     val step=lesson?.let { view.state.lessons.getValue(it).stepId }
+    val app=androidx.compose.ui.platform.LocalContext.current.applicationContext as com.lcy.spatiallearning.platform.SpatialApplication
+    DisposableEffect(app) { onDispose { app.audio.closeStage() } }
+    SideEffect { app.audio.update(view.state.settings,step) }
+    LaunchedEffect(view.state.feedback) { if (view.state.feedback!=null) app.audio.signal() }
     // Fixed id+tag reuses each native window. Context windows close when their data context leaves.
     LaunchedEffect(lesson,step) {
         navigator.closeWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG)
@@ -53,7 +57,7 @@ private fun HubPanel(view: LearningView) {
     }
     Panel(Modifier.width(700.dp).height(600.dp)) {
         Heading("维迹")
-        Body("机器学习的几何之旅")
+        Body("环轨观测站 · 机器学习的几何之旅")
         Caption("从这里开始")
         StorageNotice(view)
         for(id in listOf(LessonId.PROJECTION,LessonId.MAPPING)) {
@@ -69,6 +73,5 @@ private fun HubPanel(view: LearningView) {
             Action("设置与进度") { nav.openWindowContainer(LearningWindows.SETTINGS,LearningWindows.TAG) }
             Action("退出应用") { confirmExit=true }
         }
-        Caption("无需联网 · 进度保存在本机 · 可自由进入任一专题")
     }
 }

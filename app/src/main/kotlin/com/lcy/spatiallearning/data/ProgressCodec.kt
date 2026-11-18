@@ -11,8 +11,10 @@ class ProgressCodec(val reducer: LearningReducer) {
     fun encode(progress: SavedProgress): ByteArray {
         val s=progress.state
         val json=buildJsonObject {
-            put("schemaVersion",2);put("revision",s.revision);put("lastLesson",s.lastLesson?.let { JsonPrimitive(it.name) } ?: JsonNull)
-            putJsonObject("settings") { put("audioEnabled",s.settings.audioEnabled);put("reducedMotion",s.settings.reducedMotion) }
+            put("schemaVersion",3);put("revision",s.revision);put("lastLesson",s.lastLesson?.let { JsonPrimitive(it.name) } ?: JsonNull)
+            putJsonObject("settings") { put("audioEnabled",s.settings.audioEnabled);put("reducedMotion",s.settings.reducedMotion)
+                putJsonArray("levels") { add(s.settings.ambientLevel); add(s.settings.cueLevel); add(s.settings.voiceLevel) }
+            }
             putJsonObject("clues") { s.clues.forEach { (k,v)->put(k,v) } }
             putJsonObject("lessons") { s.lessons.forEach { (id,p)->putJsonObject(id.name) {
                 put("stepId",p.stepId)
@@ -38,7 +40,7 @@ class ProgressCodec(val reducer: LearningReducer) {
         val text=Charsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(bytes)).toString()
         val raw=parse(text,"save") as? JsonObject ?: throw ContentException("save","Expected object")
         val version=(raw["schemaVersion"] as? JsonPrimitive)?.takeUnless { it.isString }?.intOrNull ?: throw ContentException("save","Missing integer version")
-        if(version !in 1..2) DecodedProgress.Unsupported(version) else {
+        if(version !in 1..3) DecodedProgress.Unsupported(version) else {
             val notes=linkedSetOf<String>()
             val root=if(version==1) {
                 fields(raw,"v1","schemaVersion","revision","lastLesson","lessons","clues","soundEnabled","reducedMotion")
@@ -49,7 +51,17 @@ class ProgressCodec(val reducer: LearningReducer) {
             val revNode=f.node("revision") as? JsonPrimitive
             val revision=revNode?.takeUnless { it.isString }?.longOrNull ?: f.bad("Invalid revision")
             if(revision<0 || revision>Long.MAX_VALUE-1024) f.bad("Revision outside limits")
-            val settings=fields(f.node("settings"),"settings","audioEnabled","reducedMotion").let { Settings(it.bool("audioEnabled"),it.bool("reducedMotion")) }
+            val settings = if (version < 3) {
+                if (version == 2) notes.add("MIGRATED_V2")
+                fields(f.node("settings"),"settings","audioEnabled","reducedMotion").let { Settings(it.bool("audioEnabled"),it.bool("reducedMotion")) }
+            } else {
+                val sf=fields(f.node("settings"),"settings","audioEnabled","reducedMotion","levels")
+                val levels=sf.array("levels").map { value ->
+                    (value as? JsonPrimitive)?.takeUnless { it.isString }?.intOrNull?.takeIf { it in 0..4 } ?: sf.bad("Invalid audio level")
+                }
+                if (levels.size != 3) sf.bad("Expected three audio levels")
+                Settings(sf.bool("audioEnabled"),sf.bool("reducedMotion"),levels[0],levels[1],levels[2])
+            }
             val initial=reducer.initial()
             val lessonObjects=f.node("lessons") as? JsonObject ?: f.bad("Invalid lessons")
             if(lessonObjects.keys.any { key -> initial.lessons.keys.none { it.name==key } }) f.bad("Unknown lesson in save")

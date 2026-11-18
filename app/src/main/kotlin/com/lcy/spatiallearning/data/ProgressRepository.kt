@@ -17,13 +17,19 @@ class StaleProgress: IllegalStateException("Refusing stale or conflicting progre
 /** Exactly one application-owned instance per storage path; all writers go through this mutex. */
 class ProgressRepository(private val storage: ProgressStorage,val codec: ProgressCodec) {
     private val mutex=Mutex()
+    private fun needsRecoveryCopy(result: DecodedProgress.Ready) =
+        result.notices.any { it != "MIGRATED_V1" && it != "MIGRATED_V2" }
+
     suspend fun load(): LoadResult = withContext(Dispatchers.IO) { mutex.withLock {
         try {
             val bytes=storage.read() ?: return@withLock LoadResult.First(SavedProgress.from(codec.reducer.initial()))
             when(val read=codec.decode(bytes)) {
                 is DecodedProgress.Unsupported -> LoadResult.UnsupportedVersion(read.version)
                 is DecodedProgress.Corrupt -> { storage.backup(bytes);LoadResult.Recovered(SavedProgress.from(codec.reducer.initial()),listOf("CORRUPT_ORIGINAL_PRESERVED",read.detail)) }
-                is DecodedProgress.Ready -> if(read.notices.isEmpty()) LoadResult.Restored(read.progress) else { storage.backup(bytes);LoadResult.Recovered(read.progress,read.notices) }
+                is DecodedProgress.Ready -> if(read.notices.isEmpty()) LoadResult.Restored(read.progress) else {
+                    if (needsRecoveryCopy(read)) storage.backup(bytes)
+                    LoadResult.Recovered(read.progress,read.notices)
+                }
             }
         } catch(e: Exception) {
             if(e is kotlinx.coroutines.CancellationException) throw e
@@ -39,7 +45,7 @@ class ProgressRepository(private val storage: ProgressStorage,val codec: Progres
             is DecodedProgress.Ready -> {
                 if(snapshot.revision==decoded.progress.revision && old.contentEquals(bytes)) return@withLock
                 if(snapshot.revision<=decoded.progress.revision) throw StaleProgress()
-                if(decoded.notices.isNotEmpty()) storage.backup(old)
+                if(needsRecoveryCopy(decoded)) storage.backup(old)
             }
         }
         storage.write(bytes)

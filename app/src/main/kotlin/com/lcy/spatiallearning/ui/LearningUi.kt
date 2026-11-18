@@ -1,5 +1,7 @@
 package com.lcy.spatiallearning.ui
 
+import androidx.compose.foundation.border
+import com.lcy.spatiallearning.ui.theme.LearningPalette
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -53,15 +55,17 @@ fun LearningAccess(content: @Composable (LearningView)->Unit) {
 @Composable
 fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnScope.()->Unit={},bodyLabel: String?=null,content: @Composable ColumnScope.()->Unit) {
     // design-style: opaque-root — Stage attachment has no glass; independent windows disable system glass.
-    Column(modifier.clip(RoundedCornerShape(28.dp)).background(com.lcy.spatiallearning.ui.theme.LearningPalette.panel)
+    Column(modifier.clip(RoundedCornerShape(24.dp))
+        .background(LearningPalette.panel)
+        .border(1.dp,LearningPalette.trim,RoundedCornerShape(24.dp))
         .padding(28.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
         header()
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).semantics { if(bodyLabel!=null) contentDescription=bodyLabel },verticalArrangement=Arrangement.spacedBy(14.dp),content=content)
     }
 }
-@Composable fun Heading(text: String) { Text(text,fontSize=32.sp,color=PicoTheme.colorScheme.labelPrimaryLight) }
+@Composable fun Heading(text: String) { Text(text,fontSize=34.sp,color=LearningPalette.heading) }
 @Composable fun Body(text: String) { Text(text,fontSize=22.sp,color=PicoTheme.colorScheme.labelPrimaryLight) }
-@Composable fun Caption(text: String) { Text(text,fontSize=18.sp,color=PicoTheme.colorScheme.labelPrimaryLight) }
+@Composable fun Caption(text: String) { Text(text,fontSize=19.sp,color=LearningPalette.caption) }
 /** [icon] is a decorative P10 line icon; the button text stays the accessible name. */
 @Composable fun Action(text: String,enabled: Boolean=true,modifier: Modifier=Modifier,@DrawableRes icon: Int?=null,onClick: ()->Unit) {
     val leading: (@Composable ()->Unit)?=if(icon==null) null else {{ Icon(painterResource(icon),contentDescription=null,modifier=Modifier.size(22.dp)) }}
@@ -71,7 +75,7 @@ fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnSc
     val message=when(val s=view.storage) {
         LearningStatus.Loading -> "正在恢复进度…"
         is LearningStatus.Blocked -> s.detail
-        is LearningStatus.Ready -> s.saveError ?: view.inputStatus.error ?: if(s.notices.isNotEmpty()) "存档已恢复，异常原件已保留；部分记录或参数已调整。" else null
+        is LearningStatus.Ready -> s.saveError ?: view.inputStatus.error ?: if(s.notices.isNotEmpty() && s.notices.all { it.startsWith("MIGRATED_") }) "已读取旧版进度，声音设置已就绪。" else if(s.notices.isNotEmpty()) "存档已恢复，异常原件已保留；部分记录或参数已调整。" else null
     }
     if(message!=null) Text(message,fontSize=20.sp,color=PicoTheme.colorScheme.alert)
     Caption(if(view.inputStatus.pending>0) "正在确认本机保存…" else "本机进度已就绪")

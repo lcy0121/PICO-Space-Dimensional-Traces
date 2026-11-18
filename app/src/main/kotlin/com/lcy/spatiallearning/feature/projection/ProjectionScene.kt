@@ -1,5 +1,6 @@
 package com.lcy.spatiallearning.feature.projection
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -23,7 +24,7 @@ private fun Vec3.label()="(${metric(x)}, ${metric(y)}, ${metric(z)})"
 private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
 
 @Composable fun ProjectionTitle(record: Boolean,frame: ProjectionFrame?=null) {
-    Column(Modifier.width(640.dp).height(110.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+    Column(Modifier.width(640.dp).height(110.dp).background(com.lcy.spatiallearning.ui.theme.LearningPalette.panel, androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).padding(horizontal=16.dp,vertical=6.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
         Text(if(record) "二维记录（u, v）" else "实心原始 · 空心重构",fontSize=28.sp,color=PicoTheme.colorScheme.labelPrimaryLight)
         Text(if(record) frame?.let { "每格 ${metric(.2/it.scale)} 数据单位" } ?: "固定数据比例尺" else "＋为中心 · 细线为残差",fontSize=20.sp,color=PicoTheme.colorScheme.labelPrimaryLight)
     }

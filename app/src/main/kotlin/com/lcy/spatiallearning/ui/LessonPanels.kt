@@ -64,6 +64,9 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
             val lesson=view.service.reducer.catalog.lessons.getValue(id);val p=view.state.lessons.getValue(id)
             val step=lesson.steps.first { it.id==p.stepId }
             Body(stepTitle(step.id));Body(step.text)
+            val app=androidx.compose.ui.platform.LocalContext.current.applicationContext as com.lcy.spatiallearning.platform.SpatialApplication
+            DisposableEffect(step.id) { onDispose { app.audio.stopVoice() } }
+            Action("朗读／重播本步讲解",view.enabled && view.state.settings.audioEnabled && view.state.settings.voiceLevel>0) { app.audio.narrate(step.id) }
             val archive=view.service.reducer.catalog.archive.fragments.values.single { it.lesson==id }
             if(step.id.endsWith(".entry") || step.id.endsWith(".debrief")) {
                 Caption("虚构档案 · 可选")

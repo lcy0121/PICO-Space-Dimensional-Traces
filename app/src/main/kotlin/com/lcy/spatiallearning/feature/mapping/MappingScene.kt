@@ -1,5 +1,6 @@
 package com.lcy.spatiallearning.feature.mapping
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -23,7 +24,7 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
     is Boundary2D.None -> "没有等值边界；所有位置均判为${if(b.positiveEverywhere) "正" else "负"}类。"
 }
 @Composable fun MappingTitle(record: Boolean) {
-    Column(Modifier.width(640.dp).height(110.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+    Column(Modifier.width(640.dp).height(110.dp).background(com.lcy.spatiallearning.ui.theme.LearningPalette.panel, androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).padding(horizontal=16.dp,vertical=6.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
         Text(if(record) "原空间（x, y）" else "映射空间 · 第三特征向上",fontSize=28.sp,color=PicoTheme.colorScheme.labelPrimaryLight)
         Text(if(record) "每格 1.111 数据单位 · 样本位置固定" else "φₜ(x,y) = (x,y,t(x²+y²))",fontSize=20.sp,color=PicoTheme.colorScheme.labelPrimaryLight)
     }

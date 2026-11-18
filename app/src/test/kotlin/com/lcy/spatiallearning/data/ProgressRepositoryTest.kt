@@ -20,6 +20,18 @@ class ProgressRepositoryTest {
         assertTrue(repo.load() is LoadResult.First);repo.save(next())
         assertEquals(next(),(ProgressRepository(disk,codec).load() as LoadResult.Restored).progress)
     }
+    @Test fun healthyMigrationKeepsEarlierAbnormalOriginal() = runBlocking {
+        val disk=MemoryStorage()
+        val sentinel=byteArrayOf(-1,18,0)
+        disk.original=sentinel.clone()
+        disk.bytes=String(codec.encode(next())).replace("\"schemaVersion\":3","\"schemaVersion\":2")
+            .replace(",\"levels\":[1,2,3]","").toByteArray()
+        val repo=ProgressRepository(disk,codec)
+        val old=repo.load() as LoadResult.Recovered
+        assertArrayEquals(sentinel,disk.original)
+        repo.save(SavedProgress.from(reducer.reduce(old.progress.state,LearningAction.Enter(LessonId.PROJECTION))))
+        assertArrayEquals(sentinel,disk.original)
+    }
     @Test fun futureDataCannotBeSilentlyOverwritten()= runBlocking {
         val disk=MemoryStorage();disk.bytes="{\"schemaVersion\":99}".toByteArray();val before=disk.read()!!
         val repo=ProgressRepository(disk,codec);assertEquals(LoadResult.UnsupportedVersion(99),repo.load())

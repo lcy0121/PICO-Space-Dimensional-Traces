@@ -151,13 +151,15 @@ private class LearningSceneObjects(private val capacity: Int) {
     },Vector3(-1.35f,1.35f,-3.3f))
     private val seamBox=box(Vector3(0.025f,1.4f,0.018f),amber,Vector3(-1.35f,1.35f,-3.13f))
     private val plinthBox=box(Vector3(0.78f,0.08f,0.60f),frameMaterial,Vector3(-1.35f,0.435f,-3.3f))
+    // Dark instrument baffle behind the point cloud keeps the skyline out of its reading area.
+    private val baffle=box(Vector3(2.5f,2.18f,0.04f),unlit(0.036f,0.077f,0.11f),Vector3(0.20f,1.88f,-4.52f))
     private val hubMarkers: MutableList<Entity> = mutableListOf()
     init {
         root.setName("learning_scene_owner")
+        root.addChild(baffle);baffle.enabled=false
         root.addChild(stoneBox)
         root.addChild(seamBox)
         root.addChild(plinthBox)
-        root.addChild(box(Vector3(12f,10f,0.05f),unlit(0.015f,0.023f,0.043f),Vector3(0f,1.7f,-4.0f)))
         root.addChild(Entity().apply {
             components.set(PointLightComponent(Color4(1f,0.80f,0.55f,1f),2000f,5f));transform().setPosition(Vector3(-0.3f,2.6f,-1.9f))
         })
@@ -218,6 +220,7 @@ private class LearningSceneObjects(private val capacity: Int) {
     }
     fun apply(frame: ExperimentFrame) {
         if(frame==applied) return;
+        baffle.enabled=frame.lesson!=null
         observation.enabled=frame.lesson!=null
         hubMarkers.forEach { it.enabled=frame.lesson==null }
         observation.transform().setPosition(if(frame.lesson!=null) Vector3(0.20f,1.9f,-3.2f) else Vector3(0.70f,1.65f,-3.1f))
