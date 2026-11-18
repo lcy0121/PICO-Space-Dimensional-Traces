@@ -55,7 +55,21 @@ private fun HubPanel(view: LearningView) {
         }
         return
     }
-    Panel(Modifier.width(700.dp).height(600.dp)) {
+    Panel(Modifier.width(700.dp).height(600.dp),footer={
+        Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+            Action("中枢档案",view.enabled,icon=R.drawable.ic_archive) {
+                view.act(com.lcy.spatiallearning.state.LearningAction.OpenArchiveClue())
+                nav.openWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG)
+            }
+            if(view.state.lastLesson!=null) {
+                Action("继续上次探索",view.enabled) { view.send(InputIntent.Resume) }
+            }
+        }
+        Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+            Action("设置与进度") { nav.openWindowContainer(LearningWindows.SETTINGS,LearningWindows.TAG) }
+            Action("退出应用") { confirmExit=true }
+        }
+    }) {
         Heading("维迹")
         Body("环轨观测站 · 机器学习的几何之旅")
         Caption("从这里开始")
@@ -66,12 +80,6 @@ private fun HubPanel(view: LearningView) {
             Action(lesson.title+(if(progress.visited.isEmpty()) "  ·  开始探索" else "  ·  继续探索"),view.enabled,Modifier.fillMaxWidth(),
                 icon=if(id==LessonId.PROJECTION) R.drawable.ic_projection else R.drawable.ic_mapping) { view.send(InputIntent.Open(id)) }
             Caption(if(id==LessonId.PROJECTION) "压成二维时，保留了什么，又丢失了什么？" else "换一种表示，为什么更容易分开？")
-        }
-        Action("中枢档案",view.enabled,icon=R.drawable.ic_archive) { view.act(com.lcy.spatiallearning.state.LearningAction.OpenArchiveClue());nav.openWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG) }
-        if(view.state.lastLesson!=null) Action("继续上次探索",view.enabled) { view.send(InputIntent.Resume) }
-        Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            Action("设置与进度") { nav.openWindowContainer(LearningWindows.SETTINGS,LearningWindows.TAG) }
-            Action("退出应用") { confirmExit=true }
         }
     }
 }

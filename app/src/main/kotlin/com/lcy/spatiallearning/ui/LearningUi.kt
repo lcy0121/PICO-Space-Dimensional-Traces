@@ -53,7 +53,8 @@ fun LearningAccess(content: @Composable (LearningView)->Unit) {
 }
 
 @Composable
-fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnScope.()->Unit={},bodyLabel: String?=null,content: @Composable ColumnScope.()->Unit) {
+fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnScope.()->Unit={},bodyLabel: String?=null,
+          footer: @Composable ColumnScope.()->Unit={},content: @Composable ColumnScope.()->Unit) {
     // design-style: opaque-root — Stage attachment has no glass; independent windows disable system glass.
     Column(modifier.clip(RoundedCornerShape(24.dp))
         .background(LearningPalette.panel)
@@ -61,6 +62,7 @@ fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnSc
         .padding(28.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
         header()
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).semantics { if(bodyLabel!=null) contentDescription=bodyLabel },verticalArrangement=Arrangement.spacedBy(14.dp),content=content)
+        footer()
     }
 }
 @Composable fun Heading(text: String) { Text(text,fontSize=34.sp,color=LearningPalette.heading) }

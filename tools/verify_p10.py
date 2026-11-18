@@ -139,7 +139,12 @@ def offline_course(d):
     d.click('关闭控制')
     d.picture('mapping')
     d.click('返回中枢',scroll='显式非线性特征映射')
-    d.click('退出应用',scroll='从这里开始'); d.click('离开学习空间')
+    d.expect('继续上次探索')
+    d.picture('returning-hub')
+    d.click('设置与进度')
+    d.expect('关闭设置')
+    d.click('关闭设置')
+    d.click('退出应用'); d.click('离开学习空间')
     expect_players(d,pid,0)
 
 
