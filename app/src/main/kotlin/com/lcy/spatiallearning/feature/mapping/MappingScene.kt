@@ -32,21 +32,30 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
 @Composable fun MappingScene(view: LearningView,f: MappingFrame?) {
     if(f==null) return
     val nav=LocalSpatialNavigator.current
-    Panel(Modifier.width(980.dp).height(330.dp)) {
+    Panel(Modifier.width(980.dp).height(330.dp),bodyKey=view.context?.stepId,footer={
+        Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+            Action("映射数据") { nav.openWindowContainer(LearningWindows.MAPPING_DATA,LearningWindows.TAG) }
+        }
+    }) {
         Body("显式映射 t = ${metric(f.amount)} · 平面 h = ${metric(f.height)}")
         Body("预测正类 ${f.truePositive+f.falsePositive} / 负类 ${f.trueNegative+f.falseNegative} · 符合目标 ${f.correct}/${f.samples.size}")
         Caption(f.boundaryText())
         Caption("原空间：方块为目标负类、球为目标正类；浅色外框表示预测正类。观察不改判定。")
         f.probe?.let { Caption("原空间十字／映射亮球探针（不计入样本）：(${metric(it.original.x)}, ${metric(it.original.y)}) → 高度 ${metric(it.lifted.z)}，预测${if(it.positive) "正" else "负"}类（≥含等号）") }
-        Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            Action("映射数据") { nav.openWindowContainer(LearningWindows.MAPPING_DATA,LearningWindows.TAG) }
-        }
+
     }
 }
 @Composable fun MappingDataPanel(view: LearningView) {
     val f=remember(view.state) { ExperimentPresenter.present(view.service.reducer.catalog,view.state).mapping }
-    Panel(header={Heading("映射数据");CloseWindow("关闭映射数据",LearningWindows.MAPPING_DATA);StorageNotice(view)}) {
+    var expanded by remember(view.state.currentLesson,view.service.reducer.step(view.state)?.id) { mutableStateOf(false) }
+    Panel(bodyLabel="映射数据正文",bodyKey=expanded,footer={
+        if(f!=null) Action(if(expanded) "收起全部样本" else "展开全部样本") { expanded=!expanded }
+    },header={Heading("映射数据");CloseWindow("关闭映射数据",LearningWindows.MAPPING_DATA);StorageNotice(view)}) {
         if(f==null) { Body("请先进入特征映射专题。");return@Panel }
+        if(expanded) {
+            f.samples.forEach { Caption("样本${it.index+1}：(${metric(it.original.x)}, ${metric(it.original.y)}) → z=${metric(it.lifted.z)}，目标${if(it.expected) "+" else "−"} / 预测${if(it.positive) "+" else "−"}") }
+            return@Panel
+        }
         Body("φₜ(x,y) = (x,y,t(x²+y²))；t是表示程度，不是训练进度。")
         Body("统一判别：t(x²+y²) ≥ h 为正类，等号包含在内。")
         f.samples.indices.chunked(4).forEach { group->Row(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
@@ -63,9 +72,7 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
         Caption("原空间固定0.18米/数据单位，映射空间固定0.13米/数据单位；不通过自动缩放夸大分离。三维采用(x,z,−y)显示，第三特征向上。")
         f.probe?.let { Body("十字探针不是新增训练样本：(${metric(it.original.x)}, ${metric(it.original.y)})，映射高度 ${metric(it.lifted.z)}，平面 ${metric(f.height)}，预测${if(it.positive) "正" else "负"}类。") }
         Caption("这演示显式特征映射与解析判别，不是自动训练SVM，也不保证当前映射能分开所有数据。")
-        var expanded by remember(view.state.currentLesson,view.service.reducer.step(view.state)?.id) { mutableStateOf(false) }
-        Action(if(expanded) "收起全部样本" else "展开全部样本") { expanded=!expanded }
-        if(expanded) f.samples.forEach { Caption("样本${it.index+1}：(${metric(it.original.x)}, ${metric(it.original.y)}) → z=${metric(it.lifted.z)}，目标${if(it.expected) "+" else "−"} / 预测${if(it.positive) "+" else "−"}") }
+
     }
 }
 @Composable fun MappingFeedback(view: LearningView,f: MappingFrame) {

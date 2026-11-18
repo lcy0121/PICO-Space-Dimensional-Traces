@@ -12,7 +12,16 @@ import com.pico.spatial.ui.design.Switch
 
 @Composable fun SettingsPanel(view: LearningView) {
     var confirmClear by remember { mutableStateOf(false) }
-    Panel(header={Heading("设置与进度");CloseWindow("关闭设置",LearningWindows.SETTINGS);StorageNotice(view)}) {
+    Panel(bodyLabel="设置正文",footer={
+        if(confirmClear) {
+            Body("清空全部学习进度、线索和设置？此操作无法撤销。")
+            Row(horizontalArrangement=Arrangement.spacedBy(14.dp)) {
+                Action("取消清空") { confirmClear=false }
+                Action("确认清空全部",view.enabled) { view.send(InputIntent.Act(LearningAction.ClearAll));confirmClear=false }
+            }
+        } else Action("清空全部进度",view.enabled) { confirmClear=true }
+        Caption("重置当前实验只复位参数；清空全部会移除所有专题记录。")
+    },header={Heading("设置与进度");CloseWindow("关闭设置",LearningWindows.SETTINGS);StorageNotice(view)}) {
         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) {
             Body("减少动态")
             SettingSwitch("减少动态开关",view.state.settings.reducedMotion,view.enabled) { view.send(InputIntent.Configure(reducedMotion=it)) }
@@ -32,14 +41,7 @@ import com.pico.spatial.ui.design.Switch
             val p=view.state.lessons.getValue(lesson.id)
             Caption("${lesson.title}：浏览 ${p.visited.size} 步，通过 ${p.exercises.values.count { it.solved }} 道自检")
         }
-        if(confirmClear) {
-            Body("清空全部学习进度、线索和设置？此操作无法撤销。")
-            Row(horizontalArrangement=Arrangement.spacedBy(14.dp)) {
-                Action("取消清空") { confirmClear=false }
-                Action("确认清空全部",view.enabled) { view.send(InputIntent.Act(LearningAction.ClearAll));confirmClear=false }
-            }
-        } else Action("清空全部进度",view.enabled) { confirmClear=true }
-        Caption("重置当前实验只复位参数；清空全部会移除所有专题记录。")
+
     }
 }
 

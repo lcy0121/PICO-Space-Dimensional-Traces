@@ -5,17 +5,13 @@ import com.lcy.spatiallearning.ui.theme.LearningPalette
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.annotation.DrawableRes
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.semantics
 import com.lcy.spatiallearning.R
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lcy.spatiallearning.platform.*
@@ -53,7 +49,7 @@ fun LearningAccess(content: @Composable (LearningView)->Unit) {
 }
 
 @Composable
-fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnScope.()->Unit={},bodyLabel: String?=null,
+fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnScope.()->Unit={},bodyLabel: String?=null,bodyKey: Any?=null,
           footer: @Composable ColumnScope.()->Unit={},content: @Composable ColumnScope.()->Unit) {
     // design-style: opaque-root — Stage attachment has no glass; independent windows disable system glass.
     Column(modifier.clip(RoundedCornerShape(24.dp))
@@ -61,7 +57,7 @@ fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnSc
         .border(1.dp,LearningPalette.trim,RoundedCornerShape(24.dp))
         .padding(28.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
         header()
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).semantics { if(bodyLabel!=null) contentDescription=bodyLabel },verticalArrangement=Arrangement.spacedBy(14.dp),content=content)
+        key(bodyKey) { PanelPages(Modifier.weight(1f),bodyLabel) { content() } }
         footer()
     }
 }

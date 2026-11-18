@@ -38,7 +38,14 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
     val f=frame;val p=f.displayed
     val focus=f.focusedSamples.last();val landing=f.landings.first { focus in it.indices }
     val showMetrics=step.id.substringAfter('.') in setOf("metrics","orientation","transfer","debrief","optional_zero")
-    Panel(Modifier.width(980.dp).height(330.dp)) {
+    Panel(Modifier.width(980.dp).height(330.dp),bodyKey=view.context?.stepId,footer={
+        Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+            Action("投影数据") { nav.openWindowContainer(LearningWindows.PROJECTION_DATA,LearningWindows.TAG) }
+            if(step.adjustable) Action(if(f.isPcaPreview) "返回手动结果" else "查看PCA结果",view.enabled && f.pcaProjection!=null) {
+                view.act(LearningAction.PreviewPca(!f.isPcaPreview))
+            }
+        }
+    }) {
         Body(if(f.isPcaPreview) "PCA 参考 · 本题仍按手动平面检查" else "手动结果 · ${f.points.size}个原始样本 / ${f.landings.size}个不同投影位置")
         if(f.isPcaPreview) Caption("${f.points.size}个原始样本 / ${f.landings.size}个不同投影位置 · 返回手动结果后再检查")
         if(showMetrics) {
@@ -52,20 +59,22 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
         }
         Caption(if(landing.indices.size>1) "${landing.indices.size}个样本同一落点：${landing.indices.joinToString("、") { (it+1).toString() }}；原始样本仍完整保留。" else "当前查看样本${focus+1} · 二维 ${f.points[focus].coordinates.label()}")
         if(p.zeroVariance) Caption("总方差为0，保留比例不适用；PCA没有有意义的主平面。")
-        Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            Action("投影数据") { nav.openWindowContainer(LearningWindows.PROJECTION_DATA,LearningWindows.TAG) }
-            if(step.adjustable) Action(if(f.isPcaPreview) "返回手动结果" else "查看PCA结果",view.enabled && f.pcaProjection!=null) {
-                view.act(LearningAction.PreviewPca(!f.isPcaPreview))
-            }
-        }
+
         if(step.adjustable && !f.isPcaPreview) Caption("查看PCA参考会记录为参考解释，不计独立作答。")
     }
 }
 
 @Composable fun ProjectionDataPanel(view: LearningView) {
     val f=remember(view.state) { ExperimentPresenter.present(view.service.reducer.catalog,view.state).projection }
-    Panel(header={ Heading("投影数据");CloseWindow("关闭投影数据",LearningWindows.PROJECTION_DATA);StorageNotice(view) }) {
+    var expanded by remember(view.state.currentLesson,view.service.reducer.step(view.state)?.id) { mutableStateOf(false) }
+    Panel(bodyLabel="投影数据正文",bodyKey=expanded,footer={
+        if(f!=null) Action(if(expanded) "收起全部样本" else "展开全部样本") { expanded=!expanded }
+    },header={ Heading("投影数据");CloseWindow("关闭投影数据",LearningWindows.PROJECTION_DATA);StorageNotice(view) }) {
         if(f==null) { Body("请先进入投影专题。");return@Panel }
+        if(expanded) {
+            f.points.forEach { sample -> Caption("${sample.index+1}：x ${sample.original.label()} → y ${sample.coordinates.label()} → x̂ ${sample.reconstructed.label()}") }
+            return@Panel
+        }
         Body(if(f.isPcaPreview) "正在查看 PCA 参考" else "正在查看手动结果")
         Caption("实心点是原始样本，空心方框是重构；右侧二维记录只保存平面内的两个坐标。")
         Body("查看样本（仅查看，不代替答题选择）")
@@ -93,9 +102,7 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
             else -> "PCA在中心化数据上求解保留方差最大的主平面；向量符号不代表不同答案。"
         })
         Caption("当前单位基 u = ${p.basis.u.label()}；v = ${p.basis.v.label()}")
-        var expanded by remember(view.state.currentLesson,view.service.reducer.step(view.state)?.id) { mutableStateOf(false) }
-        Action(if(expanded) "收起全部样本" else "展开全部样本") { expanded=!expanded }
-        if(expanded) f.points.forEach { sample -> Caption("${sample.index+1}：x ${sample.original.label()} → y ${sample.coordinates.label()} → x̂ ${sample.reconstructed.label()}") }
+
     }
 }
 

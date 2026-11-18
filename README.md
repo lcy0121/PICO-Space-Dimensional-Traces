@@ -20,7 +20,7 @@
 
 ## 使用
 
-从中枢任选专题或继续最近步骤，目录自由跳转，无答对／解谜前置锁。讲解、控制、设置和数据窗口可主动开关；编号、预置、滑块／步进、点选与检查共用同一状态。观察与实验参数分别重置，不自动移动镜头。主动检查才记尝试；可重试、取提示／看解释，回顾保留帮助来源，不把参考后完成称独立掌握。
+从中枢任选专题或继续最近步骤，目录自由跳转，无答对／解谜前置锁。长内容可点「正文下页／正文上页」或滚动阅读，页码显示目前位置。「上一步／下一步」切换课程步骤。讲解、控制、设置和数据窗口可主动开关；编号、预置、滑块／步进、点选与检查共用同一状态。观察与实验参数分别重置，不自动移动镜头。主动检查才记尝试；可重试、取提示／看解释，回顾保留帮助来源，不把参考后完成称独立掌握。
 
 投影显示实心原始点、空心重构、当前查看组残差与二维记录板，明确8样本／4落点；数据窗可查均值、中心化、二维、重构和误差。真实PCA预览保留手动平面，返回手动再检查；精确／近似接受分开解释，零方差比例显示“不适用”。
 
@@ -63,6 +63,7 @@ stop→launch清理更新后旧任务状态，结束也用stop。当前为0.1.0-
 | --- | --- |
 | `python3 tools/verify_p07.py --device emulator-5554 --out app/build/reports/p07`；P08替换为`verify_p08.py`与对应out | 先装产品及androidTest两APK；`--smoke`仅缩短路径；P07多根公共UiAutomation，不代表空间手柄／手势 |
 | `python3 tools/verify_p09.py --device emulator-5554 --out app/build/reports/p09` | 仅产品APK，ROM公共query／act，无辅助服务；`--learning-only`／`--visual-only`分别核零线索学习／空间截图 |
+| `python3 tools/verify_panel_layout.py --device emulator-5554 --out app/build/reports/panel-layout` | 两专题摘要、六个辅助窗口、长正文末页、逐点数据和自检反馈 |
 | `python3 tools/verify_p10.py --device emulator-5554 --out app/build/reports/p10` | 开发模拟器，原生FOV截图、模型加载、离线声音、切章、静音与离开应用 |
 | `python3 tools/verify_a00_t05.py --device emulator-5554 --out app/build/reports/a00-t05` | 仅当前产品APK，核真实可见owner、全部启用点与动作；不把hidden或契约代表项当全池通过 |
 
