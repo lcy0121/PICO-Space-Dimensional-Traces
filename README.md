@@ -6,7 +6,7 @@
 
 源于[PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/)，报名名“维迹空间团队”，用户与AI辅助开发，同伴参与P10首稿。[仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)保持私有；项目[MIT](LICENSE)，第三方遵循各自[告知](THIRD_PARTY_NOTICES.md)。
 
-**当前P01–P10已完成：**黑石中枢、两主专题、自检、精确控件、本机进度及可选叙事档案已通过模拟器验收。P10黑金环轨观测站与离线声音已在模拟器交付，美术方向已定稿。P11学习试用、P14真机仍待完成；暂无发布APK下载。每个专题的设计时长为10–15分钟，实际用时将在试用中记录。
+**已交付**　黑金环轨中枢、投影／PCA、显式特征映射、两份可选档案和离线声音，均经过PICO模拟器验证。每个主专题设计为10–15分钟。下一项是P11学习者试用，头显实测排在P14。
 
 ![环轨观测站中枢，PICO模拟器原生视场](media/p10-observatory.png)
 
@@ -15,7 +15,7 @@
 | 投影／PCA | 8步主线＋2可选；4核心题＋零方差题，含重叠、重构、指标、真实PCA、迁移 |
 | 显式特征映射 | 6步主线＋1可选；4核心题，含连续表示、分隔平面、原空间边界与迁移 |
 | 叙事档案 | 两份带科幻悬念的可选记录，匹配／提示／直接查看，收集后读短结尾 |
-| 距离／KNN、PCA分类反例 | P12待范围决定，当前不可用 |
+| 后续专题 | 独立KNN近邻观测台排在P11试用之后；PCA分类反例待选 |
 | 美术／声音 | 炭黑甲板与香槟金轨道环绕黑石，远处可见塔群、星带与带环行星；进入实验后数据有独立暗色衬面。含环境底噪、反馈短音和17段普通话讲解 |
 
 ## 使用
@@ -55,24 +55,20 @@ pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 
 stop→launch清理更新后旧任务状态，结束也用stop。当前为0.1.0-dev、本机debug签名、最低API35、arm64-v8a，非发布包；core纯JVM测试无需Android／头显。
 
-## 验证边界
+## 验证
 
-本轮主机回归**189 JVM＋40 Python**、debug／androidTest构建通过；P10的lint为0 error／13 warning／1 hint。新构建不自动继承旧APK的原生验收；确切SHA／报告范围见history。
+本地构建与测试命令见上。原生回归脚本使用 `python3 tools/脚本名 --device emulator-5554 --out 输出目录`，作用如下。
 
-| 原生入口 | 准备与范围 |
+| 脚本 | 设备验证内容 |
 | --- | --- |
-| `python3 tools/verify_p07.py --device emulator-5554 --out app/build/reports/p07`；P08替换为`verify_p08.py`与对应out | 先装产品及androidTest两APK；`--smoke`仅缩短路径；P07多根公共UiAutomation，不代表空间手柄／手势 |
-| `python3 tools/verify_p09.py --device emulator-5554 --out app/build/reports/p09` | 仅产品APK，ROM公共query／act，无辅助服务；`--learning-only`／`--visual-only`分别核零线索学习／空间截图 |
-| `python3 tools/verify_panel_layout.py --device emulator-5554 --out app/build/reports/panel-layout` | 两专题摘要、六个辅助窗口、长正文末页、逐点数据和自检反馈 |
-| `python3 tools/verify_p10.py --device emulator-5554 --out app/build/reports/p10` | 开发模拟器，原生FOV截图、模型加载、离线声音、切章、静音与离开应用 |
-| `python3 tools/verify_a00_t05.py --device emulator-5554 --out app/build/reports/a00-t05` | 仅当前产品APK，核真实可见owner、全部启用点与动作；不把hidden或契约代表项当全池通过 |
+| `verify_p07.py`、`verify_p08.py` | 两个完整专题；需同时安装产品和 androidTest APK。加 `--smoke` 只走简短路径。 |
+| `verify_p09.py` | 默认走完整档案收集；`--learning-only` 验证零线索学习，`--visual-only` 核对档案画面。 |
+| `verify_panel_layout.py` | 两专题摘要、六个辅助窗、翻页、样本清单、自检反馈和切窗。 |
+| `verify_p10.py` | 美术加载、原生视场、离线声音、静音和退出。 |
+| `verify_a00_t05.py` | 当前公开空间节点、全体启用样本和实际点选／调参。 |
 
-脚本仅用于受信任开发模拟器：先完整备份进度原件／摘要／不存在清单，结束核恢复原件、Wi-Fi与普通启动；副本留本机输出目录，不随Git／APK分发。P05为独立存储探针，P03旧实验台／P06单根脚本不代替当前课程验收。PNG保护只读原件，仅覆盖明显表面／标题丢失，不证明全部视觉质量。P13-T02的两项非阻断工具缺口见plan。
-
-Spatial契约刷新用`python3 tools/spatial_contract.py`，再执行`pico-cli accessibility project-audit --project . --format json`。A00-T05静态0error／0排除；正式Stage与独立临时P03入口包分场景验收全部owner及动态点池，正式产品不提供验证台入口。TalkBack／真机命中仍未验收。CLI长任务可选，默认直接开发；Three.js迁移不用于本原生工程；在线SGS仅P10候选制作工具，未引入生成素材或运行时联网。
+设备脚本用于受信任的开发模拟器，结果及进度原件保存在本机。契约刷新用 `python3 tools/spatial_contract.py`，再运行 `pico-cli accessibility project-audit --project . --format json`。确切安装包、测试成绩与恢复结果见[历史](history.md)。
 
 ## 开发资料
-
-深邃、安静、清楚的黑石中枢，以暖光和知识对象引导；解谜不锁课，原创／适用授权资源，电影文学仅氛围参考。
 
 [设计](design.md)记录产品与体验；[技术栈](technology_stack.md)记录实现／版本；[计划](plan.md)记录P／A／T项与下一批；[历史](history.md)记录过程、验收及可逐字恢复的旧稿；[规则](AGENTS.md)约束开发与逐命令Git权限。[第三方告知](THIRD_PARTY_NOTICES.md)记录实际依赖／资源许可。
