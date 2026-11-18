@@ -84,6 +84,7 @@ def course(d):
     action(d,'learning.plane','重置观察');action(d,'learning.plane','增加平面参数')
     assert d.saved()['lessons']['PROJECTION']['parameters']!=before['PROJECTION']['parameters']
     d.click('实验控制');d.click('参数',role=None)
+    nodes(d,'projection-with-controls',8)
     d.click('查看PCA结果',scroll='实验控制正文')
     q=d.query();plane=next(n for g in ['controls','content'] for n in q.get(g,[]) if n.get('semanticId')=='learning.plane')
     assert '正在显示PCA参考' in plane['value'],plane
@@ -100,7 +101,9 @@ def course(d):
     after=d.saved()['lessons'];assert after['MAPPING']['parameters']['height']==before['MAPPING']['parameters']['height']+.25
     assert after['MAPPING']['parameters']['amount']==before['MAPPING']['parameters']['amount']
     action(d,'learning.sample.8','click');nodes(d,'mapping-selected-eight',8)
-    d.click('中枢档案');d.expect('已收集 0/2');d.click('关闭档案')
+    d.click('中枢档案');d.expect('已收集 0/2')
+    nodes(d,'mapping-with-archive',8);action(d,'learning.sample.1','click')
+    d.click('关闭档案')
     d.click('返回中枢',scroll='显式非线性特征映射');audit(d,'hub-final',['learning.panel.primary'])
 
 
@@ -120,22 +123,29 @@ def prototype_course(d):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--prototype',action='store_true');p.add_argument('--device',required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
     if not a.device.startswith('emulator-'):raise SystemExit('Development emulator only')
-    a.out.mkdir(parents=True,exist_ok=True);d=(PrototypeDriver if a.prototype else SpatialDriver)(a.device,a.out)
+    driver=(PrototypeDriver if a.prototype else SpatialDriver)(a.device,a.out)
+    case='a00-t05-dormant-prototype-harness' if a.prototype else 'a00-t05-current-product-spatial'
+    run_emulator_course(driver,case,prototype_course if a.prototype else course)
+
+
+def run_emulator_course(d,case,walkthrough):
+    if not d.device.startswith('emulator-'):raise ValueError('Development emulator only')
+    d.out.mkdir(parents=True,exist_ok=True)
     result={k:False for k in ['passed','checksPassed','progressRestored','wifiRestored','appRestored']}
-    result.update(device=a.device,case='a00-t05-dormant-prototype-harness' if a.prototype else 'a00-t05-current-product-spatial',records=d.records,apkSha256=hashlib.sha256(Path('app/build/outputs/apk/debug/app-debug.apk').read_bytes()).hexdigest())
-    report=a.out/'verification.json';backup=None;wifi=None;anr=None;start=time.monotonic()
+    result.update(device=d.device,case=case,records=d.records,apkSha256=hashlib.sha256(Path('app/build/outputs/apk/debug/app-debug.apk').read_bytes()).hexdigest())
+    report=d.out/'verification.json';backup=None;wifi=None;anr=None;start=time.monotonic()
     try:
         wifi=d.shell('settings','get','global','wifi_on').stdout.strip();assert wifi in ('0','1')
-        anr=d.shell('dumpsys','activity','lastanr').stdout;(a.out/'pre-existing-anr.txt').write_text(anr)
-        d.stop();backup=ProgressBackup.capture(a.out,{n:d.read(n) for n in FILES});result['backupPath']=str(backup.path)
+        anr=d.shell('dumpsys','activity','lastanr').stdout;(d.out/'pre-existing-anr.txt').write_text(anr)
+        d.stop();backup=ProgressBackup.capture(d.out,{n:d.read(n) for n in FILES});result['backupPath']=str(backup.path)
         d.clear();d.shell('svc','wifi','disable');d.shell('logcat','-b','crash','-c');d.launch()
-        (prototype_course if a.prototype else course)(d)
-        current=d.shell('dumpsys','activity','lastanr').stdout;(a.out/'anr.txt').write_text(current);assert not new_product_anr(anr,current,PACKAGE)
-        crash=d.shell('logcat','-b','crash','-d').stdout;(a.out/'crash.txt').write_text(crash);assert not crash.strip()
+        walkthrough(d)
+        current=d.shell('dumpsys','activity','lastanr').stdout;(d.out/'anr.txt').write_text(current);assert not new_product_anr(anr,current,PACKAGE)
+        crash=d.shell('logcat','-b','crash','-d').stdout;(d.out/'crash.txt').write_text(crash);assert not crash.strip()
         result['checksPassed']=True
     except BaseException as e:
         result['error']=repr(e)
-        try:(a.out/'failure-snapshot.json').write_text(json.dumps(d.query(),ensure_ascii=False,indent=2)+'\n')
+        try:(d.out/'failure-snapshot.json').write_text(json.dumps(d.query(),ensure_ascii=False,indent=2)+'\n')
         except Exception as other:result['snapshotError']=repr(other)
         raise
     finally:
@@ -149,16 +159,16 @@ def main():
             d.shell('svc','wifi','enable' if wifi=='1' else 'disable')
             return d.shell('settings','get','global','wifi_on').stdout.strip()==wifi
         def normal_launch():
-            d.launch();last=d.shell('dumpsys','activity','lastanr').stdout;(a.out/'restored-anr.txt').write_text(last)
+            d.launch();last=d.shell('dumpsys','activity','lastanr').stdout;(d.out/'restored-anr.txt').write_text(last)
             assert anr is None or not new_product_anr(anr,last,PACKAGE)
-            crash=d.shell('logcat','-b','crash','-d').stdout;(a.out/'restored-crash.txt').write_text(crash);assert not crash.strip()
+            crash=d.shell('logcat','-b','crash','-d').stdout;(d.out/'restored-crash.txt').write_text(crash);assert not crash.strip()
             return True
         try:
             restore_native_state(result,restore_progress,restore_wifi,normal_launch)
         finally:
             result['passed']=all(result[k] for k in ['checksPassed','progressRestored','wifiRestored','appRestored'])
             result['automatedElapsedSeconds']=round(time.monotonic()-start,3);report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
-    print('A00-T05 prototype harness PASS; originals and Wi-Fi restored; probe launcher restarted' if a.prototype else 'A00-T05 native PASS; originals, Wi-Fi and normal product launch restored',flush=True)
+    print(case,'PASS; original progress, Wi-Fi and launch restored',flush=True)
 
 
 if __name__=='__main__':main()

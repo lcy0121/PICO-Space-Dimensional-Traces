@@ -8,6 +8,7 @@ import com.pico.spatial.ui.design.SegmentItem
 import com.pico.spatial.ui.design.Text
 import com.pico.spatial.ui.design.PicoTheme
 import androidx.compose.ui.Modifier
+import com.lcy.spatiallearning.R
 import androidx.compose.ui.unit.dp
 import com.lcy.spatiallearning.content.*
 import com.lcy.spatiallearning.core.lesson.*
@@ -30,26 +31,28 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
     val id=view.state.currentLesson ?: return
     val lesson=view.service.reducer.catalog.lessons.getValue(id)
     val p=view.state.lessons.getValue(id);val step=lesson.steps.first { it.id==p.stepId };val index=lesson.steps.indexOf(step)
-    Panel(Modifier.width(620.dp).height(510.dp)) {
+    Panel(Modifier.width(620.dp).height(510.dp),bodyKey=step.id,header={
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            Action("返回中枢",view.enabled) { view.act(LearningAction.ReturnHub) }
-            Action("设置") { nav.openWindowContainer(LearningWindows.SETTINGS,LearningWindows.TAG) }
+            Action("返回中枢",view.enabled,icon=R.drawable.ic_hub) { view.act(LearningAction.ReturnHub) }
+            Action("设置") { LearningWindows.open(nav,LearningWindows.SETTINGS) }
         }
-        Heading(lesson.title)
-        Body("${index+1} / ${lesson.steps.size} · ${stepTitle(step.id)}")
-        Body(step.text)
-        StorageNotice(view)
-        Caption("原始样本与当前平面 · 观察不改变数学结果")
+    },footer={
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            Action("讲解与目录") { nav.openWindowContainer(LearningWindows.INFO,LearningWindows.TAG) }
-            Action("实验控制") { nav.openWindowContainer(LearningWindows.CONTROLS,LearningWindows.TAG) }
+            Action("讲解与目录") { LearningWindows.open(nav,LearningWindows.INFO) }
+            Action("实验控制") { LearningWindows.open(nav,LearningWindows.CONTROLS) }
+            Action("中枢档案",view.enabled,icon=R.drawable.ic_archive) { view.act(LearningAction.OpenArchiveClue(step.clueId));LearningWindows.open(nav,LearningWindows.ARCHIVE) }
         }
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             Action("上一步",view.enabled && index>0) { view.context?.let { view.send(InputIntent.Step(lesson.steps[index-1].id,it)) } }
             Action("下一步",view.enabled && index<lesson.steps.lastIndex) { view.context?.let { view.send(InputIntent.Step(lesson.steps[index+1].id,it)) } }
         }
-        Action("中枢档案",view.enabled) { view.act(LearningAction.OpenArchiveClue(step.clueId));nav.openWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG) }
-        Caption("已浏览 ${p.visited.size} 步 · 已通过 ${p.exercises.values.count { it.solved }} 道自检（不代表掌握认证）")
+    }) {
+        Heading(lesson.title)
+        Body("${index+1} / ${lesson.steps.size} · ${stepTitle(step.id)}")
+        Body(step.text)
+        StorageNotice(view)
+
+        Caption("已浏览 ${p.visited.size} 步 · 已通过 ${p.exercises.values.count { it.solved }} 道自检")
         if(id==LessonId.PROJECTION && step.id=="projection.debrief") ProjectionCompletionPanel(view)
         if(id==LessonId.MAPPING && step.id=="mapping.debrief") MappingCompletionPanel(view)
     }
@@ -63,6 +66,9 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
             val lesson=view.service.reducer.catalog.lessons.getValue(id);val p=view.state.lessons.getValue(id)
             val step=lesson.steps.first { it.id==p.stepId }
             Body(stepTitle(step.id));Body(step.text)
+            val app=androidx.compose.ui.platform.LocalContext.current.applicationContext as com.lcy.spatiallearning.platform.SpatialApplication
+            DisposableEffect(step.id) { onDispose { app.audio.stopVoice() } }
+            Action("朗读／重播本步讲解",view.enabled && view.state.settings.audioEnabled && view.state.settings.voiceLevel>0) { app.audio.narrate(step.id) }
             val archive=view.service.reducer.catalog.archive.fragments.values.single { it.lesson==id }
             if(step.id.endsWith(".entry") || step.id.endsWith(".debrief")) {
                 Caption("虚构档案 · 可选")
@@ -71,7 +77,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
             step.clueId?.let { key ->
                 Action("打开本题记录附注",view.enabled) {
                     view.act(LearningAction.OpenArchiveClue(key))
-                    archiveNavigator.openWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG)
+                    LearningWindows.open(archiveNavigator,LearningWindows.ARCHIVE)
                 }
             }
             step.exerciseId?.let { key ->
@@ -81,9 +87,14 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
                 else Action("查看本题解释",view.enabled) { view.act(LearningAction.Explain) }
             }
             Caption("可任意跳转；进入该步时加载题设初始参数。")
-            lesson.steps.forEachIndexed { i,s ->
-                Action("${i+1}. ${stepTitle(s.id)}${if(s.optional) "（可选）" else ""}",view.enabled,Modifier.fillMaxWidth()) {
-                    view.context?.let { view.send(InputIntent.Step(s.id,it)) }
+            lesson.steps.withIndex().chunked(2).forEach { pair ->
+                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                    pair.forEach { (i,entry) ->
+                        Action("${i+1}. ${stepTitle(entry.id)}${if(entry.optional) "（可选）" else ""}",view.enabled,Modifier.weight(1f)) {
+                            view.context?.let { view.send(InputIntent.Step(entry.id,it)) }
+                        }
+                    }
+                    if(pair.size==1) Spacer(Modifier.weight(1f))
                 }
             }
         }
@@ -93,24 +104,28 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
 @Composable fun ExperimentControls(view: LearningView) {
     val frame=remember(view.state) { ExperimentPresenter.present(view.service.reducer.catalog,view.state) }
     val projection=frame.projection;val mapping=frame.mapping
-    Panel(bodyLabel="实验控制正文",header={
+    val id=view.state.currentLesson
+    val key=view.context
+    val activeStep=view.service.reducer.step(view.state)
+    var section by remember(activeStep?.id) { mutableStateOf(if(activeStep?.exerciseId!=null) 2 else 0) }
+    Panel(bodyLabel="实验控制正文",bodyKey=Pair(activeStep?.id,section),header={
         Heading("实验控制");CloseWindow("关闭控制",LearningWindows.CONTROLS)
         StorageNotice(view)
         if(projection!=null) ProjectionResultFeedback(view,projection) else if(mapping!=null) MappingFeedback(view,mapping) else Feedback(view.state.feedback)
-    }) {
-        val id=view.state.currentLesson;val key=view.context
-        if(id==null || key==null) Body("已返回中枢，请先进入一个专题。") else {
-            val p=view.state.lessons.getValue(id);val step=view.service.reducer.step(view.state)!!
-            Body(stepTitle(step.id))
-            var section by remember(step.id) { mutableStateOf(if(step.exerciseId!=null) 2 else 0) }
+        if(key!=null) {
             SegmentControl {
                 listOf("观察","参数","自检","对照").forEachIndexed { index,label ->
                     SegmentItem(selected=section==index,title={Text(label,fontSize=20.sp,color=PicoTheme.colorScheme.labelPrimaryLight)},onClick={
                         section=index
-                        if(view.enabled) view.send(InputIntent.Mode(if(index==1 && step.adjustable) ManipulationMode.PARAMETERS else ManipulationMode.OBSERVE,key))
+                        if(view.enabled) view.send(InputIntent.Mode(if(index==1 && activeStep?.adjustable==true) ManipulationMode.PARAMETERS else ManipulationMode.OBSERVE,key))
                     })
                 }
             }
+        }
+    }) {
+        if(id==null || key==null || activeStep==null) Body("已返回中枢，请先进入一个专题。") else {
+            val p=view.state.lessons.getValue(id);val step=activeStep
+            Body(stepTitle(step.id))
             if(section!=2) Caption("拖动模式：${if(view.mode==ManipulationMode.OBSERVE) "观察模型" else "调整实验参数"}")
             when(section) {
                 0 -> {
@@ -120,7 +135,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
                 Action("向右看",view.enabled) { view.nudge(Control.VIEW_YAW,15.0) }
                 Action("俯视",view.enabled) { view.nudge(Control.VIEW_PITCH,-10.0) }
                 Action("仰视",view.enabled) { view.nudge(Control.VIEW_PITCH,10.0) }
-                Action("重置观察",view.enabled) { view.act(LearningAction.ResetObservation) }
+                Action("重置观察",view.enabled,icon=R.drawable.ic_reset) { view.act(LearningAction.ResetObservation) }
             }
                 }
                 1 -> {
@@ -137,7 +152,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
                     Parameter(view,"平面 h",Control.HEIGHT,p.parameters.height,-1f..12f,0.25)
                 }
                 Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                    Action("重置实验",view.enabled) { view.act(LearningAction.ResetExperiment) }
+                    Action("重置实验",view.enabled,icon=R.drawable.ic_reset) { view.act(LearningAction.ResetExperiment) }
                     Action("停止调整",view.enabled) { view.send(InputIntent.Cancel(key)) }
                 }
                 Caption("停止调整保留已确认参数；重置实验恢复题设。")
@@ -187,10 +202,10 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
 @Composable private fun Feedback(result: AssessmentResult?) {
     val text=when(result) {
         AssessmentResult.Correct->"本次检查正确。可以继续探索或查看解释。"
-        is AssessmentResult.AcceptedApproximation->"达到本题容差，近似结果可接受。可以继续探索或查看解释。"
+        is AssessmentResult.AcceptedApproximation->"近似解已达到本题目标。"
         is AssessmentResult.TryAgain->"尚未达到本题目标，请检查选择与当前参数；可重试或查看提示。"
         is AssessmentResult.InvalidInput->"请先完成本题选择，再检查。"
-        AssessmentResult.NotApplicable->"当前比例不适用，不能当作自动正确。"
+        AssessmentResult.NotApplicable->"当前比例没有定义。"
         null->null
     }
     if(text!=null) Body(text)

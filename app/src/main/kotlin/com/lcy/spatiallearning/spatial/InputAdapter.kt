@@ -15,7 +15,7 @@ sealed interface InputIntent {
     data class Set(val control: Control,val value: Double,val context: InputContext): InputIntent
     data class Nudge(val control: Control,val delta: Double,val context: InputContext): InputIntent
     data class Act(val action: LearningAction,val context: InputContext?=null): InputIntent
-    data class Configure(val audio: Boolean?=null,val reducedMotion: Boolean?=null): InputIntent
+    data class Configure(val audio: Boolean?=null,val reducedMotion: Boolean?=null, val ambient: Int?=null, val cue: Int?=null, val voice: Int?=null): InputIntent
     data class ToggleSample(val index: Int,val context: InputContext): InputIntent
     data class Mode(val mode: ManipulationMode,val context: InputContext): InputIntent
     data class Drag(val dx: Double,val dy: Double,val mode: ManipulationMode,val context: InputContext): InputIntent
@@ -110,7 +110,8 @@ class InputAdapter(private val service: LearningService, scope: CoroutineScope) 
         if(expected!=null && expected!=mutableContext.value) return false
         val before=currentContext()
         val action=when(intent) {
-            is InputIntent.Configure -> service.state.value.settings.let { LearningAction.Configure(it.copy(audioEnabled=intent.audio ?: it.audioEnabled,reducedMotion=intent.reducedMotion ?: it.reducedMotion)) }
+            is InputIntent.Configure -> service.state.value.settings.let { LearningAction.Configure(it.copy(audioEnabled=intent.audio ?: it.audioEnabled,reducedMotion=intent.reducedMotion ?: it.reducedMotion,
+                ambientLevel=intent.ambient ?: it.ambientLevel, cueLevel=intent.cue ?: it.cueLevel, voiceLevel=intent.voice ?: it.voiceLevel)) }
             is InputIntent.Open -> if(service.state.value.lessons[intent.lesson]?.visited?.isNotEmpty()==true) LearningAction.Continue(intent.lesson) else LearningAction.Enter(intent.lesson)
             InputIntent.Resume -> LearningAction.Continue()
             is InputIntent.Step -> LearningAction.Enter(intent.context.lesson,intent.id)

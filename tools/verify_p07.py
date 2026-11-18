@@ -109,7 +109,7 @@ def run_course(d, smoke=False):
     next_step('4 / 10 · 记录与重构')
     d.expect('重构 (-1.000, -3.000, 3.000)');picture('reconstruction-native')
     layer=control('自检');d.choose('唯一确定原始样本',layer);d.choose('检查',layer)
-    d.expect('不能唯一选择原样本');d.choose('查看解释',layer)
+    d.expect('平面两侧的样本可以投到同一个重构点');d.choose('查看解释',layer)
     d.choose('平面上的重构点',layer);d.choose('检查',layer);d.expect('本次检查正确')
     e=progress('projection.reconstruction');assert e['solved'] and e['afterExplanationCorrect'] and not e['independentCorrect']
     close(layer)
@@ -131,7 +131,7 @@ def run_course(d, smoke=False):
     d.choose('自检',layer);d.choose('保留相对中心的分散程度',layer);d.choose('检查',layer)
     d.expect('目标至少 92.00%');assert not progress('projection.retain_variance')['solved']
     d.choose('参数',layer);d.choose('XY平面',layer);d.choose('平面偏航 +',layer)
-    d.choose('自检',layer);d.choose('检查',layer);d.expect('近似结果可接受')
+    d.choose('自检',layer);d.choose('检查',layer);d.expect('近似解已达到本题目标')
     e=progress('projection.retain_variance');assert e['solved'] and e['afterExplanationCorrect'] and not e['independentCorrect']
     close(layer)
     next_step('7 / 10 · 换一组数据')
@@ -153,7 +153,7 @@ def run_course(d, smoke=False):
     assert d.saved()['lessons']==snapshot['lessons']
     d.choose('讲解与目录',primary());info=d.wait_find('关闭讲解')[0].get('layer-id')
     d.choose('9. 没有变化的样本（可选）',info);d.expect('9 / 10 · 没有变化的样本')
-    d.expect('保留 不适用 · 重构 MSE 0.000');d.expect('PCA没有有意义的主平面')
+    d.expect('保留 不适用 · 重构 MSE 0.000');d.expect('所有经过样本点的平面都能精确重构')
     picture('zero-variance-native')
     layer=control('自检');d.choose('不适用',layer);d.choose('检查',layer);d.expect('本次检查正确');close(layer)
     d.choose('返回中枢',primary());d.click('显式非线性特征映射  ·  开始探索');d.expect('1 / 7 · 开始观察')

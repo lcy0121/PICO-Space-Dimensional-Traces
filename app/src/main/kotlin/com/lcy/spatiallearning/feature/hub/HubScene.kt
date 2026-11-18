@@ -3,6 +3,7 @@ package com.lcy.spatiallearning.feature.hub
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import com.lcy.spatiallearning.R
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import com.lcy.spatiallearning.content.LessonId
@@ -15,6 +16,10 @@ fun HubScene(view: LearningView) {
     val navigator=LocalSpatialNavigator.current
     val lesson=view.state.currentLesson
     val step=lesson?.let { view.state.lessons.getValue(it).stepId }
+    val app=androidx.compose.ui.platform.LocalContext.current.applicationContext as com.lcy.spatiallearning.platform.SpatialApplication
+    DisposableEffect(app) { onDispose { app.audio.closeStage() } }
+    SideEffect { app.audio.update(view.state.settings,step) }
+    LaunchedEffect(view.state.feedback) { if (view.state.feedback!=null) app.audio.signal() }
     // Fixed id+tag reuses each native window. Context windows close when their data context leaves.
     LaunchedEffect(lesson,step) {
         navigator.closeWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG)
@@ -50,23 +55,31 @@ private fun HubPanel(view: LearningView) {
         }
         return
     }
-    Panel(Modifier.width(700.dp).height(600.dp)) {
+    Panel(Modifier.width(700.dp).height(600.dp),footer={
+        Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+            Action("中枢档案",view.enabled,icon=R.drawable.ic_archive) {
+                view.act(com.lcy.spatiallearning.state.LearningAction.OpenArchiveClue())
+                LearningWindows.open(nav,LearningWindows.ARCHIVE)
+            }
+            if(view.state.lastLesson!=null) {
+                Action("继续上次探索",view.enabled) { view.send(InputIntent.Resume) }
+            }
+        }
+        Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+            Action("设置与进度") { LearningWindows.open(nav,LearningWindows.SETTINGS) }
+            Action("退出应用") { confirmExit=true }
+        }
+    }) {
         Heading("维迹")
-        Body("机器学习的几何之旅")
+        Body("环轨观测站 · 机器学习的几何之旅")
         Caption("从这里开始")
         StorageNotice(view)
         for(id in listOf(LessonId.PROJECTION,LessonId.MAPPING)) {
             val lesson=view.service.reducer.catalog.lessons.getValue(id)
             val progress=view.state.lessons.getValue(id)
-            Action(lesson.title+(if(progress.visited.isEmpty()) "  ·  开始探索" else "  ·  继续探索"),view.enabled,Modifier.fillMaxWidth()) { view.send(InputIntent.Open(id)) }
+            Action(lesson.title+(if(progress.visited.isEmpty()) "  ·  开始探索" else "  ·  继续探索"),view.enabled,Modifier.fillMaxWidth(),
+                icon=if(id==LessonId.PROJECTION) R.drawable.ic_projection else R.drawable.ic_mapping) { view.send(InputIntent.Open(id)) }
             Caption(if(id==LessonId.PROJECTION) "压成二维时，保留了什么，又丢失了什么？" else "换一种表示，为什么更容易分开？")
         }
-        Action("中枢档案",view.enabled) { view.act(com.lcy.spatiallearning.state.LearningAction.OpenArchiveClue());nav.openWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG) }
-        if(view.state.lastLesson!=null) Action("继续上次探索",view.enabled) { view.send(InputIntent.Resume) }
-        Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            Action("设置与进度") { nav.openWindowContainer(LearningWindows.SETTINGS,LearningWindows.TAG) }
-            Action("退出应用") { confirmExit=true }
-        }
-        Caption("无需联网 · 进度保存在本机 · 可自由进入任一专题")
     }
 }

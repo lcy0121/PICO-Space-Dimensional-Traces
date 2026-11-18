@@ -17,12 +17,14 @@ sealed interface LearningStartup {
 }
 
 class SpatialApplication : Application() {
+    val audio by lazy { com.lcy.spatiallearning.audio.AudioController(this) }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val mutableLearning = MutableStateFlow<LearningStartup>(LearningStartup.Loading)
     val learning: StateFlow<LearningStartup> = mutableLearning.asStateFlow()
 
     override fun onCreate() {
         super.onCreate()
+        audio // Register lifecycle callbacks before the launch activity resumes.
         scope.launch {
             try {
                 val catalog = ContentRepository { name -> assets.open("content/$name").bufferedReader(Charsets.UTF_8).use { it.readText() } }.loadCatalog()

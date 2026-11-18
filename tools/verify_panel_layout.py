@@ -1,0 +1,146 @@
+"""Exercise the six auxiliary windows and Stage panels at their actual emulator sizes."""
+import argparse
+from pathlib import Path
+import re
+import time
+
+from verify_a00_t05 import SpatialDriver, run_emulator_course
+
+
+def window_nodes(driver, anchor):
+    snapshot = driver.query()
+    anchors = [n for n in snapshot['controls'] if n['name'] == anchor and n['role'] == 'Button']
+    assert len(anchors) == 1, (anchor, anchors)
+    return [n for group in ('controls', 'content') for n in snapshot[group]
+            if n.get('window') == anchors[0]['window']]
+
+
+def page_number(nodes):
+    labels = [n['name'] for n in nodes if re.fullmatch(r'\d+ / \d+', n['name'])]
+    assert len(labels) == 1, labels
+    return tuple(map(int, labels[0].split(' / ')))
+
+
+def turn(driver, anchor, forward=True):
+    nodes = window_nodes(driver, anchor)
+    page, total = page_number(nodes)
+    label = '正文下页' if forward else '正文上页'
+    button, = [n for n in nodes if n['name'] == label and n['role'] == 'Button']
+    ok, result = driver.act(label, node=button)
+    assert ok, result
+    expected = (page + (1 if forward else -1), total)
+    for _ in range(5):
+        if page_number(window_nodes(driver, anchor)) == expected:
+            driver.records.append({'windowAnchor':anchor, 'page':expected})
+            return
+        time.sleep(.2)
+    raise AssertionError((anchor, expected))
+
+
+def last_page(driver, anchor):
+    current, total = page_number(window_nodes(driver, anchor))
+    assert 1 <= current < total <= 20
+    for _ in range(total - current):
+        turn(driver, anchor)
+
+
+def check_data(driver, topic):
+    anchor = '关闭' + topic + '数据'
+    driver.click(topic + '数据')
+    driver.expect(anchor)
+    driver.click('查看8')
+    driver.expect('样本8 · 原坐标')
+    last_page(driver, anchor)
+    driver.picture(topic + '-details-last')
+    turn(driver, anchor, forward=False)
+    driver.click('展开全部样本')
+    driver.expect('收起全部样本')
+    # Check all sample rows even if wrapping on a particular ROM needs more than one page.
+    rows = set()
+    for _ in range(20):
+        nodes = window_nodes(driver, anchor)
+        for n in nodes:
+            match = re.match(r'(?:样本)?([1-8])：', n['name'])
+            if match:
+                rows.add(int(match[1]))
+        if not any(n['name'] == '正文下页' for n in nodes):
+            break
+        page, total = page_number(nodes)
+        if page == total:
+            break
+        turn(driver, anchor)
+    assert rows == set(range(1, 9)), rows
+    driver.picture(topic + '-all-samples')
+    driver.click('收起全部样本')
+    driver.expect('展开全部样本')
+    driver.click(anchor)
+
+
+def walkthrough(d):
+    d.click('设置与进度')
+    d.expect('关闭设置')
+    d.click('清空全部进度')
+    d.expect('确认清空全部')
+    d.picture('settings-confirm')
+    d.click('取消清空')
+    d.click('关闭设置')
+    d.click('中枢档案')
+    d.fragment('留下空白')
+    d.click('提示关系'); d.click('提示关系')
+    d.expect('提示 2/2')
+    d.picture('archive-hints')
+    d.click('直接查看')
+    d.expect('来源：曾直接查看')
+    d.click('关闭档案')
+
+    for topic, title in [('投影','投影与PCA'), ('映射','显式非线性特征映射')]:
+        d.click(title+'  ·  开始探索')
+        d.expect('1 / ')
+        d.picture(topic+'-summary')
+        check_data(d, topic)
+        d.click('讲解与目录')
+        d.expect('关闭讲解')
+        has_pages = any(n['name']=='正文下页' for n in window_nodes(d,'关闭讲解'))
+        if has_pages:
+            last_page(d,'关闭讲解')
+        tail = '10. 可选记录附注（可选）' if topic=='投影' else '7. 可选记录附注（可选）'
+        d.expect(tail)
+        d.picture(topic+'-directory-last')
+        d.click(tail)
+        lesson_key = 'PROJECTION' if topic == '投影' else 'MAPPING'
+        assert d.saved()['lessons'][lesson_key]['stepId'].endswith('.optional_annotation')
+        d.click('讲解与目录')
+        d.expect('关闭讲解')
+        nodes = window_nodes(d, '关闭讲解')
+        if any(n['name'] == '正文下页' for n in nodes):
+            assert page_number(nodes)[0] == 1, 'New step should open at the start of its explanation'
+        second_step = '2. 同一个落点' if topic == '投影' else '2. 改变特征表示'
+        d.click(second_step, scroll='讲解正文')
+        d.click('实验控制')
+        d.expect('关闭控制')
+        d.click('查看解释',scroll='实验控制正文')
+        d.click('检查',scroll='实验控制正文')
+        exercises = d.saved()['lessons'][lesson_key]['exercises'].values()
+        assert any(e['attempts'] > 0 and e['explanationViewed'] for e in exercises)
+        d.picture(topic+'-exercise-feedback')
+        d.click('观察',role=None)
+        d.expect('向左看')
+        # Switch auxiliary windows directly from the still-visible Stage menu.
+        d.click('设置')
+        d.expect('关闭设置')
+        for _ in range(8):
+            if '关闭控制' not in d.names():
+                break
+            time.sleep(.2)
+        d.absent('关闭控制')
+        d.click('关闭设置')
+        d.click('返回中枢')
+    d.expect('继续上次探索')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--device', required=True)
+    parser.add_argument('--out', required=True, type=Path)
+    args = parser.parse_args()
+    run_emulator_course(SpatialDriver(args.device, args.out), 'p10-panel-layout', walkthrough)

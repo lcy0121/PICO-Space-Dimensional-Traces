@@ -22,11 +22,12 @@ class MappingObjects(private val capacity: Int,observation: Entity,owner: Entity
     private val points=mutableListOf<Point>();private val predictions=mutableListOf<Entity>();private val curve=mutableListOf<Entity>()
     private val center=Entity();private val probe=Entity();private val probe3d=ModelEntity(sphere,pale)
     init {
-        board.setName("mapping_original_space");board.transform().setPosition(Vector3(1.93f,1.9f,-3.75f));owner.addChild(board)
+        board.setName("mapping_original_space");owner.addChild(board)
         mapped.setName("mapping_predictions");observation.addChild(mapped)
         board.addChild(center);board.addChild(probe);mapped.addChild(probe3d)
         board.enabled=false;mapped.enabled=false
     }
+    fun placeBoard(position: Vector3) { board.transform().setPosition(position) }
     suspend fun populate(alive: ()->Boolean) {
         delay(16);if(!alive()) return
         board.addChild(ModelEntity(owned(MeshResource.createPlane(1.65f,1.65f)),ink(.025f,.06f,.09f)).apply { transform().setPosition(Vector3(0f,0f,-.015f)) })

@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-更新：2026-11-15。本项目[MIT License](LICENSE)，Copyright (c) 2026 lcy0121；第三方各自条款独立适用，MIT不改变仓库私有性。告知结构参考[dsh-plugin-compat-check](https://github.com/lcy0121/dsh-plugin-compat-check/blob/main/THIRD_PARTY_NOTICES.md)，未复制其依赖／许可。
+2026-11-18。项目源码采用[MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方组件保留各自的许可与声明。
 
 ## 1. 当前范围与原文
 
@@ -61,20 +61,20 @@ P05–P09加载／状态／存档／输入／Presenter／原生窗口、程序�
 
 ## 6. 资源与候选
 
-已使用：[原创XML图标](app/src/main/res/drawable/ic_launcher.xml)、中文说明／提示／解释与两条内嵌线索、[assets/content](app/src/main/assets/content/)四份JSON及有限确定性枚举数据，均项目原创MIT；无外部字体、模型、纹理、音频或课程数据。P09新增archive.json、关系匹配与结尾为本项目AI辅助原创，2026-11-15按用户“增加一点科幻悬念”反馈修订，随项目MIT分发；未复制影视／课程原文或引入外部素材。许可告知本身是第三方原文。
+项目原创并按MIT分发的资源包括[四份课程JSON](app/src/main/assets/content/)、确定性枚举数据、中文文案、两份档案、两套配对及结尾。外部字体、课程数据和录音均未引入。
 
-每项新资源登记作者／来源URL、版本／取得日期、具体文件、许可／授权证据、修改、随APK分发权、署名与告知位置；自制随机数据写生成方法／种子，枚举注明无随机。课件、影视、音乐或网络图片可访问不等于可打包。生成产物另记工具、日期、提示词、输入来源、后续修改与项目路径，不自动标开源许可或冒称外部开源项目。
+**模型与图标。** 同伴提供的 `Dimensional-Traces-P10-Art` 首稿用Python、NumPy、Pillow和CairoSVG生成，来源包与首稿摘要见[原始清单](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/THIRD_PARTY_NOTICES.md#L64-L70)。保留原创矢量启动图标与六个由SVG转制的操作图标；投影虚线展开为逐段路径。当前[模型目录](app/src/main/assets/models/)有六个GLB：三个入口标记、暖色光缝的monolith、金边plinth和observatory。观测站替换首稿megastructure，几何、配色和甲板纹理由[仓库脚本](tools/generate_observatory.py)生成。
 
-**Tripo未引入：**2026-11-09用户转录公告称每队5000积分／约200模型，[教程](https://my.feishu.cn/docx/A6mPdVeUeo7VR2xCCs9c9SS6nPb?from=from_copylink)正文未读到；无到账、API调用、生成／下载或分发许可记录。未来采用再核对服务条件、输入来源、生成记录及模型随包要求，候选不计APK依赖／已获授权。
+新增assets/audio下station.m4a（合成机械环境声）、signal.m4a（短反馈）及17份以课程步骤ID命名的CMN中文讲解，原文来自项目原创lessons.json。tools/generate_station_audio.py在开发机使用[eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/)与FFmpeg AAC编码；APK仅含生成音频。项目按MIT分发自有文本与音频，[eSpeak作者关于合成输出权利的说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)区分文本／音频权利与引擎本身GPL许可。本次未使用外部音效库、在线语音或生成服务。
+
+Tripo赛事公告与SGS是候选资源通路。2026-11-09转录的“每队5000积分／约200模型”及[教程](https://my.feishu.cn/docx/A6mPdVeUeo7VR2xCCs9c9SS6nPb?from=from_copylink)未形成到账、使用或分发记录。二者的额度和条件分别核实。
 
 ## 7. A00-T04实际依赖复核
 
-A00-T04逐项重审SDK6.2.8 debug／release闭包、POM、AAR／JAR及嵌套classes.jar／lint.jar，更新清单日期／BOM／11项坐标／SHA／来源；全文notice仍为原2份、字节未变。本轮文档审计再次核对两变体95项坐标／artifact SHA、66条内嵌notice映射和APK内legal一致，未新增素材。APK保留项目MIT及PICO原许可；P15按最终release／原生库／素材重审。
-
-SGS仅候选制作通路：官方工具可生成不代表当前账户额度／输入授权／输出分发权已确认；Tripo旧赛事公告与SGS不能直接等同。采用时登记实际服务／账号条件、任务ID、输入／生成记录、下载原件摘要、修改和具体署名／分发要求，离线打包前完成授权核对。
+A00-T04逐项重审两种变体、POM、AAR／JAR与嵌套声明。SDK迁移涉及11个PICO坐标，其余84项不变；66个内嵌声明条目对应两份去重全文。快照登记日期见JSON，复核日期与范围见[历史](history.md)。
 
 ## 8. 登记与发布核对
 
-正式条目须含：名称／坐标、固定版本／提交／摘要、类别（APK直接／传递、仅开发、改编代码、资源）、来源与取得日期、许可与原版权、证据文件／URL、用途／路径、修改、是否随APK、须保留署名／NOTICE／全文、实际告知位置、核对日期／状态。此格式本身不是实际依赖。
+正式条目须含：名称／坐标、固定版本／提交／摘要、类别（APK直接／传递、仅开发、改编代码、资源）、来源与取得日期、许可与原版权、证据文件／URL、用途／路径、修改、是否随APK、须保留署名／NOTICE／全文、实际告知位置、核对日期／状态。自制数据另记种子或枚举方法；生成资源另记工具、输入授权、任务／提示词、原件摘要和修改。
 
 新增／升级／删除／改编／替换时更新本文件与包内映射。P15对最终APK、release闭包、原生库和素材路径复核，未知许可不能标已核对；实际必须附带原文不可只放链接。工具安装、官方澄清和各次95项哈希核对详见history，分支与授权仅按AGENTS／plan，不新增无关根目录报告。

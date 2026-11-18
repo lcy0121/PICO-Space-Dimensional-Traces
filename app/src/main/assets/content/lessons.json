@@ -9,7 +9,7 @@
         {
           "id": "projection.entry",
           "datasetId": "PROJ_BOX_B",
-          "text": "8个原始样本只留下4个投影位置。请查清这份记录省略了什么。",
+          "text": "8个样本落在4个位置上。点一个原始样本，找出和它落在同一处的样本。",
           "adjustable": false,
           "basis": "XY",
           "amount": 0,
@@ -19,7 +19,7 @@
         {
           "id": "projection.overlap",
           "datasetId": "PROJ_BOX_B",
-          "text": "沿垂直于平面的方向投影，同一落点不等于原始点相同。",
+          "text": "沿垂直于平面的方向投影。哪些点原本相隔一段距离，却落在了同一处？",
           "adjustable": false,
           "basis": "XY",
           "amount": 0,
@@ -40,7 +40,7 @@
         {
           "id": "projection.reconstruction",
           "datasetId": "PROJ_BOX_B",
-          "text": "重构是平面上的代表，不能唯一恢复丢失的法向信息。",
+          "text": "从二维坐标重构一个点，再看原始样本离这个点有多远。",
           "adjustable": false,
           "basis": "XY",
           "amount": 0,
@@ -51,7 +51,7 @@
         {
           "id": "projection.metrics",
           "datasetId": "PROJ_BOX_B",
-          "text": "保留方差13加重构MSE1等于总方差14；比例不是样本比例或准确率。",
+          "text": "总方差是14，投影保留了13，剩下的1是重构均方误差。",
           "adjustable": false,
           "basis": "XY",
           "amount": 0,
@@ -61,7 +61,7 @@
         {
           "id": "projection.orientation",
           "datasetId": "PROJ_BOX_B",
-          "text": "调整平面，比较保留与丢失的分量。PCA优化方差，不保证分类。",
+          "text": "转动平面，看哪个方向保留的方差最多。这正是PCA要找的平面。",
           "adjustable": true,
           "basis": "XZ",
           "amount": 0,
@@ -72,7 +72,7 @@
         {
           "id": "projection.transfer",
           "datasetId": "PROJ_TRANSFER_XZ",
-          "text": "换一组数据，依据不变化的坐标选择平面。",
+          "text": "换一组数据。先找出恒定的坐标，再选投影平面。",
           "adjustable": true,
           "basis": "XY",
           "amount": 0,
@@ -83,7 +83,7 @@
         {
           "id": "projection.debrief",
           "datasetId": "PROJ_BOX_B",
-          "text": "二维表示有边界；理解当前记录保留了什么，再比较不同表示。",
+          "text": "比较手动平面和PCA平面。哪一个保留了更多方差？",
           "adjustable": true,
           "basis": "XY",
           "amount": 0,
@@ -143,7 +143,7 @@
         {
           "id": "mapping.separate",
           "datasetId": "MAP_RINGS",
-          "text": "调整抬升参数t与分隔平面高度h；观察视角不参与分类。",
+          "text": "调节抬升参数t，再改变平面高度h。试着让平面从两圈样本之间穿过。",
           "adjustable": true,
           "basis": "XY",
           "amount": 1,
@@ -154,7 +154,7 @@
         {
           "id": "mapping.boundary",
           "datasetId": "MAP_RINGS",
-          "text": "映射后平面对应原空间的圆；圆上的点按>=规则为正。",
+          "text": "在这组参数下，分隔平面对应原空间里的一个圆。落在圆上的点归为正类。",
           "adjustable": false,
           "basis": "XY",
           "amount": 0.5,
@@ -176,7 +176,7 @@
         {
           "id": "mapping.debrief",
           "datasetId": "MAP_RINGS",
-          "text": "换一种表示能让简单平面表达非线性分隔；本体验不训练SVM。",
+          "text": "在映射空间，一个平面就能分开内外两圈。回到原空间，分界线是什么形状？",
           "adjustable": true,
           "basis": "XY",
           "amount": 1,
@@ -198,7 +198,7 @@
     },
     {
       "id": "DISTANCE",
-      "title": "距离与KNN（尚未交付）",
+      "title": "距离与KNN",
       "available": false,
       "steps": []
     }

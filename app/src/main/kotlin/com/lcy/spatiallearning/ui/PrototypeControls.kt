@@ -27,7 +27,7 @@ fun PrototypeControls(controller: PrototypeController, standalone: Boolean = fal
         .verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("维迹 · 空间实验台", color = Color(0xFFFFCC87), fontSize = 30.sp)
         LearningReadiness()
-        Text("原生能力验证 · 课程尚未开放", color = Color(0xFFBCCDDD), fontSize = 20.sp)
+        Text("样本与平面", color = Color(0xFFBCCDDD), fontSize = 20.sp)
         Text("${state.pointCount} 个样本 · 平面 ${state.planeYaw.toInt()}° / ${state.planePitch.toInt()}°", color = Color.White, fontSize = 24.sp)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             for (count in listOf(32, 64, 128)) Action("${count}点") { controller.change(state.withCount(count)) }
@@ -60,7 +60,7 @@ fun PrototypeControls(controller: PrototypeController, standalone: Boolean = fal
             if (standalone) Action("关闭本窗") { navigator.closeWindowContainer() }
             else Action("控制窗口") { navigator.openWindowContainer("p03-controls", "single") }
         }
-        Text("当前均为即时响应，无自动动画或镜头移动。窗口关闭后参数保留；退出进程后恢复初始值。", color = Color(0xFFBCCDDD), fontSize = 19.sp)
+        Text("关闭窗口会保留当前参数，重新启动实验台会恢复初始值。", color = Color(0xFFBCCDDD), fontSize = 19.sp)
     }
 }
 
@@ -71,7 +71,7 @@ fun PrototypeExplanation(controller: PrototypeController) {
         .verticalScroll(rememberScrollState()).padding(32.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
         Text("看见方向，区分观察", color = Color(0xFFFFCC87), fontSize = 30.sp)
         Text("蓝色球体是三维样本，半透明矩形表示一个平面。平面两侧的点可用于检查遮挡与深度。", color = Color.White, fontSize = 24.sp)
-        Text("调整平面：只改变平面的方向。\n观察模型：整组对象一起旋转，实验参数不变。\n这不是投影计算，二维落点、方差和PCA会在后续加入。", color = Color.White, fontSize = 24.sp)
+        Text("拖动平面可以调整它的方向。\n切换到观察模式，可以一起转动平面和样本。", color = Color.White, fontSize = 24.sp)
         Text("当前平面 ${controller.state.planeYaw.toInt()}° / ${controller.state.planePitch.toInt()}°；${controller.state.pointCount}个样本", color = Color(0xFF9FE5F5), fontSize = 22.sp)
         Action("关闭说明") { navigator.closeWindowContainer() }
     }

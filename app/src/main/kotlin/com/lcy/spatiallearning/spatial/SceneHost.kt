@@ -37,7 +37,7 @@ fun SceneHost(controller: PrototypeController) {
                 }) { value ->
                     val objects = holder.objects
                     val index = objects?.points?.indexOf(value.targetEntity) ?: -1
-                    controller.select(if (index >= 0) "已选中样本 ${index + 1}（固定数据，不可移动）" else "已选中平面：拖动调整方向，或使用精确控件")
+                    controller.select(if (index >= 0) "已选中样本 ${index + 1}" else "已选中平面：拖动调整方向，或使用精确控件")
                 }
             }
             .pointerInput(Unit) {
@@ -56,7 +56,7 @@ fun SceneHost(controller: PrototypeController) {
             content.addEntity(objects.root)
             attachments.entity("controls")?.let {
                 it.transform().setPosition(Vector3(0f, 0.95f, -2.25f) * (1f/PROTOTYPE_FRAME_SCALE)).scaleBy(2f/PROTOTYPE_FRAME_SCALE)
-                it.components.set(AccessibilityComponent(label="P03验证台控件",value="历史验证台，非正式课程入口").apply { isAccessibilityElement=true })
+                it.components.set(AccessibilityComponent(label="P03验证台控件",value="调节样本数量和平面方向").apply { isAccessibilityElement=true })
                 content.setAccessibilityActions(it,"prototype.panel.controls") {}
                 content.addEntity(it)
             }

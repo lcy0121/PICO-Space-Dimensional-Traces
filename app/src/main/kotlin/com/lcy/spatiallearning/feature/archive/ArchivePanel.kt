@@ -22,7 +22,15 @@ import com.lcy.spatiallearning.ui.*
     val complete=archiveComplete(content.fragments.keys,view.state.clues.keys)
     // A new archive page starts at its own scroll position; source focus stays local.
     key(fragment?.clueId,ending,view.state.archive.review,fragment?.clueId?.let { view.state.clues[it] }) {
-    Panel(bodyLabel="档案正文",header={
+    Panel(bodyLabel="档案正文",footer={
+        if(fragment!=null && !ending && (fragment.clueId !in view.state.clues || view.state.archive.review)) {
+            Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                Action("检查对应",view.enabled) { view.act(LearningAction.CheckArchive(fragment.clueId)) }
+                Action("提示关系",view.enabled) { view.act(LearningAction.HintArchive(fragment.clueId)) }
+                Action("直接查看",view.enabled) { view.act(LearningAction.DiscoverClue(fragment.clueId,true)) }
+            }
+        }
+    },header={
         Heading("中枢档案")
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             CloseWindow("关闭档案",LearningWindows.ARCHIVE)
@@ -36,7 +44,7 @@ import com.lcy.spatiallearning.ui.*
             ending && complete -> { Heading(content.endingTitle);Body(content.ending);Caption("两份附注已收集，可随时返回任一专题。") }
             fragment==null -> {
                 Body(content.introduction)
-                Caption("每份附注可尝试对应关系，或直接查看；都不影响专题与数学自检。")
+                Caption("选一份附注，试着匹配记录，或直接查看内容。")
                 for(f in content.fragments.values) {
                     Action("阅读附注：${f.title}",view.enabled,Modifier.fillMaxWidth()) { view.act(LearningAction.OpenArchiveClue(f.clueId)) }
                     Caption(if(f.clueId !in view.state.clues) "尚未收集" else if(view.state.clues[f.clueId]==true) "已收集 · 曾直接查看" else "已收集 · 匹配收集")
@@ -79,12 +87,7 @@ import com.lcy.spatiallearning.ui.*
                     }
                 }
                 for(row in fragment.rows) Caption("${row.label} → ${fragment.choices.firstOrNull { it.id==view.state.archive.matches[row.id] }?.text ?: "尚未对应"}")
-                Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                    Action("检查对应",view.enabled) { view.act(LearningAction.CheckArchive(fragment.clueId)) }
-                    Action("提示关系",view.enabled) { view.act(LearningAction.HintArchive(fragment.clueId)) }
-                    Action("直接查看",view.enabled) { view.act(LearningAction.DiscoverClue(fragment.clueId,true)) }
-                }
-                Caption("匹配与查看均不记录为数学自检正确；重置实验不会清除已收集附注。")
+
             }
         }
     }

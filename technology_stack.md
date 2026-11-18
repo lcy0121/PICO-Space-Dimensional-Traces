@@ -1,12 +1,12 @@
 # 技术栈与开发工具
 
-更新：2026-11-15。本文记录当前实现与已验证边界；产品／待办／历次过程分别见[design](design.md)、[plan](plan.md)、[history](history.md)。私有MIT项目“维迹 / Dimensional Traces”，namespace／applicationId实际均为`com.lcy.spatiallearning`，不是待选占位。
+更新：2026-11-18。本文记录当前实现与已验证边界；产品／待办／历次过程分别见[design](design.md)、[plan](plan.md)、[history](history.md)。私有MIT项目“维迹 / Dimensional Traces”，namespace／applicationId实际均为`com.lcy.spatiallearning`，不是待选占位。
 
 ## 1. 总体路线与边界
 
 原生Kotlin／Compose／PICO Spatial SDK，CLI编排、Gradle构建APK，目标兼容PICO OS6.2及更新版本。产品核心离线、无账号／后端／在线推理／任意数据导入；开发下载依赖和文档需网络。HTML／生成图仅可作临时讨论参考，不是原生交付。
 
-独立core负责Double数学／判定，app负责内容、唯一学习状态／协程Flow、AtomicFile版本存档与SpatialUI／三维适配；不嵌Python／PyTorch。当前只有投影／PCA与映射两专题，距离／KNN、音频仍待计划；P09档案／可选匹配的原生验收已通过，详见plan／history。运行时无INTERNET，allowBackup=false；Merged Manifest仅额外生成应用内部signature权限`com.lcy.spatiallearning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`。
+独立core负责Double数学／判定，app负责内容、唯一学习状态／协程Flow、AtomicFile版本存档与SpatialUI／三维适配；不嵌Python／PyTorch。当前只有投影／PCA与映射两专题，两专题音频已随包交付，独立KNN排在P11结束后开发；P09档案／可选匹配的原生验收已通过，详见plan／history。运行时无INTERNET，allowBackup=false；Merged Manifest仅额外生成应用内部signature权限`com.lcy.spatiallearning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`。
 
 ## 2. 工具选择与安装要求
 
@@ -14,10 +14,10 @@
 | --- | --- |
 | 开发／版本 | AI Agent＋PICO插件／6.2知识MCP、Node／npm、Git／私有GitHub；远端写入按AGENTS逐命令授权 |
 | 编译 | JDK21、Android SDK／ADB、Gradle Wrapper8.13；Kotlin／Compose／SDK／协程／JSON由Gradle解析，不逐个装桌面软件 |
-| 三维／界面 | Spatial SDK Stage／Full Space、Compose／SpatialUI；Editor适用原生资源，当前场景为代码几何 |
+| 三维／界面 | Spatial SDK Stage／Full Space、Compose／SpatialUI；Editor适用原生资源，实验为代码几何，场景装饰从包内GLB加载 |
 | 验证 | JVM独立数学／状态测试、Android探针、Emulator；各自不替代P14真机 |
 | 可选软件 | Android Studio、Studio插件、PDC未安装，CLI路线不强制；免费建模／音频工具有实际任务时才评估 |
-| 内容／资源 | APK内原创JSON／确定性枚举，无外部数据；音频拟用授权清楚的离线资源，不用在线TTS |
+| 内容／资源 | APK内原创JSON／确定性枚举，无外部数据；音频为包内19段AAC，系统MediaPlayer解码 |
 
 CLI setup不等于SDK／Editor／Emulator已装或Agent已加载；执行前备份AGENTS到临时目录，选作用域，执行后审差异合并入口，保持七文档约束。[官方初始化](https://developer.picoxr.com/document/pico-cli/quickstart-common/)、[Spatial原生路线](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/)、[PDC说明](https://developer-cn.picoxr.com/document/pico-unity-quickstart/pdc-basic-info/)。命令先查本版本help，禁止把`/usr/bin/pico`文本编辑器当CLI或Java占位启动器当JDK。
 
@@ -40,7 +40,7 @@ PICO Codex钩子当前来自General0.2.0的host-assets/codex/hooks/hooks.json，
 | 宿主 | macOS26.6(25G72)、arm64 Apple M5、24GiB | 单模拟器，不推定设备性能 |
 | Node／npm／Git | 26.13.1／11.20.0／2.56.1，/opt/homebrew/bin | 新登录shell实测；复用已有安装 |
 | PICO CLI | public0.7.0，/opt/homebrew/bin/pico-cli | 新登录shell版本／入口通过；官方更新器超时后的同包修复见history |
-| SDK | BOM6.2.8，gradle/libs.versions.toml；缓存~/.gradle | 用户明确选择；当前184项JVM及构建通过；迁移与原生包归属见history |
+| SDK | BOM6.2.8，gradle/libs.versions.toml；缓存~/.gradle | 用户明确选择；当前构建与测试见第8节；迁移与原生包归属见history |
 | 知识库 | agent-vault6.2.1／knowledge6.2，~/Library/PICO/sdk/6.2/agent-vault/spatial | pull／项目use固定6.2；活跃MCP显式激活→查询→恢复成功，5750节点／105121边 |
 | Graphify | 0.6.2，~/.local/bin/graphify，uv环境~/.local/share/uv/tools/graphify-vault | 持久安装，doctor／stdio服务通过 |
 | 插件 | General0.2.0用户级~/.codex/plugins/cache/pico-xr/；Spatial0.7.0项目级.agents/skills | 官方setup迁移旧全局Spatial，project configure成功；当前会话可读新技能，必需知识MCP实际可调用 |
@@ -60,19 +60,13 @@ PICO Codex钩子当前来自General0.2.0的host-assets/codex/hooks/hooks.json，
 
 来源：[CLI0.7.0](https://www.npmjs.com/package/@picoxr/pico-cli/v/0.7.0)、[Stage模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)、[AGP8.13兼容要求](https://developer.android.com/build/releases/agp-8-13-0-release-notes)、[Gradle8.13校验和](https://services.gradle.org/distributions/gradle-8.13-bin.zip.sha256)。失败／恢复／安装摘要见history。
 
-### 4.1 P03历史能力基线
+### 4.1 历史实验台及工具选择
 
-SceneHost／SceneObjects／PrototypeController／PrototypeState／PrototypeControls是旧实验台，当前启动不接入；不把旧面板脚本当现课程验收。8×4×4格点按cell=(i×37)%128，统一分批创建128实体，32／64／128仅enabled前缀。观察组(0.35,2.05,−3.1)m、球半径0.023m、平面1.45×1.1m／opacity0.20；PBR黑石roughness0.72／metallic0.12＋低emissive、单暖点光，无体积光。历史角度平面±90／±75、观察±60／±35，不能代替当前课程范围。原生构建、5状态测试、16检查和实测开销见history；场景deltaTime不是渲染FPS。
+P03验证台保留在源码，产品启动走正式中枢。32／64／128点、独立入口与旧工具的实测证据按[原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/technology_stack.md#L63-L76)追溯。
 
-### 4.2 CLI0.7的新功能与迁移边界
+### 4.2 CLI 0.7 的可选工具
 
-实际dev describe契约4.0.0，workflow list返回6项：performance-workflow、spatial-3d-generation、spatial-app-dev-workflow、spatial-codegen-workflow、spatial-design-to-app、spatial-editor-workflow；describe可读取dev工作流契约。包内README仍有“public catalog empty”旧句，当前可调用命令／Schema优先；未启动Run，不宣称端到端托管通过。新技能允许直接执行，不再因“完整P项／改UI”就自动启动托管开发；托管角色完整工具权限、Token与耗时开销需在明确选择时说明，项目授权规则不被取代。
-
-Three.js技能只接收原生JS／TS three或three/addons重建新Kotlin／SpatialUI工程；React Three Fiber等封装不在准入内，复杂GLSL／多相机／GPU compute须逐能力评估，不保留Three.js/WebView运行时。当前工程无该输入，不迁移。
-
-setup准备CN托管CLI：APS0.1.7、Auth0.1.21、Release0.1.10、SGS0.1.13，持久入口~/.pico/bin，新增PATH在~/.zshenv，新shell可定位；tool list为4/4 ready。仅验证安装／目录，不做账号登录、积分查询／生成／上传／发布。SGS支持文本／图像到3D，在线生成与产品离线是两层；P10采用时先核输入、额度／费用、模型权利、几何／材质／尺寸与设备开销，不替代程序化数学对象。Tripo旧公告额度不等于SGS账户已授权或余额已确认。
-
-用户选择SDK6.2.8后，按实际Maven元数据（0.12.2／0.13.3／6.0.0／6.1.9／6.2.8）固定BOM；无理由升级AGP8.13.2／Kotlin2.1.20／Gradle8.13。6.2官方升级说明列backgroundMaterial签名、DatePicker参数、fixedSpacedBy包名及粒子字段等变化；当前源码不使用这些受影响调用，原源码已编译通过。Resource.toGlobal／valid／close、材料数组、DefaultStage／WindowContainer、SpatialView及Tap／Drag仍有匹配公开文档，保留已验证资源生命周期与输入隔离。未新增实验API／Manifest opt-in。SDK6.2.8在OS6.1不兼容，P14目标必须OS6.2或更新；本轮模拟器成功不替代头显证明。
+CLI 0.7长任务为可选编排；Three.js迁移面向已有WebGL源，SGS为在线模型制作。当前课程离线，无这三项运行时依赖。
 
 ## 5. 当前代码结构与入口
 
@@ -86,23 +80,26 @@ app/src/main/kotlin/com/lcy/spatiallearning/
   platform/                     Application、LaunchActivity
   content/                      JSON目录与严格校验、旧HomeStage
   state/                        唯一学习状态、Reducer、Service
-  data/                         schema2 Codec、Repository、AtomicFile
+  data/                         schema3 Codec、Repository、AtomicFile
   spatial/                      场景／输入／生命周期及旧Prototype验证源
   feature/hub/                  中枢／摘要
   feature/projection/           投影呈现、对象池、完成回顾
   feature/mapping/              映射呈现、对象池、完成回顾
   feature/archive/              原生档案、关系匹配、可选结尾
+  audio/                        AudioController与前后台资源释放
   ui/                           窗口／设置／退出／主题及旧验证控件
-app/src/main/assets/            content四份JSON、legal许可与清单
-app/src/main/res/               原创图标、字符串、主题（无音频／外部图片）
+app/src/main/assets/            content四份JSON、legal许可与清单、models六个P10原创GLB、audio十九段离线合成音频
+app/src/main/res/               原创启动图标、6个P10线性UI图标、字符串、主题
 app/src/test/                   内容／状态／存储／输入／Presenter回归
 app/src/androidTest/            P05StorageProbe、P07HierarchyProbe
-tools/                         数学参考生成、P03／P05–P09及A00-T05验证／保护脚本
+tools/                         数学参考生成、美术／声音生成、P03／P05–P10及A00-T05／T06验证工具
 ```
 
-SpatialApplication.launch(::mainApp)→Main.DefaultStage→LearningAccess→HubScene／NativeLearningScene。Main有6个WindowContainer：INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、ARCHIVE；Stage有主内容＋两标题＋结果共4个附件槽，标题／结果按专题复用。Manifest为Full(style3)、immersion100。没有feature/distance或audio目录，未来任务路径是计划，不是已存在源码。
+SpatialApplication.launch(::mainApp)→Main.DefaultStage→LearningAccess→HubScene／NativeLearningScene。Main有6个WindowContainer：INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、ARCHIVE；Stage有主内容＋两标题＋结果共4个附件槽，标题／结果按专题复用。Manifest为Full(style3)、immersion100。KNN入口待P12实现。
 
-Double数据／平面／指标与最终Float渲染分离，单一领域状态驱动视图；练习直接用领域结果，不从画面反推答案。SDK手势签名有文档差异时核对实际AAR公开签名，不猜API。
+P10的 `SceneArt` 声明六个本地GLB，逐个异步加载，黑石和底座成功加载后替换程序化备用几何。中枢保留黑石、底座与三入口标记；进入课程时隐藏这组实体，环轨背景退至实验仪器后方。实验、二维网格与Compose附件共用 `LessonStageLayout`。
+
+`AudioController` 管理环境底噪、反馈音和按步骤ID索引的17段普通话旁白。切步、静音、前后台和离开会更新或释放相应播放器，讲解支持重播。模型、图标、音频生成方式与许可见[第三方告知](THIRD_PARTY_NOTICES.md)。
 
 ## 6. 数学与状态约定
 
@@ -116,100 +113,11 @@ Double数据／平面／指标与最终Float渲染分离，单一领域状态驱
 
 以下为当前数学／状态契约；SDK与设备证明范围另见第7节。
 
-### 6.1 P04-T01准备：正交投影规格与解析参考
+### 6.1 正交投影
 
-2026-11-10已在core实现／测试，现由P05／P07／P08课程消费；以下保留数学规格和独立解析参考，PCA／映射见6.2／6.3，实施过程见history。
+等权样本以总体均值中心化，正交基 B=[u v]，二维表示 Bᵀ(x−μ)，重构 μ+BBᵀ(x−μ)。总方差等于保留方差加重构MSE。零总方差时比例为空；显示比例、操作容差和浮点精度分别处理。在实验坐标中计算，世界和观察变换仅用于显示。
 
-#### 坐标、中心化与结果含义
-
-- 实验数据为等权样本 `xᵢ∈R³`，`N≥1`；重复样本仍各占一个权重。计算用Double，实验坐标各轴采用一致的数据单位，不在投影函数内自动标准化或重缩放特征。
-- `μ=(1/N)Σxᵢ`，中心化数据 `qᵢ=xᵢ−μ`。所有手动平面都经过μ，只改变方向；实验平面不是经过世界原点的固定平面。
-- 正交单位基 `B=[u v]` 为3×2矩阵，`BᵀB=I₂`；法向 `n=u×v`。平面为 `μ+span(u,v)`，法向正负表示同一个平面。
-- 二维表示 `yᵢ=Bᵀqᵢ`；重构点 `x̂ᵢ=μ+B yᵢ`，残差 `rᵢ=xᵢ−x̂ᵢ=n(nᵀqᵢ)`。重构只给出该表示对应的平面上点，不能唯一恢复原始样本。
-- 成功结果至少明确mean、实际使用的正交单位基、按输入顺序的二维点、总方差、保留方差、重构MSE、可空的保留比例及零方差状态；三维重构点可由mean、基和二维点导出，验证时逐点核对。二维坐标不能被当成世界坐标使用。
-- 渲染可将实验点映为 `W=T+σR(x−μ)`（R为旋转，σ为正的统一显示缩放），重构点用同一变换；相机观察另行作用。T、R、σ和相机变化都不回写数据、投影基或指标，显示单位与数据单位分别标示。当前课程渲染由6.6／6.7适配；P03旧实验台不消费课程数学。
-
-#### 指标与数值约定
-
-```text
-C           = (1/N) Σ qᵢ qᵢᵀ             # 总体协方差，除以N，不是N−1
-V_total     = trace(C) = (1/N) Σ ||qᵢ||²
-V_keep      = trace(Bᵀ C B) = (1/N) Σ ||yᵢ||²
-MSE         = (1/N) Σ ||xᵢ−x̂ᵢ||²
-ratio       = V_keep / V_total            # 仅V_total>0时有定义
-V_total     = V_keep + MSE                 # 正交投影恒等式，用于交叉核对
-```
-
-MSE是每个样本的三维平方欧氏误差的平均，不再除以3，不开平方；方差与MSE均为数据单位的平方，ratio无单位。实现时残差在中心化坐标计算q−By，MSE由其累计，不用两项方差相减代替，以免小残差因消减丢失；恒等式作为独立一致性检查。
-
-`B′=BQ`（Q为任意2×2正交矩阵）时，二维坐标变为 `y′=Qᵀy`，重构点、残差、V_keep、MSE与ratio不变。因此翻转基向量、交换轴、平面内旋转均为等价表示；二维坐标不应逐元素强求相同。改变平面本身则可改变指标。
-
-普通数值比对沿用 `|actual−expected|≤1e−9+1e−8·|expected|`。另设无量纲的基正交检查阈值 `basisDotTol=1e−8`，与方差退化、练习可操作容差分开；不使用1e−9把小而非零的总方差判成零。样本完全相同时输出零方差状态，V_total=V_keep=MSE=0、ratio=null；UI解释为“不适用”，不能因此自动记为答题成功。单个样本同此处理。非恒定的小尺度数据仍保留其比例；若浮点范围使非退化数据坍缩为零或结果非有限，返回数值范围错误，不伪装成零方差成功。
-
-#### 输入处理与验证契约
-
-| 输入／操作 | 约定与预期 |
-| --- | --- |
-| 空样本集 | 拒绝，返回可区分的空输入错误，不除以0、不伪造均值 |
-| 点或基含NaN／±Infinity | 拒绝非有限输入；不先删掉坏点再计算 |
-| 任一基向量为零、两向量平行或明显非正交 | 拒绝非法基；不把任意斜基悄悄改成“正确答案” |
-| 基仅长度不同 | 对有限非零向量使用稳定范数归一化；例如 `(2,0,0)`、`(0,−3,0)` 接受，实际基为e₁、−e₂ |
-| 基归一化后有微小正交漂移 | 若 `\|uᵀv\|≤basisDotTol`，先用u固定第一轴，再将v减去其沿u分量并归一化；返回实际使用的基。超过阈值则拒绝，例如e₁与(1,1,0) |
-| 全相同点／单样本 | 合法退化输入；mean为该点，所有y为0，所有重构点等于输入点，三个指标为0，ratio=null |
-| 平移全部数据 | mean与重构点随之平移；中心化点、二维点、残差和全部指标不变（在可表示精度内） |
-| 等价基／法向翻转 | 二维点按基变换；重构和标量指标不变 |
-| 全部中心化数据乘α（α>0） | 二维点与残差乘α，方差与MSE乘α²，ratio不变；α=1e−6时仍不得显示“不适用” |
-| 仅平移／旋转／缩放显示，或转动观察方向 | 领域结果完全不变；该行为的原生验证留后续任务 |
-| 有限输入运算后上溢、下溢致非退化变零，或无法形成有限有效结果 | 返回可区分的数值范围错误，不输出NaN、无穷指标或成功评分 |
-
-上表契约已由core入口实现并通过对应测试。合法基先校正再代入统一公式，ProjectionResult返回实际基、均值、投影点、重构点、残差、总体协方差及指标；非法输入抛带MathError的MathInputException，不产出可供评分的结果。
-
-#### 解析案例A：有偏移的平面内数据
-
-使用 `μ=(2,−1,3)`、`u=e₁=(1,0,0)`、`v=e₂=(0,1,0)`，投影平面为z=3。
-
-| 原始样本x | 中心化q | 二维表示y | 三维重构x̂ | 平方误差 |
-| --- | --- | --- | --- | --- |
-| (4,−1,3) | (2,0,0) | (2,0) | (4,−1,3) | 0 |
-| (0,−1,3) | (−2,0,0) | (−2,0) | (0,−1,3) | 0 |
-| (2,0,3) | (0,1,0) | (0,1) | (2,0,3) | 0 |
-| (2,−2,3) | (0,−1,0) | (0,−1) | (2,−2,3) | 0 |
-
-`C=diag(2,1/2,0)`，`V_total=5/2`、`V_keep=5/2`、`MSE=0`、`ratio=1`。非零均值用于检验中心化和加回mean；若错误投到z=0，则会多出每点9的误差。
-
-#### 解析案例B：含法向分量、可重叠的八点
-
-`μ=(2,−1,3)`。令s、t、r分别独立取−1与+1，每个组合一次，共8点：`x=(2+3s,−1+2t,3+r)`，即 `q=(3s,2t,r)`。均值为μ，`C=diag(9,4,1)`，`V_total=14`；各点顺序固定为s、t、r按−1再+1的嵌套枚举。
-
-| 基／平面 | 每个样本的二维表示y | 三维重构x̂ | V_keep | MSE | ratio |
-| --- | --- | --- | --- | --- | --- |
-| e₁、e₂；z=3 | (3s,2t) | μ+(3s,2t,0) | 13 | 1 | 13/14 |
-| e₁、e₃；y=−1 | (3s,r) | μ+(3s,0,r) | 10 | 4 | 5/7 |
-| e₂、e₃；x=2 | (2t,r) | μ+(0,2t,r) | 5 | 9 | 5/14 |
-
-第一行每点残差为(0,0,r)，平方误差恒为1；相同s、t而r不同的两个点投到同一二维位置，8点形成4对重叠。第二、三行残差分别为(0,2t,0)、(3s,0,0)。这些是固定平面的解析参考；通用PCA实现见6.2。
-
-同一z=3平面的等价基预期：e₁、−e₂给出 `(3s,−2t)`；e₂、e₁给出 `(2t,3s)`；`u=(3/5,4/5,0)`、`v=(−4/5,3/5,0)` 给出 `((9s+8t)/5,(−12s+6t)/5)`。三者的重构点与第一行相同，指标均为13、1、13/14。
-
-#### 解析案例C：同一八点的斜向投影
-
-仍用案例B的8点，取 `u=e₁`、`v=(0,4/5,−3/5)`，故 `n=(0,3/5,4/5)`。这是改变平面，不是只旋转平面内坐标轴。
-
-```text
-y       = (3s, (8t−3r)/5)
-x̂      = μ + (3s, (32t−12r)/25, (−24t+9r)/25)
-nᵀq     = (6t+4r)/5
-MSE     = (36+16)/25 = 52/25
-V_keep  = 9+(64+9)/25 = 298/25
-ratio   = (298/25)/14 = 149/175
-```
-
-逐点平方误差为 `((6t+4r)/5)²`，4点为4、4点为4/25，平均52/25；相加验证 `298/25+52/25=14`。例如s=t=r=1时，x=(5,1,4)、y=(3,1)、x̂=(5,−1/5,12/5)，残差(0,6/5,8/5)，平方误差4。该例可检验实现是否只处理轴对齐平面。
-
-#### 解析案例D：退化与缩放对照
-
-- 四个样本均为(2,−1,3)，使用任意合法基：mean=(2,−1,3)，y均为(0,0)，重构均为原样本，V_total=V_keep=MSE=0，ratio=null。只保留其中一个样本时结论相同。
-- 案例B中心化偏移改为 `10⁻⁶·(3s,2t,r)`，mean仍为μ，使用e₁、e₂：`V_total=14×10⁻¹²`、`V_keep=13×10⁻¹²`、`MSE=10⁻¹²`、ratio=13/14。规格上的精确预期按有理数计算；Double测试允许中心化舍入误差，但须检查指标为正，并以相对误差检验这些小量，不能让普通1e−9绝对容差掩盖输出全0。
+设计第4.1节列出平面内、箱体、斜向、迁移与常量案例。输入校验、上下溢、退化、基校验以及 A–D 的逐点独立解析结果均可[逐行还原](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/technology_stack.md#L124-L218)；执行规格见[数学实现](core/src/main/kotlin/com/lcy/spatiallearning/core/math/)和[参考测试](core/src/test/)。
 
 ### 6.2 P04-T02：三维PCA与等价解
 
@@ -251,21 +159,23 @@ Boundary2D描述**等值集合**`amount*(x²+y²)=height`，不混称为正类�
 
 `SpatialApplication`在IO协程中加载一次目录及应用唯一LearningService／ProgressRepository。服务用Mutex串行化动作，写入确认后才发布StateFlow；失败保留旧状态并产生saveError，取消不能落在“磁盘成功、内存未发布”的间隙。正式大厅／课程窗口由LearningAccess消费同一服务及加载／恢复／保护提示；P03验证台自身角度不冒充课程存档。
 
-存档位于Android内部filesDir/progress.json，schemaVersion=2，单份完整状态；AtomicFile＋回读确认，Repository自身加锁，必须每路径只用一个实例。只存必要步骤／参数、选择、帮助／结果、线索和设置；不存当前路由、观察和反馈。启动领域状态回中枢，Continue恢复最近参数并重置默认观察。v1是明确规定的未发布旧格式，迁移平铺声音／动态设置；不虚构历史发布版本。未知版本停止写入，且每次save重新检查原文件。损坏／可恢复越界先保留一份最新progress.json.recovery，恢复有notice，首次读取不立即覆盖原件；超过1MiB或I/O失败保留原件并阻止操作。过期／冲突revision拒绝覆盖；正常更新不保留无限历史。
+存档位于Android内部filesDir/progress.json，schemaVersion=3，单份完整状态；AtomicFile＋回读确认，Repository自身加锁，必须每路径只用一个实例。只存必要步骤／参数、选择、帮助／结果、线索和设置；不存当前路由、观察和反馈。启动领域状态回中枢，Continue恢复最近参数并重置默认观察。v1迁移平铺声音／动态设置，v2保留总开关并补齐三轨默认音量；健康迁移不改异常原件副本。不虚构历史发布版本。未知版本停止写入，且每次save重新检查原文件。损坏／可恢复越界先保留一份最新progress.json.recovery，恢复有notice，首次读取不立即覆盖原件；超过1MiB或I/O失败保留原件并阻止操作。过期／冲突revision拒绝覆盖；正常更新不保留无限历史。
 
 验证入口：`./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug`。报告脚本故障测试为`python3 -m unittest discover -s tools -p test_verify_p05.py`，清理／无线恢复失败时总结果必须为失败。Android原生P05StorageProbe只用filesDir/p05-storage-probe；安装测试APK后运行`python3 tools/verify_p05.py --device emulator-5554 --out app/build/reports/p05`，Wi-Fi临时关闭并在finally恢复，测试目录清理，证据留构建目录。不声称头显真机、课程教学效果或最终视觉已通过；过程与实际成绩见history。
 
 ### 6.5 P06中枢、输入队列与原生工作区
 
+两专题的原生实体与Compose附件共用`LessonStageLayout`。按视线和各自的深度放置图、标题与读数。正式课程宿主scale3D(20)配合内容／附件逆比例0.05，覆盖宽布局中两侧的原生交互节点。打开辅助窗切换宽间距，切窗按公开id/tag复用中央位置，关窗恢复。观察节点的旋转只作用于实验几何。
+
 当前控件范围：观察yaw±60°／pitch±35°，实验平面yaw±180°／pitch±90°，t∈[0,1]、h∈[−1,12]；与4.1的历史P03平面范围不同。
 
-Application在加载LearningService后创建唯一InputAdapter；所有正式窗口只采集这份StateFlow并提交类型化InputIntent，不创建Repository或各自答案。InputAdapter是非阻塞邮箱，串行消费动作；Set值按控件和InputContext合并，Drag累计增量合并，检查／重置／导航是顺序屏障。Context含lesson／step／generation，导航、重置和停止当前调整后拒绝旧上下文输入。Nudge读取处理时的最新参数；两个设置字段分别按最新设置更新，避免不同窗口覆盖彼此。保存失败不发布新领域状态，输入队列保留错误后仍可重试。
+Application在加载LearningService后创建唯一InputAdapter；所有正式窗口只采集这份StateFlow并提交类型化InputIntent，不创建Repository或各自答案。InputAdapter是非阻塞邮箱，串行消费动作；Set值按控件和InputContext合并，Drag累计增量合并，检查／重置／导航是顺序屏障。Context含lesson／step／generation，导航、重置和停止当前调整后拒绝旧上下文输入。Nudge读取处理时的最新参数；各设置字段分别按最新设置更新，避免不同窗口覆盖彼此。保存失败不发布新领域状态，输入队列保留错误后仍可重试。
 
 `ExperimentPresenter`为纯Kotlin，计算当前场景快照与Euler法向适配；PICO仅接收最终Float坐标。投影以均值为中心按固定原始数据尺度显示，改变平面不缩放点云；映射使用固定0.13m／实验单位及(x,y,z)→(x,z,−y)，第三特征沿世界上方向。观察是整组父变换，平面是其子变换；原样本、数学基和判定不从渲染反读。原始／抬升点和当前平面沿用公共场景，完整投影／映射对照见6.6／6.7。
 
 `NativeLearningScene`在SpatialView.initial建立一份owner和按目录最大数据量分配的点池（当前8点），共享网格／材质／碰撞形状，更新只设enabled、位姿和材质槽。切专题复用池，离开组合销毁owner，无每次进入累积对象或伪FPS统计。ScenePublication在整池就绪前只保留最新快照，初始闭包不覆盖较新更新，释放后拒绝发布；分批让出前后检查存活，不依赖未确认的initial／update回调顺序。交互复用已验证的Tap／Drag及Collision＋Interactable，直接空间手势仍待真机；编号按钮、预置、滑块／步进与重置提供基础通路。
 
-`HubScene`承载中枢和学习摘要；控制窗口的观察／参数／自检以官方SegmentControl分组，分组仅为界面状态，切组通过同一Mode意图选择拖动对象，不复制答案／参数。讲解／控制／设置通过稳定id和tag=single打开，使用官方SpatialNavigator的id/tag定向关闭，路由变化关闭旧上下文窗口。Main保持薄入口，不更换Full Stage或SDK。P03原验证源保留但不在产品路径；正式操作不读PrototypeController。独立窗口采用明确关闭系统底材的单层暗蓝表面，PicoTheme、原生Button／Slider／Switch与主题前景，未导入Material／Material3或HTML。
+`HubScene`承载中枢和学习摘要；PanelPages在原生滚动容器内按实际测量的行高排版，仅溢出时显示翻页栏，滚动停稳后吸附至页首；控制窗口的观察／参数／自检以官方SegmentControl分组，分组仅为界面状态，切组通过同一Mode意图选择拖动对象，不复制答案／参数。讲解／控制／设置通过稳定id和tag=single打开，使用官方SpatialNavigator的id/tag定向关闭，路由变化关闭旧上下文窗口。Main保持薄入口，不更换Full Stage或SDK。P03原验证源保留但不在产品路径；正式操作不读PrototypeController。独立窗口关闭系统底材，使用单层不透明石墨表面，PicoTheme、原生Button／Slider／Switch与主题前景，未导入Material／Material3或HTML。
 
 退出确认区分已确认保存、保存失败与受保护原档；pending归零后均可离开，Blocked不禁用无写入的退出。
 
@@ -302,9 +212,9 @@ Stage沿用既有三个标题／结果附件槽位，按当前专题显示投影
 
 第四份内容archive.json（独立schema1）严格校验两条旧clueId、各自唯一可选步骤／专题、文本、行／候选ID及一一对应解。ArchiveRules独立判Incomplete／Mismatch（返回具体行）／Matched／InvalidSelection；结尾按两条指定ID齐备判断，不按数学成绩或任意计数。两份短档案与结尾为原创，用户审看后要求增加科幻悬念，稿件见design第6节。
 
-ArchiveInspection在唯一LearningState保存当前片段、匹配、当前提示级别、结果、重做与结尾路由；仅页面内源项焦点由Compose remember保存。Open／Match／Hint／Review不增加持久revision；两级提示可循环重看，Review仅重开匹配，不清收集来源；正确Check首次新增clues[id]=false，明确直接查看须匹配当前片段才写true，表示“曾直接查看”，后续再匹配不抹去该来源。重复收集幂等，存储确认后才发布；错误／过期档案输入保持当前数学反馈与匹配不变。Enter／Continue／ReturnHub及SavedProgress清临时档案，schema2／原clueId无需迁移。查看／匹配不替代数学练习、无先修锁，重置实验不清已收集片段。
+ArchiveInspection在唯一LearningState保存当前片段、匹配、当前提示级别、结果、重做与结尾路由；仅页面内源项焦点由Compose remember保存。Open／Match／Hint／Review不增加持久revision；两级提示可循环重看，Review仅重开匹配，不清收集来源；正确Check首次新增clues[id]=false，明确直接查看须匹配当前片段才写true，表示“曾直接查看”，后续再匹配不抹去该来源。重复收集幂等，存储确认后才发布；错误／过期档案输入保持当前数学反馈与匹配不变。Enter／Continue／ReturnHub及SavedProgress清临时档案，P09当时沿用schema2，P10保留原clueId。查看／匹配不替代数学练习、无先修锁，重置实验不清已收集片段。
 
-ArchivePanel复用固定learning-archive／single原生WindowContainer，900×800dp；顶部关闭／目录／收集数／反馈固定，正文滚动；未收集／重做时2列点选记录与用途，收集后切紧凑阅读页，可重做或明确查看对应说明。仅按片段／结尾／重做／来源切页复位滚动，不加入强制重绘或离屏合成。中枢与每专题摘要可打开，记录附注步骤直接定位相应片段，换步骤／专题关旧档案窗；开合场短文在主动打开的讲解内，虚构档案明确标注，保持既有实验摘要和镜头。所有新窗口在PicoTheme内，enableMaterialBackground=false，Panel沿用已验收暗蓝不透明单表面，Button／Text为SpatialUI内建，无自制hover。原色panel=#142235在LearningPalette保留并标注画面来源，不改原生ColorScheme；六处旧collectAsState警告来自Application拥有的StateFlow，未为此引入ViewModel／新依赖。P09改动范围design-style验证0error；旧Prototype控件的全仓字面颜色告警未冒称已消除。
+ArchivePanel复用固定learning-archive／single原生WindowContainer，900×800dp；顶部关闭／目录／收集数／反馈固定，正文滚动；未收集／重做时2列点选记录与用途，收集后切紧凑阅读页，可重做或明确查看对应说明。仅按片段／结尾／重做／来源切页复位滚动，不加入强制重绘或离屏合成。中枢与每专题摘要可打开，记录附注步骤直接定位相应片段，换步骤／专题关旧档案窗；开合场短文在主动打开的讲解内，虚构档案明确标注，保持既有实验摘要和镜头。所有新窗口在PicoTheme内，enableMaterialBackground=false，P09时Panel沿用已验收暗蓝不透明单表面，Button／Text为SpatialUI内建，无自制hover。P09原色panel=#142235；P10在LearningPalette改为#1D1E21并增加香槟金细边，不改原生ColorScheme；六处旧collectAsState警告来自Application拥有的StateFlow，未为此引入ViewModel／新依赖。P09改动范围design-style验证0error；旧Prototype控件的全仓字面颜色告警未冒称已消除。
 
 `tools/verify_p09.py`只用CLI0.7的ROM公共interact query／act及实际当前节点与动作，无辅助APK／AccessibilityService／坐标猜测。用途字样也可能出现在源项stateDescription，纯文本会TARGET_AMBIGUOUS；定位本次快照中唯一实际Button，再使用返回node/action pair，performed后不重放；即使CLI因后续观察失败返回非零也不重放，另用UI／磁盘断言核结果。参数分段控件不套Button角色，目录／控制正文通过各自公开语义名滚动；P09当时新增4项ROM动作与4项PNG保护，工具测试26项；当前总数见第8节。正式进度修改前复用ProgressBackup完整六原件／不存在清单、fsync／摘要／finally恢复、Wi-Fi与普通启动／ANR／crash检查。P07／P08旧probe脚本保留其历史用途，不把其路线称为新ROM契约验收。
 
@@ -316,7 +226,7 @@ SDK6.2.8／知识6.2保持。NativeLearningScene与SceneObjects的SOURCE_PARSE_F
 
 样本点击调用同一ToggleSample；平面观察／重置与可调步骤的小步参数调用同一Nudge／Act。无直接move／rotate绕过数学状态。InputAdapter.offer同步返回是否已受理到共享队列，拒绝已知过期／受保护存档／关闭队列；true不保证落盘，后续原生状态与磁盘另核。解释、PCA显示／返回手动与锁定条件使用当前状态；新语义不记数学成绩或自动移镜头。
 
-实际发现SDK虚拟节点的根相对x/y线性边界不等于FOV投影：未处理时点1位于[261,-3143,412,-2992]、平面[-294,-6104,3854,-1956]，宿主2560×1440；runtime-audit能找到节点但普通query标hidden。不得调RestrictTo根、强设visible、用空几何代理或include-hidden过验收。采用文档公开Modifier.scale3D(10)及真实内容整树／附件位姿与尺寸的逆变换0.1，世界变换积恒等；原实验数据与观察不变。最终包原生1920×1080基准对照99.99769%像素完全一致、全部通道差≤10、平均绝对通道差0.000013；普通公开节点及动作实测通过。该框架仅经当前有限场景模拟器证明，新增场景或其他显示密度须重验，真机边界／命中仍留P14，不外推为SDK通用修复。
+实际发现SDK虚拟节点的根相对x/y线性边界不等于FOV投影：未处理时点1位于[261,-3143,412,-2992]、平面[-294,-6104,3854,-1956]，宿主2560×1440；runtime-audit能找到节点但普通query标hidden。不得调RestrictTo根、强设visible、用空几何代理或include-hidden过验收。A00-T05当时采用文档公开Modifier.scale3D(10)及真实内容整树／附件位姿与尺寸的逆变换0.1，世界变换积恒等；原实验数据与观察不变。最终包原生1920×1080基准对照99.99769%像素完全一致、全部通道差≤10、平均绝对通道差0.000013；普通公开节点及动作实测通过。该框架仅经当前有限场景模拟器证明，新增场景或其他显示密度须重验，真机边界／命中仍留P14，不外推为SDK通用修复。
 
 `python3 tools/spatial_contract.py`调用官方inventory／contract init，再仅补两条已有真实SDK声明的计算ID家族，保留source anchor／digest、原unresolved与人工审看说明，不生成exemption。静态审计9候选：7直接推导、2由Contract完成，0error／0warning／0排除；inventory仍有2个计算ID提示不代表解析或编译失败。CLI每条动态声明只支持一个标量代表项（第1点），不冒称其自动覆盖全池。`verify_a00_t05.py`另核所有启用实例的唯一ID／描述／值／click、禁用槽位消失及公开动作后业务状态：正式8→4→8，P03 32→128→32。普通query最高100项，大池读取短时ROM公开spatial snapshot，拒绝空／截断／hidden；不读私有ECS。动作按新快照返回node/actionId绑定，不从本地化label猜key；数值化key不能作为`--action`字符串直接传入CLI0.7。
 
@@ -340,16 +250,8 @@ SDK6.2.8／知识6.2保持。NativeLearningScene与SceneObjects的SOURCE_PARSE_F
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
-当前主机验证为57core＋127app＝184 JVM、40 Python，debug／androidTest构建与lint0error／21warning／1hint；报告在core/build/reports/tests/test、app/build/reports/tests/testDebugUnitTest及app/build/reports/lint-results-debug.*。缓存完整时可加--offline，--rerun-tasks可强制重跑；历次成绩与精确APK只按history对应日期使用。
+主机测试覆盖57项core、132项app及42项Python；其中两项覆盖A00-T06的瞬时与持续重复节点。模拟器脚本入口、参数及APK安装顺序见[README](README.md)。P05采用独立存储探针，P07／P08需产品和测试两个APK；P09/P10及正式Spatial验证只用产品包。报告按包SHA对应[历史](history.md)。
 
-设备需先安装当前debug／androidTest两份APK，再运行对应tools/verify_p05.py、verify_p07.py或verify_p08.py（参数--device emulator-5554 --out app/build/reports/对应目录）。P05是自定义Instrumentation Runner，依赖seed／verify等模式编排；直接connectedDebugAndroidTest不是通用JUnit套件。P07／P08的--smoke只证明缩短路径；P06单根脚本／P03旧实验台不替代现多根课程验收。测试APK不属产品分发。
-
-P06–P08正式进度验证只允许开发模拟器，修改前fsync完整六种进度文件字节／摘要／不存在清单，finally核验还原原件、Wi-Fi与普通启动；总passed为checksPassed、progressRestored、wifiRestored、appRestored全部true；P05仅操作自身probe目录，单独检查checks／cleanup／wifi合取。备份无法验证则不清设备，恢复失败保留整套本机原件。未知schema99原字节必须不变；crash与最新产品ANR基线分别检查。P07／P08在关键检查点按当前产品PID采集原生状态并立即存主机，跨设备日志环覆盖／产品重启保留本轮证据，新运行不复用旧成功日志；最终仍检查全部几何标志。工具测试由A00-T04的18项增至P09的26项，再至当前40项；历史数量不作当前总数。截图等待关闭淡出，关闭动作要见产品仍存活且目标根消失。无障碍ID随连接变化，以当前唯一根尺寸／文本定位，有界等根≤5秒后只做一次动作；不猜FOV、不以ACTION_CLICK接受当状态成功。P06有界启动重试仅用于已实证系统Full Space租约拒绝且crash为空，不掩盖产品崩溃。
-
-原生证据按确切包归属：A00-T04在SDK6.2.8重跑两专题完整流程；P09完成完整收集／零线索学习／空间视觉；A00-T05最终产品e9e2d49e…的spatial／learning／visual三报告全部passed及检查／原件／Wi-Fi／普通启动恢复true，无crash／新增ANR。P03临时入口fe8b336a…只验其保留owner／点池，随后恢复正式入口，不借其成绩给产品。报告路径、完整SHA与自动化耗时见history。
-
-P13-T02仍有两项非阻断工具Minor：P09准备失败的普通启动／失败报告收尾，及A00-T05 P03全池原始快照分场景保留。A00-T05新增工具的准备／报告已纳入外层保护，任何恢复非true都失败退出，含恢复失败仍还原Wi-Fi测试。P13长稳定性、P11学习效果／时长、P14真机／屏幕阅读器未完成。
-
-本轮2026-11-15文档审计重新构建APK为a14db5f57c7cac63dc0631b5ef2e1488f1b687c9e6b7b4b3665c05f357bd0ac0；仅主机重建，未安装／重跑此包的模拟器验收，不混同已验收e9e2d49e…。
+设备脚本检查原存档、Wi-Fi与普通启动，模式不同则以各自报告为准。P13-T02仍跟进P09准备失败时的收尾，以及P03大点池原始快照分场景留存。P11学习试用、P13长稳、P14头显和屏幕阅读器留在相应任务。
 
 发布需APK＋Commit ID可追溯，复核最终权限、依赖／传递闭包及资源许可；开发Python不随APK。第三方记录见THIRD_PARTY_NOTICES，发布／上传与分支同步遵守AGENTS。

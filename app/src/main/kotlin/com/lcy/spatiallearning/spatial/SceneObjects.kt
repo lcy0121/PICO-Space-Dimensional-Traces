@@ -110,9 +110,9 @@ class SceneObjects {
             customActions=listOf(CustomAccessibilityAction("增加平面方向") { controller.change(controller.state.adjustPlane(5.0,0.0));true })
         }
         points.forEachIndexed { index,point ->
-            point.components.set(AccessibilityComponent(label="P03样本${index+1}",value="固定数据，不可移动").apply { isAccessibilityElement=index<state.pointCount })
+            point.components.set(AccessibilityComponent(label="P03样本${index+1}",value="固定位置的样本").apply { isAccessibilityElement=index<state.pointCount })
             content.setAccessibilityActions(point,"prototype.sample.${index+1}") {
-                onClick(label="查看样本") { controller.select("已选中样本 ${index+1}（固定数据，不可移动）");true }
+                onClick(label="查看样本") { controller.select("已选中样本 ${index+1}");true }
             }
         }
     }
