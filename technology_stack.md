@@ -345,11 +345,11 @@ SDK6.2.8／知识6.2保持。NativeLearningScene与SceneObjects的SOURCE_PARSE_F
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
-当前主机验证为57core＋130app＝187 JVM、40 Python，debug／androidTest构建与lint 0 error／13 warning／1 hint；报告在core/build/reports/tests/test、app/build/reports/tests/testDebugUnitTest及app/build/reports/lint-results-debug.*。缓存完整时可加--offline，--rerun-tasks可强制重跑；历次成绩与精确APK只按history对应日期使用。
+当前主机验证为57core＋130app＝187 JVM、42 Python，debug／androidTest构建与lint 0 error／13 warning／1 hint；报告在core/build/reports/tests/test、app/build/reports/tests/testDebugUnitTest及app/build/reports/lint-results-debug.*。缓存完整时可加--offline，--rerun-tasks可强制重跑；历次成绩与精确APK只按history对应日期使用。
 
 设备需先安装当前debug／androidTest两份APK，再运行对应tools/verify_p05.py、verify_p07.py或verify_p08.py（参数--device emulator-5554 --out app/build/reports/对应目录）。P05是自定义Instrumentation Runner，依赖seed／verify等模式编排；直接connectedDebugAndroidTest不是通用JUnit套件。P07／P08的--smoke只证明缩短路径；P06单根脚本／P03旧实验台不替代现多根课程验收。测试APK不属产品分发。
 
-P06–P08正式进度验证只允许开发模拟器，修改前fsync完整六种进度文件字节／摘要／不存在清单，finally核验还原原件、Wi-Fi与普通启动；总passed为checksPassed、progressRestored、wifiRestored、appRestored全部true；P05仅操作自身probe目录，单独检查checks／cleanup／wifi合取。备份无法验证则不清设备，恢复失败保留整套本机原件。未知schema99原字节必须不变；crash与最新产品ANR基线分别检查。P07／P08在关键检查点按当前产品PID采集原生状态并立即存主机，跨设备日志环覆盖／产品重启保留本轮证据，新运行不复用旧成功日志；最终仍检查全部几何标志。工具测试由A00-T04的18项增至P09的26项，再至当前40项；历史数量不作当前总数。截图等待关闭淡出，关闭动作要见产品仍存活且目标根消失。无障碍ID随连接变化，以当前唯一根尺寸／文本定位，有界等根≤5秒后只做一次动作；不猜FOV、不以ACTION_CLICK接受当状态成功。P06有界启动重试仅用于已实证系统Full Space租约拒绝且crash为空，不掩盖产品崩溃。
+P06–P08正式进度验证只允许开发模拟器，修改前fsync完整六种进度文件字节／摘要／不存在清单，finally核验还原原件、Wi-Fi与普通启动；总passed为checksPassed、progressRestored、wifiRestored、appRestored全部true；P05仅操作自身probe目录，单独检查checks／cleanup／wifi合取。备份无法验证则不清设备，恢复失败保留整套本机原件。未知schema99原字节必须不变；crash与最新产品ANR基线分别检查。P07／P08在关键检查点按当前产品PID采集原生状态并立即存主机，跨设备日志环覆盖／产品重启保留本轮证据，新运行不复用旧成功日志；最终仍检查全部几何标志。工具测试由A00-T04的18项增至P09的26项，经A00-T05增至40项，A00-T06增至42项；历史数量不作当前总数。截图等待关闭淡出，关闭动作要见产品仍存活且目标根消失。无障碍ID随连接变化，以当前唯一根尺寸／文本定位，有界等根≤5秒后只做一次动作；不猜FOV、不以ACTION_CLICK接受当状态成功。P06有界启动重试仅用于已实证系统Full Space租约拒绝且crash为空，不掩盖产品崩溃。
 
 原生证据按确切包归属：A00-T04在SDK6.2.8重跑两专题完整流程；P09完成完整收集／零线索学习／空间视觉；A00-T05最终产品e9e2d49e…的spatial／learning／visual三报告全部passed及检查／原件／Wi-Fi／普通启动恢复true，无crash／新增ANR。P03临时入口fe8b336a…只验其保留owner／点池，随后恢复正式入口，不借其成绩给产品。报告路径、完整SHA与自动化耗时见history。
 

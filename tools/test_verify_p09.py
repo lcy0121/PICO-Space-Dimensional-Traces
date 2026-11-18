@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from verify_p09 import ArchiveDriver
 
 
@@ -36,3 +36,22 @@ class ArchiveRomActionTest(unittest.TestCase):
         d=self.driver({'errors':[{'code':'TARGET_AMBIGUOUS'}]},2)
         with self.assertRaises(AssertionError):d.click('未确认的目标',scroll=True)
         self.assertEqual(1,d.cli.call_count)
+
+    def test_transition_waits_for_unique_exact_node_before_acting(self):
+        d=self.driver({'performed': True})
+        button={'role':'Button','name':'讲解与目录','node':'new','actions':[{'key':'click','id':16}]}
+        old=dict(button,node='old')
+        heading=dict(button,role='Text')
+        d.query=Mock(side_effect=[{'controls':[old,button]}, {'controls':[heading,button]}])
+        with patch('verify_p09.time.sleep'):
+            d.click_after_transition('讲解与目录')
+        self.assertEqual(2,d.query.call_count)
+        self.assertEqual(1,d.cli.call_count)
+        self.assertIn('new',d.cli.call_args.args)
+
+    def test_persistent_duplicates_never_dispatch(self):
+        d=self.driver({'performed': True})
+        d.query=Mock(return_value={'controls':[{'role':'Button','name':'同名','node':i} for i in ('a','b')]})
+        with patch('verify_p09.time.sleep'), self.assertRaisesRegex(AssertionError,'unique'):
+            d.click_after_transition('同名')
+        d.cli.assert_not_called()

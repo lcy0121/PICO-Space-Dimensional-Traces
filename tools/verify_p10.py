@@ -21,19 +21,6 @@ def expect_players(d, pid, count):
     raise AssertionError((count,rows))
 
 
-def visible(d, label):
-    """Use exact current button identities across asynchronously closing Spatial windows."""
-    for _ in range(10):
-        matches=[n for n in d.query().get('controls',[]) if n.get('role')=='Button' and n.get('name')==label]
-        if len(matches)==1:
-            ok,detail=d.act(label,node=matches[0])
-            assert ok,detail
-            time.sleep(.25)
-            return
-        time.sleep(.25)
-    raise AssertionError(('Button did not settle',label))
-
-
 def walkthrough(d):
     airplane=d.shell('settings','get','global','airplane_mode_on').stdout.strip()
     assert airplane in ('0','1')
@@ -86,15 +73,15 @@ def offline_course(d):
     expect_players(d,pid,1)
     verify_art(d, pid)
     d.picture('hub')
-    visible(d,'投影与PCA  ·  开始探索')
+    d.click_after_transition('投影与PCA  ·  开始探索')
     d.expect('1 / 10 · 开始观察')
     d.picture('projection')
     d.click('讲解与目录')
-    visible(d,'朗读／重播本步讲解')
+    d.click_after_transition('朗读／重播本步讲解')
     expect_players(d,pid,2)
-    visible(d,'朗读／重播本步讲解')
+    d.click_after_transition('朗读／重播本步讲解')
     expect_players(d,pid,2)
-    visible(d,'2. 同一个落点')
+    d.click_after_transition('2. 同一个落点')
     d.expect('2 / 10 · 同一个落点')
     expect_players(d,pid,1)
     d.click('设置')
@@ -125,7 +112,7 @@ def offline_course(d):
     expect_players(d,pid,1)
     if any('返回中枢' in name for name in d.names()): d.click('返回中枢',scroll='投影与PCA')
     d.expect('从这里开始')
-    visible(d,'显式非线性特征映射  ·  开始探索')
+    d.click_after_transition('显式非线性特征映射  ·  开始探索')
     d.click('讲解与目录'); d.click('3. 寻找分隔平面',scroll='讲解正文')
     d.expect('3 / 7 · 寻找分隔平面')
     d.click('实验控制')

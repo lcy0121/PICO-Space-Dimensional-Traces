@@ -57,7 +57,7 @@ stop→launch清理更新后旧任务状态，结束也用stop。当前为0.1.0-
 
 ## 验证边界
 
-本轮主机回归**187 JVM＋40 Python**、debug／androidTest构建通过；P10的lint为0 error／13 warning／1 hint。新构建不自动继承旧APK的原生验收；确切SHA／报告范围见history。
+P10主机回归187项JVM测试及debug／androidTest构建通过，A00-T06复验42项Python测试通过；P10的lint为0 error／13 warning／1 hint。新构建不自动继承旧APK的原生验收；确切SHA／报告范围见history。
 
 | 原生入口 | 准备与范围 |
 | --- | --- |

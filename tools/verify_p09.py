@@ -50,6 +50,22 @@ class ArchiveDriver:
             self.records.append({'notPerformed':text,'action':action,'result':data})
             return False,data
         self.records.append({'publicAction':text,'action':action,'performed':True,'result':data});return True,data
+    def click_after_transition(self,text):
+        # Read-only polls while the ROM retires the old Stage attachment.
+        observed=[]
+        for attempt in range(10):
+            nodes=[n for n in self.query().get('controls',[])
+                   if n.get('role')=='Button' and n.get('name')==text]
+            observed.append([n['node'] for n in nodes])
+            if len(nodes)==1:
+                self.records.append({'transitionButton':text,'observedNodes':observed})
+                ok,result=self.act(text,node=nodes[0])
+                assert ok,result
+                time.sleep(.25)
+                return
+            if attempt<9:time.sleep(.25)
+        raise AssertionError(('No unique transition button',text,observed))
+
     def click(self,text,scroll=False,role='Button'):
         # A performed action is never replayed. Re-resolve only after TARGET_NOT_FOUND and a real scroll.
         scroll_label='档案正文' if scroll is True else scroll
@@ -138,7 +154,7 @@ def course(d):
     snapshot=d.saved();d.stop();d.launch();d.click('中枢档案');d.expect('已收集 2/2');assert d.saved()==snapshot
     d.absent('档案目录')
     d.fragment('留下空白');d.expect('来源：匹配收集');d.click('关闭档案')
-    d.click('投影与PCA  ·  开始探索');d.click('讲解与目录');d.click('6. 寻找方向',scroll='讲解正文');d.expect('6 / 10 · 寻找方向')
+    d.click('投影与PCA  ·  开始探索');d.click_after_transition('讲解与目录');d.click('6. 寻找方向',scroll='讲解正文');d.expect('6 / 10 · 寻找方向')
     d.click('实验控制');d.click('参数',role=None);d.click('重置实验',scroll='实验控制正文')
     d.click('关闭控制');assert d.saved()['clues']==snapshot['clues'];d.click('返回中枢',scroll='投影与PCA')
     # Reverse collection order, using explicit viewing. Course scores remain independent.
