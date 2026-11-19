@@ -88,7 +88,7 @@ app/src/main/kotlin/com/lcy/spatiallearning/
   feature/archive/              原生档案、关系匹配、可选结尾
   audio/                        AudioController与前后台资源释放
   ui/                           窗口／设置／退出／主题及旧验证控件
-app/src/main/assets/            content四份JSON、legal许可与清单、models六个P10原创GLB、audio十九段离线合成音频
+app/src/main/assets/            content四份JSON、legal许可与清单、models九个P10原创GLB、audio十九段离线合成音频
 app/src/main/res/               原创启动图标、6个P10线性UI图标、字符串、主题
 app/src/test/                   内容／状态／存储／输入／Presenter回归
 app/src/androidTest/            P05StorageProbe、P07HierarchyProbe
@@ -97,7 +97,7 @@ tools/                         数学参考生成、美术／声音生成、P03�
 
 SpatialApplication.launch(::mainApp)→Main.DefaultStage→LearningAccess→HubScene／NativeLearningScene。Main有6个WindowContainer：INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、ARCHIVE；Stage有主内容＋两标题＋结果共4个附件槽，标题／结果按专题复用。Manifest为Full(style3)、immersion100。KNN入口待P12实现。
 
-P10的 `SceneArt` 声明六个本地GLB，逐个异步加载，黑石和底座成功加载后替换程序化备用几何。中枢保留黑石、底座与三入口标记；进入课程时隐藏这组实体，环轨背景退至实验仪器后方。实验、二维网格与Compose附件共用 `LessonStageLayout`。
+P10的 `SceneArt` 声明九个本地GLB，逐个异步加载，黑石和底座成功加载后替换程序化备用几何。黑石包含588个三角形和三张256×512内嵌纹理，分别提供底色、粗糙度／金属度和低亮反光；底座另用190个三角形。中枢显示黑石、底座与三入口标记；进入课程时隐藏这组实体，环轨背景退至实验仪器后方。控制台、光学观察腔和坐标记录框使用独立安装节点，跟随界面布局；GLB加载成功后才隐藏原有观察衬板。外壳无碰撞和交互语义。实验、二维网格与Compose附件共用 `LessonStageLayout`。
 
 `AudioController` 管理环境底噪、反馈音和按步骤ID索引的17段普通话旁白。切步、静音、前后台和离开会更新或释放相应播放器，讲解支持重播。模型、图标、音频生成方式与许可见[第三方告知](THIRD_PARTY_NOTICES.md)。
 

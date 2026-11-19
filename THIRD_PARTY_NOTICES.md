@@ -63,7 +63,9 @@ P05–P09加载／状态／存档／输入／Presenter／原生窗口、程序�
 
 项目原创并按MIT分发的资源包括[四份课程JSON](app/src/main/assets/content/)、确定性枚举数据、中文文案、两份档案、两套配对及结尾。外部字体、课程数据和录音均未引入。
 
-**模型与图标。** 同伴提供的 `Dimensional-Traces-P10-Art` 首稿用Python、NumPy、Pillow和CairoSVG生成，来源包与首稿摘要见[原始清单](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/THIRD_PARTY_NOTICES.md#L64-L70)。保留原创矢量启动图标与六个由SVG转制的操作图标；投影虚线展开为逐段路径。当前[模型目录](app/src/main/assets/models/)有六个GLB：三个入口标记、暖色光缝的monolith、金边plinth和observatory。观测站替换首稿megastructure，几何、配色和甲板纹理由[仓库脚本](tools/generate_observatory.py)生成。
+**模型与图标。** 同伴提供的 `Dimensional-Traces-P10-Art` 首稿用Python、NumPy、Pillow和CairoSVG生成，来源包与首稿摘要见[原始清单](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/THIRD_PARTY_NOTICES.md#L64-L70)。保留原创矢量启动图标与六个由SVG转制的操作图标；投影虚线展开为逐段路径。当前[模型目录](app/src/main/assets/models/)有九个GLB，包括三个入口标记、黑曜石碑monolith、阶梯底座plinth、observatory与下述三件仪器。观测站替换首稿megastructure，几何、配色和甲板纹理由[仓库脚本](tools/generate_observatory.py)生成。
+
+**黑石与仪器（2026-11-19）。** 黑石的圆角几何、抛光表面、粗糙度与反光纹理，以及配套底座，均由本项目的[黑石生成脚本](tools/generate_monolith.py)制作。 本项目用[生成脚本](tools/generate_instruments.py)和原有GLB写入器制作 `console_chassis`、`optical_chamber`、`coordinate_comparator`。外壳、镜片、百叶、紧固件、分度线及顶点配色均为原创；使用Python标准库生成，随APK依项目MIT分发。
 
 新增assets/audio下station.m4a（合成机械环境声）、signal.m4a（短反馈）及17份以课程步骤ID命名的CMN中文讲解，原文来自项目原创lessons.json。tools/generate_station_audio.py在开发机使用[eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/)与FFmpeg AAC编码；APK仅含生成音频。项目按MIT分发自有文本与音频，[eSpeak作者关于合成输出权利的说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)区分文本／音频权利与引擎本身GPL许可。本次未使用外部音效库、在线语音或生成服务。
 

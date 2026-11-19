@@ -218,6 +218,8 @@ P12在试用后开发独立KNN，PCA分类反例待定。P13-T02留两项工具�
 
 - [x] 原生画面可辨黑石、数据和文字，用户核对视觉方向；减少动态后仍完整可用。图像生成参考不能冒充实机资源。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L304-L314)
 
+P10-T01本轮修订涵盖抛光黑石、阶梯底座、黑金控制台、光学观察腔、坐标记录框与选课键。模拟器记录见[历史](history.md)。
+
 ### [x] P10-T02 — 零预算离线声音
 
 - [x] 语音关闭后学习无缺失；无重叠播放、退出残留或在线请求；所有随包资源来源可追溯。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L316-L324)

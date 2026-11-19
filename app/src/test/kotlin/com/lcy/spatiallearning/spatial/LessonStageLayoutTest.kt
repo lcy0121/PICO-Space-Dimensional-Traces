@@ -23,6 +23,14 @@ class LessonStageLayoutTest {
         return Rect((x-w/2)/depth, (x+w/2)/depth, (y-h/2)/depth, (y+h/2)/depth)
     }
 
+    private fun housing(p: Vector3, width: Double, height: Double, xOffset: Float,
+                        front: Float, back: Float, eye: Eye): Rect {
+        val near = panel(Vector3(p.x+xOffset,p.y,p.z+front),width,height,eye)
+        val far = panel(Vector3(p.x+xOffset,p.y,p.z+back),width,height,eye)
+        return Rect(minOf(near.left,far.left),maxOf(near.right,far.right),
+            minOf(near.bottom,far.bottom),maxOf(near.top,far.top))
+    }
+
     // Project the sphere enclosing every rotation of the plane, including the frame around it.
     // In mapping the horizontal plane can also move to h=12, or 0.91 m above the model origin.
     private fun experiment(p: Vector3, lesson: LessonId, eye: Eye): Rect {
@@ -48,7 +56,7 @@ class LessonStageLayoutTest {
 
     @Test fun openHubWindowLeavesRoomForTheMenu() {
         for (eye in viewpoints) {
-            val menu = panel(LessonStageLayout.forView(null,true).hub, 1.32, 1.14, eye)
+            val menu = housing(LessonStageLayout.forView(null,true).hub,1.73,1.30,.105f,.06f,-.21f,eye)
             assertTrue(menu.separated(centralWindow(eye)))
         }
     }
@@ -65,11 +73,11 @@ class LessonStageLayoutTest {
         val layout = LessonStageLayout.forView(lesson,window)
         val boxes = mutableMapOf(
             "experiment" to experiment(layout.model,lesson,eye),
-            "backing" to panel(layout.baffle,2.52,2.20,eye),
-            "grid" to panel(layout.board,1.68,1.68,eye),
+            "backing" to housing(layout.baffle,2.52,2.20,0f,.02f,-.23f,eye),
+            "grid" to housing(layout.board,1.82,1.82,0f,.01f,-.17f,eye),
             "experiment title" to panel(layout.modelTitle,1.61,.29,eye),
             "grid title" to panel(layout.boardTitle,1.61,.29,eye),
-            "lesson" to panel(layout.summary,1.16,.96,eye),
+            "lesson" to housing(layout.summary,1.53,1.11,.0924f,.06f,-.19f,eye),
             "results" to panel(layout.readout,2.12,.73,eye)
         )
         if (window) boxes["window"] = centralWindow(eye)

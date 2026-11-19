@@ -77,9 +77,13 @@ private fun HubPanel(view: LearningView) {
         for(id in listOf(LessonId.PROJECTION,LessonId.MAPPING)) {
             val lesson=view.service.reducer.catalog.lessons.getValue(id)
             val progress=view.state.lessons.getValue(id)
-            Action(lesson.title+(if(progress.visited.isEmpty()) "  ·  开始探索" else "  ·  继续探索"),view.enabled,Modifier.fillMaxWidth(),
-                icon=if(id==LessonId.PROJECTION) R.drawable.ic_projection else R.drawable.ic_mapping) { view.send(InputIntent.Open(id)) }
-            Caption(if(id==LessonId.PROJECTION) "压成二维时，保留了什么，又丢失了什么？" else "换一种表示，为什么更容易分开？")
+            val projection=id==LessonId.PROJECTION
+            CourseKey(
+                label=lesson.title+if (progress.visited.isEmpty()) "  ·  开始探索" else "  ·  继续探索",
+                question=if (projection) "压成二维时，保留了什么，又丢失了什么？" else "换一种表示，为什么更容易分开？",
+                icon=if (projection) R.drawable.ic_projection else R.drawable.ic_mapping,
+                enabled=view.enabled
+            ) { view.send(InputIntent.Open(id)) }
         }
     }
 }

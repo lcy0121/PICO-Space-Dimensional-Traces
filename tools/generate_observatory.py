@@ -215,7 +215,7 @@ def gantries():
 def astrolabe():
     # Meridian dial suspended behind the archive stone: two interrupted races, inset graduations.
     def rim(r,a,z):
-        return (-1.35+r*cos(a),1.36+r*sin(a),z+.22*r*cos(a))
+        return (-1.64+1.12*r*cos(a),1.59+1.12*r*sin(a),z-.18+.22*r*cos(a))
     for i in range(144):
         a=TAU*i/144; b=TAU*(i+.91)/144
         if i%36 not in (0,1):
@@ -223,14 +223,6 @@ def astrolabe():
             girder(rim(.94,a,-3.63),rim(.94,b,-3.63),.004,.006,(189,144,80))
         girder(rim(1.02,a,-3.6),rim(1.10 if i%6==0 else 1.05,a,-3.6),.003,.004,
                (244,208,139) if i%6==0 else (163,145,117))
-    # Massive split stone with weathered metal corner guards and two thin engraved rulers.
-    for sign in (-1,1):
-        x=-1.35+sign*.26
-        girder((x,.55,-3.137),(x,2.15,-3.137),.009,.007,(174,144,102))
-        for j in range(16):
-            y=.60+.096*j
-            girder((x,y,-3.137),(x-sign*(.062 if j%4==0 else .025),y,-3.137),
-                   .004,.003,(186,159,119))
 
 
 def hull_finish():
@@ -258,7 +250,7 @@ def hull_finish():
             chunk(b"IDAT",zlib.compress(rows,9))+chunk(b"IEND",b""))
 
 
-def write_glb():
+def write_glb(output, vertices, indices, colors, hull_start, texture=None):
     buf=bytearray(); views=[]; access=[]
     def stream(values,fmt,kind,component,**fields):
         while len(buf)%4: buf.append(0)
@@ -296,22 +288,23 @@ def write_glb():
             primitives.append(dict(attributes=attributes,indices=len(access),material=int(painted)))
             stream(faces,"H","SCALAR",5123)
     while len(buf)%4: buf.append(0)
-    tex=hull_finish()
-    views.append(dict(buffer=0,byteOffset=len(buf),byteLength=len(tex)))
-    buf.extend(tex)
-    while len(buf)%4: buf.append(0)
+    materials=[dict(doubleSided=True,extensions=dict(KHR_materials_unlit={}))]
     doc=dict(asset=dict(version="2.0"),scene=0,scenes=[dict(nodes=[0])],nodes=[dict(mesh=0)],
-             meshes=[dict(primitives=primitives)],
-             materials=[dict(doubleSided=True,extensions=dict(KHR_materials_unlit={})),
-                        dict(doubleSided=True,extensions=dict(KHR_materials_unlit={}),
-                             pbrMetallicRoughness=dict(baseColorTexture=dict(index=0)))],
-             textures=[dict(source=0)],images=[dict(bufferView=len(views)-1,mimeType="image/png")],
-             extensionsUsed=["KHR_materials_unlit"],buffers=[dict(byteLength=len(buf))],bufferViews=views,accessors=access)
+             meshes=[dict(primitives=primitives)],materials=materials)
+    if texture is not None:
+        views.append(dict(buffer=0,byteOffset=len(buf),byteLength=len(texture)))
+        buf.extend(texture)
+        while len(buf)%4: buf.append(0)
+        materials.append(dict(doubleSided=True,extensions=dict(KHR_materials_unlit={}),
+                              pbrMetallicRoughness=dict(baseColorTexture=dict(index=0))))
+        doc.update(textures=[dict(source=0)],images=[dict(bufferView=len(views)-1,mimeType="image/png")])
+    doc["extensionsUsed"]=["KHR_materials_unlit"]
+    doc.update(buffers=[dict(byteLength=len(buf))],bufferViews=views,accessors=access)
     js=json.dumps(doc,separators=(",",":")).encode()
     js+=b" "*(-len(js)%4)
-    OUT.write_bytes(struct.pack("<4sIIII",b"glTF",2,28+len(js)+len(buf),len(js),0x4e4f534a)+js+
+    output.write_bytes(struct.pack("<4sIIII",b"glTF",2,28+len(js)+len(buf),len(js),0x4e4f534a)+js+
                     struct.pack("<II",len(buf),0x004e4942)+buf)
-    print(f"{total_vertices} vertices, {len(indices)//3} triangles, {OUT.stat().st_size} bytes")
+    print(f"{total_vertices} vertices, {len(indices)//3} triangles, {output.stat().st_size} bytes")
 
 
 if __name__=="__main__":
@@ -321,4 +314,4 @@ if __name__=="__main__":
     station()
     gantries()
     astrolabe()
-    write_glb()
+    write_glb(OUT, vertices, indices, colors, hull_start, hull_finish())
