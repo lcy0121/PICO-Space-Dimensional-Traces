@@ -1,6 +1,6 @@
 # 技术栈与开发工具
 
-更新：2026-11-18。本文记录当前实现与已验证边界；产品／待办／历次过程分别见[design](design.md)、[plan](plan.md)、[history](history.md)。私有MIT项目“维迹 / Dimensional Traces”，namespace／applicationId实际均为`com.lcy.spatiallearning`，不是待选占位。
+2026-11-19。维迹的 namespace 和 applicationId 均为 `com.lcy.spatiallearning`。产品、待办和验收见[设计](design.md)、[计划](plan.md)、[历史](history.md)。
 
 ## 1. 总体路线与边界
 
@@ -8,18 +8,9 @@
 
 独立core负责Double数学／判定，app负责内容、唯一学习状态／协程Flow、AtomicFile版本存档与SpatialUI／三维适配；不嵌Python／PyTorch。当前只有投影／PCA与映射两专题，两专题音频已随包交付，独立KNN排在P11结束后开发；P09档案／可选匹配的原生验收已通过，详见plan／history。运行时无INTERNET，allowBackup=false；Merged Manifest仅额外生成应用内部signature权限`com.lcy.spatiallearning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`。
 
-## 2. 工具选择与安装要求
+## 2. 安装与验证入口
 
-| 类别 | 当前路线与边界 |
-| --- | --- |
-| 开发／版本 | AI Agent＋PICO插件／6.2知识MCP、Node／npm、Git／私有GitHub；远端写入按AGENTS逐命令授权 |
-| 编译 | JDK21、Android SDK／ADB、Gradle Wrapper8.13；Kotlin／Compose／SDK／协程／JSON由Gradle解析，不逐个装桌面软件 |
-| 三维／界面 | Spatial SDK Stage／Full Space、Compose／SpatialUI；Editor适用原生资源，实验为代码几何，场景装饰从包内GLB加载 |
-| 验证 | JVM独立数学／状态测试、Android探针、Emulator；各自不替代P14真机 |
-| 可选软件 | Android Studio、Studio插件、PDC未安装，CLI路线不强制；免费建模／音频工具有实际任务时才评估 |
-| 内容／资源 | APK内原创JSON／确定性枚举，无外部数据；音频为包内19段AAC，系统MediaPlayer解码 |
-
-CLI setup不等于SDK／Editor／Emulator已装或Agent已加载；执行前备份AGENTS到临时目录，选作用域，执行后审差异合并入口，保持七文档约束。[官方初始化](https://developer.picoxr.com/document/pico-cli/quickstart-common/)、[Spatial原生路线](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/)、[PDC说明](https://developer-cn.picoxr.com/document/pico-unity-quickstart/pdc-basic-info/)。命令先查本版本help，禁止把`/usr/bin/pico`文本编辑器当CLI或Java占位启动器当JDK。
+工具版本与持久路径见第4节，构建命令见[README](README.md)。Spatial项目用CLI setup与configure接入工具，运行前查当前版本help并按[AGENTS](AGENTS.md)保全项目规则。官方入口见[通用初始化](https://developer.picoxr.com/document/pico-cli/quickstart-common/)、[Spatial原生路线](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/)与[PDC说明](https://developer-cn.picoxr.com/document/pico-unity-quickstart/pdc-basic-info/)。
 
 ## 3. 外部资源、许可及Agent工具
 
@@ -95,7 +86,7 @@ app/src/androidTest/            P05StorageProbe、P07HierarchyProbe
 tools/                         数学参考生成、美术／声音生成、P03／P05–P10及A00-T05／T06验证工具
 ```
 
-SpatialApplication.launch(::mainApp)→Main.DefaultStage→LearningAccess→HubScene／NativeLearningScene。Main有6个WindowContainer：INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、ARCHIVE；Stage有主内容＋两标题＋结果共4个附件槽，标题／结果按专题复用。Manifest为Full(style3)、immersion100。KNN入口待P12实现。
+SpatialApplication.launch(::mainApp)→Main.DefaultStage→LearningAccess→HubScene／NativeLearningScene。Main有6个WindowContainer：INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、ARCHIVE；Stage有主内容＋两标题＋结果共4个附件槽，标题／结果按专题复用。Manifest选择Full（style=3），并保留immersion及上下限配置100。KNN入口待P12实现。
 
 P10的 `SceneArt` 声明九个本地GLB，逐个异步加载，黑石和底座成功加载后替换程序化备用几何。黑石包含588个三角形和三张256×512内嵌纹理，分别提供底色、粗糙度／金属度和低亮反光；底座另用190个三角形。中枢显示黑石、底座与三入口标记；进入课程时隐藏这组实体，环轨背景退至实验仪器后方。控制台、光学观察腔和坐标记录框使用独立安装节点，跟随界面布局；GLB加载成功后才隐藏原有观察衬板。外壳无碰撞和交互语义。实验、二维网格与Compose附件共用 `LessonStageLayout`。
 
@@ -250,7 +241,7 @@ SDK6.2.8／知识6.2保持。NativeLearningScene与SceneObjects的SOURCE_PARSE_F
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
-主机测试覆盖57项core、132项app。P10固定分支的40项Python测试与A00-T06新增的2项过渡节点测试分别有本机回执。模拟器脚本入口、参数及APK安装顺序见[README](README.md)。P05采用独立存储探针，P07／P08需产品和测试两个APK；P09/P10及正式Spatial验证只用产品包。报告按包SHA对应[历史](history.md)。
+主机测试覆盖57项core、132项app。P10固定分支有40项Python测试，main另有A00-T06的2项过渡节点测试，整合树共42项。P05用独立存储探针，P07／P08需产品与测试两个APK，P09／P10及正式Spatial验证用产品包。命令见[README](README.md)，包摘要和报告见[历史](history.md)。
 
 设备脚本检查原存档、Wi-Fi与普通启动，模式不同则以各自报告为准。P13-T02仍跟进P09准备失败时的收尾，以及P03大点池原始快照分场景留存。P11学习试用、P13长稳、P14头显和屏幕阅读器留在相应任务。
 
