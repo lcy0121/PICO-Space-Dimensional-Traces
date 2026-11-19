@@ -1,10 +1,10 @@
 # Third-Party Notices
 
-2026-11-18。项目源码采用[MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方组件保留各自的许可与声明。
+2026-11-19。项目源码采用[MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方组件保留各自的许可与声明。
 
 ## 1. 当前范围与原文
 
-当前工程源自Stage templates6.1.0，SDK6.2.8；debug／release各**95个唯一外部物理运行时artifact**，含直接／传递项，不重复计BOM／重复解析行。A00-T04替换11个PICO组件（7项6.2.8、4项Compose衍生2.1.2），其余84项不变；P09／A00-T05未增加或升级外部依赖。历史94→95及逐轮证据归history，不代表P15最终release／原生库／资源分发验收。
+当前工程源自Stage templates6.1.0，SDK6.2.8；debug／release各**95个唯一外部物理运行时artifact**，含直接／传递项，不重复计BOM／重复解析行。A00-T04升级11个PICO组件（7项6.2.8、4项Compose衍生2.1.2），其余84项保持原坐标与摘要。后续新增内容与P10资源沿用此闭包。依赖沿革见[历史](history.md)，最终发布审核在P15。
 
 完整坐标、版本、artifact SHA-256、POM许可与notice来源映射见[dependencies.json](app/src/main/assets/legal/dependencies.json)；取得的原始声明按内容去重保存在[legal/notices](app/src/main/assets/legal/notices/)，与[项目MIT副本](app/src/main/assets/legal/project-license.txt)、[PICO工具原许可](app/src/main/assets/legal/pico-spatial-tools-license.txt)一起进APK。原文不改写，不以SPDX／URL替代必须附带的文本。历史核验和来源原记录见history。
 
@@ -24,7 +24,7 @@
 
 ## 3. 随 APK 分发的传递依赖
 
-完整95项物理组件由上述JSON逐项登记，其中包含直接依赖，不将平台BOM重复算作二进制。主要传递系列为：AndroidX Activity1.10.1、Compose1.10.4、Lifecycle2.10.0、SavedState1.4.0、Fragment1.8.9、Window1.5.0，以及Kotlin协程1.9.0／序列化1.7.3、JetBrains annotations23.0.0、JSpecify1.0.0、Guava ListenableFuture1.0等；其余AndroidX组件保持各自实际版本，不用此摘要替代完整清单。
+上述JSON逐项登记直接和传递组件。主要传递系列包括AndroidX Activity1.10.1、Compose1.10.4、Lifecycle2.10.0、SavedState1.4.0、Fragment1.8.9、Window1.5.0，以及Kotlin协程1.9.0／序列化1.7.3、JetBrains annotations23.0.0、JSpecify1.0.0、Guava ListenableFuture1.0。
 
 许可来源已核对实际缓存POM和AAR／JAR内文本。Guava ListenableFuture1.0从父POM `guava-parent:26.0-android`继承Apache-2.0；不能因子POM没列许可证就标记未知或无许可。PICO的4个Compose衍生组件 `com.pico.spatial.ui.foundation:foundation-android:2.1.2` 与 `com.pico.spatial.ui:ui-android`／`ui-graphics-android`／`ui-text-android:2.1.2` 的POM列Apache-2.0，AAR内还附PICO专有声明，原文均保留，不能只登记Apache。其余7个PICO6.2.8运行时组件按SDK条款登记，不从空POM许可推断为MIT。
 
@@ -63,7 +63,9 @@ P05–P09加载／状态／存档／输入／Presenter／原生窗口、程序�
 
 项目原创并按MIT分发的资源包括[四份课程JSON](app/src/main/assets/content/)、确定性枚举数据、中文文案、两份档案、两套配对及结尾。外部字体、课程数据和录音均未引入。
 
-**模型与图标。** 同伴提供的 `Dimensional-Traces-P10-Art` 首稿用Python、NumPy、Pillow和CairoSVG生成，来源包与首稿摘要见[原始清单](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/THIRD_PARTY_NOTICES.md#L64-L70)。保留原创矢量启动图标与六个由SVG转制的操作图标；投影虚线展开为逐段路径。当前[模型目录](app/src/main/assets/models/)有六个GLB：三个入口标记、暖色光缝的monolith、金边plinth和observatory。观测站替换首稿megastructure，几何、配色和甲板纹理由[仓库脚本](tools/generate_observatory.py)生成。
+**模型与图标。** 同伴提供的 `Dimensional-Traces-P10-Art` 首稿用Python、NumPy、Pillow和CairoSVG生成，来源包与首稿摘要见[原始清单](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/THIRD_PARTY_NOTICES.md#L64-L70)。保留原创矢量启动图标与六个由SVG转制的操作图标；投影虚线展开为逐段路径。当前[模型目录](app/src/main/assets/models/)有九个GLB，包括三个入口标记、黑曜石碑monolith、阶梯底座plinth、observatory与下述三件仪器。观测站替换首稿megastructure，几何、配色和甲板纹理由[仓库脚本](tools/generate_observatory.py)生成。
+
+**黑石与仪器（2026-11-19）。** [黑石脚本](tools/generate_monolith.py)生成倒角、底座和三张表面纹理。[仪器脚本](tools/generate_instruments.py)生成 `console_chassis`、`optical_chamber`、`coordinate_comparator`，含镜片、百叶、紧固件、刻度与顶点配色。两者均用Python标准库，原创GLB随APK按MIT分发。
 
 新增assets/audio下station.m4a（合成机械环境声）、signal.m4a（短反馈）及17份以课程步骤ID命名的CMN中文讲解，原文来自项目原创lessons.json。tools/generate_station_audio.py在开发机使用[eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/)与FFmpeg AAC编码；APK仅含生成音频。项目按MIT分发自有文本与音频，[eSpeak作者关于合成输出权利的说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)区分文本／音频权利与引擎本身GPL许可。本次未使用外部音效库、在线语音或生成服务。
 

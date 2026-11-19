@@ -36,7 +36,8 @@ def walkthrough(d):
 
 def verify_art(d, pid):
     expected = {path.stem for path in Path('app/src/main/assets/models').glob('*.glb')}
-    assert len(expected) == 6
+    assert {"console_chassis","optical_chamber","coordinate_comparator"} <= expected
+    assert len(expected) == 9
     for _ in range(20):
         log = d.shell('logcat','-d','--pid',pid,'-s','P10:I').stdout
         if 'art-dress-done' in log:

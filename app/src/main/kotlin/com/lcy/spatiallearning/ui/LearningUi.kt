@@ -1,12 +1,21 @@
 package com.lcy.spatiallearning.ui
 
-import androidx.compose.foundation.border
 import com.lcy.spatiallearning.ui.theme.LearningPalette
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.draw.clip
 import androidx.annotation.DrawableRes
 import androidx.compose.ui.platform.LocalContext
@@ -49,13 +58,43 @@ fun LearningAccess(content: @Composable (LearningView)->Unit) {
     }
 }
 
+/** The bezel occupies the existing panel margin, clear of the scroll and input regions. */
+private fun Modifier.faceplate() = drawWithCache {
+    val rim=5.dp.toPx()
+    val chamfer=Brush.linearGradient(listOf(LearningPalette.steel,LearningPalette.recess,
+        LearningPalette.trim,LearningPalette.recess),Offset.Zero,Offset(size.width,size.height))
+    onDrawBehind {
+        drawRoundRect(chamfer,Offset(rim,rim),Size(size.width-2*rim,size.height-2*rim),
+            CornerRadius(19.dp.toPx()),style=Stroke(2.dp.toPx()))
+        for (x in listOf(13.dp.toPx(),size.width-13.dp.toPx())) {
+            for (y in listOf(13.dp.toPx(),size.height-13.dp.toPx())) {
+                val center=Offset(x,y)
+                drawCircle(LearningPalette.recess,4.dp.toPx(),center)
+                drawCircle(LearningPalette.steel,3.dp.toPx(),center-Offset(0f,.7.dp.toPx()))
+                val slot=Offset(1.7.dp.toPx(),-.8.dp.toPx())
+                drawLine(LearningPalette.recess,center-slot,center+slot,1.dp.toPx())
+            }
+        }
+    }
+}
+
+private fun Modifier.keycap(radius: androidx.compose.ui.unit.Dp?=null) = drawWithCache {
+    val stroke=1.5.dp.toPx()
+    val edge=Brush.verticalGradient(listOf(LearningPalette.trim,LearningPalette.steel,LearningPalette.recess))
+    onDrawWithContent {
+        drawContent()
+        drawRoundRect(edge,Offset(stroke,stroke),Size(size.width-2*stroke,size.height-2*stroke),
+            CornerRadius(radius?.toPx() ?: (size.height/2)),style=Stroke(stroke))
+    }
+}
+
 @Composable
 fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnScope.()->Unit={},bodyLabel: String?=null,bodyKey: Any?=null,
           footer: @Composable ColumnScope.()->Unit={},content: @Composable ColumnScope.()->Unit) {
     // design-style: opaque-root — Stage attachment has no glass; independent windows disable system glass.
     Column(modifier.clip(RoundedCornerShape(24.dp))
         .background(LearningPalette.panel)
-        .border(1.dp,LearningPalette.trim,RoundedCornerShape(24.dp))
+        .faceplate()
         .padding(28.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
         header()
         key(bodyKey) { PanelPages(Modifier.weight(1f),bodyLabel) { content() } }
@@ -68,7 +107,32 @@ fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnSc
 /** [icon] is a decorative P10 line icon; the button text stays the accessible name. */
 @Composable fun Action(text: String,enabled: Boolean=true,modifier: Modifier=Modifier,@DrawableRes icon: Int?=null,onClick: ()->Unit) {
     val leading: (@Composable ()->Unit)?=if(icon==null) null else {{ Icon(painterResource(icon),contentDescription=null,modifier=Modifier.size(22.dp)) }}
-    Button(onClick={android.util.Log.i("P06","ui-action=$text");onClick()},enabled=enabled,modifier=modifier.heightIn(min=54.dp),leadingIcon=leading) { Text(text,fontSize=20.sp) }
+    Button(onClick={android.util.Log.i("P06","ui-action=$text");onClick()},enabled=enabled,modifier=modifier.heightIn(min=54.dp).keycap(),
+        colors=ButtonDefaults.buttonColors(LearningPalette.key,LearningPalette.keyLabel),
+        leadingIcon=leading) { Text(text,fontSize=20.sp) }
+}
+/** A wide, two-line instrument key. The full face remains one SDK button. */
+@Composable
+fun CourseKey(label: String, question: String, @DrawableRes icon: Int, enabled: Boolean, onClick: () -> Unit) {
+    val corner=12.dp
+    Button(onClick=onClick, enabled=enabled,
+        modifier=Modifier.fillMaxWidth().heightIn(min=90.dp).keycap(corner).semantics { stateDescription=question },
+        shape=RoundedCornerShape(corner), contentPadding=PaddingValues(horizontal=16.dp,vertical=8.dp),
+        colors=ButtonDefaults.buttonColors(LearningPalette.key,LearningPalette.keyLabel)) {
+        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,
+            horizontalArrangement=Arrangement.spacedBy(18.dp)) {
+            Box(Modifier.size(64.dp).clip(RoundedCornerShape(8.dp))
+                .background(Brush.linearGradient(listOf(LearningPalette.routeKey,LearningPalette.recess))),
+                contentAlignment=Alignment.Center) {
+                Icon(painterResource(icon),contentDescription=null,modifier=Modifier.size(40.dp),
+                    tint=LearningPalette.heading)
+            }
+            Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
+                Text(label,fontSize=24.sp,color=LearningPalette.keyLabel)
+                Text(question,Modifier.clearAndSetSemantics {},fontSize=18.sp,color=LearningPalette.caption)
+            }
+        }
+    }
 }
 @Composable fun StorageNotice(view: LearningView) {
     val message=when(val s=view.storage) {

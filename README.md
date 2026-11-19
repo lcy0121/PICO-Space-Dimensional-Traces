@@ -2,13 +2,15 @@
 
 **机器学习的几何之旅**
 
-面向PICO OS6.2及更新版本的原生空间学习产品：用投影、PCA与显式非线性特征映射连接公式与数据关系。适合懂坐标／向量／基本函数、刚接触机器学习的大学生；可以用内置样本转动投影平面、重构一个点，或把两圈数据抬升到不同高度。
+面向PICO OS 6.2及更新版本的原生空间课程，适合懂坐标、向量和基本函数的机器学习初学者。用内置样本转动投影平面、重构点，或把两圈数据抬升到不同高度。
 
 源于[PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/)，报名名“维迹空间团队”，用户与AI辅助开发，同伴参与P10首稿。[仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)保持私有；项目[MIT](LICENSE)，第三方遵循各自[告知](THIRD_PARTY_NOTICES.md)。
 
-**已交付**　黑金环轨中枢、投影／PCA、显式特征映射、两份可选档案和离线声音，均经过PICO模拟器验证。每个主专题设计为10–15分钟。下一项是P11学习者试用，头显实测排在P14。
+当前版本已在PICO模拟器验收。两门专题各设计为10–15分钟，接下来是P11学习者试用，P14验证头显。
 
 ![环轨观测站中枢，PICO模拟器原生视场](media/p10-observatory.png)
+
+[从侧面看黑石和控制台（模拟器原图）](media/p10-monolith.png)
 
 | 内容 | 当前可用／待办 |
 | --- | --- |
@@ -16,7 +18,7 @@
 | 显式特征映射 | 6步主线＋1可选；4核心题，含连续表示、分隔平面、原空间边界与迁移 |
 | 叙事档案 | 两份带科幻悬念的可选记录，匹配／提示／直接查看，收集后读短结尾 |
 | 后续专题 | 独立KNN近邻观测台排在P11试用之后；PCA分类反例待选 |
-| 美术／声音 | 炭黑甲板与香槟金轨道环绕黑石，远处可见塔群、星带与带环行星；进入实验后数据有独立暗色衬面。含环境底噪、反馈短音和17段普通话讲解 |
+| 美术／声音 | 抛光黑石、金色星盘和带环行星。中枢仪器台带镜筒和散热百叶，实验用观察腔与刻度框对照数据。内置环境声、反馈音和17段普通话讲解 |
 
 ## 使用
 
@@ -57,7 +59,7 @@ stop→launch清理更新后旧任务状态，结束也用stop。当前为0.1.0-
 
 ## 验证
 
-本地构建与测试命令见上。原生回归脚本使用 `python3 tools/脚本名 --device emulator-5554 --out 输出目录`，作用如下。
+原生回归脚本使用 `python3 tools/脚本名 --device emulator-5554 --out 输出目录`，作用如下。
 
 | 脚本 | 设备验证内容 |
 | --- | --- |
@@ -67,8 +69,8 @@ stop→launch清理更新后旧任务状态，结束也用stop。当前为0.1.0-
 | `verify_p10.py` | 美术加载、原生视场、离线声音、静音和退出。 |
 | `verify_a00_t05.py` | 当前公开空间节点、全体启用样本和实际点选／调参。 |
 
-设备脚本用于受信任的开发模拟器，结果及进度原件保存在本机。契约刷新用 `python3 tools/spatial_contract.py`，再运行 `pico-cli accessibility project-audit --project . --format json`。确切安装包、测试成绩与恢复结果见[历史](history.md)。
+设备脚本用于受信任的开发模拟器，结果及进度原件保存在本机。契约刷新用 `python3 tools/spatial_contract.py`，再运行 `pico-cli accessibility project-audit --project . --format json`。安装包摘要及验收见[历史](history.md)。
 
 ## 开发资料
 
-[设计](design.md)记录产品与体验；[技术栈](technology_stack.md)记录实现／版本；[计划](plan.md)记录P／A／T项与下一批；[历史](history.md)记录过程、验收及可逐字恢复的旧稿；[规则](AGENTS.md)约束开发与逐命令Git权限。[第三方告知](THIRD_PARTY_NOTICES.md)记录实际依赖／资源许可。
+[设计](design.md) · [技术栈](technology_stack.md) · [计划](plan.md) · [历史及旧稿](history.md) · [规则](AGENTS.md) · [许可](THIRD_PARTY_NOTICES.md)

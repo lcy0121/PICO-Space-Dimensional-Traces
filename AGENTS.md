@@ -1,6 +1,6 @@
 # 项目开发规则
 
-更新：2026-11-18。用户与AI辅助开发为主。同伴已交付P10首稿，用户随后授权AI在原固定分支接手优化。其他工作不自行增加人员或分工。P项指P01–P16，A项指A00，T项如P02-T01／A00-T03；沟通不用“阶段／小项”代称；历史事实不追改，编号不变；获用户要求整理时可压缩索引，原文须以不可变Git提交保全。
+2026-11-19。用户与AI为主，同伴交付P10首稿后由AI在固定分支优化。增员或分工由用户决定。沟通用P／A／T项及编号，保留历史事实和编号。整理七文档时用固定Git提交保全原文。
 
 ## 1. 阅读与文档职责
 
@@ -16,7 +16,7 @@
 | README.md | 面向用户／仓库访问者的产品、使用和真实效果 |
 | THIRD_PARTY_NOTICES.md | 实际依赖／资源、来源、许可、分发告知 |
 
-临时分析日志放系统临时目录，选定资源入正式路径。
+临时分析放系统临时目录，采用的资源入正式路径。
 
 ## 2. 范围与质量
 
@@ -92,6 +92,6 @@
 
 - 含顶点色的大型GLB要在目标SDK加载器上验证。分图元使用各自的属性访问器与局部16位索引后，再用当前产品PID的完整加载记录和原生视场图对照。验证后台音频前先确认系统离开对话框已实际执行。
 
-遵守七文档约束：configure后审查并移除新增根目录指南，把入口合入本文件。CLI0.7.0的General0.2.0在用户级（`~/.codex/plugins/cache/pico-xr/pico-general-agentic-tools/0.2.0/AGENTS.md`），Spatial0.7.0技能在本工程`.agents/skills/`；SDK迁移读`spatial-sdk-update/SKILL.md`，SDK/API读`spatial-sdk-guideline/SKILL.md`。SDK6.2.8，官方本地API为`~/Library/PICO/sdk/6.2/agent-vault/spatial/`；查询遵守General的knowledge-query激活／恢复协议，磁盘选择不证明活跃MCP版本。插件不覆盖项目任务／固定分支／七文档／预算／Git授权；升级同步technology_stack。
+CLI0.7.0的General0.2.0在用户级 `~/.codex/plugins/cache/pico-xr/pico-general-agentic-tools/0.2.0/AGENTS.md`。项目Spatial0.7.0技能在 `.agents/skills/`，迁移读 `spatial-sdk-update/SKILL.md`，API读 `spatial-sdk-guideline/SKILL.md`。SDK6.2.8的本地API在 `~/Library/PICO/sdk/6.2/agent-vault/spatial/`。按knowledge-query协议单独验证活跃MCP、查询后恢复。configure后审查新增根指南，合入入口并移除模板文件，遵守本项目规则。升级同步technology_stack。
 
 CLI0.7的help是命令参数依据：知识pull仅下载，use才固定项目选择；模拟器用`--version`，不沿用0.6的`--bundle-version/--source`。长任务托管模式须明确选择，默认直接执行，不能用完整P项请求推定获授权启动额外Agent角色；在线SGS素材生成须在对应资源任务确认输入、预算与许可，工具安装不等于生成／登录／发布授权。

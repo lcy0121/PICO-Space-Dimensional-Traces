@@ -161,22 +161,27 @@ private class LearningSceneObjects(private val capacity: Int) {
     private val projection: ProjectionObjects
     private var mapping: MappingObjects?=null
     // Procedural stand-ins stay until the matching P10 model has loaded; a failed load keeps them visible.
-    // P10 brightens the stone base from (0.10,0.13,0.18) to the art pack's stoneBase for a clearer outline.
-    private val stoneBox=box(Vector3(0.58f,1.75f,0.30f),PhysicallyBasedMaterial.create().apply {
-        setBaseColor(Color4(0.14f,0.175f,0.235f,1f));setEmissiveColor(Color4(0.035f,0.055f,0.085f,1f));setRoughness(0.72f);setMetallic(0.12f)
-    },Vector3(-1.35f,1.35f,-3.3f))
-    private val seamBox=box(Vector3(0.025f,1.4f,0.018f),amber,Vector3(-1.35f,1.35f,-3.13f))
-    private val plinthBox=box(Vector3(0.78f,0.08f,0.60f),frameMaterial,Vector3(-1.35f,0.435f,-3.3f))
+    private val stoneBox=box(Vector3(.87f,2.26f,.22f),PhysicallyBasedMaterial.create().apply {
+        setBaseColor(Color4(.035f,.041f,.054f,1f));setRoughness(.31f);setMetallic(.16f)
+    },SceneArt.stonePosition)
+    private val plinthBox=box(Vector3(1.11f,.13f,.60f),frameMaterial,SceneArt.plinthPosition)
     // Dark instrument baffle behind the point cloud keeps the skyline out of its reading area.
     private val baffle=box(Vector3(2.5f,2.18f,0.04f),unlit(0.036f,0.077f,0.11f),Vector3(0f,0f,0f))
+    private val consoleMount = Entity()
+    private val chamberMount = Entity()
+    private val comparatorMount = Entity()
     private val hubArt = Entity()
     private var backdrop: Entity? = null
     init {
         root.setName("learning_scene_owner")
-        root.addChild(baffle);baffle.enabled=false
+        root.addChild(consoleMount)
+        root.addChild(chamberMount)
+        root.addChild(comparatorMount)
+        chamberMount.addChild(baffle)
+        chamberMount.enabled=false
+        comparatorMount.enabled=false
         root.addChild(hubArt)
         hubArt.addChild(stoneBox)
-        hubArt.addChild(seamBox)
         hubArt.addChild(plinthBox)
         root.addChild(Entity().apply {
             components.set(PointLightComponent(Color4(1f,0.80f,0.55f,1f),2000f,5f));transform().setPosition(Vector3(-0.3f,2.6f,-1.9f))
@@ -222,14 +227,21 @@ private class LearningSceneObjects(private val capacity: Int) {
             val loadMs=SystemClock.elapsedRealtime()-loadStart
             if(!alive() || destroyed) { entity.destroy();return }
             entity.setName("art_${art.id}")
-            val parent = if (art.role == ArtRole.BACKDROP) root else hubArt
+            val parent = when (art.role) {
+                ArtRole.BACKDROP -> root
+                ArtRole.CONSOLE -> consoleMount
+                ArtRole.CHAMBER -> chamberMount
+                ArtRole.COMPARATOR -> comparatorMount
+                else -> hubArt
+            }
             if(!parent.addChild(entity)) { Log.w("P10","art-attach-failed id=${art.id}");entity.destroy();continue }
             // Local position under the scaled root, set after re-parenting so it is relative to root.
             entity.transform().setPosition(art.position)
             when(art.role) {
-                ArtRole.MONOLITH -> { stoneBox.enabled=false;seamBox.enabled=false }
+                ArtRole.MONOLITH -> stoneBox.enabled=false
                 ArtRole.PLINTH -> plinthBox.enabled=false
-                ArtRole.HUB_MARKER -> Unit
+                ArtRole.CHAMBER -> baffle.enabled=false
+                ArtRole.HUB_MARKER, ArtRole.CONSOLE, ArtRole.COMPARATOR -> Unit
                 ArtRole.BACKDROP -> { backdrop=entity; placeBackdrop(applied?.lesson != null) }
             }
             Log.i("P10","art-loaded id=${art.id} ms=$loadMs bounds=${entity.getVisualBounds(root)}")
@@ -246,13 +258,17 @@ private class LearningSceneObjects(private val capacity: Int) {
         hubArt.enabled = !active
         placeBackdrop(active)
         observation.transform().setPosition(layout.model)
-        baffle.transform().setPosition(layout.baffle)
+        consoleMount.transform().setPosition(if (active) layout.summary else layout.hub)
+        consoleMount.transform().setScaleVector(if (active) Vector3(.88f,.85f,.88f) else Vector3(1f,1f,1f))
+        chamberMount.enabled=active
+        chamberMount.transform().setPosition(layout.baffle)
+        comparatorMount.enabled=active
+        comparatorMount.transform().setPosition(layout.board)
         projection.placeBoard(layout.board)
         mapping?.placeBoard(layout.board)
     }
     fun apply(frame: ExperimentFrame) {
         if(frame==applied) return;
-        baffle.enabled=frame.lesson!=null
         observation.enabled=frame.lesson!=null
         observation.transform().setEulerAngles(EulerAngles(frame.observation.pitch.toFloat(),frame.observation.yaw.toFloat(),0f))
         frame.plane?.let { p->
