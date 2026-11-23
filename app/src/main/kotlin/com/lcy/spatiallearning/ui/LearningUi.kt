@@ -108,15 +108,6 @@ fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnSc
 @Composable fun Caption(text: String) { Text(text, style=StationType.caption, color=LearningPalette.caption) }
 @Composable fun Reading(text: String) { Text(text, style=StationType.reading, color=PicoTheme.colorScheme.labelPrimaryLight) }
 
-/** Keep chart labels in the same 640 × 110 dp attachment used by both experiments. */
-@Composable internal fun ChartLegend(title: String, detail: String) {
-    Column(Modifier.width(640.dp).height(110.dp).background(LearningPalette.panel, RoundedCornerShape(12.dp))
-        .padding(horizontal=20.dp), verticalArrangement=Arrangement.Center) {
-        Text(title, style=StationType.title, color=LearningPalette.heading)
-        Text(detail, style=StationType.caption.copy(fontFeatureSettings="tnum"), color=LearningPalette.caption)
-    }
-}
-
 @Composable internal fun HubMasthead() {
     Row(Modifier.fillMaxWidth(), verticalAlignment=Alignment.CenterVertically,
         horizontalArrangement=Arrangement.spacedBy(26.dp)) {

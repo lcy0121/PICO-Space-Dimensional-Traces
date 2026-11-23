@@ -14,7 +14,8 @@ class ProjectionObjects(private val capacity: Int,private val observation: Entit
     private val cube=MeshResource.createBox(Vector3(1f,1f,1f))
     private val amber=unlit(1f,.68f,.30f)
     private val pale=unlit(1f,.96f,.72f)
-    private val grid=unlit(.16f,.29f,.40f)
+    private val grid=unlit(.20f,.32f,.36f)
+    private val axis=unlit(.63f,.57f,.40f)
     private val recon=mutableListOf<Entity>()
     private val records=mutableListOf<Entity>()
     private val lines=mutableListOf<Entity>()
@@ -31,7 +32,7 @@ class ProjectionObjects(private val capacity: Int,private val observation: Entit
         recordRoot.addChild(ModelEntity(MeshResource.createPlane(1.65f,1.65f),surface).apply { transform().setPosition(Vector3(0f,0f,-.012f)) })
         // Fixed .2m grid; the UI reports its data-unit spacing. Never refit to projected extents.
         for(i in -4..4) {
-            val material=if(i==0) amber else grid
+            val material=if(i==0) axis else grid
             recordRoot.addChild(bar(Vector3(.003f,1.6f,.003f),Vector3(i*.2f,0f,0f),material))
             recordRoot.addChild(bar(Vector3(1.6f,.003f,.003f),Vector3(0f,i*.2f,0f),material))
         }

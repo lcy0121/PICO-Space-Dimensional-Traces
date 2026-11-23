@@ -21,9 +21,14 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
 
 @Composable fun ProjectionTitle(record: Boolean,frame: ProjectionFrame?=null) {
     ChartLegend(
+        if (record) ChartSymbol.COORDINATES else ChartSymbol.PROJECTION,
         if (record) "二维记录（u, v）" else "实心原始 · 空心重构",
         if (record) frame?.let { "每格 ${metric(.2/it.scale)} 数据单位" } ?: "固定数据比例尺"
         else "＋为中心 · 细线为残差",
+        coordinates = frame?.let {
+            val value=it.inspected.coordinates
+            ChartCoordinates(it.inspected.index+1, "u", metric(value.x), "v", metric(value.y))
+        },
     )
 }
 
@@ -33,7 +38,7 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
     val nav=LocalSpatialNavigator.current
     val step=view.service.reducer.step(view.state) ?: return
     val f=frame;val p=f.displayed
-    val focus=f.focusedSamples.last();val landing=f.landings.first { focus in it.indices }
+    val focus=f.inspected.index;val landing=f.landings.first { focus in it.indices }
     val showMetrics=step.id.substringAfter('.') in setOf("metrics","orientation","transfer","debrief","optional_zero")
     Panel(Modifier.width(980.dp).height(330.dp),bodyKey=view.context?.stepId,footer={
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
@@ -43,8 +48,10 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
             }
         }
     }) {
-        Reading(if(f.isPcaPreview) "PCA 参考 · 本题仍按手动平面检查" else "手动结果 · ${f.points.size}个原始样本 / ${f.landings.size}个不同投影位置")
-        if(f.isPcaPreview) Caption("${f.points.size}个原始样本 / ${f.landings.size}个不同投影位置 · 返回手动结果后再检查")
+        val source = if (f.isPcaPreview) "PCA 参考" else "手动结果"
+        InstrumentReadings("$source · ${f.points.size}个原始样本 / ${f.landings.size}个不同投影位置",
+            "原始样本", f.points.size.toString(), "不同投影位置", f.landings.size.toString(), source)
+        if(f.isPcaPreview) Caption("返回手动结果后再检查")
         if(showMetrics) {
             Reading("保留 ${percentage(p.retainedRatio)} · 重构 MSE ${metric(p.reconstructionMse)}")
             Caption("保留方差 ${metric(p.retainedVariance)} + MSE ${metric(p.reconstructionMse)} = 总方差 ${metric(p.totalVariance)}（数据单位²）")
@@ -78,7 +85,7 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
         f.points.indices.chunked(4).forEach { group -> Row(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
             group.forEach { i->Action("查看${i+1}",view.enabled) { view.act(LearningAction.InspectSample(i)) } }
         } }
-        val point=f.points[view.state.projection.sample.coerceIn(f.points.indices)]
+        val point=f.inspected
         Body("样本${point.index+1} · 原坐标 x = ${point.original.label()}")
         Body("中心 μ = ${f.displayed.mean.label()}")
         Body("中心化 q = x − μ = ${point.centered.label()}")

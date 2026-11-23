@@ -13,6 +13,12 @@ class ProjectionPresenterTest {
         assertEquals(listOf(listOf(0,1),listOf(2,3),listOf(4,5),listOf(6,7)),f.landings.map { it.indices })
         assertEquals(listOf(0,1),f.focusedSamples);assertEquals(2,f.residuals.size)
     }
+    @Test fun inspectingAnEarlierSelectionMovesTheCursorAndKeepsBothResiduals() {
+        val frame=ProjectionPresenter.present(points,basis("XY"),listOf(0,7),inspectedSample=0)
+        assertEquals(listOf(0,7),frame.residuals.map { it.sample })
+        assertEquals(frame.points[0],frame.inspected)
+        assertNotEquals(frame.points[7].recordPosition,frame.inspected.recordPosition)
+    }
     @Test fun reconstructsTheMeanPlaneInsteadOfInventingLostCoordinates() {
         val f=ProjectionPresenter.present(points,basis("XY"),listOf(0,1));val a=f.points[0];val b=f.points[1]
         assertEquals(Vec2(-3.0,-2.0),a.coordinates);assertEquals(a.coordinates,b.coordinates)

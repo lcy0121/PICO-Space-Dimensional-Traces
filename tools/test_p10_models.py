@@ -35,6 +35,43 @@ class EnvironmentTest(unittest.TestCase):
                 self.assertLess(max(value for value, in indices), position['count'], mesh['name'])
 
 
+class ChartInstrumentTest(unittest.TestCase):
+    def test_parts_fit_their_sightlines_and_leave_the_plot_exposed(self):
+        # Same enclosing volumes as LessonStageLayoutTest and the existing hub markers.
+        limits = {
+            'optical_chamber': ((-1.49, -1.405, -.23), (1.49, 1.405, .028)),
+            'coordinate_comparator': ((-.980, -.94, -.17), (.980, .94, .022)),
+            **{name: ((-.102, 0, -.102), (.102, .26, .102)) for name in
+               ('marker_projection', 'marker_mapping', 'marker_archive')},
+        }
+        for name, (lower, upper) in limits.items():
+            with self.subTest(name=name):
+                gltf, binary = load(name)
+                node, = gltf['nodes']
+                self.assertFalse({'matrix', 'translation', 'scale', 'rotation'} & node.keys())
+                self.assertTrue(all('bufferView' in image for image in gltf['images']))
+                for primitive in gltf['meshes'][node['mesh']]['primitives']:
+                    acc = gltf['accessors'][primitive['attributes']['POSITION']]
+                    self.assertTrue(all(lo <= a <= b <= hi for lo, a, b, hi in
+                                        zip(lower, acc['min'], acc['max'], upper)))
+                    if name != 'coordinate_comparator':
+                        continue
+                    view = gltf['bufferViews'][acc['bufferView']]
+                    offset = view.get('byteOffset', 0) + acc.get('byteOffset', 0)
+                    stride = view.get('byteStride', 12)
+                    points = [struct.unpack_from('<3f', binary, offset + i*stride)
+                              for i in range(acc['count'])]
+                    ix = gltf['accessors'][primitive['indices']]
+                    index_view = gltf['bufferViews'][ix['bufferView']]
+                    start = index_view.get('byteOffset', 0) + ix.get('byteOffset', 0)
+                    self.assertEqual(5123, ix['componentType'])
+                    for i in range(0, ix['count'], 3):
+                        tri = struct.unpack_from('<3H', binary, start + 2*i)
+                        xs, ys, zs = zip(*(points[j] for j in tri))
+                        if min(xs) < .78 and max(xs) > -.78 and min(ys) < .78 and max(ys) > -.78:
+                            self.assertLess(max(zs), -.002, 'Housing crosses the live data grid')
+
+
 class ConsoleFitTest(unittest.TestCase):
     def test_export_fits_housing_and_keeps_screen_clear(self):
         gltf, binary = load('console_chassis')

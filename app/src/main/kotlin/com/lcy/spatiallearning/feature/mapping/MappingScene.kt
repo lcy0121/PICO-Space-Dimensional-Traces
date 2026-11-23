@@ -19,10 +19,15 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
     Boundary2D.WholePlane -> "等值集合为整个原空间；所有位置均判为正类。"
     is Boundary2D.None -> "没有等值边界；所有位置均判为${if(b.positiveEverywhere) "正" else "负"}类。"
 }
-@Composable fun MappingTitle(record: Boolean) {
+@Composable fun MappingTitle(record: Boolean,frame: MappingFrame?=null) {
     ChartLegend(
+        if (record) ChartSymbol.COORDINATES else ChartSymbol.MAPPING,
         if (record) "原空间（x, y）" else "映射空间 · 第三特征向上",
-        if (record) "每格 1.111 数据单位 · 样本位置固定" else "φₜ(x,y) = (x,y,t(x²+y²))",
+        if (record) "每格 1.111 数据单位" else "φₜ(x,y) = (x,y,t(x²+y²))",
+        coordinates = frame?.let {
+            val p=it.samples[it.focus]
+            ChartCoordinates(p.index+1, "x", metric(p.original.x), "y", metric(p.original.y))
+        },
     )
 }
 @Composable fun MappingScene(view: LearningView,f: MappingFrame?) {
@@ -33,7 +38,8 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
             Action("映射数据") { LearningWindows.open(nav,LearningWindows.MAPPING_DATA) }
         }
     }) {
-        Reading("显式映射 t = ${metric(f.amount)} · 平面 h = ${metric(f.height)}")
+        InstrumentReadings("显式映射 t = ${metric(f.amount)} · 平面 h = ${metric(f.height)}",
+            "映射程度 t", metric(f.amount), "分隔高度 h", metric(f.height))
         Reading("预测正类 ${f.truePositive+f.falsePositive} / 负类 ${f.trueNegative+f.falseNegative} · 符合目标 ${f.correct}/${f.samples.size}")
         Caption(f.boundaryText())
         Caption("原空间：方块为目标负类、球为目标正类；浅色外框表示预测正类。")

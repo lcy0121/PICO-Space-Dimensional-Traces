@@ -65,7 +65,7 @@ P05–P09加载／状态／存档／输入／Presenter／原生窗口、程序�
 
 **模型与图标。** 同伴提供的 `Dimensional-Traces-P10-Art` 首稿用Python、NumPy、Pillow和CairoSVG生成，来源包与首稿摘要见[原始清单](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/THIRD_PARTY_NOTICES.md#L64-L70)。保留原创矢量启动图标与六个由SVG转制的操作图标；投影虚线展开为逐段路径。当前[模型目录](app/src/main/assets/models/)有九个GLB，包括三个入口标记、黑曜石碑monolith、阶梯底座plinth、observatory与下述三件仪器。观测站替换首稿megastructure。[Blender 场景](art/p10/observatory.blend)中的甲板、拱肋、居住环、接收天线、行星与星野均为原创，四张纹理内嵌在源文件与GLB中。
 
-**黑石与仪器（2026-11-23）。** 控制台、黑石和底座在 Blender 5.3.0 中制作，几何、光圈、仪表刻度、底色及金属／粗糙度贴图均为项目原创。[可编辑源文件](art/p10/)内嵌贴图，[导出脚本](tools/export_p10_blender.py)调用 Blender 随附的 glTF 导出器。光学观察腔与坐标记录框继续由[仪器脚本](tools/generate_instruments.py)生成。原创模型按项目 MIT 许可分发，APK 内含 GLB。界面使用 PICO OS 系统字体，APK 不包含字体文件。
+**黑石与仪器（2026-11-23）。** 控制台、黑石和底座在 Blender 5.3.0 中制作，几何、光圈、仪表刻度、底色及金属／粗糙度贴图均为项目原创。[可编辑源文件](art/p10/)内嵌贴图，[导出脚本](tools/export_p10_blender.py)调用 Blender 随附的 glTF 导出器。光学观察腔、坐标记录框和三件立体入口均在 Blender 中重建，测角环、机械导轨、刻尺纹理及入口模型为项目原创。原创模型按项目 MIT 许可分发，APK 内含 GLB。界面使用 PICO OS 系统字体，APK 不包含字体文件。
 
 新增assets/audio下station.m4a（合成机械环境声）、signal.m4a（短反馈）及17份以课程步骤ID命名的CMN中文讲解，原文来自项目原创lessons.json。tools/generate_station_audio.py在开发机使用[eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/)与FFmpeg AAC编码；APK仅含生成音频。项目按MIT分发自有文本与音频，[eSpeak作者关于合成输出权利的说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)区分文本／音频权利与引擎本身GPL许可。本次未使用外部音效库、在线语音或生成服务。
 

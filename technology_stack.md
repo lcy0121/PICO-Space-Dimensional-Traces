@@ -12,7 +12,7 @@
 
 工具版本与持久路径见第4节，构建命令见[README](README.md)。Spatial项目用CLI setup与configure接入工具，运行前查当前版本help并按[AGENTS](AGENTS.md)保全项目规则。官方入口见[通用初始化](https://developer.picoxr.com/document/pico-cli/quickstart-common/)、[Spatial原生路线](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/)与[PDC说明](https://developer-cn.picoxr.com/document/pico-unity-quickstart/pdc-basic-info/)。
 
-P10 的控制台、黑石、石座与环轨观测站用本机 Blender 5.3.0 制作。修改相应的 `.blend` 后，在仓库根目录执行以下命令，重新导出到应用的模型目录。
+P10 的九件随包模型均有本机 Blender 5.3.0 可编辑源文件。修改相应的 `.blend` 后，在仓库根目录执行以下命令，重新导出到应用的模型目录。
 
 ```sh
 /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python tools/export_p10_blender.py
@@ -94,7 +94,7 @@ tools/                         数学参考生成、美术／声音生成、P03�
 
 SpatialApplication.launch(::mainApp)→Main.DefaultStage→LearningAccess→HubScene／NativeLearningScene。Main有6个WindowContainer：INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、ARCHIVE；Stage有主内容＋两标题＋结果共4个附件槽，标题／结果按专题复用。Manifest选择Full（style=3），并保留immersion及上下限配置100。KNN入口待P12实现。
 
-P10的 `SceneArt` 声明九个本地GLB，逐个异步加载，黑石和底座成功加载后替换程序化备用几何。控制台、黑石、底座的 Blender 源文件在 [art/p10](art/p10/)，各导出一个网格图元与两张内嵌 PNG。底色贴图也用于微弱反光，另一张贴图提供粗糙度和金属度。观测站单独保留16个网格、局部16位索引和四张内嵌贴图。星球云带为JPEG，甲板、星尘与冰环为PNG。中枢显示黑石、底座与三入口标记；进入课程时隐藏这组实体，环轨背景退至实验仪器后方。控制台、光学观察腔和坐标记录框使用独立安装节点，跟随界面布局；GLB加载成功后才隐藏原有观察衬板。外壳无碰撞和交互语义。实验、二维网格与Compose附件共用 `LessonStageLayout`。
+P10的 `SceneArt` 声明九个本地GLB，逐个异步加载，黑石和底座成功加载后替换程序化备用几何。控制台、黑石、底座的 Blender 源文件在 [art/p10](art/p10/)，各导出一个网格图元与两张内嵌 PNG。底色贴图也用于微弱反光，另一张贴图提供粗糙度和金属度。观测站单独保留16个网格、局部16位索引和四张内嵌贴图。星球云带为JPEG，甲板、星尘与冰环为PNG。中枢显示黑石、底座与三入口标记；进入课程时隐藏这组实体，环轨背景退至实验仪器后方。控制台、光学观察腔和坐标记录框使用独立安装节点，跟随界面布局；GLB加载成功后才隐藏原有观察衬板。观察腔与坐标仪各有两个图元，共用安装位置的原生网格仍以0.2米为一格。陶瓷记录面在网格后方5毫米，四边细分刻线间隔0.05米。三件立体入口各一个图元。两条虚线游标与原生刻尺指针在初始化时分批创建，两专题复用同一组，状态更新只移动与缩放。外壳无碰撞和交互语义。实验、二维网格与Compose附件共用 `LessonStageLayout`。
 
 `AudioController` 管理环境底噪、反馈音和按步骤ID索引的17段普通话旁白。切步、静音、前后台和离开会更新或释放相应播放器，讲解支持重播。模型、图标、音频生成方式与许可见[第三方告知](THIRD_PARTY_NOTICES.md)。
 
@@ -249,7 +249,7 @@ SDK6.2.8／知识6.2保持。NativeLearningScene与SceneObjects的SOURCE_PARSE_F
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
-主机测试覆盖57项core、132项app。P10固定分支有43项Python测试，含随包控制台净空、观测站离线贴图、网格局部索引，以及同色背景下档案标题的判读。11-19的main整合树有42项，含A00-T06的2项过渡节点测试。P05用独立存储探针，P07／P08需产品与测试两个APK，P09／P10及正式Spatial验证用产品包。命令见[README](README.md)，包摘要和报告见[历史](history.md)。
+主机测试覆盖57项core、133项app。P10固定分支有44项Python测试，含随包控制台净空、观测站离线贴图、网格局部索引、仪器边界与读数面净空，以及同色背景下档案标题的判读。11-19的main整合树有42项，含A00-T06的2项过渡节点测试。P05用独立存储探针，P07／P08需产品与测试两个APK，P09／P10及正式Spatial验证用产品包。命令见[README](README.md)，包摘要和报告见[历史](history.md)。
 
 设备脚本检查原存档、Wi-Fi与普通启动，模式不同则以各自报告为准。P13-T02仍跟进P09准备失败时的收尾，以及P03大点池原始快照分场景留存。P11学习试用、P13长稳、P14头显和屏幕阅读器留在相应任务。
 

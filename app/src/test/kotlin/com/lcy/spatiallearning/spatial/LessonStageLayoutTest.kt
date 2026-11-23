@@ -73,8 +73,8 @@ class LessonStageLayoutTest {
         val layout = LessonStageLayout.forView(lesson,window)
         val boxes = mutableMapOf(
             "experiment" to experiment(layout.model,lesson,eye),
-            "backing" to housing(layout.baffle,2.52,2.20,0f,.02f,-.23f,eye),
-            "grid" to housing(layout.board,1.82,1.82,0f,.01f,-.17f,eye),
+            "backing" to housing(layout.baffle,2.98,2.81,0f,.028f,-.23f,eye),
+            "grid" to housing(layout.board,1.96,1.88,0f,.022f,-.17f,eye),
             "experiment title" to panel(layout.modelTitle,1.61,.29,eye),
             "grid title" to panel(layout.boardTitle,1.61,.29,eye),
             "lesson" to housing(layout.summary,1.53,1.11,.0924f,.06f,-.19f,eye),
