@@ -6,7 +6,7 @@ import com.pico.spatial.core.math.Vector3
 internal enum class ArtRole { MONOLITH, PLINTH, BACKDROP, HUB_MARKER, CONSOLE, CHAMBER, COMPARATOR }
 
 /**
- * P10 offline art from the original art pack and the procedural observatory in assets/models.
+ * P10 offline models in assets/models share the same scene coordinates as the learning content.
  * Positions are scene metres in the LearningSceneObjects root frame (before CONTENT_FRAME_SCALE).
  * Art is decoration only: no collision, no accessibility node, no learning state.
  */

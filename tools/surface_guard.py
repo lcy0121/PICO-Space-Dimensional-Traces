@@ -5,10 +5,11 @@ from pathlib import Path
 import subprocess
 
 
-def sample_surface(path,color=None):
+def sample_surface(path,baseline=None):
     java=str(Path(os.environ['JAVA_HOME'])/'bin/java') if os.environ.get('JAVA_HOME') else 'java'
     source=Path(__file__).with_name('PanelSurfaceProbe.java')
-    result=subprocess.run([java,str(source),str(path),*([color] if color else [])],capture_output=True,text=True,timeout=30)
+    reference = [baseline['color'], *map(str, baseline['headerBounds'])] if baseline else []
+    result=subprocess.run([java,str(source),str(path),*reference],capture_output=True,text=True,timeout=30)
     if result.returncode:raise RuntimeError('Host JDK image probe failed: '+result.stderr)
     return json.loads(result.stdout)
 

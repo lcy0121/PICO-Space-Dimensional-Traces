@@ -1,18 +1,43 @@
-"""Keep the actual shipped console inside the spatial layout's tested envelope."""
+"""Check the layout and loader constraints on the actual shipped instrument and environment."""
 import json
 from pathlib import Path
 import struct
 import unittest
 
-MODEL = Path(__file__).resolve().parents[1] / 'app/src/main/assets/models/console_chassis.glb'
+MODELS = Path(__file__).resolve().parents[1] / 'app/src/main/assets/models'
+
+
+def load(name):
+    data = (MODELS / (name + '.glb')).read_bytes()
+    meta_length = struct.unpack_from('<I', data, 12)[0]
+    return json.loads(data[20:20 + meta_length]), memoryview(data)[28 + meta_length:]
+
+
+class EnvironmentTest(unittest.TestCase):
+    def test_offline_textures_and_local_indices(self):
+        gltf, binary = load('observatory')
+        self.assertTrue(gltf['images'])
+        for image in gltf['images']:
+            self.assertNotIn('uri', image)
+            view = gltf['bufferViews'][image['bufferView']]
+            start = view.get('byteOffset', 0)
+            self.assertLessEqual(start + view['byteLength'], len(binary))
+            header = bytes(binary[start:start + 8])
+            self.assertTrue(header.startswith((b'\x89PNG', b'\xff\xd8\xff')))
+        for mesh in gltf['meshes']:
+            for primitive in mesh['primitives']:
+                index = gltf['accessors'][primitive['indices']]
+                position = gltf['accessors'][primitive['attributes']['POSITION']]
+                self.assertEqual(5123, index['componentType'], mesh['name'])
+                view = gltf['bufferViews'][index['bufferView']]
+                start = view.get('byteOffset', 0) + index.get('byteOffset', 0)
+                indices = struct.iter_unpack('<H', binary[start:start + 2 * index['count']])
+                self.assertLess(max(value for value, in indices), position['count'], mesh['name'])
 
 
 class ConsoleFitTest(unittest.TestCase):
     def test_export_fits_housing_and_keeps_screen_clear(self):
-        data = MODEL.read_bytes()
-        meta_length = struct.unpack_from('<I', data, 12)[0]
-        gltf = json.loads(data[20:20 + meta_length])
-        binary = memoryview(data)[28 + meta_length:]
+        gltf, binary = load('console_chassis')
         node, = gltf['nodes']
         self.assertFalse({'matrix', 'translation', 'scale', 'rotation'} & node.keys())
         primitive, = gltf['meshes'][node['mesh']]['primitives']

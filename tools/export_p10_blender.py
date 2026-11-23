@@ -8,12 +8,12 @@ from mathutils import Matrix
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "art/p10"
 MODELS = ROOT / "app/src/main/assets/models"
-ASSETS = ("console_chassis", "monolith", "plinth")
+ASSETS = ("console_chassis", "monolith", "plinth", "observatory")
 
 
 def export(name, destination):
     bpy.ops.wm.open_mainfile(filepath=str(SOURCE / f"{name}.blend"))
-    # Keep detailed parts editable in the master; one mesh and one atlas per runtime prop.
+    # Keep smaller props in one draw. The environment retains its independent index spaces.
     parts = [obj for obj in bpy.context.scene.objects
              if obj.type in {'MESH', 'CURVE', 'FONT', 'SURFACE'} and not obj.hide_render]
     if not parts:
@@ -23,12 +23,13 @@ def export(name, destination):
         obj.select_set(True)
     bpy.context.view_layer.objects.active = parts[0]
     bpy.ops.object.convert(target='MESH')  # Apply each part's modifiers before joining.
-    if len(parts) > 1:
-        bpy.ops.object.join()
-    mesh = bpy.context.view_layer.objects.active
-    mesh.data.transform(mesh.matrix_world)
-    mesh.matrix_world = Matrix.Identity(4)
-    mesh.name = name
+    if name != "observatory":
+        if len(parts) > 1:
+            bpy.ops.object.join()
+        mesh = bpy.context.view_layer.objects.active
+        mesh.data.transform(mesh.matrix_world)
+        mesh.matrix_world = Matrix.Identity(4)
+        mesh.name = name
     result = bpy.ops.export_scene.gltf(
         filepath=str(destination / f"{name}.glb"), export_format='GLB', use_selection=True,
         export_yup=True, export_animations=False, export_cameras=False, export_lights=False,

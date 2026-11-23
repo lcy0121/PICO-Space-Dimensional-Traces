@@ -2,7 +2,7 @@
 from math import cos, sin, pi
 from pathlib import Path
 
-from generate_observatory import write_glb
+from instrument_glb import write_glb
 
 OUT = Path(__file__).resolve().parents[1] / "app/src/main/assets/models"
 IRON = (74, 77, 80)
@@ -73,7 +73,7 @@ class Casting:
         self.round(x,y,r*.38,z+.003,[(1,0),(.77,-.001)], [DARK],6,pi/6)
 
     def save(self,name):
-        write_glb(OUT/(name+".glb"), self.points, self.indices, self.colors,len(self.indices))
+        write_glb(OUT/(name+".glb"), self.points, self.indices, self.colors)
 
 
 def optical_chamber():

@@ -1,11 +1,9 @@
 package com.lcy.spatiallearning.feature.mapping
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.lcy.spatiallearning.content.*
 import com.lcy.spatiallearning.core.math.*
 import com.lcy.spatiallearning.core.lesson.*
@@ -13,8 +11,6 @@ import com.lcy.spatiallearning.feature.projection.metric
 import com.lcy.spatiallearning.spatial.ExperimentPresenter
 import com.lcy.spatiallearning.state.*
 import com.lcy.spatiallearning.ui.*
-import com.pico.spatial.ui.design.Text
-import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 
 fun MappingFrame.boundaryText(): String=when(val b=boundary) {
@@ -24,10 +20,10 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
     is Boundary2D.None -> "没有等值边界；所有位置均判为${if(b.positiveEverywhere) "正" else "负"}类。"
 }
 @Composable fun MappingTitle(record: Boolean) {
-    Column(Modifier.width(640.dp).height(110.dp).background(com.lcy.spatiallearning.ui.theme.LearningPalette.panel, androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).padding(horizontal=16.dp,vertical=6.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
-        Text(if(record) "原空间（x, y）" else "映射空间 · 第三特征向上",fontSize=28.sp,color=PicoTheme.colorScheme.labelPrimaryLight)
-        Text(if(record) "每格 1.111 数据单位 · 样本位置固定" else "φₜ(x,y) = (x,y,t(x²+y²))",fontSize=20.sp,color=PicoTheme.colorScheme.labelPrimaryLight)
-    }
+    ChartLegend(
+        if (record) "原空间（x, y）" else "映射空间 · 第三特征向上",
+        if (record) "每格 1.111 数据单位 · 样本位置固定" else "φₜ(x,y) = (x,y,t(x²+y²))",
+    )
 }
 @Composable fun MappingScene(view: LearningView,f: MappingFrame?) {
     if(f==null) return
@@ -37,8 +33,8 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
             Action("映射数据") { LearningWindows.open(nav,LearningWindows.MAPPING_DATA) }
         }
     }) {
-        Body("显式映射 t = ${metric(f.amount)} · 平面 h = ${metric(f.height)}")
-        Body("预测正类 ${f.truePositive+f.falsePositive} / 负类 ${f.trueNegative+f.falseNegative} · 符合目标 ${f.correct}/${f.samples.size}")
+        Reading("显式映射 t = ${metric(f.amount)} · 平面 h = ${metric(f.height)}")
+        Reading("预测正类 ${f.truePositive+f.falsePositive} / 负类 ${f.trueNegative+f.falseNegative} · 符合目标 ${f.correct}/${f.samples.size}")
         Caption(f.boundaryText())
         Caption("原空间：方块为目标负类、球为目标正类；浅色外框表示预测正类。")
         f.probe?.let { Caption("探针（原空间十字、映射空间亮球）：(${metric(it.original.x)}, ${metric(it.original.y)}) → 高度 ${metric(it.lifted.z)}，预测${if(it.positive) "正" else "负"}类") }
@@ -62,15 +58,15 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
             group.forEach { i->Action("查看${i+1}",view.enabled) { view.act(LearningAction.InspectSample(i)) } }
         } }
         val p=f.samples[f.focus]
-        Body("样本${p.index+1} · 原坐标 (${metric(p.original.x)}, ${metric(p.original.y)})")
-        Body("映射坐标 (${metric(p.lifted.x)}, ${metric(p.lifted.y)}, ${metric(p.lifted.z)})")
+        Reading("样本${p.index+1} · 原坐标 (${metric(p.original.x)}, ${metric(p.original.y)})")
+        Reading("映射坐标 (${metric(p.lifted.x)}, ${metric(p.lifted.y)}, ${metric(p.lifted.z)})")
         Body("目标${if(p.expected) "正" else "负"}类 · 预测${if(p.positive) "正" else "负"}类 · ${if(p.expected==p.positive) "符合目标" else "与目标不同"}")
         Body("目标类别由内外圈决定，预测类别由样本高度和平面高度决定。")
         Body("目标正→预测正 ${f.truePositive}；目标负→预测负 ${f.trueNegative}")
         Body("目标负→预测正 ${f.falsePositive}；目标正→预测负 ${f.falseNegative}")
         Body(f.boundaryText())
         Caption("原空间固定0.18米/数据单位，映射空间固定0.13米/数据单位。图中向上是第三个特征的方向。")
-        f.probe?.let { Body("探针坐标：(${metric(it.original.x)}, ${metric(it.original.y)})，映射高度 ${metric(it.lifted.z)}，平面 ${metric(f.height)}，预测${if(it.positive) "正" else "负"}类。") }
+        f.probe?.let { Reading("探针坐标：(${metric(it.original.x)}, ${metric(it.original.y)})，映射高度 ${metric(it.lifted.z)}，平面 ${metric(f.height)}，预测${if(it.positive) "正" else "负"}类。") }
 
     }
 }

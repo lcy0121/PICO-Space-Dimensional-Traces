@@ -2,11 +2,10 @@ package com.lcy.spatiallearning.ui
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.unit.sp
+import com.lcy.spatiallearning.ui.theme.StationType
 import com.pico.spatial.ui.design.SegmentControl
 import com.pico.spatial.ui.design.SegmentItem
 import com.pico.spatial.ui.design.Text
-import com.pico.spatial.ui.design.PicoTheme
 import androidx.compose.ui.Modifier
 import com.lcy.spatiallearning.R
 import androidx.compose.ui.unit.dp
@@ -48,7 +47,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
         }
     }) {
         Heading(lesson.title)
-        Body("${index+1} / ${lesson.steps.size} · ${stepTitle(step.id)}")
+        Reading("${index+1} / ${lesson.steps.size} · ${stepTitle(step.id)}")
         Body(step.text)
         StorageNotice(view)
 
@@ -115,7 +114,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
         if(key!=null) {
             SegmentControl {
                 listOf("观察","参数","自检","对照").forEachIndexed { index,label ->
-                    SegmentItem(selected=section==index,title={Text(label,fontSize=20.sp,color=PicoTheme.colorScheme.labelPrimaryLight)},onClick={
+                    SegmentItem(selected=section==index,title={Text(label,style=StationType.control)},onClick={
                         section=index
                         if(view.enabled) view.send(InputIntent.Mode(if(index==1 && activeStep?.adjustable==true) ManipulationMode.PARAMETERS else ManipulationMode.OBSERVE,key))
                     })
