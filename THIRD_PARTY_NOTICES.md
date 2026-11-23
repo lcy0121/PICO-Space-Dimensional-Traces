@@ -4,9 +4,9 @@
 
 ## 1. 当前范围与原文
 
-当前工程源自Stage templates6.1.0，SDK6.2.8；debug／release各**95个唯一外部物理运行时artifact**，含直接／传递项，不重复计BOM／重复解析行。A00-T04升级11个PICO组件（7项6.2.8、4项Compose衍生2.1.2），其余84项保持原坐标与摘要。后续新增内容与P10资源沿用此闭包。依赖沿革见[历史](history.md)，最终发布审核在P15。
+原生工程改编自Stage templates 6.1.0，运行时SDK 6.2.8。debug与release各95个唯一外部物理artifact，BOM仅提供版本约束。A00-T04升级11个PICO组件，其余84个坐标和摘要沿用。11月23日复核见[历史](history.md)。
 
-完整坐标、版本、artifact SHA-256、POM许可与notice来源映射见[dependencies.json](app/src/main/assets/legal/dependencies.json)；取得的原始声明按内容去重保存在[legal/notices](app/src/main/assets/legal/notices/)，与[项目MIT副本](app/src/main/assets/legal/project-license.txt)、[PICO工具原许可](app/src/main/assets/legal/pico-spatial-tools-license.txt)一起进APK。原文不改写，不以SPDX／URL替代必须附带的文本。历史核验和来源原记录见history。
+[包内清单](app/src/main/assets/legal/dependencies.json)逐项列出坐标、变体、SHA-256、POM许可及内嵌声明来源。66条内嵌声明按内容归为[两份全文](app/src/main/assets/legal/notices/)，与[项目MIT](app/src/main/assets/legal/project-license.txt)、[PICO工具原许可](app/src/main/assets/legal/pico-spatial-tools-license.txt)一同打包。
 
 ## 2. 随 APK 分发的直接依赖
 
@@ -45,38 +45,30 @@
 | JVM测试 | junit:junit:4.13.2（实际POM EPL-1.0）、传递org.hamcrest:hamcrest-core:1.3（BSD），仅testImplementation，不进产品APK |
 | 独立数学参考 | 本机NumPy2.5.3，License-Expression为BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0，原文／原生组件告知留本机；[eigh文档](https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigh.html)。仅开发生成原创TSV，不复制NumPy源码或打包Python |
 
-setup0.7额外安装的开发工具：托管CN APS0.1.7、Auth0.1.21、Release0.1.10、SGS0.1.13，来源为该CLI的固定工具目录，位于`~/.pico/bin`及CLI管理的包目录，保留发行包附带LICENSE／NOTICE；它们不进入APK。本轮仅验证安装与版本目录，没有登录、生成、积分／交易查询、上传或发布，也未接受新的收费／素材分发条件。Unity CLI1.0.0由setup报告安装，但后续入口探测未找到，状态据实列在技术文档，不称Unity开发已配置。CLI内新增Agent协议／适配器等npm依赖仅供开发，CLI0.7的LICENSE／ThirdPartyNoticeText.txt随本机原包保留，不套作产品运行时许可。
+托管工具CN APS 0.1.7、Auth 0.1.21、Release 0.1.10、SGS 0.1.13位于 `~/.pico/bin` 及CLI管理目录，随原包保留LICENSE／NOTICE和CLI的ThirdPartyNoticeText.txt。安装记录仅覆盖版本探测。Unity CLI 1.0.0由setup报告安装，随后未找到入口。这些开发工具及其npm依赖均不随APK分发。
 
 ## 5. 改编代码与阅读参考
 
-已改编[官方Stage6.1.0模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)：PICO版权及SDK条款，原许可见assets/legal。保留SpatialApplication／LaunchActivity／DefaultStage入口，调整包名、名称、版本并扩展原生场景；移除示例box.usdz、模板PNG／3D图标与占位测试。不能用其他示例仓库Apache／CC许可套用本模板。
+改编自[官方Stage 6.1.0模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)，适用PICO版权及SDK条款。保留SpatialApplication／LaunchActivity／DefaultStage入口，调整包名、名称与版本，替换示例模型、PNG、图标和占位测试。A00-T04迁移SDK沿用原模板来源。Welcome Space、SpatialUI Samples及Three.js示例未进入产品。
 
-Welcome Space／SpatialUI Samples仅阅读核对API，未复制文件；未来引入按具体提交／文件查LICENSE／NOTICE。DataStore为已放弃候选，实际Android AtomicFile是平台API，无新增存储包。Gradle Wrapper原始许可头保留，wrapper.jar由官方Gradle8.13生成。
+core投影、3×3 Jacobi PCA、映射、判定与参考TSV为项目原创。[Anderson报告](https://library.eecs.utk.edu/files/ut-cs-00-454.pdf)仅作数学背景；NumPy用于开发机生成数据。存档使用Android AtomicFile，未引入DataStore。
 
-A00-T04未复制新模板／Three.js示例或引入生成素材；原Stage改编代码及其6.1.0来源许可继续保留，依赖升级不改写旧来源。
-
-core数学／判定为原创MIT，自行实现投影、3×3 Jacobi PCA、映射；[Anderson报告](https://library.eecs.utk.edu/files/ut-cs-00-454.pdf)仅数学背景，未复制文献代码、未引数值运行时库。固定种子参考样本／TSV是原创数据和计算结果，不将文献／NumPy许可误套为项目源码许可。
-
-P05–P09加载／状态／存档／输入／Presenter／原生窗口、程序化黑石、点、方框、残差、网格、72段圆及标记均原创，复用PICO公开基础几何／材质API与SpatialUI。测试APK的P07HierarchyProbe只调用Android公共UiAutomation／Accessibility，不复制平台实现、无额外库，不随产品分发。未复制知识库示例业务／美术。A00-T05的语义绑定、输入受理及契约／ROM检查为项目原创，复用已登记SDK6.2.8与Android公开API；SDK解析器诊断及字节码只读研究留系统临时目录，没有复制进产品或替换第三方库。P09的PanelSurfaceProbe仅在开发主机用既有JDK标准ImageIO只读PNG，无新外部包，不随APK分发。
+应用的内容、状态、场景、档案、语义绑定和公开动作适配为原创，调用PICO与Android公开API。P07HierarchyProbe仅在测试APK中使用Android UiAutomation；PanelSurfaceProbe只在主机用JDK ImageIO读图。Gradle Wrapper 8.13脚本保留原Apache许可头，JAR由官方发行生成。
 
 ## 6. 资源与候选
 
 项目原创并按MIT分发的资源包括[四份课程JSON](app/src/main/assets/content/)、确定性枚举数据、中文文案、两份档案、两套配对及结尾。外部字体、课程数据和录音均未引入。
 
-**模型与图标。** 同伴提供的 `Dimensional-Traces-P10-Art` 首稿用Python、NumPy、Pillow和CairoSVG生成，来源包与首稿摘要见[原始清单](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/THIRD_PARTY_NOTICES.md#L64-L70)。保留原创矢量启动图标与六个由SVG转制的操作图标；投影虚线展开为逐段路径。当前[模型目录](app/src/main/assets/models/)有九个GLB，包括三个入口标记、黑曜石碑monolith、阶梯底座plinth、observatory与下述三件仪器。观测站替换首稿megastructure。[Blender 场景](art/p10/observatory.blend)中的甲板、拱肋、居住环、接收天线、行星与星野均为原创，四张纹理内嵌在源文件与GLB中。
+同伴的 `Dimensional-Traces-P10-Art` 首稿以Python、NumPy、Pillow和CairoSVG生成。当前保留原创矢量启动图标与六个由SVG转制的操作图标。来源包、首稿摘要及投影虚线转换见[原始清单](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/THIRD_PARTY_NOTICES.md#L64-L70)。
 
-**黑石与仪器（2026-11-23）。** 控制台、黑石和底座在 Blender 5.3.0 中制作，几何、光圈、仪表刻度、底色及金属／粗糙度贴图均为项目原创。[可编辑源文件](art/p10/)内嵌贴图，[导出脚本](tools/export_p10_blender.py)调用 Blender 随附的 glTF 导出器。光学观察腔、坐标记录框和三件立体入口均在 Blender 中重建，测角环、机械导轨、刻尺纹理及入口模型为项目原创。原创模型按项目 MIT 许可分发，APK 内含 GLB。界面使用 PICO OS 系统字体，APK 不包含字体文件。
+九份[原创Blender源文件](art/p10/)对应九件[随包GLB](app/src/main/assets/models/)：站体、黑石、底座、控制台、观察腔、坐标仪和三件入口标记。站体替换首稿megastructure，几何、星野、刻尺、金属／粗糙度和底色贴图均为原创，纹理内嵌。项目以MIT分发模型。工具为Blender 5.3.0及随附glTF导出器，[项目脚本](tools/export_p10_blender.py)负责导出；本机应用包在 `Contents/Resources/text/` 附copyright及各许可全文。界面使用PICO OS系统字体，APK无字体文件。
 
 新增assets/audio下station.m4a（合成机械环境声）、signal.m4a（短反馈）及17份以课程步骤ID命名的CMN中文讲解，原文来自项目原创lessons.json。tools/generate_station_audio.py在开发机使用[eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/)与FFmpeg AAC编码；APK仅含生成音频。项目按MIT分发自有文本与音频，[eSpeak作者关于合成输出权利的说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)区分文本／音频权利与引擎本身GPL许可。本次未使用外部音效库、在线语音或生成服务。
 
 Tripo赛事公告与SGS是候选资源通路。2026-11-09转录的“每队5000积分／约200模型”及[教程](https://my.feishu.cn/docx/A6mPdVeUeo7VR2xCCs9c9SS6nPb?from=from_copylink)未形成到账、使用或分发记录。二者的额度和条件分别核实。
 
-## 7. A00-T04实际依赖复核
-
-A00-T04逐项重审两种变体、POM、AAR／JAR与嵌套声明。SDK迁移涉及11个PICO坐标，其余84项不变；66个内嵌声明条目对应两份去重全文。快照登记日期见JSON，复核日期与范围见[历史](history.md)。
-
-## 8. 登记与发布核对
+## 7. 登记与发布核对
 
 正式条目须含：名称／坐标、固定版本／提交／摘要、类别（APK直接／传递、仅开发、改编代码、资源）、来源与取得日期、许可与原版权、证据文件／URL、用途／路径、修改、是否随APK、须保留署名／NOTICE／全文、实际告知位置、核对日期／状态。自制数据另记种子或枚举方法；生成资源另记工具、输入授权、任务／提示词、原件摘要和修改。
 
-新增／升级／删除／改编／替换时更新本文件与包内映射。P15对最终APK、release闭包、原生库和素材路径复核，未知许可不能标已核对；实际必须附带原文不可只放链接。工具安装、官方澄清和各次95项哈希核对详见history，分支与授权仅按AGENTS／plan，不新增无关根目录报告。
+依赖或素材变更时同步本文件与包内映射。P15以最终release APK复核闭包、原生库、素材路径和须附全文；未知许可保持待核。历次实际核对见[历史](history.md)。
