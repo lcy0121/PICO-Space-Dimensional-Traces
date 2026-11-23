@@ -1,5 +1,5 @@
-"""Bake the operator console, optical chamber and coordinate comparator in metres (front = +Z)."""
-from math import cos, sin, pi, radians
+"""Bake the optical chamber and coordinate comparator in metres (front = +Z)."""
+from math import cos, sin, pi
 from pathlib import Path
 
 from generate_observatory import write_glb
@@ -76,45 +76,6 @@ class Casting:
         write_glb(OUT/(name+".glb"), self.points, self.indices, self.colors,len(self.indices))
 
 
-def optic(mesh,x,y,r,z):
-    # Turned lens barrel, radially fluted retaining ring and coated convex objective.
-    mesh.round(x,y,r,z,[(1,-.042),(1,0),(.95,.014),(.87,.018),(.82,.004),(.76,.008)],
-               [GRAPHITE,IRON,BRASS,(101,84,64),DARK],80)
-    for i in range(48):
-        a=2*pi*i/48
-        mesh.strip(x+.905*r*cos(a),y+.905*r*sin(a),.055*r,.013*r,a,z+.0185,GOLD)
-    mesh.round(x,y,r,z,[(.75,.006),(.69,.02),(.64,.024),(.58,.036),(.40,.048),(.20,.054)],
-               [BRASS,(38,50,53),(38,75,84),(62,112,116),(45,95,106),(29,60,72)],64)
-    for dx,dy,rad in [(-.22,.31,.075),(-.07,.43,.027)]:
-        mesh.round(x+r*dx,y+r*dy,r*rad,z+.055,[(1,0),(.8,.001)],[(184,218,209)],16)
-
-
-def console():
-    m=Casting()
-    # Floating back casting bridges the touchscreen and a separate optical reader.
-    m.plate(.105,0,1.72,1.24,-.062,.10,GRAPHITE,.14,.026)
-    m.plate(.0,0,1.46,1.21,-.042,.076,IRON,.065,.022)
-    m.plate(.0,0,1.403,1.159,-.032,.052,BRASS,.016,.008)
-    m.plate(.0,0,1.381,1.141,-.020,.042,DARK,.018,.008)
-    m.plate(.841,0,.257,1.13,-.029,.063,IRON,.075,.018)
-    m.plate(.842,.29,.234,.33,-.007,.046,GRAPHITE,.03,.012)
-    optic(m,.842,.30,.108,.003)
-    # Staggered cooling louvers and a recessed three-aperture indicator.
-    for i in range(9):
-        y=.048-i*.029
-        m.plate(.842,y,.177,.022,-.014,.009,DARK,.01,.002)
-        m.strip(.841,y+.006,.151,.003,0,-.010,(142,135,123))
-    m.plate(.842,-.344,.176,.13,-.011,.020,DARK)
-    for i in range(3):
-        m.round(.790+i*.051,-.344,.015,-.008,[(1,0),(.71,.003)], [GOLD if i==0 else (101,91,73)],20)
-    for x in (-.691,.687):
-        for y in (-.546,.546):m.screw(x,y,-.035,.016)
-    for y in (-.505,.505):m.screw(.842,y,-.017,.018)
-    for x in (-.35,.35):
-        m.plate(x,-.617,.28,.050,-.074,.015,IRON,.06)
-    m.save('console_chassis')
-
-
 def optical_chamber():
     m=Casting()
     m.plate(0,0,2.50,2.18,-.085,.22,IRON,.14,.045)
@@ -151,6 +112,5 @@ def comparator():
 
 
 if __name__=='__main__':
-    console()
     optical_chamber()
     comparator()

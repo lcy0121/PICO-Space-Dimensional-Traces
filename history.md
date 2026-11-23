@@ -28,7 +28,7 @@
 
 ## 11-19 · 黑石与仪器
 
-P10增加三件原生仪器（6,416个三角形），重做抛光黑石、阶梯底座及星盘。对九个视点复核舱体、图表与中央窗间距。模拟器用APK `90380ef770c213ecb295c4e33c1550711482363f9ba24a00585354b518c71970` 验证九个GLB、两专题、六窗、公开空间取点、离线声音与退出。三组报告 `app/build/reports/p10-obsidian/{art,windows,spatial}/verification.json` 均恢复原进度、网络和普通启动。截图为[中枢](media/p10-observatory.png)与[偏侧](media/p10-monolith.png)原图。尺寸、生成及采集细节见[原始回执](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/6d16a59ce53f540d408d53fb8cc6ce0f93ec7bdc/history.md#L59-L69)。
+P10增加三件原生仪器（6,416个三角形），重做抛光黑石、阶梯底座及星盘。对九个视点复核舱体、图表与中央窗间距。模拟器用APK `90380ef770c213ecb295c4e33c1550711482363f9ba24a00585354b518c71970` 验证九个GLB、两专题、六窗、公开空间取点、离线声音与退出。三组报告 `app/build/reports/p10-obsidian/{art,windows,spatial}/verification.json` 均恢复原进度、网络和普通启动。11月19日原图见[中枢](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/6d16a59ce53f540d408d53fb8cc6ce0f93ec7bdc/media/p10-observatory.png)与[偏侧](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/6d16a59ce53f540d408d53fb8cc6ce0f93ec7bdc/media/p10-monolith.png)。尺寸、生成及采集细节见[原始回执](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/6d16a59ce53f540d408d53fb8cc6ce0f93ec7bdc/history.md#L59-L69)。
 
 ## 当前后续
 
@@ -37,3 +37,13 @@ P11学习者试用，之后开发独立KNN。P13-T02保留两项验证工具收�
 ## 11-19 · 七文档与全仓核对
 
 检查P10的189个追踪文件、原生入口与APK内容，核对九个GLB、19段音频、两专题17步和9道题。debug APK逐字节复现上述模拟器验收包。debug／release实际各95个依赖的坐标及摘要吻合，66条内嵌声明与两份告知全文一致。离线构建、57项core、132项app及lint通过，Spatial静态审计0错误／0警告；用三方合并预览复核42项Python测试。52个T项编号、状态、执行内容与验收逐字保留。
+
+## 11-23 · P10-T01 近景模型
+
+在 `phase/p10-art-audio` 用本机 Blender 5.3.0 重制控制台、黑石和石座。控制台源文件保留107个独立零件，镜筒中有九片虹膜，鳍片有前缘和回折面，指针与表盘分层。黑石保留2.26米高度与原偏转，正面、侧面和抛光棱各有自己的纹理区域。石座用阴影缝分开下部基础和上托盘，侧面露出承托桥。
+
+三份[模型源文件](art/p10/)各内嵌两张原创贴图。分别重新打开、导出并导回 Blender，控制台／黑石／石座依次为12,362／124／4,516个三角形，每件各一个图元、一份材质、16位索引。复导出的三个GLB与APK内文件逐字节相同。用保留的仪器生成器另行生成观察腔和坐标记录框，两个文件与随包版本一致。应用测试132项、core测试57项、固定分支Python测试41项通过，其中新增一项直接读取GLB三角形，核对机壳边界及触屏前方净空。
+
+定稿debug APK SHA-256 为 `81cd6ea2dcf6c1900079550e09654fb7336f89088413efa77b687c1b695a1684`。emulator-5554在离线流程加载全部九个GLB，完成两专题、语音重播、静音与退出，恢复原进度、网络和普通启动。验收回执在 `app/build/reports/p10-blender/release/verification.json`。[正面](media/p10-observatory.png)及[侧面](media/p10-monolith.png)为定稿包1920×1080原始视场。偏侧拍摄位置 (0.36, 0, −0.46) 及旋转与11月19日记录一致，采集后恢复原相机。
+
+同一安装包复验六个辅助窗口。投影与映射的样本8、目录末项、练习反馈及底部翻页均可到达，关闭后返回中枢；存档、网络与普通启动均已还原。报告在 `app/build/reports/p10-blender/windows/verification.json`。本轮在 P10 固定分支本地提交。

@@ -12,6 +12,7 @@
 !/.env.example
 
 /tools/__pycache__/
+/art/p10/*.blend[0-9]*
 
 # >>> pico-cli managed: do not edit >>>
 /.agents/skills/pico-spatial-app-designer/
