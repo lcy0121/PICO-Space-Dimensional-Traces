@@ -59,7 +59,7 @@ fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
         attachments={
             AttachmentPanel("learning-primary") { primary() }
             AttachmentPanel("projection-original-title") { if(frame.lesson==LessonId.MAPPING) MappingTitle(false) else ProjectionTitle(false) }
-            AttachmentPanel("projection-record-title") { if(frame.lesson==LessonId.MAPPING) MappingTitle(true) else ProjectionTitle(true,frame.projection) }
+            AttachmentPanel("projection-record-title") { if(frame.lesson==LessonId.MAPPING) MappingTitle(true,frame.mapping) else ProjectionTitle(true,frame.projection) }
             AttachmentPanel("projection-readout") { if(frame.lesson==LessonId.MAPPING) MappingScene(view,frame.mapping) else ProjectionScene(view,frame.projection) }
         },
         initial={ content,attachments->
@@ -151,9 +151,9 @@ private class LearningSceneObjects(private val capacity: Int) {
     val plane=Entity()
     val points: MutableList<Entity> = mutableListOf()
     // Material slot swaps can temporarily leave zero native users. Kotlin fields do not retain them.
-    private val cyan=unlit(0.30f,0.83f,0.95f).apply { toGlobal() }
-    private val amber=unlit(1f,0.66f,0.29f).apply { toGlobal() }
-    private val selected=unlit(1f,1f,0.83f).apply { toGlobal() }
+    private val cyan=sampleEnamel(.09f,.74f,.92f).apply { toGlobal() }
+    private val amber=sampleEnamel(1f,.57f,.15f).apply { toGlobal() }
+    private val selected=sampleEnamel(1f,.96f,.72f).apply { toGlobal() }
     private val frameMaterial=unlit(0.38f,0.57f,0.72f)
     private val sphere=MeshResource.createSphere(0.030f)
     private var applied: ExperimentFrame?=null
@@ -170,6 +170,7 @@ private class LearningSceneObjects(private val capacity: Int) {
     private val consoleMount = Entity()
     private val chamberMount = Entity()
     private val comparatorMount = Entity()
+    private val cursor=CoordinateCursor(comparatorMount)
     private val hubArt = Entity()
     private var backdrop: Entity? = null
     init {
@@ -189,11 +190,26 @@ private class LearningSceneObjects(private val capacity: Int) {
         observation.setName("observation_only")
         root.addChild(observation)
         val material=UnlitMaterial.create(BlendingMode.TRANSPARENT).apply {
-            setBaseColor(Color4(0.20f,0.60f,0.78f,1f));setOpacity(0.16f);setCullingMode(MaterialCullingMode.NONE);setDepthTest(true);setDepthWrite(false)
+            setBaseColor(Color4(.14f,.32f,.37f,1f));setOpacity(.095f);setCullingMode(MaterialCullingMode.NONE);setDepthTest(true);setDepthWrite(false)
         }
         plane.addChild(ModelEntity(MeshResource.createPlane(1.65f,1.65f),material))
-        for(y in listOf(-0.825f,0.825f)) plane.addChild(box(Vector3(1.65f,0.009f,0.009f),frameMaterial,Vector3(0f,y,0f)))
-        for(x in listOf(-0.825f,0.825f)) plane.addChild(box(Vector3(0.009f,1.65f,0.009f),frameMaterial,Vector3(x,0f,0f)))
+        val rail=MeshResource.createBox(Vector3(1f,1f,1f))
+        val glassEdge=unlit(.23f,.42f,.46f)
+        val index=unlit(.83f,.78f,.61f)
+        fun edge(x: Float,y: Float,width: Float,height: Float,finish: Material) {
+            plane.addChild(ModelEntity(rail,finish).apply {
+                transform().setPosition(Vector3(x,y,0f))
+                transform().setScaleVector(Vector3(width,height,.004f))
+            })
+        }
+        for (sign in listOf(-1f,1f)) {
+            edge(0f,sign*.825f,1.49f,.004f,glassEdge)
+            edge(sign*.825f,0f,.004f,1.49f,glassEdge)
+            for (end in listOf(-1f,1f)) {
+                edge(end*.785f,sign*.825f,.080f,.008f,index)
+                edge(sign*.825f,end*.785f,.008f,.080f,index)
+            }
+        }
         plane.components.set(InteractableComponent());plane.components.set(CollisionComponent(listOf(ShapeResource.createBox(Vector3(1.65f,1.65f,0.025f))),PhysicsMaterialResource()))
         observation.addChild(plane);observation.enabled=false
         projection=ProjectionObjects(capacity,observation,root)
@@ -210,6 +226,8 @@ private class LearningSceneObjects(private val capacity: Int) {
             }
             observation.addChild(point);points.add(point)
         }
+        cursor.populate(alive)
+        if(!alive()) return
         projection.populate(alive)
         delay(16);if(!alive()) return;
         mapping=MappingObjects(capacity,observation,root)
@@ -287,6 +305,9 @@ private class LearningSceneObjects(private val capacity: Int) {
                 }
             }
         }
+        val selectedRecord=frame.projection?.inspected?.recordPosition
+            ?: frame.mapping?.let { it.samples[it.focus].record }
+        selectedRecord?.let { cursor.place(it.x.toFloat(),it.y.toFloat()) }
         projection.apply(frame.projection)
         mapping?.apply(frame.mapping)
         applied=frame
@@ -339,6 +360,12 @@ private class LearningSceneObjects(private val capacity: Int) {
         listOf(cyan,amber,selected).forEach { it.close() }
         Log.i("P07","shared-palette-released valid=${listOf(cyan,amber,selected).any { it.valid }}")
         Log.i("P06","scene-destroyed owner=0")
+    }
+    private fun sampleEnamel(r: Float,g: Float,b: Float)=PhysicallyBasedMaterial.create().apply {
+        setBaseColor(Color4(r,g,b,1f))
+        setEmissiveColor(Color4(.53f*r,.53f*g,.53f*b,1f))
+        setMetallic(.16f)
+        setRoughness(.29f)
     }
     private fun unlit(r: Float,g: Float,b: Float)=UnlitMaterial.create().apply { setBaseColor(Color4(r,g,b,1f));setApplyToneMapping(false) }
     private fun box(size: Vector3,material: Material,position: Vector3)=ModelEntity(MeshResource.createBox(size),material).apply { transform().setPosition(position) }

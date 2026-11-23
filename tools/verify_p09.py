@@ -115,7 +115,7 @@ class ArchiveDriver:
         path=self.out/(name+'.png')
         assert path.read_bytes()[:8]==b'\x89PNG\r\n\x1a\n'
         if 'archive' in name:
-            current=sample_surface(path,self.surface['color'] if self.surface else None)
+            current=sample_surface(path,self.surface)
             if self.surface is None:self.surface=current
             assert_surface(self.surface,current)
             self.records.append({'spatialSurface':name,**current,'baselinePixels':self.surface['pixels']})

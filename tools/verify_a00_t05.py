@@ -76,6 +76,10 @@ def course(d):
     d.click('讲解与目录');d.click('2. 同一个落点',scroll='讲解正文')
     action(d,'learning.sample.1','click');action(d,'learning.sample.2','click')
     assert d.saved()['lessons']['PROJECTION']['exercises']['projection.overlap_pair']['selectedSamples']==[0,1]
+    d.expect('样本 2')
+    d.click('投影数据');d.click('查看1');d.expect('样本 1')
+    assert d.saved()['lessons']['PROJECTION']['exercises']['projection.overlap_pair']['selectedSamples']==[0,1]
+    d.click('关闭投影数据')
     d.click('讲解与目录');d.click('3. 中心与平面',scroll='讲解正文')
     nodes(d,'projection-four',4);audit(d,'projection-four',all_ids)
     d.click('讲解与目录');d.click('6. 寻找方向',scroll='讲解正文')
@@ -88,6 +92,7 @@ def course(d):
     d.click('查看PCA结果',scroll='实验控制正文')
     q=d.query();plane=next(n for g in ['controls','content'] for n in q.get(g,[]) if n.get('semanticId')=='learning.plane')
     assert '正在显示PCA参考' in plane['value'],plane
+    d.expect('PCA 参考 · 8个原始样本');d.expect('返回手动结果后再检查')
     action(d,'learning.sample.8','click') # A post-preview generation must use refreshed callbacks.
     action(d,'learning.plane','增加平面参数')
     q=d.query();plane=next(n for g in ['controls','content'] for n in q.get(g,[]) if n.get('semanticId')=='learning.plane')

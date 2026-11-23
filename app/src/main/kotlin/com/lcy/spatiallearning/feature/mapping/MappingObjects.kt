@@ -17,7 +17,8 @@ class MappingObjects(private val capacity: Int,observation: Entity,owner: Entity
     private val cube=owned(MeshResource.createBox(Vector3(1f,1f,1f)))
     private val sphere=owned(MeshResource.createSphere(.022f))
     private val cyan=ink(.30f,.83f,.95f);private val amber=ink(1f,.66f,.29f);private val pale=ink(1f,1f,.83f)
-    private val grid=ink(.16f,.29f,.40f)
+    private val grid=ink(.20f,.32f,.36f)
+    private val axis=ink(.63f,.57f,.40f)
     private data class Point(val root: Entity,val negative: Entity,val positive: Entity,val predicted: Entity,val focus: Entity)
     private val points=mutableListOf<Point>();private val predictions=mutableListOf<Entity>();private val curve=mutableListOf<Entity>()
     private val center=Entity();private val probe=Entity();private val probe3d=ModelEntity(sphere,pale)
@@ -33,8 +34,9 @@ class MappingObjects(private val capacity: Int,observation: Entity,owner: Entity
         board.addChild(ModelEntity(owned(MeshResource.createPlane(1.65f,1.65f)),ink(.025f,.06f,.09f)).apply { transform().setPosition(Vector3(0f,0f,-.015f)) })
         for(i in -4..4) {
             delay(16);if(!alive()) return
-            board.addChild(bar(Vector3(.003f,1.6f,.003f),Vector3(i*.2f,0f,0f),grid))
-            board.addChild(bar(Vector3(1.6f,.003f,.003f),Vector3(0f,i*.2f,0f),grid))
+            val stroke=if (i==0) axis else grid
+            board.addChild(bar(Vector3(.003f,1.6f,.003f),Vector3(i*.2f,0f,0f),stroke))
+            board.addChild(bar(Vector3(1.6f,.003f,.003f),Vector3(0f,i*.2f,0f),stroke))
         }
         center.addChild(bar(Vector3(.07f,.008f,.008f),Vector3(0f,0f,.008f),amber))
         center.addChild(bar(Vector3(.008f,.07f,.008f),Vector3(0f,0f,.008f),amber))

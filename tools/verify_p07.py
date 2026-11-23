@@ -83,7 +83,7 @@ def run_course(d, smoke=False):
         wait_panel_absent(d,'关闭讲解')
         d.expect('保留 71.43% · 重构 MSE 4.000')
         layer=control('对照');d.choose('查看PCA结果',layer);close(layer)
-        d.expect('PCA 参考 · 本题仍按手动平面检查');picture('pca-reference-unoccluded')
+        d.expect('PCA 参考 · 8个原始样本');d.expect('返回手动结果后再检查');picture('pca-reference-unoccluded')
         layer=control('对照');d.choose('返回手动结果',layer);close(layer)
         d.choose('返回中枢',primary());d.expect('从这里开始')
         for name in ['关闭控制','关闭投影数据','关闭讲解']: wait_panel_absent(d,name)
@@ -118,7 +118,7 @@ def run_course(d, smoke=False):
     next_step('6 / 10 · 寻找方向')
     d.expect('保留 71.43% · 重构 MSE 4.000')
     manual=parameters();layer=control('对照');d.choose('查看PCA结果',layer)
-    d.expect('PCA 参考 · 本题仍按手动平面检查')
+    d.expect('PCA 参考 · 8个原始样本');d.expect('返回手动结果后再检查')
     assert parameters()==manual,'PCA preview overwrote the manual plane'
     assert progress('projection.retain_variance')['explanationViewed']
     close(layer);picture('pca-reference-native')

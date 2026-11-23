@@ -70,8 +70,7 @@ private fun HubPanel(view: LearningView) {
             Action("退出应用") { confirmExit=true }
         }
     }) {
-        Heading("维迹")
-        Body("环轨观测站 · 机器学习的几何之旅")
+        HubMasthead()
         Caption("从这里开始")
         StorageNotice(view)
         for(id in listOf(LessonId.PROJECTION,LessonId.MAPPING)) {
@@ -79,7 +78,7 @@ private fun HubPanel(view: LearningView) {
             val progress=view.state.lessons.getValue(id)
             val projection=id==LessonId.PROJECTION
             CourseKey(
-                label=lesson.title+if (progress.visited.isEmpty()) "  ·  开始探索" else "  ·  继续探索",
+                title=lesson.title, action=if (progress.visited.isEmpty()) "开始探索" else "继续探索",
                 question=if (projection) "压成二维时，保留了什么，又丢失了什么？" else "换一种表示，为什么更容易分开？",
                 icon=if (projection) R.drawable.ic_projection else R.drawable.ic_mapping,
                 enabled=view.enabled

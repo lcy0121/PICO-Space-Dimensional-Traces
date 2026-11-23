@@ -10,11 +10,12 @@ data class RecordLanding(val indices: List<Int>,val position: Vec3)
 data class ResidualSegment(val sample: Int,val midpoint: Vec3,val length: Double,val yaw: Double,val pitch: Double)
 data class ProjectionFrame(val manual: ProjectionResult,val displayed: ProjectionResult,val pca: PcaResult,
     val pcaProjection: ProjectionResult?,val scale: Double,val points: List<ProjectionPoint>,val landings: List<RecordLanding>,
-    val residuals: List<ResidualSegment>,val focusedSamples: List<Int>,val isPcaPreview: Boolean)
+    val residuals: List<ResidualSegment>,val focusedSamples: List<Int>,val isPcaPreview: Boolean,val inspected: ProjectionPoint)
 
 /** Pure math-to-display adapter; neither camera nor SDK types enter projection/PCA. */
 object ProjectionPresenter {
-    fun present(points: List<Vec3>,manualBasis: PlaneBasis,focus: List<Int> = listOf(0),previewPca: Boolean=false): ProjectionFrame {
+    fun present(points: List<Vec3>,manualBasis: PlaneBasis,focus: List<Int> = listOf(0),previewPca: Boolean=false,
+                inspectedSample: Int?=null): ProjectionFrame {
         val manual=project(points,manualBasis)
         val pca=fitPca(points)
         val pcaProjection=pca.principalPlane?.let { project(points,it) }
@@ -41,6 +42,7 @@ object ProjectionPresenter {
                 if(length==0.0) 0.0 else Math.toDegrees(atan2(delta.x,delta.z)),
                 if(length==0.0) 0.0 else Math.toDegrees(-asin((delta.y/length).coerceIn(-1.0,1.0))))
         }
-        return ProjectionFrame(manual,displayed,pca,pcaProjection,scale,immutable(samples),immutable(landings),immutable(lines),immutable(focused),preview)
+        return ProjectionFrame(manual,displayed,pca,pcaProjection,scale,immutable(samples),immutable(landings),immutable(lines),immutable(focused),preview,
+            samples[inspectedSample?.takeIf { it in samples.indices } ?: focused.last()])
     }
 }

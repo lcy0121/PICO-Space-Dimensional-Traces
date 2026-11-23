@@ -1,11 +1,9 @@
 package com.lcy.spatiallearning.feature.projection
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.lcy.spatiallearning.content.*
 import com.lcy.spatiallearning.core.lesson.*
 import com.lcy.spatiallearning.core.math.*
@@ -13,8 +11,6 @@ import com.lcy.spatiallearning.spatial.ExperimentPresenter
 import com.lcy.spatiallearning.state.*
 import com.lcy.spatiallearning.ui.*
 import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
-import com.pico.spatial.ui.design.Text
-import com.pico.spatial.ui.design.PicoTheme
 import java.util.Locale
 import kotlin.math.abs
 
@@ -24,10 +20,16 @@ private fun Vec3.label()="(${metric(x)}, ${metric(y)}, ${metric(z)})"
 private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
 
 @Composable fun ProjectionTitle(record: Boolean,frame: ProjectionFrame?=null) {
-    Column(Modifier.width(640.dp).height(110.dp).background(com.lcy.spatiallearning.ui.theme.LearningPalette.panel, androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).padding(horizontal=16.dp,vertical=6.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
-        Text(if(record) "二维记录（u, v）" else "实心原始 · 空心重构",fontSize=28.sp,color=PicoTheme.colorScheme.labelPrimaryLight)
-        Text(if(record) frame?.let { "每格 ${metric(.2/it.scale)} 数据单位" } ?: "固定数据比例尺" else "＋为中心 · 细线为残差",fontSize=20.sp,color=PicoTheme.colorScheme.labelPrimaryLight)
-    }
+    ChartLegend(
+        if (record) ChartSymbol.COORDINATES else ChartSymbol.PROJECTION,
+        if (record) "二维记录（u, v）" else "实心原始 · 空心重构",
+        if (record) frame?.let { "每格 ${metric(.2/it.scale)} 数据单位" } ?: "固定数据比例尺"
+        else "＋为中心 · 细线为残差",
+        coordinates = frame?.let {
+            val value=it.inspected.coordinates
+            ChartCoordinates(it.inspected.index+1, "u", metric(value.x), "v", metric(value.y))
+        },
+    )
 }
 
 /** Native Stage readout. All quantities come from one actual ProjectionFrame. */
@@ -36,7 +38,7 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
     val nav=LocalSpatialNavigator.current
     val step=view.service.reducer.step(view.state) ?: return
     val f=frame;val p=f.displayed
-    val focus=f.focusedSamples.last();val landing=f.landings.first { focus in it.indices }
+    val focus=f.inspected.index;val landing=f.landings.first { focus in it.indices }
     val showMetrics=step.id.substringAfter('.') in setOf("metrics","orientation","transfer","debrief","optional_zero")
     Panel(Modifier.width(980.dp).height(330.dp),bodyKey=view.context?.stepId,footer={
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
@@ -46,14 +48,16 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
             }
         }
     }) {
-        Body(if(f.isPcaPreview) "PCA 参考 · 本题仍按手动平面检查" else "手动结果 · ${f.points.size}个原始样本 / ${f.landings.size}个不同投影位置")
-        if(f.isPcaPreview) Caption("${f.points.size}个原始样本 / ${f.landings.size}个不同投影位置 · 返回手动结果后再检查")
+        val source = if (f.isPcaPreview) "PCA 参考" else "手动结果"
+        InstrumentReadings("$source · ${f.points.size}个原始样本 / ${f.landings.size}个不同投影位置",
+            "原始样本", f.points.size.toString(), "不同投影位置", f.landings.size.toString(), source)
+        if(f.isPcaPreview) Caption("返回手动结果后再检查")
         if(showMetrics) {
-            Body("保留 ${percentage(p.retainedRatio)} · 重构 MSE ${metric(p.reconstructionMse)}")
+            Reading("保留 ${percentage(p.retainedRatio)} · 重构 MSE ${metric(p.reconstructionMse)}")
             Caption("保留方差 ${metric(p.retainedVariance)} + MSE ${metric(p.reconstructionMse)} = 总方差 ${metric(p.totalVariance)}（数据单位²）")
             if(f.isPcaPreview) Caption("手动：${percentage(f.manual.retainedRatio)} / MSE ${metric(f.manual.reconstructionMse)}；PCA：${percentage(f.pcaProjection?.retainedRatio)} / MSE ${metric(f.pcaProjection!!.reconstructionMse)}")
         } else if(step.id=="projection.mean_plane") {
-            Body("中心 μ = ${p.mean.label()} · 本组重构 MSE ${metric(p.reconstructionMse)}")
+            Reading("中心 μ = ${p.mean.label()} · 本组重构 MSE ${metric(p.reconstructionMse)}")
         } else if(step.id=="projection.reconstruction") {
             Body("二维 ${f.points[focus].coordinates.label()} → 重构 ${f.points[focus].reconstructed.label()}")
         }
@@ -81,20 +85,20 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
         f.points.indices.chunked(4).forEach { group -> Row(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
             group.forEach { i->Action("查看${i+1}",view.enabled) { view.act(LearningAction.InspectSample(i)) } }
         } }
-        val point=f.points[view.state.projection.sample.coerceIn(f.points.indices)]
+        val point=f.inspected
         Body("样本${point.index+1} · 原坐标 x = ${point.original.label()}")
         Body("中心 μ = ${f.displayed.mean.label()}")
         Body("中心化 q = x − μ = ${point.centered.label()}")
         Body("二维坐标 y = (u·q, v·q) = ${point.coordinates.label()}")
         Body("重构 x̂ = μ + u·y₁ + v·y₂ = ${point.reconstructed.label()}")
-        Body("残差 x − x̂ = ${point.residual.label()}；长度 ${metric(point.residual.norm())}，平方 ${metric(point.residual.dot(point.residual))}")
+        Reading("残差 x − x̂ = ${point.residual.label()}；长度 ${metric(point.residual.norm())}，平方 ${metric(point.residual.dot(point.residual))}")
         Caption("从原始点垂直走向平面，落脚处就是重构点。两点之间的距离就是残差的长度。")
         val p=f.displayed
-        Body("当前保留方差 ${metric(p.retainedVariance)} · 总方差 ${metric(p.totalVariance)} · 比例 ${percentage(p.retainedRatio)}")
-        Body("当前重构 MSE ${metric(p.reconstructionMse)}（各样本到重构点的距离平方，再取平均）")
+        Reading("当前保留方差 ${metric(p.retainedVariance)} · 总方差 ${metric(p.totalVariance)} · 比例 ${percentage(p.retainedRatio)}")
+        Reading("当前重构 MSE ${metric(p.reconstructionMse)}（各样本到重构点的距离平方，再取平均）")
         Caption("保留比例 = 保留方差 ÷ 总方差。")
-        Body("手动平面：${percentage(f.manual.retainedRatio)} / MSE ${metric(f.manual.reconstructionMse)}")
-        Body("PCA 参考：${percentage(f.pcaProjection?.retainedRatio)}${f.pcaProjection?.let { " / MSE ${metric(it.reconstructionMse)}" } ?: ""}")
+        Reading("手动平面：${percentage(f.manual.retainedRatio)} / MSE ${metric(f.manual.reconstructionMse)}")
+        Reading("PCA 参考：${percentage(f.pcaProjection?.retainedRatio)}${f.pcaProjection?.let { " / MSE ${metric(it.reconstructionMse)}" } ?: ""}")
         Caption(when {
             f.pca.zeroVariance -> "所有样本重合，总方差为0。经过这个点的每个平面都能精确重构，保留比例没有定义。"
             f.pca.nonUniquePrincipalPlane -> "多个平面都能保留同样多的方差。图中展示了其中一个最优平面。"
@@ -154,8 +158,8 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
 
 @Composable fun ProjectionComparisonControls(view: LearningView,f: ProjectionFrame) {
     Body("手动平面与算法参考")
-    Body("手动：保留 ${percentage(f.manual.retainedRatio)} · MSE ${metric(f.manual.reconstructionMse)}")
-    Body("PCA：保留 ${percentage(f.pcaProjection?.retainedRatio)}${f.pcaProjection?.let { " · MSE ${metric(it.reconstructionMse)}" } ?: ""}")
+    Reading("手动：保留 ${percentage(f.manual.retainedRatio)} · MSE ${metric(f.manual.reconstructionMse)}")
+    Reading("PCA：保留 ${percentage(f.pcaProjection?.retainedRatio)}${f.pcaProjection?.let { " · MSE ${metric(it.reconstructionMse)}" } ?: ""}")
     Caption("上下两行分别显示你的平面和PCA平面。查看参考后答对，会记为“参考解释后正确”。")
     Caption("关闭控制窗口，可看清空间中的样本和平面。")
     Action(if(f.isPcaPreview) "返回手动结果" else "查看PCA结果",view.enabled && f.pcaProjection!=null) {

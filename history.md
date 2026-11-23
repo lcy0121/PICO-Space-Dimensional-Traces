@@ -1,41 +1,32 @@
 # 开发历史
 
-2026-11-19。本次压缩前的七份原文固定在 `6d16a59ce53f540d408d53fb8cc6ce0f93ec7bdc`，同期main保存在 `53c5ea246339bacd4a8702b080c6524d9928640e`。用 `git show 提交:文件名` 逐字恢复。11月18日以前的七原件SHA-256、分支基准及递归索引见[旧索引](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/6d16a59ce53f540d408d53fb8cc6ce0f93ec7bdc/history.md#L3-L39)；设备报告保存在开发机。
+2026-11-23。此次整理前，P10的七份原稿固定在 `e0ba7fba65dc3c8f797204c837ebb0673418be55`，同期main固定在 `b76ff0568c7ecb2d504b2c0f71ad353cb383886f`。在仓库根目录用 `git show e0ba7fb:文件名` 可逐字恢复任一原件；main独有的整合记录可用相同方式从第二个提交读取。
 
-## 过程与证据索引
+## 原始记录索引
 
-| 日期／任务 | 已记录的结果 | 完整原文 |
-| --- | --- | --- |
-| 此前归档 | 2026-11-09起的原文、SHA及递归索引 | [L5–49](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/history.md#L5-L49) |
-| 11-09至12 · P01–P08 | 立项、赛事与许可、原生闭环、数学与内容、输入、投影和映射 | [L50–69](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/history.md#L50-L69) |
-| 11-14至15 · A00-T04 | CLI 0.7.0与SDK 6.2.8迁移、持久安装与回归 | [L70–79](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/history.md#L70-L79) |
-| 11-15 · P09 | 档案、自由学习、存档和模拟器验收 | [L80–89](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/history.md#L80-L89) |
-| 11-15 · A00-T05 | 定位SDK可见边界、运行时契约、公开动作与动态点池 | [L90–107](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/history.md#L90-L107) |
-| 11-15 · 七文档与分支 | 当时安装包、依赖、审计、整合与远端记录 | [L108–141](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/history.md#L108-L141) |
-| 11-16 · 同伴交接 | 同伴接手P10，AI等候交付 | [L142–146](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/05ec8ace85b7f0d468af43fad984778ad8ff4eb2/history.md#L142-L146) |
-| 11-17 · P10首稿 | 首稿模型／图标来源、构建、模拟器加载与遗留问题 | [L142–181](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/history.md#L142-L181) |
-| 11-18 · P10定稿 | 黑金环轨观测站、离线声音、用户定稿及两组模拟器回归 | [L182–193](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/history.md#L182-L193) |
-| 11-18 · A00-T06／KNN | 专题切换同名按钮2→1，只点唯一节点一次；两轮完整档案通过。确认P11后制作独立近邻观测台。 | [L194–202](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5a2ba3e5fc8d5821db8c3330a021da4dd2384f91/history.md#L194-L202) |
-| 11-18 · P10面板 | 中枢底行、摘要、数据和六窗正文分页、关键操作固定可见 | [L194–211](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/history.md#L194-L211) |
-| 11-18 · 课程文案 | 核对两专题17步、9道题，重新生成10段旁白 | [L212–219](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/history.md#L212-L219) |
-| 11-18 · 空间布局 | 旋转三维图与二维板分列；辅助窗居中，两侧8个样本分别逐点验证 | [L220–232](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/history.md#L220-L232) |
+| 日期与任务 | 结果与原文 |
+| --- | --- |
+| 11-09至11-15 · P01–P09、A00-T01／T03–T05 | 立项、赛事及工具许可澄清、主机构建、模拟器、数学参考、存储／输入、两门课、档案与Spatial契约。历次七文档原件SHA、赛程／许可官方来源与早期验收入口见[历史索引](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/e0ba7fba65dc3c8f797204c837ebb0673418be55/history.md#L3-L24)。 |
+| 11-16至11-18 · P10及A00-T06 | 同伴交接，黑金观测站定稿。完成离线声音、17步文案、9题、六窗分页和两图分列。切窗同名节点收敛后只点一次。独立KNN排在P11后。[逐项证据](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/e0ba7fba65dc3c8f797204c837ebb0673418be55/history.md#L14-L27) |
+| 11-19 · 仪器与黑石 | 三件仪器和新石座，九视点布局、九个GLB、六窗、空间取点及离线声音通过模拟器。文档提交 `8fbbf49` 合入main，保留A00-T06的唯一节点断言，复验42项Python测试与P09／P10两轮模拟器流程。[模型与审计](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/e0ba7fba65dc3c8f797204c837ebb0673418be55/history.md#L29-L39) · [原main整合回执](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/b76ff0568c7ecb2d504b2c0f71ad353cb383886f/history.md#L37-L41) |
+| 11-23 · P10-T01 近景 | Blender重建控制台、黑石与底座，原生点选面留净空；重导出与APK一致，离线美术、语音、六窗及恢复通过。[模型、摘要与原始视场](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/e0ba7fba65dc3c8f797204c837ebb0673418be55/history.md#L41-L49) |
+| 11-23 · P10-T01／T03 环轨与排版 | 观测站88,132三角形、16图元、4张内嵌纹理。中文系统宋／黑体与等宽读数统一；档案像素探针改按最大连通底面定位标题，复验六窗与旧档案原图。[背景、字号、探针与相机记录](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/e0ba7fba65dc3c8f797204c837ebb0673418be55/history.md#L51-L63) |
+| 11-23 · P10-T01／T03 课程仪器 | 重做观察腔、坐标仪与三个入口标记，五件共32,020三角形、7图元。九份Blender源文件可复导出随包GLB，全部局部16位索引。两专题游标、图例与样本详情随查看联动。[尺寸、材质、交互与对照原图](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/e0ba7fba65dc3c8f797204c837ebb0673418be55/history.md#L65-L79) |
 
-赛事历史来源：[timeline](https://spaceprogram-cn.picoxr.com/#timeline)、[FAQ](https://spaceprogram-cn.picoxr.com/#faq)、[规则PDF](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf)、[booking](https://spaceprogram-cn.picoxr.com/api/booking)。官方许可澄清：[原话题](https://applink.feishu.cn/client/thread/open?open_chat_id=oc_5e41befe5c910b51230a7fe336532d25&open_thread_id=omt_1997217e728e1ba2)。精确读取日期／原文摘要／咨询授权／回复ID按归档，不将旧读取称本轮复查。
+## 11-23 · 当前安装包与文档复核
 
-## 11-18 · 文档审计与整合
+P10代码提交 `e0ba7fb`。debug APK SHA-256 为 `704a122c48f88207ddfa4a218a3726ec97349a3cabf8ff4bf05f7a57334dba4d`。emulator-5554的原始验收在本机 `app/build/reports/p10-chart-qualified/{art,windows,spatial-final}/verification.json`。三份回执对应同一包，记录了离线两专题、九个模型、声音、六窗与公开空间动作，以及各自的存档、Wi-Fi和普通启动恢复。
 
-上轮全仓核对、APK和许可证据见[审计原文](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/53c5ea246339bacd4a8702b080c6524d9928640e/history.md#L43-L57)。原main、P10和A00-T06整合后共42项Python测试。三份驱动／测试脚本保全A00-T06唯一节点等候，P09完整档案与P10布局、音频回归通过。[整合原文](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/53c5ea246339bacd4a8702b080c6524d9928640e/history.md#L59-L61)。
+投影样本1与8的读数分别为(−3,−2)和(3,2)，旋转观察后读数保持不变；复看已选样本1仍保留两条残差。映射样本1、8分别为(1,0)、(0,−3)。两课各8行均可查看。[投影原图](media/p10-projection-instrument.png) · [映射原图](media/p10-mapping-instrument.png) · [模型细节渲染](media/p10-chart-detail.png)
 
-## 11-19 · 黑石与仪器
+此次七文档核对遍历207个Git追踪文件，对照构建、Manifest、课程JSON、判题实现、字体、空间布局、验收脚本、包内资源及第三方清单。修正重构题的选项、字体与附件倍率、设备探针路径及通用判定结果。逐项核对52个T项的编号、状态、正文、原始步骤与验收链接。P10分支离线构建、57项core、133项app、44项Python测试通过；Android lint为0错误、13警告、1提示，Spatial项目静态审计0错误、0警告。debug／release各95个实际外部artifact的坐标与SHA-256吻合，逐字节复核66条内嵌声明与两份去重全文。
 
-P10增加三件原生仪器（6,416个三角形），重做抛光黑石、阶梯底座及星盘。对九个视点复核舱体、图表与中央窗间距。模拟器用APK `90380ef770c213ecb295c4e33c1550711482363f9ba24a00585354b518c71970` 验证九个GLB、两专题、六窗、公开空间取点、离线声音与退出。三组报告 `app/build/reports/p10-obsidian/{art,windows,spatial}/verification.json` 均恢复原进度、网络和普通启动。截图为[中枢](media/p10-observatory.png)与[偏侧](media/p10-monolith.png)原图。尺寸、生成及采集细节见[原始回执](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/6d16a59ce53f540d408d53fb8cc6ce0f93ec7bdc/history.md#L59-L69)。
+## 11-23 · main整合
 
-## 当前后续
+用户授权依次提交七文档、合入main、推送全部分支。审计提交 `bfdf889` 将七文档从149,822压至115,730字节，50处固定提交链接可定位。合并前其余14个工作分支都已在main历史中。整合保留main的A00-T06唯一节点等候及P10的档案标题图像检查。合并树通过57项core、133项app、46项Python测试、离线构建、lint及依赖复核。
 
-P11学习者试用，之后开发独立KNN。P13-T02保留两项验证工具收尾，P14等待兼容头显，A00-T02等待线下参赛条件。见[计划](plan.md)。
+合并脚本在emulator-5554用同一摘要的APK重新跑完P09双顺序收集、保护存档退出及P10离线两课、美术、声音。P09切窗记录中确实先有两个同名按钮，收敛到一个才执行。两轮均恢复原进度、网络和普通启动，报告在本机 `app/build/reports/dt-20261123-main/{p09,p10}/verification.json`。
 
-## 11-19 · 七文档与全仓核对
+## 下一步
 
-检查P10的189个追踪文件、原生入口与APK内容，核对九个GLB、19段音频、两专题17步和9道题。debug APK逐字节复现上述模拟器验收包。debug／release实际各95个依赖的坐标及摘要吻合，66条内嵌声明与两份告知全文一致。离线构建、57项core、132项app及lint通过，Spatial静态审计0错误／0警告；用三方合并预览复核42项Python测试。52个T项编号、状态、执行内容与验收逐字保留。
-
-P10文档提交 `8fbbf49` 整合至main。两处文档冲突用固定原稿保全前次验收，保留九模型断言及A00-T06唯一节点等候。合并树复核189个文件、42项Python测试及原包SHA；在emulator-5554上用合并脚本复跑P10离线美术／声音和P09两种档案收集顺序、跨专题及保护存档退出。两轮还原原进度、网络及启动。报告在 `app/build/reports/dt-20261119-main/{p10,p09}/verification.json`。
+P11-T01组织真实学习者试用，T02修复并复验卡点。独立KNN排在P11后；P13-T02跟进两项验证工具收尾，P14等待免费兼容头显，A00-T02等待线下参与及费用决定。[任务与验收](plan.md)

@@ -23,7 +23,7 @@ object ExperimentPresenter {
         return if(id==LessonId.PROJECTION) {
             val focus=if(selected.isNotEmpty() && state.projection.sample in selected) selected
                 else if(step.id=="projection.reconstruction" && state.projection.sample==0) listOf(0,1) else listOf(state.projection.sample)
-            val f=ProjectionPresenter.present(data.points3(),p.basis,focus,state.projection.previewPca)
+            val f=ProjectionPresenter.present(data.points3(),p.basis,focus,state.projection.previewPca,state.projection.sample)
             val a=angles(f.displayed.basis)
             ExperimentFrame(id,step.id,f.points.map { SceneSample(it.index,it.worldOriginal,false,it.index in f.focusedSamples) },
                 PlanePose(Vec3.ZERO,a.first,a.second),state.observation,f.manual.retainedRatio,f.manual.reconstructionMse,f)

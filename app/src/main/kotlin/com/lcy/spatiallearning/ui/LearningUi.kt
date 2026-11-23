@@ -22,7 +22,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import com.lcy.spatiallearning.R
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import com.lcy.spatiallearning.ui.theme.StationType
 import com.lcy.spatiallearning.platform.*
 import com.lcy.spatiallearning.state.*
 import com.lcy.spatiallearning.spatial.*
@@ -101,22 +103,34 @@ fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnSc
         footer()
     }
 }
-@Composable fun Heading(text: String) { Text(text,fontSize=34.sp,color=LearningPalette.heading) }
-@Composable fun Body(text: String) { Text(text,fontSize=22.sp,color=PicoTheme.colorScheme.labelPrimaryLight) }
-@Composable fun Caption(text: String) { Text(text,fontSize=19.sp,color=LearningPalette.caption) }
+@Composable fun Heading(text: String) { Text(text, style=StationType.heading, color=LearningPalette.heading) }
+@Composable fun Body(text: String) { Text(text, style=StationType.body, color=PicoTheme.colorScheme.labelPrimaryLight) }
+@Composable fun Caption(text: String) { Text(text, style=StationType.caption, color=LearningPalette.caption) }
+@Composable fun Reading(text: String) { Text(text, style=StationType.reading, color=PicoTheme.colorScheme.labelPrimaryLight) }
+
+@Composable internal fun HubMasthead() {
+    Row(Modifier.fillMaxWidth(), verticalAlignment=Alignment.CenterVertically,
+        horizontalArrangement=Arrangement.spacedBy(26.dp)) {
+        Text("维迹", style=StationType.wordmark, color=LearningPalette.heading)
+        Column {
+            Text("环轨观测站", style=StationType.control, color=LearningPalette.heading)
+            Text("机器学习的几何之旅", style=StationType.body, color=PicoTheme.colorScheme.labelPrimaryLight)
+        }
+    }
+}
 /** [icon] is a decorative P10 line icon; the button text stays the accessible name. */
 @Composable fun Action(text: String,enabled: Boolean=true,modifier: Modifier=Modifier,@DrawableRes icon: Int?=null,onClick: ()->Unit) {
     val leading: (@Composable ()->Unit)?=if(icon==null) null else {{ Icon(painterResource(icon),contentDescription=null,modifier=Modifier.size(22.dp)) }}
     Button(onClick={android.util.Log.i("P06","ui-action=$text");onClick()},enabled=enabled,modifier=modifier.heightIn(min=54.dp).keycap(),
         colors=ButtonDefaults.buttonColors(LearningPalette.key,LearningPalette.keyLabel),
-        leadingIcon=leading) { Text(text,fontSize=20.sp) }
+        leadingIcon=leading) { Text(text,style=StationType.control) }
 }
 /** A wide, two-line instrument key. The full face remains one SDK button. */
 @Composable
-fun CourseKey(label: String, question: String, @DrawableRes icon: Int, enabled: Boolean, onClick: () -> Unit) {
+fun CourseKey(title: String, action: String, question: String, @DrawableRes icon: Int, enabled: Boolean, onClick: () -> Unit) {
     val corner=12.dp
     Button(onClick=onClick, enabled=enabled,
-        modifier=Modifier.fillMaxWidth().heightIn(min=90.dp).keycap(corner).semantics { stateDescription=question },
+        modifier=Modifier.fillMaxWidth().heightIn(min=96.dp).keycap(corner).semantics { stateDescription=question },
         shape=RoundedCornerShape(corner), contentPadding=PaddingValues(horizontal=16.dp,vertical=8.dp),
         colors=ButtonDefaults.buttonColors(LearningPalette.key,LearningPalette.keyLabel)) {
         Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,
@@ -128,8 +142,14 @@ fun CourseKey(label: String, question: String, @DrawableRes icon: Int, enabled: 
                     tint=LearningPalette.heading)
             }
             Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
-                Text(label,fontSize=24.sp,color=LearningPalette.keyLabel)
-                Text(question,Modifier.clearAndSetSemantics {},fontSize=18.sp,color=LearningPalette.caption)
+                Row(Modifier.fillMaxWidth().clearAndSetSemantics {
+                    text = AnnotatedString("$title  ·  $action")
+                }, verticalAlignment=Alignment.CenterVertically,
+                    horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                    Text(title, Modifier.weight(1f), style=StationType.title, color=LearningPalette.keyLabel)
+                    Text(action, style=StationType.control, color=LearningPalette.heading)
+                }
+                Text(question,Modifier.clearAndSetSemantics {},style=StationType.caption,color=LearningPalette.caption)
             }
         }
     }
@@ -140,7 +160,7 @@ fun CourseKey(label: String, question: String, @DrawableRes icon: Int, enabled: 
         is LearningStatus.Blocked -> s.detail
         is LearningStatus.Ready -> s.saveError ?: view.inputStatus.error ?: if(s.notices.isNotEmpty() && s.notices.all { it.startsWith("MIGRATED_") }) "已读取旧版进度，声音设置已就绪。" else if(s.notices.isNotEmpty()) "存档已恢复，异常原件已保留；部分记录或参数已调整。" else null
     }
-    if(message!=null) Text(message,fontSize=20.sp,color=PicoTheme.colorScheme.alert)
+    if(message!=null) Text(message,style=StationType.control,color=PicoTheme.colorScheme.alert)
     if (view.inputStatus.pending > 0) Caption("正在保存…")
 }
 object LearningWindows {
