@@ -1,12 +1,12 @@
 # Third-Party Notices
 
-2026-11-26。项目源码采用[MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方组件保留各自的许可与声明。
+2026-11-27。项目源码采用[MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方组件适用各自许可与声明。
 
 ## 1. 当前范围与原文
 
-工程源自Stage templates 6.1.0，运行时SDK 6.2.8。debug／release各95个唯一外部制品。A00-T04升级11个PICO组件，其余84个坐标和摘要沿用。[11月26日核对记录](history.md)
+Stage模板6.1.0，运行时SDK 6.2.8。debug／release各95个唯一外部制品，A00-T04升级11个PICO组件，其余84个坐标与摘要沿用。[核对记录](history.md)
 
-[包内清单](app/src/main/assets/legal/dependencies.json)逐项列出坐标、变体、SHA-256、POM许可及内嵌声明来源。66条内嵌声明按内容归为[两份全文](app/src/main/assets/legal/notices/)，与[项目MIT](app/src/main/assets/legal/project-license.txt)、[PICO工具原许可](app/src/main/assets/legal/pico-spatial-tools-license.txt)一同打包。
+[包内清单](app/src/main/assets/legal/dependencies.json)列坐标、变体、SHA-256、POM许可和声明来源。66条内嵌声明归为[两份全文](app/src/main/assets/legal/notices/)，随包另附[项目MIT](app/src/main/assets/legal/project-license.txt)和[PICO工具许可](app/src/main/assets/legal/pico-spatial-tools-license.txt)。
 
 ## 2. 随 APK 分发的直接依赖
 
@@ -24,11 +24,11 @@
 
 ## 3. 随 APK 分发的传递依赖
 
-逐项坐标、POM许可与内嵌声明见第1节清单。主要传递依赖有AndroidX Activity 1.10.1、Compose 1.10.4、Lifecycle 2.10.0、SavedState 1.4.0、Fragment 1.8.9、Window 1.5.0，以及Kotlin协程1.9.0／序列化1.7.3、JetBrains annotations 23.0.0、JSpecify 1.0.0、Guava ListenableFuture 1.0。
+主要传递依赖有 AndroidX Activity 1.10.1、Compose 1.10.4、Lifecycle 2.10.0、SavedState 1.4.0、Fragment 1.8.9、Window 1.5.0，Kotlin协程1.9.0／序列化1.7.3，JetBrains annotations 23.0.0、JSpecify 1.0.0、Guava ListenableFuture 1.0。逐项许可见包内清单。
 
 许可按缓存POM和AAR／JAR原文核对。Guava继承自父POM `guava-parent:26.0-android` 的Apache-2.0。PICO衍生的 `com.pico.spatial.ui.foundation:foundation-android` 及 `com.pico.spatial.ui:{ui-android,ui-graphics-android,ui-text-android}` 均为2.1.2，POM列Apache-2.0，AAR另附PICO专有声明，两者均保留。其余7个PICO 6.2.8组件按SDK条款登记。
 
-上游包仍有旧NDA文字。2026-11-10官方确认本项目采用的CLI、Spatial SDK及工具链正式外发、无需签NDA，A00-T03关闭。保留原文与[答复记录](history.md)。独立素材按各自许可，P15复核最终APK与原生库告知。
+工具包保留旧NDA原文。2026-11-10官方确认本项目版本的CLI、Spatial SDK及工具链正式外发、无需签NDA，A00-T03关闭。独立素材按各自许可。[答复记录](history.md)
 
 ## 4. 仅开发／构建工具
 
@@ -45,32 +45,30 @@
 | JVM测试 | junit:junit:4.13.2（实际POM EPL-1.0）、传递org.hamcrest:hamcrest-core:1.3（BSD），仅testImplementation，不进产品APK |
 | 独立数学参考 | 本机NumPy2.5.3，License-Expression为BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0，原文／原生组件告知留本机；[eigh文档](https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigh.html)。仅开发生成原创TSV，不复制NumPy源码或打包Python |
 
-托管工具CN APS 0.1.7、Auth 0.1.21、Release 0.1.10、SGS 0.1.13位于 `~/.pico/bin` 及CLI管理目录，随原包保留LICENSE／NOTICE和CLI的ThirdPartyNoticeText.txt。安装记录仅覆盖版本探测。Unity CLI 1.0.0由setup报告安装，随后未找到入口。这些开发工具及其npm依赖均不随APK分发。
+CN APS 0.1.7、Auth 0.1.21、Release 0.1.10、SGS 0.1.13保存在 `~/.pico/bin` 及CLI管理目录，原包保留LICENSE／NOTICE和CLI的ThirdPartyNoticeText.txt，仅验过版本。setup报告安装Unity CLI 1.0.0，随后未找到入口。以上工具及npm依赖仅用于开发。
 
 ## 5. 改编代码与阅读参考
 
-改编自[官方Stage 6.1.0模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)，适用PICO版权及SDK条款。保留SpatialApplication／LaunchActivity／DefaultStage入口，调整包名、名称与版本，替换示例模型、PNG、图标和占位测试。A00-T04迁移SDK沿用原模板来源。Welcome Space、SpatialUI Samples及Three.js示例未进入产品。
+工程改编自[官方Stage 6.1.0模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)，沿用PICO版权及SDK条款。保留SpatialApplication／LaunchActivity／DefaultStage，改包名、名称、版本，替换示例模型、PNG、图标、占位测试。A00-T04升级SDK沿用模板来源。Welcome Space、SpatialUI Samples与Three.js仅供阅读。
 
-core投影、3×3 Jacobi PCA、映射、判定与参考TSV为项目原创。[Anderson报告](https://library.eecs.utk.edu/files/ut-cs-00-454.pdf)仅作数学背景；NumPy用于开发机生成数据。存档使用Android AtomicFile，未引入DataStore。
-
-应用内容、状态、场景、档案、语义绑定及动作适配均为原创，使用PICO与Android公开API。P07HierarchyProbe在测试APK内调用UiAutomation；PanelSurfaceProbe在主机用JDK ImageIO读图。
+投影、3×3 Jacobi PCA、显式映射、KNN、判题与参考TSV为项目原创。NumPy仅生成测试数据，[Anderson报告](https://library.eecs.utk.edu/files/ut-cs-00-454.pdf)为数学参考。原创内容、状态、场景、档案、语义及动作使用公开API。存档用Android AtomicFile，无DataStore依赖。测试APK内P07HierarchyProbe调用UiAutomation，主机PanelSurfaceProbe用JDK ImageIO读图。
 
 ## 6. 资源与候选
 
-[四份原创课程JSON](app/src/main/assets/content/)含确定性枚举数据、中文讲解、双档案及配对和结尾，按MIT分发。课程数据与录音均未取自外部。
+[四份原创课程JSON](app/src/main/assets/content/)含确定性数据、中文讲解、双档案配对及结尾，按MIT分发。
 
-同伴的 `Dimensional-Traces-P10-Art` 首稿以Python、NumPy、Pillow和CairoSVG生成。当前保留原创矢量启动图标与六个由SVG转制的操作图标。来源包、首稿摘要及投影虚线转换见[原始清单](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/THIRD_PARTY_NOTICES.md#L64-L70)。
+同伴用Python、NumPy、Pillow、CairoSVG制作 `Dimensional-Traces-P10-Art` 首稿。保留矢量启动图标、六个SVG转制操作图标；P12另绘近邻图标 `ic_distance.xml`。[来源包、首稿摘要及虚线转换](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/THIRD_PARTY_NOTICES.md#L64-L70)
 
-十一份[原创Blender源文件](art/p10/)逐件导出为[随包GLB](app/src/main/assets/models/)，包括站体、黑石、底座、控制台、观察腔、坐标仪、三件入口标记、光圈短牌和双轴坐标铭牌。站体替换首稿megastructure；几何、星野、刻尺及内嵌金属／粗糙度与底色贴图均按项目MIT分发。Blender 5.3.0及随附glTF导出器的版权和许可在本机应用包 `Contents/Resources/text/`。[导出脚本](tools/export_p10_blender.py)
+[十一份Blender源](art/p10/)对应[十一件GLB](app/src/main/assets/models/)：站体、黑石、底座、控制台、观察腔、坐标仪、三件中枢标记、光圈短牌、双轴读数牌。站体替换首稿megastructure。原创几何、星野、刻尺与内嵌底色／金属粗糙度贴图按MIT分发。Blender 5.3.0及glTF导出器的版权许可在应用包 `Contents/Resources/text/`。[导出脚本](tools/export_p10_blender.py)
 
 界面用PICO OS系统字体，APK不含字体文件。
 
-assets/audio含station.m4a（环境声）、signal.m4a（反馈）及23份按步骤ID命名的普通话讲解，讲解来自原创lessons.json。tools/generate_station_audio.py在开发机使用[eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/)与FFmpeg AAC编码；APK仅含生成音频。项目按MIT分发自有文本与音频，[eSpeak作者关于合成输出权利的说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)区分文本／音频权利与引擎本身GPL许可。本次未使用外部音效库、在线语音或生成服务。
+随包M4A含环境声station、反馈音signal及按步骤ID命名的23段普通话讲解。生成脚本 `tools/generate_station_audio.py` 在开发机用 [eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/) 和FFmpeg AAC编码原创声音与lessons.json文案，仅成品入包。项目文本及音频按MIT分发，引擎适用其GPL许可。未用外部音效库或在线生成。[输出权利说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)
 
 Tripo赛事公告与SGS是候选资源通路。2026-11-09转录的“每队5000积分／约200模型”及[教程](https://my.feishu.cn/docx/A6mPdVeUeo7VR2xCCs9c9SS6nPb?from=from_copylink)未形成到账、使用或分发记录。二者的额度和条件分别核实。
 
 ## 7. 登记与发布核对
 
-正式条目须含：名称／坐标、固定版本／提交／摘要、类别（APK直接／传递、仅开发、改编代码、资源）、来源与取得日期、许可与原版权、证据文件／URL、用途／路径、修改、是否随APK、须保留署名／NOTICE／全文、实际告知位置、核对日期／状态。自制数据另记种子或枚举方法；生成资源另记工具、输入授权、任务／提示词、原件摘要和修改。
+条目记名称／坐标、版本／提交／摘要、类别、来源与取得日、许可与原版权、证据、用途／路径、修改、是否入包、应保留署名／NOTICE／全文、告知位置、核对日及状态。类别分APK直接／传递、开发工具、改编代码和资源。原创数据另记种子／枚举，生成资源另记工具、输入授权、任务／提示词、原件摘要及修改。
 
-依赖或素材变更时同步本文件与包内映射。P15以最终release APK复核闭包、原生库、素材路径和须附全文；未知许可保持待核。历次实际核对见[历史](history.md)。
+变更时同步本文件及包内映射。P15按最终release核闭包、原生库、素材路径及应附全文，未知许可保留待核。[历次检查](history.md)
