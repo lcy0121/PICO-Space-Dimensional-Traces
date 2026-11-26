@@ -22,7 +22,7 @@ internal data class ChartCoordinates(val sample: Int, val firstAxis: String, val
                                      val secondAxis: String, val second: String, val label: String = "样本 $sample")
 
 // The metal blade and register wells are authored in metres. The native attachments share their centres.
-private val legendHeading = StationType.heading.copy(fontSize=33.sp, lineHeight=40.sp,
+private val legendHeading = StationType.heading.copy(fontSize=38.sp, lineHeight=46.sp,
     shadow=Shadow(LearningPalette.recess, Offset(0f, 1f), 3f))
 
 @Composable
@@ -35,7 +35,7 @@ internal fun OpticsLegend(projection: Boolean,title: String = if(projection) "�
             if (projection) {
                 Row(Modifier.clearAndSetSemantics {
                     text=AnnotatedString("实心圆是原样本，空心方框是重构，十字是中心，细线是残差")
-                }, horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                }, horizontalArrangement=Arrangement.spacedBy(7.dp)) {
                     ProjectionMark.entries.forEach { mark -> ProjectionKey(mark) }
                 }
             } else {
@@ -67,7 +67,7 @@ private fun ProjectionKey(mark: ProjectionMark) {
                 ProjectionMark.RESIDUAL -> drawLine(ink, Offset(0f,center.y),Offset(edge,center.y),stroke)
             }
         }
-        Text(mark.label, style=StationType.caption.copy(fontSize=22.sp), color=LearningPalette.caption)
+        Text(mark.label, style=StationType.caption, color=LearningPalette.caption)
     }
 }
 
@@ -97,7 +97,7 @@ internal fun CoordinateLegend(title: String, scale: String, coordinates: ChartCo
 private fun RegisterValue(axis: String, value: String) {
     Column(Modifier.width(142.dp), horizontalAlignment=Alignment.CenterHorizontally) {
         Text(axis, style=StationType.control, color=LearningPalette.heading)
-        val digits=StationType.reading.copy(fontSize=if (value.length > 7) 22.sp else 29.sp, lineHeight=34.sp)
+        val digits=StationType.reading.copy(fontSize=if (value.length > 7) 25.sp else 33.sp, lineHeight=39.sp)
         Text(value, style=digits, color=LearningPalette.keyLabel, maxLines=1)
     }
 }

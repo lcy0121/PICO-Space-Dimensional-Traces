@@ -8,7 +8,7 @@
 
 ![环轨观测站中枢，PICO模拟器原生视场](media/p12-three-topics.png)
 
-[KNN 近邻与尺度翻转（模拟器原图）](media/p12-knn-scale.png) · [课程铭牌近看（模拟器原图局部）](media/p10-lesson-nameplates.png) · [投影测角仪](media/p10-projection-instrument.png) · [特征映射与双轴坐标读数](media/p10-mapping-instrument.png) · [轴承与导轨细部（Blender 渲染）](media/p10-chart-detail.png)
+[课程正文近看（模拟器原图局部）](media/a07-projection-reading.png) · [KNN 近邻与尺度翻转（模拟器原图）](media/p12-knn-scale.png) · [课程铭牌近看（模拟器原图局部）](media/p10-lesson-nameplates.png) · [投影测角仪](media/p10-projection-instrument.png) · [特征映射与双轴坐标读数](media/p10-mapping-instrument.png) · [轴承与导轨细部（Blender 渲染）](media/p10-chart-detail.png)
 
 [右舷拱廊与环行星](media/p10-observation-bay.png) · [黑石与控制台侧面](media/p10-monolith.png) · [档案窗口与中文排版](media/p10-archive-type.png) · [光圈、鳍片与指针表（Blender 模型近景）](media/p10-optics-detail.png)
 
@@ -64,7 +64,7 @@ pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 | `verify_p13.py` | `--case package` 核对两个 APK 的资源与发布权限。专用模拟器的 `fresh-install`、`flow`、`soak` 分别验证断网首次安装、三课往返、连续 30 分钟运行。 |
 | `verify_p12.py` | KNN 全程、邻居与两次翻转、语音、新点预测及重启续学。 |
 | `verify_p09.py` | 默认收齐档案；`--learning-only` 零线索学习，`--visual-only` 核档案画面，`--protected-only` 核保护档退出。 |
-| `verify_panel_layout.py` | 两课摘要、六窗、翻页、样本清单、自检反馈及切窗。 |
+| `verify_panel_layout.py` | 三课摘要、七个辅助窗、正文翻页、样本清单、自检反馈及切窗。 |
 | `verify_p10.py` | 模型、原生视场、离线声音、静音与退出。 |
 | `verify_a00_t05.py` | 公开空间节点、全体启用样本、点选与调参。 |
 

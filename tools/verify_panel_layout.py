@@ -1,5 +1,6 @@
-"""Exercise the six auxiliary windows and Stage panels at their actual emulator sizes."""
+"""Exercise the learning windows and check the three lessons at their actual emulator sizes."""
 import argparse
+import json
 from pathlib import Path
 import re
 import time
@@ -84,6 +85,8 @@ def check_data(driver, topic):
 
 
 def walkthrough(d):
+    catalog_path = Path(__file__).resolve().parents[1] / 'app/src/main/assets/content/lessons.json'
+    lessons = {lesson['id']: lesson for lesson in json.loads(catalog_path.read_text())['lessons']}
     d.click('设置与进度')
     d.expect('关闭设置')
     d.click('清空全部进度')
@@ -145,6 +148,8 @@ def walkthrough(d):
             assert page_number(nodes)[0] == 1, 'New step should open at the start of its explanation'
         second_step = '2. 同一个落点' if topic == '投影' else '2. 改变特征表示'
         d.click(second_step, scroll='讲解正文')
+        d.expect(lessons[lesson_key]['steps'][1]['text'])
+        d.picture(topic+'-step-two-reading')
         d.click('实验控制')
         d.expect('关闭控制')
         d.click('查看解释',scroll='实验控制正文')
@@ -164,6 +169,22 @@ def walkthrough(d):
         d.absent('关闭控制')
         d.click('关闭设置')
         d.click('返回中枢')
+    d.expect('继续上次探索')
+    distance = lessons['DISTANCE']
+    d.click_after_transition(distance['title']+'  ·  开始探索')
+    for index, step in enumerate(distance['steps']):
+        if index:
+            d.click_after_transition('下一步')
+        d.expect(step['text'])
+        if step['id']=='distance.ranking':
+            d.picture('knn-ranking-summary')
+            d.click_after_transition('距离排序')
+            d.expect('1  A1  距离 0.75  入选')
+            d.click('2  B1  距离 1.00  候选',scroll='距离排序正文')
+            d.expect('查看 B1')
+            d.picture('knn-ranking-window')
+            d.click('关闭距离排序')
+    d.click('返回中枢')
     d.expect('继续上次探索')
 
 

@@ -32,24 +32,24 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
     val id=view.state.currentLesson ?: return
     val lesson=view.service.reducer.catalog.lessons.getValue(id)
     val p=view.state.lessons.getValue(id);val step=lesson.steps.first { it.id==p.stepId };val index=lesson.steps.indexOf(step)
-    Panel(Modifier.width(620.dp).height(510.dp),bodyKey=step.id,header={
-        Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            Action("返回中枢",view.enabled,icon=R.drawable.ic_hub) { view.act(LearningAction.ReturnHub) }
-            Action("设置") { LearningWindows.open(nav,LearningWindows.SETTINGS) }
-        }
-    },footer={
+    Panel(Modifier.width(620.dp).height(510.dp),bodyKey=step.id,footer={
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             Action("讲解与目录") { LearningWindows.open(nav,LearningWindows.INFO) }
             Action("实验控制") { LearningWindows.open(nav,LearningWindows.CONTROLS) }
             Action("中枢档案",view.enabled,icon=R.drawable.ic_archive) { view.act(LearningAction.OpenArchiveClue(step.clueId));LearningWindows.open(nav,LearningWindows.ARCHIVE) }
         }
-        Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp)) {
             Action("上一步",view.enabled && index>0) { view.context?.let { view.send(InputIntent.Step(lesson.steps[index-1].id,it)) } }
             Action("下一步",view.enabled && index<lesson.steps.lastIndex) { view.context?.let { view.send(InputIntent.Step(lesson.steps[index+1].id,it)) } }
+            Spacer(Modifier.weight(1f))
+            Action("返回中枢",view.enabled,icon=R.drawable.ic_hub) { view.act(LearningAction.ReturnHub) }
+            Action("设置") { LearningWindows.open(nav,LearningWindows.SETTINGS) }
         }
     }) {
-        Heading(lesson.title)
-        Reading("${index+1} / ${lesson.steps.size} · ${stepTitle(step.id)}")
+        Column(verticalArrangement=Arrangement.spacedBy(4.dp)) {
+            Heading(lesson.title)
+            Reading("${index+1} / ${lesson.steps.size} · ${stepTitle(step.id)}")
+        }
         Body(step.text)
         StorageNotice(view)
 

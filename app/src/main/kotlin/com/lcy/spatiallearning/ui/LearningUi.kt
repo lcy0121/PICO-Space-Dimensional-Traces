@@ -97,7 +97,7 @@ fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnSc
     Column(modifier.clip(RoundedCornerShape(24.dp))
         .background(LearningPalette.panel)
         .faceplate()
-        .padding(28.dp),verticalArrangement=Arrangement.spacedBy(14.dp)) {
+        .padding(22.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
         header()
         key(bodyKey) { PanelPages(Modifier.weight(1f),bodyLabel) { content() } }
         footer()

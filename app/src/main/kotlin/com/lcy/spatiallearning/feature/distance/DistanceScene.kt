@@ -11,7 +11,7 @@ import com.lcy.spatiallearning.ui.*
 import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 
 @Composable internal fun DistanceTitle(record: Boolean, f: DistanceFrame?) {
-    if(record) CoordinateLegend("原坐标", "每格 1 单位 · 金线为等距线",f?.let {
+    if(record) CoordinateLegend("原坐标", "1 单位/格 · 金色等距线",f?.let {
         val p=it.inspected.position
         ChartCoordinates(it.focus+1,"x",number(p.x),"y",number(p.y),it.inspected.id)
     }) else OpticsLegend(false,"近邻观测台","十字查询点 · 方 A / 圆 B")
