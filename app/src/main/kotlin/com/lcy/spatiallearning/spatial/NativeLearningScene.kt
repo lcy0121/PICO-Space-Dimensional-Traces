@@ -170,6 +170,8 @@ private class LearningSceneObjects(private val capacity: Int) {
     private val consoleMount = Entity()
     private val chamberMount = Entity()
     private val comparatorMount = Entity()
+    private val opticsLegendMount = Entity()
+    private val registerLegendMount = Entity()
     private val cursor=CoordinateCursor(comparatorMount)
     private val hubArt = Entity()
     private var backdrop: Entity? = null
@@ -178,6 +180,10 @@ private class LearningSceneObjects(private val capacity: Int) {
         root.addChild(consoleMount)
         root.addChild(chamberMount)
         root.addChild(comparatorMount)
+        root.addChild(opticsLegendMount)
+        root.addChild(registerLegendMount)
+        opticsLegendMount.enabled=false
+        registerLegendMount.enabled=false
         chamberMount.addChild(baffle)
         chamberMount.enabled=false
         comparatorMount.enabled=false
@@ -250,6 +256,8 @@ private class LearningSceneObjects(private val capacity: Int) {
                 ArtRole.CONSOLE -> consoleMount
                 ArtRole.CHAMBER -> chamberMount
                 ArtRole.COMPARATOR -> comparatorMount
+                ArtRole.OPTICS_LEGEND -> opticsLegendMount
+                ArtRole.REGISTER_LEGEND -> registerLegendMount
                 else -> hubArt
             }
             if(!parent.addChild(entity)) { Log.w("P10","art-attach-failed id=${art.id}");entity.destroy();continue }
@@ -259,7 +267,7 @@ private class LearningSceneObjects(private val capacity: Int) {
                 ArtRole.MONOLITH -> stoneBox.enabled=false
                 ArtRole.PLINTH -> plinthBox.enabled=false
                 ArtRole.CHAMBER -> baffle.enabled=false
-                ArtRole.HUB_MARKER, ArtRole.CONSOLE, ArtRole.COMPARATOR -> Unit
+                ArtRole.HUB_MARKER, ArtRole.CONSOLE, ArtRole.COMPARATOR, ArtRole.OPTICS_LEGEND, ArtRole.REGISTER_LEGEND -> Unit
                 ArtRole.BACKDROP -> { backdrop=entity; placeBackdrop(applied?.lesson != null) }
             }
             Log.i("P10","art-loaded id=${art.id} ms=$loadMs bounds=${entity.getVisualBounds(root)}")
@@ -282,6 +290,10 @@ private class LearningSceneObjects(private val capacity: Int) {
         chamberMount.transform().setPosition(layout.baffle)
         comparatorMount.enabled=active
         comparatorMount.transform().setPosition(layout.board)
+        opticsLegendMount.enabled=active
+        opticsLegendMount.transform().setPosition(layout.modelTitle)
+        registerLegendMount.enabled=active
+        registerLegendMount.transform().setPosition(layout.boardTitle)
         projection.placeBoard(layout.board)
         mapping?.placeBoard(layout.board)
     }

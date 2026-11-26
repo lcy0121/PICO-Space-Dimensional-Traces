@@ -8,7 +8,7 @@
 
 ![环轨观测站中枢，PICO模拟器原生视场](media/p10-observatory.png)
 
-[投影测角仪](media/p10-projection-instrument.png) · [特征映射与坐标仪](media/p10-mapping-instrument.png) · [轴承与导轨细部（Blender 渲染）](media/p10-chart-detail.png)
+[课程铭牌近看（模拟器原图局部）](media/p10-lesson-nameplates.png) · [投影测角仪](media/p10-projection-instrument.png) · [特征映射与双轴坐标读数](media/p10-mapping-instrument.png) · [轴承与导轨细部（Blender 渲染）](media/p10-chart-detail.png)
 
 [右舷拱廊与环行星](media/p10-observation-bay.png) · [黑石与控制台侧面](media/p10-monolith.png) · [档案窗口与中文排版](media/p10-archive-type.png) · [光圈、鳍片与指针表（Blender 模型近景）](media/p10-optics-detail.png)
 

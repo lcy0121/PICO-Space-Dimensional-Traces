@@ -103,6 +103,14 @@ def walkthrough(d):
     for topic, title in [('投影','投影与PCA'), ('映射','显式非线性特征映射')]:
         d.click(title+'  ·  开始探索')
         d.expect('1 / ')
+        if topic == '投影':
+            d.expect('投影与重构')
+            d.expect('实心圆是原样本，空心方框是重构，十字是中心，细线是残差')
+            d.expect('二维记录')
+        else:
+            d.expect('特征映射')
+            d.expect('高度  z = t(x² + y²)')
+            d.expect('原空间')
         d.picture(topic+'-summary')
         check_data(d, topic)
         if topic == '投影':

@@ -3,7 +3,7 @@ package com.lcy.spatiallearning.spatial
 import com.pico.spatial.core.math.Vector3
 
 /** What a P10 art model does in the scene; decides which procedural stand-in it retires. */
-internal enum class ArtRole { MONOLITH, PLINTH, BACKDROP, HUB_MARKER, CONSOLE, CHAMBER, COMPARATOR }
+internal enum class ArtRole { MONOLITH, PLINTH, BACKDROP, HUB_MARKER, CONSOLE, CHAMBER, COMPARATOR, OPTICS_LEGEND, REGISTER_LEGEND }
 
 /**
  * P10 offline models in assets/models share the same scene coordinates as the learning content.
@@ -23,6 +23,8 @@ internal data class SceneArt(val id: String,val role: ArtRole,val position: Vect
             SceneArt("console_chassis",ArtRole.CONSOLE,Vector3(0f,0f,0f)),
             SceneArt("optical_chamber",ArtRole.CHAMBER,Vector3(0f,0f,0f)),
             SceneArt("coordinate_comparator",ArtRole.COMPARATOR,Vector3(0f,0f,0f)),
+            SceneArt("legend_optics",ArtRole.OPTICS_LEGEND,Vector3(0f,0f,0f)),
+            SceneArt("legend_register",ArtRole.REGISTER_LEGEND,Vector3(0f,0f,0f)),
             // Hub-only row under the hub panel (z=-2.35). Set 0.1 m behind it so the 0.2 m deep markers never poke through.
             // P10 emulator: y 0.95 hid the 0.26 m tall markers behind the panel bottom (~y 1.10); 0.75 keeps their top below it.
             SceneArt("marker_projection",ArtRole.HUB_MARKER,Vector3(-0.30f,0.75f,-2.45f)),

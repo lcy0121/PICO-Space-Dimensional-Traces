@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-2026-11-23。项目源码采用[MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方组件保留各自的许可与声明。
+2026-11-26。项目源码采用[MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方组件保留各自的许可与声明。
 
 ## 1. 当前范围与原文
 
@@ -61,7 +61,7 @@ core投影、3×3 Jacobi PCA、映射、判定与参考TSV为项目原创。[And
 
 同伴的 `Dimensional-Traces-P10-Art` 首稿以Python、NumPy、Pillow和CairoSVG生成。当前保留原创矢量启动图标与六个由SVG转制的操作图标。来源包、首稿摘要及投影虚线转换见[原始清单](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/THIRD_PARTY_NOTICES.md#L64-L70)。
 
-九份[原创Blender源文件](art/p10/)对应九件[随包GLB](app/src/main/assets/models/)：站体、黑石、底座、控制台、观察腔、坐标仪和三件入口标记。站体替换首稿megastructure，几何、星野、刻尺、金属／粗糙度和底色贴图均为原创，纹理内嵌。项目以MIT分发模型。工具为Blender 5.3.0及随附glTF导出器，[项目脚本](tools/export_p10_blender.py)负责导出；本机应用包在 `Contents/Resources/text/` 附copyright及各许可全文。界面使用PICO OS系统字体，APK无字体文件。
+十一份[原创Blender源文件](art/p10/)对应十一件[随包GLB](app/src/main/assets/models/)：站体、黑石、底座、控制台、观察腔、坐标仪、三件入口标记、光圈短牌和双轴坐标铭牌。站体替换首稿megastructure，几何、星野、刻尺、金属／粗糙度和底色贴图均为原创，纹理内嵌。项目以MIT分发模型。工具为Blender 5.3.0及随附glTF导出器，[项目脚本](tools/export_p10_blender.py)负责导出；本机应用包在 `Contents/Resources/text/` 附copyright及各许可全文。界面使用PICO OS系统字体，APK无字体文件。
 
 新增assets/audio下station.m4a（合成机械环境声）、signal.m4a（短反馈）及17份以课程步骤ID命名的CMN中文讲解，原文来自项目原创lessons.json。tools/generate_station_audio.py在开发机使用[eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/)与FFmpeg AAC编码；APK仅含生成音频。项目按MIT分发自有文本与音频，[eSpeak作者关于合成输出权利的说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)区分文本／音频权利与引擎本身GPL许可。本次未使用外部音效库、在线语音或生成服务。
 

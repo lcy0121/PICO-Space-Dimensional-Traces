@@ -20,15 +20,12 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
     is Boundary2D.None -> "没有等值边界；所有位置均判为${if(b.positiveEverywhere) "正" else "负"}类。"
 }
 @Composable fun MappingTitle(record: Boolean,frame: MappingFrame?=null) {
-    ChartLegend(
-        if (record) ChartSymbol.COORDINATES else ChartSymbol.MAPPING,
-        if (record) "原空间（x, y）" else "映射空间 · 第三特征向上",
-        if (record) "每格 1.111 数据单位" else "φₜ(x,y) = (x,y,t(x²+y²))",
-        coordinates = frame?.let {
+    if (record) {
+        CoordinateLegend("原空间", "每格 1.111 数据单位", frame?.let {
             val p=it.samples[it.focus]
             ChartCoordinates(p.index+1, "x", metric(p.original.x), "y", metric(p.original.y))
-        },
-    )
+        })
+    } else OpticsLegend(projection=false)
 }
 @Composable fun MappingScene(view: LearningView,f: MappingFrame?) {
     if(f==null) return

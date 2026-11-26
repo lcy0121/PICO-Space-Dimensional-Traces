@@ -1,6 +1,6 @@
 # 技术栈与开发工具
 
-2026-11-23。维迹的 namespace 和 applicationId 均为 `com.lcy.spatiallearning`。产品、待办和验收见[设计](design.md)、[计划](plan.md)、[历史](history.md)。
+2026-11-26。维迹的 namespace 和 applicationId 均为 `com.lcy.spatiallearning`。产品、待办和验收见[设计](design.md)、[计划](plan.md)、[历史](history.md)。
 
 ## 1. 总体路线与边界
 
@@ -10,7 +10,7 @@ Kotlin／Compose＋PICO Spatial SDK。CLI编排、Gradle构建，目标为PICO O
 
 工具版本与持久路径见第4节，构建命令见[README](README.md)。Spatial项目用CLI setup与configure接入工具，运行前查当前版本help并按[AGENTS](AGENTS.md)保全项目规则。官方入口见[通用初始化](https://developer.picoxr.com/document/pico-cli/quickstart-common/)、[Spatial原生路线](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/)与[PDC说明](https://developer-cn.picoxr.com/document/pico-unity-quickstart/pdc-basic-info/)。
 
-P10 的九件随包模型均有本机 Blender 5.3.0 可编辑源文件。修改相应的 `.blend` 后，在仓库根目录执行以下命令，重新导出到应用的模型目录。
+P10 的十一件随包模型均有本机 Blender 5.3.0 可编辑源文件。修改相应的 `.blend` 后，在仓库根目录执行以下命令，重新导出到应用的模型目录。
 
 ```sh
 /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python tools/export_p10_blender.py
@@ -77,8 +77,8 @@ app/src/main/kotlin/com/lcy/spatiallearning/
   feature/archive/              原生档案、关系匹配、可选结尾
   audio/                        AudioController与前后台资源释放
   ui/                           窗口／设置／退出／主题及旧验证控件
-app/src/main/assets/            content四份schema1 JSON、legal清单／许可、models九个GLB、audio十九段M4A
-art/p10/、media/                 九份内嵌纹理的Blender源文件；六张模拟器原图、两张Blender细节图
+app/src/main/assets/            content四份schema1 JSON、legal清单／许可、models十一件GLB、audio十九段M4A
+art/p10/、media/                 十一份内嵌纹理的Blender源文件；六张模拟器原图、一张铭牌局部、两张Blender细节图
 app/src/main/res/               原创启动图标、6个P10线性UI图标、字符串、主题
 app/src/test/                   内容／状态／存储／输入／Presenter回归
 app/src/androidTest/            P05StorageProbe、P07HierarchyProbe
@@ -87,7 +87,7 @@ tools/                         数学参考生成、美术／声音生成、P03�
 
 SpatialApplication.launch(::mainApp)→Main.DefaultStage→LearningAccess→HubScene／NativeLearningScene。Main有6个WindowContainer：INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、ARCHIVE；Stage有主内容＋两标题＋结果共4个附件槽，标题／结果按专题复用。Manifest选择Full（style=3），并保留immersion及上下限配置100。KNN入口待P12实现。
 
-`SceneArt` 逐件异步加载九个本地GLB。站体16个图元、4张内嵌图，控制台／黑石／底座各1图元、2张图，观察腔／坐标仪各2图元，三件入口标记各1图元。进入课程隐藏黑石、底座与标记，站体位于实验区后方。石体与观察衬板在对应模型就绪后切换。仪器外壳仅承担显示，数据与点选仍由原生实体驱动。双导轨坐标台的主网格0.2m、边尺0.05m；`CoordinateCursor` 分批建两条虚线和两个指针，跟随当前查看样本更新。两专题共用 `LessonStageLayout`。
+`SceneArt` 逐件异步加载十一件本地GLB。站体16个图元、4张内嵌图，控制台／黑石／底座各1图元、2张图，观察腔／坐标仪各2图元，三件入口标记与两块铭牌各1图元。进入课程隐藏黑石、底座与标记，站体位于实验区后方。石体与观察衬板在对应模型就绪后切换。仪器外壳仅承担显示，数据与点选仍由原生实体驱动。双导轨坐标台的主网格0.2m、边尺0.05m；`CoordinateCursor` 分批建两条虚线和两个指针，跟随当前查看样本更新。两专题的铭牌模型与原生文字附件共用 `LessonStageLayout` 锚点。左侧光圈短牌宽480dp，右侧双轴读数条宽640dp，均高108dp。
 
 `AudioController` 管理环境底噪、反馈音和按步骤ID索引的17段普通话旁白。切步、静音、前后台和离开会更新或释放相应播放器，讲解支持重播。模型、图标、音频生成方式与许可见[第三方告知](THIRD_PARTY_NOTICES.md)。
 

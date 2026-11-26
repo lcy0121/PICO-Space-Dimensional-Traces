@@ -20,16 +20,13 @@ private fun Vec3.label()="(${metric(x)}, ${metric(y)}, ${metric(z)})"
 private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
 
 @Composable fun ProjectionTitle(record: Boolean,frame: ProjectionFrame?=null) {
-    ChartLegend(
-        if (record) ChartSymbol.COORDINATES else ChartSymbol.PROJECTION,
-        if (record) "二维记录（u, v）" else "实心原始 · 空心重构",
-        if (record) frame?.let { "每格 ${metric(.2/it.scale)} 数据单位" } ?: "固定数据比例尺"
-        else "＋为中心 · 细线为残差",
-        coordinates = frame?.let {
-            val value=it.inspected.coordinates
-            ChartCoordinates(it.inspected.index+1, "u", metric(value.x), "v", metric(value.y))
-        },
-    )
+    if (record) {
+        CoordinateLegend("二维记录", frame?.let { "每格 ${metric(.2/it.scale)} 数据单位" } ?: "固定数据比例尺",
+            frame?.let {
+                val value=it.inspected.coordinates
+                ChartCoordinates(it.inspected.index+1, "u", metric(value.x), "v", metric(value.y))
+            })
+    } else OpticsLegend(projection=true)
 }
 
 /** Native Stage readout. All quantities come from one actual ProjectionFrame. */
