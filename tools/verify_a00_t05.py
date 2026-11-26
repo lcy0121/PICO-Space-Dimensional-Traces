@@ -4,14 +4,11 @@
 Dormant P03 owners are audited there, never falsely required on the product Stage.
 """
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import time
-from progress_backup import ProgressBackup
-from native_layers import new_product_anr
-from verify_p09 import ArchiveDriver,FILES,PACKAGE
-from spatial_runtime import check_family,check_audit,published_action,public_tree_snapshot,restore_native_state
+from verify_p09 import ArchiveDriver,PACKAGE,run_emulator_course
+from spatial_runtime import check_family,check_audit,published_action,public_tree_snapshot
 
 
 class SpatialDriver(ArchiveDriver):
@@ -109,71 +106,53 @@ def course(d):
     d.click('中枢档案');d.expect('已收集 0/2')
     nodes(d,'mapping-with-archive',8);action(d,'learning.sample.1','click')
     d.click('关闭档案')
-    d.click('返回中枢',scroll='显式非线性特征映射');audit(d,'hub-final',['learning.panel.primary'])
+    d.click('返回中枢',scroll='显式非线性特征映射')
+    d.click_after_transition('距离与 KNN  ·  开始探索')
+    d.click_after_transition('讲解与目录')
+    d.click('4. 改变度量尺度',scroll='讲解正文')
+    audit(d,'distance',all_ids)
+    tree=nodes(d,'distance-five',5)
+    for index,beacon in enumerate(('A1','A2','A3','B1','B2'),1):
+        node,=[n for n in tree['controls'] if n.get('semanticId')=='learning.sample.'+str(index)]
+        assert node['value'].startswith(beacon+' '),node
+    action(d,'learning.sample.5','click')
+    d.expect('当前查看 B2')
+    before=d.saved()['lessons']['DISTANCE']['parameters']['xScale']
+    action(d,'learning.plane','减少平面参数')
+    assert d.saved()['lessons']['DISTANCE']['parameters']['xScale']==before-.25
+    d.click('返回中枢')
+    audit(d,'hub-final',['learning.panel.primary'])
+
+
+def record_prototype_pool(d,name,count):
+    tree=d.query()
+    checked=check_family(tree,'prototype.sample.',count)
+    raw=(d.out/'public-rom-tree.json').read_bytes()
+    (d.out/(name+'-raw.json')).write_bytes(raw)
+    normalized=name+'-normalized.json'
+    (d.out/normalized).write_text(json.dumps(tree,ensure_ascii=False,indent=2)+'\n')
+    d.records.append({'scenario':name,'checkedInstances':len(checked),'raw':name+'-raw.json','normalized':normalized})
 
 
 def prototype_course(d):
     ids=['prototype.panel.controls','prototype.plane','prototype.sample.1']
-    audit(d,'prototype-32',ids);check_family(d.query(),'prototype.sample.',32)
+    audit(d,'prototype-32',ids);record_prototype_pool(d,'prototype-32',32)
     action(d,'prototype.sample.32','click');d.expect('已选中样本 32')
-    d.click('128点');check_family(d.query(),'prototype.sample.',128);audit(d,'prototype-128',ids)
+    d.click('128点');record_prototype_pool(d,'prototype-128',128);audit(d,'prototype-128',ids)
     action(d,'prototype.sample.128','click');d.expect('已选中样本 128')
     action(d,'prototype.plane','增加平面方向')
     q=d.query();plane=next(n for g in ['controls','content'] for n in q.get(g,[]) if n.get('semanticId')=='prototype.plane')
     assert '5.0' in plane['value'],plane
-    d.click('32点');check_family(d.query(),'prototype.sample.',32);audit(d,'prototype-32-again',ids)
+    d.click('32点');record_prototype_pool(d,'prototype-32-again',32);audit(d,'prototype-32-again',ids)
     d.picture('prototype-a11y')
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--prototype',action='store_true');p.add_argument('--device',required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--apk',type=Path,help='Optional local APK to match against the installed prototype');p.add_argument('--prototype',action='store_true');p.add_argument('--device',required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
     if not a.device.startswith('emulator-'):raise SystemExit('Development emulator only')
     driver=(PrototypeDriver if a.prototype else SpatialDriver)(a.device,a.out)
     case='a00-t05-dormant-prototype-harness' if a.prototype else 'a00-t05-current-product-spatial'
-    run_emulator_course(driver,case,prototype_course if a.prototype else course)
-
-
-def run_emulator_course(d,case,walkthrough):
-    if not d.device.startswith('emulator-'):raise ValueError('Development emulator only')
-    d.out.mkdir(parents=True,exist_ok=True)
-    result={k:False for k in ['passed','checksPassed','progressRestored','wifiRestored','appRestored']}
-    result.update(device=d.device,case=case,records=d.records,apkSha256=hashlib.sha256(Path('app/build/outputs/apk/debug/app-debug.apk').read_bytes()).hexdigest())
-    report=d.out/'verification.json';backup=None;wifi=None;anr=None;start=time.monotonic()
-    try:
-        wifi=d.shell('settings','get','global','wifi_on').stdout.strip();assert wifi in ('0','1')
-        anr=d.shell('dumpsys','activity','lastanr').stdout;(d.out/'pre-existing-anr.txt').write_text(anr)
-        d.stop();backup=ProgressBackup.capture(d.out,{n:d.read(n) for n in FILES});result['backupPath']=str(backup.path)
-        d.clear();d.shell('svc','wifi','disable');d.shell('logcat','-b','crash','-c');d.launch()
-        walkthrough(d)
-        current=d.shell('dumpsys','activity','lastanr').stdout;(d.out/'anr.txt').write_text(current);assert not new_product_anr(anr,current,PACKAGE)
-        crash=d.shell('logcat','-b','crash','-d').stdout;(d.out/'crash.txt').write_text(crash);assert not crash.strip()
-        result['checksPassed']=True
-    except BaseException as e:
-        result['error']=repr(e)
-        try:(d.out/'failure-snapshot.json').write_text(json.dumps(d.query(),ensure_ascii=False,indent=2)+'\n')
-        except Exception as other:result['snapshotError']=repr(other)
-        raise
-    finally:
-        def restore_progress():
-            if backup:
-                d.stop();backup.restore(d.clear,d.install_file,d.read)
-                d.shell('rm','-f','/data/local/tmp/dt-p09-restore')
-            return True # No mutation before verified backup when preparation fails.
-        def restore_wifi():
-            if wifi is None:return False
-            d.shell('svc','wifi','enable' if wifi=='1' else 'disable')
-            return d.shell('settings','get','global','wifi_on').stdout.strip()==wifi
-        def normal_launch():
-            d.launch();last=d.shell('dumpsys','activity','lastanr').stdout;(d.out/'restored-anr.txt').write_text(last)
-            assert anr is None or not new_product_anr(anr,last,PACKAGE)
-            crash=d.shell('logcat','-b','crash','-d').stdout;(d.out/'restored-crash.txt').write_text(crash);assert not crash.strip()
-            return True
-        try:
-            restore_native_state(result,restore_progress,restore_wifi,normal_launch)
-        finally:
-            result['passed']=all(result[k] for k in ['checksPassed','progressRestored','wifiRestored','appRestored'])
-            result['automatedElapsedSeconds']=round(time.monotonic()-start,3);report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
-    print(case,'PASS; original progress, Wi-Fi and launch restored',flush=True)
+    run_emulator_course(driver,case,prototype_course if a.prototype else course,apk=a.apk)
 
 
 if __name__=='__main__':main()

@@ -8,6 +8,8 @@ import com.lcy.spatiallearning.content.*
 import com.lcy.spatiallearning.data.*
 import com.lcy.spatiallearning.state.*
 import kotlinx.coroutines.*
+import kotlinx.serialization.json.*
+import com.lcy.spatiallearning.core.math.KnnSettings
 import java.io.File
 
 /** Real Android storage regression, confined to filesDir/p05-storage-probe. No production progress hooks. */
@@ -67,6 +69,31 @@ class P05StorageProbe : Instrumentation() {
                 AtomicFile(file).startWrite().apply { write("{incomplete".toByteArray());flush();fd.sync();close() }
                 check(File(file.path+".new").exists())
                 check(file.readBytes().contentEquals(expected.readBytes()))
+            }
+            "migrate-knn" -> {
+                val original=file.readBytes()
+                try {
+                    val root=Json.parseToJsonElement(original.decodeToString()).jsonObject
+                    val oldLessons=JsonObject(root.getValue("lessons").jsonObject - "DISTANCE")
+                    val old=JsonObject(root + mapOf("schemaVersion" to JsonPrimitive(3), "lessons" to oldLessons))
+                    val legacy=old.toString().encodeToByteArray()
+                    storage().write(legacy)
+                    val migrated=repository().load() as LoadResult.Recovered
+                    check(migrated.notices==listOf("MIGRATED_V3") && file.readBytes().contentEquals(legacy))
+                    check(migrated.progress.state.lessons.getValue(LessonId.MAPPING).parameters.amount==.7)
+                    val service=LearningService(reducer,repository());service.initialize()
+                    service.dispatch(LearningAction.Enter(LessonId.DISTANCE,"distance.scale"))
+                    service.dispatch(LearningAction.SetParameters(Parameters(knn=KnnSettings(3,.5))))
+                    val good=storage().read()!!.decodeToString()
+                    val damaged=good.replace("\"xScale\":0.5","\"xScale\":-1.0")
+                    check(good!=damaged)
+                    storage().write(damaged.encodeToByteArray())
+                    val recovered=repository().load() as LoadResult.Recovered
+                    check(recovered.notices==listOf("PARAMETERS_RECOVERED:DISTANCE"))
+                    check(recovered.progress.state.lessons.getValue(LessonId.DISTANCE).parameters.knn==KnnSettings(3,1.0))
+                    check(recovered.progress.state.lessons.getValue(LessonId.MAPPING)==migrated.progress.state.lessons.getValue(LessonId.MAPPING))
+                    check(File(file.path+".recovery").readText()==damaged && file.readText()==damaged)
+                } finally { storage().write(original) }
             }
             "abnormal" -> {
                 val original=file.readBytes()

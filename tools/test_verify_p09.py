@@ -55,3 +55,29 @@ class ArchiveRomActionTest(unittest.TestCase):
         with patch('verify_p09.time.sleep'), self.assertRaisesRegex(AssertionError,'unique'):
             d.click_after_transition('同名')
         d.cli.assert_not_called()
+
+class ArchivePreparationTests(unittest.TestCase):
+    def test_read_or_backup_failure_preserves_originals_and_relaunches(self):
+        import tempfile
+        from verify_p09 import run_emulator_course
+        for stage in ('read','backup'):
+            with self.subTest(stage=stage), tempfile.TemporaryDirectory() as folder:
+                d=Mock(device='emulator-test',out=Path(folder),records=[])
+                apk=Path(folder)/'fixture.apk';apk.write_bytes(b'fixture')
+                def shell(*args):
+                    import hashlib
+                    if args[:2]==('pm','path'):return SimpleNamespace(stdout='package:/example/base.apk')
+                    if args[0]=='sha256sum':return SimpleNamespace(stdout=hashlib.sha256(apk.read_bytes()).hexdigest())
+                    return SimpleNamespace(stdout='1' if args[:2]==('settings','get') else '')
+                d.shell.side_effect=shell
+                d.read.side_effect=OSError('original read') if stage=='read' else lambda name: None
+                with patch('verify_p09.ProgressBackup.capture',side_effect=OSError('backup write')), self.assertRaises(OSError):
+                    run_emulator_course(d,'p09-preparation',Mock(),apk=apk)
+                d.clear.assert_not_called()
+                d.install_file.assert_not_called()
+                d.launch.assert_called_once()
+                report=json.loads((Path(folder)/'verification.json').read_text())
+                self.assertFalse(report['passed'])
+                self.assertIn('OSError',report['error'])
+                self.assertTrue(report['progressUntouched'] and report['wifiUntouched'])
+                self.assertTrue(report['progressRestored'] and report['wifiRestored'] and report['appRestored'])

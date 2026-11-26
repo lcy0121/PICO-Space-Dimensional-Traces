@@ -2,7 +2,7 @@
 
 **机器学习的几何之旅**
 
-转动平面看投影损失，把两圈样本抬到不同高度，或改变近邻数看同一个信标的类别翻转。三门并列主课面向熟悉坐标、向量和基本函数的初学者。目标为PICO OS 6.2及更新版本；模拟器验收与首轮试用已完成。
+转动平面看投影损失，把两圈样本抬到不同高度，或改变近邻数看同一个信标的类别翻转。三门并列主课面向熟悉坐标、向量和基本函数的初学者。目标为 PICO OS 6.2 及更新版本。首轮试用覆盖投影与映射，KNN 已在模拟器走完六步和四道自检。
 
 [PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/) 参赛作品，报名名“维迹空间团队”。用户与AI开发，同伴参与P10首稿。[仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)为私有，项目采用[MIT](LICENSE)，第三方组件见[许可告知](THIRD_PARTY_NOTICES.md)。
 
@@ -16,8 +16,8 @@
 | --- | --- |
 | 投影／PCA | 8步主线＋2可选；4核心题＋零方差题，含重叠、重构、指标、真实PCA、迁移 |
 | 显式特征映射 | 6步主线＋1可选；4核心题，含连续表示、分隔平面、原空间边界与迁移 |
-| 叙事档案 | 两份带科幻悬念的可选记录，匹配／提示／直接查看，收集后读短结尾 |
 | 距离／KNN | 6步、4题。观察五颗信标，切换 K 和横轴尺度，对照距离排序与票数，再预测新查询点。 |
+| 叙事档案 | 两份带科幻悬念的可选记录，匹配／提示／直接查看，收集后读短结尾 |
 | 美术／声音 | 黑金环轨观测站与黑石中枢，光圈控制台、测角环、双导轨坐标仪和随样本移动的游标。内置环境声、反馈音及23段普通话讲解 |
 
 ## 使用
@@ -61,13 +61,14 @@ pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 | 脚本 | 设备验证内容 |
 | --- | --- |
 | `verify_p07.py`、`verify_p08.py` | 两课全程；另装androidTest APK，`--smoke` 走短程。 |
+| `verify_p13.py` | `--case package` 核对两个 APK 的资源与发布权限。专用模拟器的 `fresh-install`、`flow`、`soak` 分别验证断网首次安装、三课往返、连续 30 分钟运行。 |
 | `verify_p12.py` | KNN 全程、邻居与两次翻转、语音、新点预测及重启续学。 |
 | `verify_p09.py` | 默认收齐档案；`--learning-only` 零线索学习，`--visual-only` 核档案画面，`--protected-only` 核保护档退出。 |
 | `verify_panel_layout.py` | 两课摘要、六窗、翻页、样本清单、自检反馈及切窗。 |
 | `verify_p10.py` | 模型、原生视场、离线声音、静音与退出。 |
 | `verify_a00_t05.py` | 公开空间节点、全体启用样本、点选与调参。 |
 
-在受信任的开发模拟器运行，报告与进度备份留本机。刷新契约用 `python3 tools/spatial_contract.py`，静态检查用 `pico-cli accessibility project-audit --project . --format json`。[APK摘要与验收](history.md)
+P13 的 `package` 需先执行 `./gradlew --offline :app:assembleDebug :app:assembleRelease`，给验证器传 `--out` 即可。首次安装用一台从未安装本应用的 AVD；其余设备用例传 `--device` 和独立的 `--out` 目录。报告与进度备份留本机。刷新契约用 `python3 tools/spatial_contract.py`，静态检查用 `pico-cli accessibility project-audit --project . --format json`。[APK摘要与验收](history.md)
 
 ## 开发资料
 

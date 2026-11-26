@@ -10,6 +10,7 @@ from pathlib import Path
 import subprocess
 import time
 from progress_backup import ProgressBackup
+from spatial_runtime import restore_native_state
 from surface_guard import sample_surface,assert_surface
 from native_layers import new_product_anr
 
@@ -216,48 +217,86 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--learning-only',action='store_true');parser.add_argument('--protected-only',action='store_true');parser.add_argument('--visual-only',action='store_true');parser.add_argument('--device',required=True);parser.add_argument('--out',type=Path,required=True);args=parser.parse_args()
     if not args.device.startswith('emulator-'):raise SystemExit('Development emulator only')
     args.out.mkdir(parents=True,exist_ok=True);d=ArchiveDriver(args.device,args.out)
-    apk=Path(__file__).resolve().parent.parent/'app/build/outputs/apk/debug/app-debug.apk'
-    apk_digest=hashlib.sha256(apk.read_bytes()).hexdigest()
-    result={'passed':False,'checksPassed':False,'progressRestored':False,'wifiRestored':False,'appRestored':False,'device':args.device,'apkSha256':apk_digest,'case':'spatial-visual' if args.visual_only else 'protected-exit' if args.protected_only else 'learning-only' if args.learning_only else 'archive-full','records':d.records}
-    report=args.out/'verification.json';report.write_text(json.dumps(result)+'\n')
-    wifi=d.shell('settings','get','global','wifi_on').stdout.strip();assert wifi in ('0','1')
-    anr=d.shell('dumpsys','activity','lastanr').stdout;(args.out/'pre-existing-anr.txt').write_text(anr)
-    (args.out/'pre-existing-crash.txt').write_text(d.shell('logcat','-b','crash','-d').stdout)
-    d.stop();original={n:d.read(n) for n in FILES};backup=ProgressBackup.capture(args.out,original);result['backupPath']=str(backup.path)
+    case,walkthrough = (('spatial-visual',visual_course) if args.visual_only else
+                        ('protected-exit',protected_exit) if args.protected_only else
+                        ('learning-only',learning_only_course) if args.learning_only else ('archive-full',course))
+    run_emulator_course(d,case,walkthrough)
+
+
+def run_emulator_course(d,case,walkthrough,apk=None):
+    if not d.device.startswith('emulator-'):raise ValueError('Development emulator only')
+    d.out.mkdir(parents=True,exist_ok=True)
+    result={k:False for k in ['passed','checksPassed','progressRestored','wifiRestored','appRestored']}
+    if apk is None and case!='a00-t05-dormant-prototype-harness':
+        apk=Path(__file__).resolve().parent.parent/'app/build/outputs/apk/debug/app-debug.apk'
+    result.update(device=d.device,case=case,records=d.records)
+    report=d.out/'verification.json'
+    backup=None
+    wifi=None
+    wifi_touched=False
+    anr=None
     start=time.monotonic()
+    report.write_text(json.dumps(result,ensure_ascii=False)+'\n')
     try:
-        d.shell('logcat','-b','crash','-c');d.clear();d.shell('svc','wifi','disable');assert d.shell('settings','get','global','wifi_on').stdout.strip()=='0';d.launch()
-        if args.visual_only:visual_course(d)
-        elif args.protected_only:protected_exit(d)
-        elif args.learning_only:learning_only_course(d)
-        else:course(d)
-        final_anr=d.shell('dumpsys','activity','lastanr').stdout;(args.out/'anr.txt').write_text(final_anr);assert not new_product_anr(anr,final_anr,PACKAGE)
-        crash=d.shell('logcat','-b','crash','-d').stdout;(args.out/'crash.txt').write_text(crash);assert not crash.strip()
+        if apk is not None:
+            result['apkSha256']=hashlib.sha256(apk.read_bytes()).hexdigest()
+        wifi=d.shell('settings','get','global','wifi_on').stdout.strip();assert wifi in ('0','1')
+        installed=d.shell('pm','path',PACKAGE).stdout.strip().splitlines()
+        base,=[line.removeprefix('package:') for line in installed if line.endswith('/base.apk')]
+        actual=d.shell('sha256sum',base).stdout.split()[0]
+        result['installedApkSha256']=actual
+        assert actual==result.setdefault('apkSha256',actual),'Installed product differs from the selected acceptance APK'
+        anr=d.shell('dumpsys','activity','lastanr').stdout;(d.out/'pre-existing-anr.txt').write_text(anr)
+        (d.out/'pre-existing-crash.txt').write_text(d.shell('logcat','-b','crash','-d').stdout)
+        d.stop();backup=ProgressBackup.capture(d.out,{n:d.read(n) for n in FILES});result['backupPath']=str(backup.path)
+        d.clear()
+        wifi_touched=True
+        d.shell('svc','wifi','disable')
+        assert d.shell('settings','get','global','wifi_on').stdout.strip()=='0'
+        d.shell('logcat','-b','crash','-c')
+        d.launch()
+        walkthrough(d)
+        current=d.shell('dumpsys','activity','lastanr').stdout;(d.out/'anr.txt').write_text(current);assert not new_product_anr(anr,current,PACKAGE)
+        crash=d.shell('logcat','-b','crash','-d').stdout;(d.out/'crash.txt').write_text(crash);assert not crash.strip()
         result['checksPassed']=True
     except BaseException as e:
         result['error']=repr(e)
-        try:(args.out/'failure-snapshot.json').write_text(json.dumps(d.query(),ensure_ascii=False,indent=2)+'\n')
-        except Exception as snapshot_error:result['snapshotError']=str(snapshot_error)
-        try:d.picture('failure-native')
-        except Exception as capture_error:result['captureError']=str(capture_error)
+        try:(d.out/'failure-snapshot.json').write_text(json.dumps(d.query(),ensure_ascii=False,indent=2)+'\n')
+        except Exception as other:result['snapshotError']=repr(other)
+        if case in ('archive-full','protected-exit','spatial-visual','learning-only') and backup is not None:
+            try:d.picture('failure-native')
+            except Exception as other:result['captureError']=repr(other)
         raise
     finally:
+        def restore_progress():
+            if backup:
+                d.stop();backup.restore(d.clear,d.install_file,d.read)
+                d.shell('rm','-f','/data/local/tmp/dt-p09-restore')
+            else:
+                result['progressUntouched']=True
+            return True
+        def restore_wifi():
+            if not wifi_touched:
+                result['wifiUntouched']=True
+                return True
+            d.shell('svc','wifi','enable' if wifi=='1' else 'disable')
+            return d.shell('settings','get','global','wifi_on').stdout.strip()==wifi
+        def normal_launch():
+            d.launch();last=d.shell('dumpsys','activity','lastanr').stdout;(d.out/'restored-anr.txt').write_text(last)
+            assert anr is None or not new_product_anr(anr,last,PACKAGE)
+            crash=d.shell('logcat','-b','crash','-d').stdout
+            (d.out/'restored-crash.txt').write_text(crash)
+            if backup is not None:assert not crash.strip()
+            return True
         try:
-            d.stop();backup.restore(d.clear,d.install_file,d.read);result['progressRestored']=True
-            d.shell('rm','-f','/data/local/tmp/dt-p09-restore')
+            restore_native_state(result,restore_progress,restore_wifi,normal_launch)
+        except BaseException as error:
+            result['restorationError']=repr(error)
+            raise
         finally:
-            try:
-                d.shell('svc','wifi','enable' if wifi=='1' else 'disable');assert d.shell('settings','get','global','wifi_on').stdout.strip()==wifi;result['wifiRestored']=True
-            finally:
-                try:
-                    if result['progressRestored'] and result['wifiRestored']:
-                        d.launch();last=d.shell('dumpsys','activity','lastanr').stdout;(args.out/'restored-anr.txt').write_text(last);assert not new_product_anr(anr,last,PACKAGE)
-                        crash=d.shell('logcat','-b','crash','-d').stdout;(args.out/'restored-crash.txt').write_text(crash);assert not crash.strip()
-                        result['appRestored']=True
-                finally:
-                    result['automatedElapsedSeconds']=round(time.monotonic()-start,3)
-                    result['passed']=all(result[k] for k in ['checksPassed','progressRestored','wifiRestored','appRestored'])
-                    report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
-    print('P09 native archive PASS; original progress, Wi-Fi and normal launch restored',flush=True)
+            result['passed']=all(result[k] for k in ['checksPassed','progressRestored','wifiRestored','appRestored'])
+            result['automatedElapsedSeconds']=round(time.monotonic()-start,3);report.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+    print(case,'PASS; original progress, Wi-Fi and launch restored',flush=True)
+
 
 if __name__=='__main__':main()

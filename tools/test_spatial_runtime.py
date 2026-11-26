@@ -55,3 +55,30 @@ class CleanupTests(unittest.TestCase):
         calls=[];r={k:False for k in ['progressRestored','wifiRestored','appRestored']}
         restore_native_state(r,lambda:calls.append('originals') or True,lambda:calls.append('wifi') or True,lambda:calls.append('launch') or True)
         self.assertEqual(['originals','wifi','launch'],calls);self.assertTrue(all(r.values()))
+
+
+class PrototypeEvidenceTests(unittest.TestCase):
+    def test_named_snapshots_survive_later_queries(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from types import SimpleNamespace
+        from verify_a00_t05 import record_prototype_pool
+
+        with tempfile.TemporaryDirectory() as folder:
+            out=Path(folder)
+            driver=SimpleNamespace(out=out,records=[])
+            for scenario,count in [('first',32),('large',128),('again',32)]:
+                def query():
+                    nodes=[{'semanticId':'prototype.sample.'+str(i),'name':str(i),'value':scenario,
+                            'actions':[{'key':'click'}]} for i in range(1,count+1)]
+                    (out/'public-rom-tree.json').write_text(json.dumps({'scenario':scenario,'nodes':nodes}))
+                    return {'controls':nodes}
+                driver.query=query
+                record_prototype_pool(driver,scenario,count)
+            for record in driver.records:
+                raw=json.loads((out/record['raw']).read_text())
+                tree=json.loads((out/record['normalized']).read_text())
+                self.assertEqual(record['scenario'],raw['scenario'])
+                self.assertEqual(record['checkedInstances'],len(tree['controls']))
+                self.assertEqual(raw['nodes'],tree['controls'])

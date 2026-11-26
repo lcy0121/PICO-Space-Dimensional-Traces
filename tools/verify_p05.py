@@ -57,6 +57,7 @@ try:
     run('app', 'stop', package, '--device', args.device)
     probe('verify-interruption')
     probe('abnormal')
+    probe('migrate-knn')
     checks_passed = True
 finally:
     try:

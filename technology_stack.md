@@ -1,6 +1,6 @@
 # 技术栈与开发工具
 
-2026-11-26。维迹的 namespace 和 applicationId 均为 `com.lcy.spatiallearning`。产品、待办和验收见[设计](design.md)、[计划](plan.md)、[历史](history.md)。
+2026-11-27。维迹的 namespace 和 applicationId 均为 `com.lcy.spatiallearning`。产品、待办和验收见[设计](design.md)、[计划](plan.md)、[历史](history.md)。
 
 ## 1. 总体路线与边界
 
@@ -54,7 +54,7 @@ CLI 0.7长任务为可选编排；Three.js迁移面向已有WebGL源，SGS为在
 ```text
 gradle/                         版本目录、Wrapper
 core/src/main/kotlin/com/lcy/spatiallearning/core/
-  math/                         Geometry、ProjectionMath、Pca、FeatureMapping
+  math/                         Geometry、ProjectionMath、Pca、FeatureMapping、Knn
   lesson/                       通用／投影／映射／档案关系判定（不管理存档进度）
 core/src/test/                  数学／判定、独立参考TSV
 app/src/main/kotlin/com/lcy/spatiallearning/
@@ -66,6 +66,7 @@ app/src/main/kotlin/com/lcy/spatiallearning/
   feature/hub/                  中枢／摘要
   feature/projection/           投影呈现、对象池、完成回顾
   feature/mapping/              映射呈现、对象池、完成回顾
+  feature/distance/             近邻排序、空间邻域与独立课程读数
   feature/archive/              原生档案、关系匹配、可选结尾
   audio/                        AudioController与前后台资源释放
   ui/                           窗口／设置／退出／主题及旧验证控件
@@ -171,7 +172,7 @@ P05自定义Runner只操作 `filesDir/p05-storage-probe`，测试APK与 `tools/v
 
 SDK 6.2.8按宿主根x/y线性换算公开边界。正式场景用公开scale3D(20)与0.05逆变换，世界坐标、内容尺寸和相机保持原值。A00-T05早期10×0.1的原图对比、CLI解析器限制与修正见[原始证据](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/e0ba7fba65dc3c8f797204c837ebb0673418be55/technology_stack.md#L224-L232)。
 
-`tools/spatial_contract.py` 由官方inventory／contract init刷新契约，再补两个计算ID家族。静态9项（7直接＋2契约），0排除。`verify_a00_t05.py` 另核正式8→4→8、原型32→128→32实例的公开属性与实际动作；query最多100项，大池取有界公开snapshot。P03用临时原型入口，随后恢复正式包。原型全池快照分场景留存列P13-T02，头显与屏幕阅读器列P14。
+`tools/spatial_contract.py` 由官方inventory／contract init刷新契约，再补两个计算ID家族。静态9项（7直接＋2契约），0排除。`verify_a00_t05.py` 另核投影8→4→8、映射8、KNN五个信标及原型32→128→32实例的公开属性与实际动作；query最多100项，大池取有界公开snapshot。P03用临时原型入口，随后恢复正式包。P13 为原型 32→128→32 各存一份原始 ROM 树、一份规范化树及实查数，头显与屏幕阅读器列P14。
 
 ### 6.10 P12 距离与 KNN
 
@@ -187,8 +188,8 @@ SDK 6.2.8按宿主根x/y线性换算公开边界。正式场景用公开scale3D(
 
 ## 8. 可复现验证与交付
 
-构建、lint、模拟器与设备命令见[README](README.md)。P11结项基线含57项core、133项app和46项Python测试；其中两项Python切窗用例来自A00-T06。P10固定分支有44项Python测试。P05配存储探针，P07／P08配层级探针；P09／P10与正式Spatial回归使用产品包。各轮结果及APK摘要见[历史](history.md)。
+构建、lint、模拟器与设备命令见[README](README.md)。P13 验证含 60 项 core、136 项 app 和 48 项 Python 测试。Python 回归覆盖准备阶段读写失败时的恢复和三组点池证据分别留存。P11 结项基线为 57／133／46 项。P05配存储探针，P07／P08配层级探针；P09／P10与正式Spatial回归使用产品包。各轮结果及APK摘要见[历史](history.md)。
 
-设备脚本检查原存档、Wi-Fi与普通启动，模式不同则以各自报告为准。P13-T02仍跟进P09准备失败时的收尾，以及P03大点池原始快照分场景留存。P11首轮试用已结项。长时间稳定性列P13，头显和屏幕阅读器列P14。
+设备脚本检查原存档、Wi-Fi与普通启动，模式不同则以各自报告为准。P09 与后续课程共用存档备份和还原流程，读取原件或写备份失败时保留原因、原件状态及普通启动结果。P11首轮试用已结项。P13 在 OS 6.2 模拟器连续运行 1,808.39 秒，三课共 58 轮，进程 PID 一致。头显与屏幕阅读器列 P14。
 
 发布需APK＋Commit ID可追溯，复核最终权限、依赖／传递闭包及资源许可；开发Python不随APK。第三方记录见THIRD_PARTY_NOTICES，发布／上传与分支同步遵守AGENTS。
