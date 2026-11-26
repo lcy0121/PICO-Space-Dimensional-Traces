@@ -167,7 +167,7 @@ SDK 6.2.8按宿主根x/y线性换算公开边界。正式场景用公开scale3D(
 
 共享材质会解绑后再复用时，Kotlin引用不延长原生寿命；cyan／amber／selected用toGlobal持有，owner销毁后close。P07实测2→1→8→1曾复现closed UnlitMaterial后修复；P08中断初始化私有资源由InitializationCleanup覆盖，协议测试不冒称原生内存测量。实体／网格构造均须分批让出主循环，不只分批点池。
 
-真机渠道仅历史核对（2026-11-09）：[FAQ](https://spaceprogram-cn.picoxr.com/#faq)提入围后申请调试，[booking](https://spaceprogram-cn.picoxr.com/api/booking)当时未开放。北京／上海／广州机型、OS构建、SDK、APK安装／日志权限、截止前时段、费用均未落实；普通消费体验不等于OS6开发调试。P14未验收，来源／问题清单见history。
+官方 11 月 26 日说明，北京、上海、广州 PICO 工区的真机调试预约时间另行公布。11 月 27 日复核接口返回 `open=false`，官网 FAQ 另列入围后申请的途径。可用机型、OS 构建、SDK、APK 安装和日志权限、时段及费用仍待 P14-T01 落实。[推送](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [预约状态](https://spaceprogram-cn.picoxr.com/api/booking) · [FAQ](https://spaceprogram-cn.picoxr.com/#faq)
 
 ## 8. 可复现验证与交付
 

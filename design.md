@@ -149,7 +149,9 @@ schema 4 以 AtomicFile 保存每课最近步骤与参数、浏览、作答、�
 
 ## 10. 发布与权限
 
-P15 已产出本地签名的 RC1、三课模拟器实景和试用说明。P14 仍需头显佩戴及第二轮用户试用。P16 按当期规则核对 APK、Commit ID、私有访问方式及平台素材。[安装与试用](README.md) · [外部操作权限](AGENTS.md) · [资源许可](THIRD_PARTY_NOTICES.md)
+本作选择 PICO Spatial 赛道，采用 Kotlin 与 PICO Spatial SDK。P15 已产出本地签名 RC1、三课模拟器实景和试用说明。首次参赛交付先将作品上传 Vibe Lab，再由组长到赛事官网确认。仓库保持私有，按正式规则为指定服务准备读取对应提交的方式。[安装与试用](README.md) · [提交计划](plan.md) · [外部操作权限](AGENTS.md) · [资源许可](THIRD_PARTY_NOTICES.md)
+
+交稿自评按六项评分表。创新（25）与功能设计（25）看学习者能否用空间操作解释投影损失、映射分隔与 KNN 分类翻转。界面视觉（15）与交互体验（15）看三课图例、字号、原生多窗口切换和输入是否清晰自然，头显上的手柄与手势留 P14 实测。完成度（10）用中枢选课、自检、回顾、续学和退出验证闭环。开源与可二次开发属于加分因素。路演表现（10）留入围后准备。[官方交稿说明](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [评分表](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf)
 
 ## 11. 工具与设计决定
 
