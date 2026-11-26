@@ -1,6 +1,6 @@
 # 维迹 / Dimensional Traces Implementation Plan（开发计划）
 
-> 已验收T项附固定提交行号，可逐字恢复步骤、产出及验收。待办保留执行清单。执行用 `superpowers:executing-plans`，按编号推进；分支和授权见[开发规则](AGENTS.md)。
+> 已验收T项链接原步骤、产出与验收；待办保留全文。执行用 `superpowers:executing-plans`，按编号推进。[分支与授权](AGENTS.md)
 
 ## [x] 1. 产品内容与开发工具
 
@@ -40,15 +40,15 @@ P01–P16、A00及各T项永久保号，返工复用固定分支。第1、2、20
 | P16 参赛交付与维护基线 | `phase/p16-submission` | P15；外部上传／push 等另获具体授权 |
 | A00 辅助问题 | 每个T项各自一个，见第19节 | 登记可在发现问题的P项分支完成；实际处理使用该T项固定分支 |
 
-现有固定分支为P01–P11及A00-T01、T03–T06。后续首次从已验证累计提交建分支，旧分支同步规则见AGENTS第3节。
+已有P01–P11与A00-T01、T03–T06分支。新分支起于已验证累计提交，旧分支同步见AGENTS第3节。
 
-原人工排程约42小时，覆盖体验、反馈、试用及账号操作。逐周分配见[原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/6d16a59ce53f540d408d53fb8cc6ce0f93ec7bdc/plan.md#L45)。进度偏离时按第1.2节裁剪，保留稳定性与交付缓冲。
+体验、反馈、试用与账号操作原排约42小时。[逐周分配](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/6d16a59ce53f540d408d53fb8cc6ce0f93ec7bdc/plan.md#L45)。进度偏离时按第1.2节裁剪，保留稳定性与交付缓冲。
 
 ### [x] 1.4 文件边界与验证入口
 
-`core/...`、`app/...` 分别指各模块 `src/main/kotlin/com/lcy/spatiallearning/` 下的 `core/`、应用包根。`coreTest/...`、`appTest/...` 对应 `src/test/kotlin/`。课程在 `app/src/main/assets/content/`。场景入口以实际SDK模板为准，变更同步技术文档。
+任务中的包路径使用以下简写。`core/…` 指 `core/src/main/kotlin/com/lcy/spatiallearning/core/`，`app/…` 指 `app/src/main/kotlin/com/lcy/spatiallearning/`；`coreTest/…`、`appTest/…` 分别将对应路径的 `main` 换为 `test`。课程在 `app/src/main/assets/content/`，场景入口随SDK模板更新技术文档。
 
-设备探针分别在 `app/src/androidTest/kotlin/`（P05存储）和 `app/src/androidTest/java/`（P07层级）。先构建并安装产品及测试APK，再运行对应的P05／P07／P08脚本。主机测试、lint与构建命令见[README](README.md)。
+设备探针在 `app/src/androidTest/` 的 `kotlin/`（P05存储）与 `java/`（P07层级）。P05／P07／P08先装产品与测试APK。[构建与验证](README.md)
 
 ### [x] 1.5 重点复核条件
 
@@ -70,19 +70,19 @@ P01–P11完成。A00六项已关闭五项，T02等待线下参赛方案与费�
 
 ## [x] 3. P01 — 文档和本地版本基线
 
-三项均已验收。Git及七文档可追溯；赛程与候选设备渠道有出处。借用设备与线下参与条件待落实。
+Git、七文档、赛程与设备渠道可追溯，借机和线下参与条件待定。
 
 ### [x] P01-T01 — 初始化本地版本基线
 
-- [x] 原始七文档与远端MIT历史可从Git逐字读回。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L90-L94)
+- [x] 原始七文档与远端MIT历史可从Git逐字读回。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L90-L94)
 
 ### [x] P01-T02 — 必要配置与证据约定
 
-- [x] 必需文件受控，私有配置和构建产物已忽略。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L96-L100)
+- [x] 必需文件受控，私有配置和构建产物已忽略。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L96-L100)
 
 ### [x] P01-T03 — 时间与真机条件核对
 
-- [x] 核实赛程、设备渠道与条件，保留未落实事项。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L102-L108)
+- [x] 核实赛程、设备渠道与条件，保留未落实事项。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L102-L108)
 
 ## [x] 4. P02 — 工具链与最小原生工程
 
@@ -90,15 +90,15 @@ P01–P11完成。A00六项已关闭五项，T02等待线下参赛方案与费�
 
 ### [x] P02-T01 — 当前环境预检与版本选择
 
-- [x] 实际工具状态、版本选择及兼容来源可查。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L114-L120)
+- [x] 实际工具状态、版本选择及兼容来源可查。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L114-L120)
 
 ### [x] P02-T02 — 安装、Agent 接入与诊断
 
-- [x] CLI、匹配知识API、模拟器和关键doctor检查通过，安装来源已登记。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L122-L128)
+- [x] CLI、匹配知识API、模拟器和关键doctor检查通过，安装来源已登记。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L122-L128)
 
 ### [x] P02-T03 — 导入模板与构建闭环
 
-- [x] 按提交重建并安装Stage APK，核实进程、原生界面和重启。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L130-L136)
+- [x] 按提交重建并安装Stage APK，核实进程、原生界面和重启。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L130-L136)
 
 ## [x] 5. P03 — 原生场景与输入可行性验证
 
@@ -106,15 +106,15 @@ P01–P11完成。A00六项已关闭五项，T02等待线下参赛方案与费�
 
 ### [x] P03-T01 — 最小黑石、点云与平面
 
-- [x] 原生黑石、点云与平面可见，原始设备图留档。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L142-L146)
+- [x] 原生黑石、点云与平面可见，原始设备图留档。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L142-L146)
 
 ### [x] P03-T02 — 输入与窗口通路
 
-- [x] 空间场景、精确控件与辅助窗已通过模拟器输入回归。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L148-L152)
+- [x] 空间场景、精确控件与辅助窗已通过模拟器输入回归。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L148-L152)
 
 ### [x] P03-T03 — 视觉门槛与实现风险决定
 
-- [x] 记录视觉门槛、实测能力、风险与真机待验项。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L154-L160)
+- [x] 记录视觉门槛、实测能力、风险与真机待验项。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L154-L160)
 
 ## [x] 6. P04 — 数学与练习判定基础
 
@@ -122,15 +122,15 @@ P01–P11完成。A00六项已关闭五项，T02等待线下参赛方案与费�
 
 ### [x] P04-T01 — 向量、平面投影与指标
 
-- [x] 投影、重构、方差与误差通过解析和独立测试。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L166-L170)
+- [x] 投影、重构、方差与误差通过解析和独立测试。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L166-L170)
 
 ### [x] P04-T02 — PCA 与等价解
 
-- [x] 按子空间／目标值核对等价及退化解。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L172-L176)
+- [x] 按子空间／目标值核对等价及退化解。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L172-L176)
 
 ### [x] P04-T03 — 特征映射、边界与题目容差
 
-- [x] 同一规则驱动抬升、分类、边界及练习判定。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L178-L184)
+- [x] 同一规则驱动抬升、分类、边界及练习判定。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L178-L184)
 
 ## [x] 7. P05 — 内容、学习状态与本地存档
 
@@ -138,15 +138,15 @@ P01–P11完成。A00六项已关闭五项，T02等待线下参赛方案与费�
 
 ### [x] P05-T01 — 内容模型与精选案例
 
-- [x] 两课数据、题目与步骤引用闭合，原创资源可追溯。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L190-L194)
+- [x] 两课数据、题目与步骤引用闭合，原创资源可追溯。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L190-L194)
 
 ### [x] P05-T02 — 学习状态与动作
 
-- [x] 跳步、答题来源、重置和恢复按状态规则工作。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L196-L200)
+- [x] 跳步、答题来源、重置和恢复按状态规则工作。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L196-L200)
 
 ### [x] P05-T03 — 保存、恢复与损坏处理
 
-- [x] 离线可恢复进度，重置实验与清空全部各自生效。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L202-L208)
+- [x] 离线可恢复进度，重置实验与清空全部各自生效。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L202-L208)
 
 ## [x] 8. P06 — 中枢、输入与空间界面
 
@@ -154,15 +154,15 @@ P01–P11完成。A00六项已关闭五项，T02等待线下参赛方案与费�
 
 ### [x] P06-T01 — 中枢、导航与上下文窗口
 
-- [x] 两门课可直接进入，往返复用窗口／实体并保留状态。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L214-L218)
+- [x] 两门课可直接进入，往返复用窗口／实体并保留状态。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L214-L218)
 
 ### [x] P06-T02 — 观察、参数与精确操作分离
 
-- [x] 点选、拖动和精确控件与场景联动，观察与实验分别复位。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L220-L224)
+- [x] 点选、拖动和精确控件与场景联动，观察与实验分别复位。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L220-L224)
 
 ### [x] P06-T03 — 舒适度和反馈基线
 
-- [x] 原地可操作、可取消／重置，真实舒适度由P14验证。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L226-L232)
+- [x] 原地可操作、可取消／重置，真实舒适度由P14验证。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L226-L232)
 
 ## [x] 9. P07 — 投影与 PCA 主专题
 
@@ -170,15 +170,15 @@ P01–P11完成。A00六项已关闭五项，T02等待线下参赛方案与费�
 
 ### [x] P07-T01 — 发现丢失的可交互案例
 
-- [x] 可制造与解除重叠，解释随数据变化。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L238-L242)
+- [x] 可制造与解除重叠，解释随数据变化。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L238-L242)
 
 ### [x] P07-T02 — 寻找主平面与 PCA 对照
 
-- [x] 真实PCA与手动平面可往返对照。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L244-L248)
+- [x] 真实PCA与手动平面可往返对照。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L244-L248)
 
 ### [x] P07-T03 — 自检、提示与迁移案例
 
-- [x] 主动检查、提示及迁移可独立完成。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L250-L256)
+- [x] 主动检查、提示及迁移可独立完成。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L250-L256)
 
 ## [x] 10. P08 — 显式特征映射主专题
 
@@ -186,15 +186,15 @@ P01–P11完成。A00六项已关闭五项，T02等待线下参赛方案与费�
 
 ### [x] P08-T01 — 连续映射与原空间对照
 
-- [x] 连续改变表示可分离同一批样本。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L262-L266)
+- [x] 连续改变表示可分离同一批样本。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L262-L266)
 
 ### [x] P08-T02 — 分隔平面与原空间边界
 
-- [x] 同一分类函数联动映射平面、原空间边界及退化情况。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L268-L272)
+- [x] 同一分类函数联动映射平面、原空间边界及退化情况。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L268-L272)
 
 ### [x] P08-T03 — 操作题与解释闭环
 
-- [x] 可从中枢独立进入，调参、自检与数学结果一致。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L274-L280)
+- [x] 可从中枢独立进入，调参、自检与数学结果一致。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L274-L280)
 
 ## [x] 11. P09 — 叙事、线索与自由学习
 
@@ -202,11 +202,11 @@ P01–P11完成。A00六项已关闭五项，T02等待线下参赛方案与费�
 
 ### [x] P09-T01 — 最小叙事脚本与档案
 
-- [x] 原创档案有来源、背景和可选揭示节奏。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L286-L290)
+- [x] 原创档案有来源、背景和可选揭示节奏。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L286-L290)
 
 ### [x] P09-T02 — 可选线索谜题与存档
 
-- [x] 两条线索可按任意顺序收集，独立于课程成绩。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L292-L298)
+- [x] 两条线索可按任意顺序收集，独立于课程成绩。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L292-L298)
 
 ## [x] 12. P10 — 原生视觉、音效与阅读打磨
 
@@ -214,19 +214,19 @@ P01–P11完成。A00六项已关闭五项，T02等待线下参赛方案与费�
 
 ### [x] P10-T01 — 中枢与知识变换的美术定稿
 
-- [x] 黑石、数据和文字可辨，用户选定黑金方向，减少动态后可用。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L304-L314)
+- [x] 黑石、数据和文字可辨，用户选定黑金方向，减少动态后可用。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L304-L314)
 
-P10-T01已交付光学观察腔、坐标记录框与选课键；11月23日交付九件 Blender 模型，11月26日增补光圈铭牌与双轴坐标铭牌。模拟器记录见[历史](history.md)。
+光学观察腔、坐标记录框和选课键已交付。11月23日完成九件Blender模型，26日增补两块铭牌。[模拟器记录](history.md)
 
 ### [x] P10-T02 — 零预算离线声音
 
-- [x] 静音可学，离线播放互斥、退出释放，包内来源可查。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L316-L324)
+- [x] 静音可学，离线播放互斥、退出释放，包内来源可查。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L316-L324)
 
 ### [x] P10-T03 — 可读性与操作精度检查
 
-- [x] 验证核心信息、精确操作及恢复，头显留P14。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L326-L336)
+- [x] 验证核心信息、精确操作及恢复，头显留P14。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L326-L336)
 
-P10-T03修订覆盖中枢字标、两专题图例、随样本移动的坐标游标、成对读数和六窗排版，原生窗口与分页回归见[历史](history.md)。
+修订涵盖字标、两课图例、联动游标、双轴读数及六窗分页。[窗口回归](history.md)
 
 ## [x] 13. P11 — 第一轮小规模试用与核心修正
 
@@ -234,11 +234,11 @@ P10-T03修订覆盖中枢字标、两专题图例、随样本移动的坐标游�
 
 ### [x] P11-T01 — 试用任务与实际观察
 
-- [x] 按用户确认的试用反馈结项。 [原计划步骤与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/ebb6fbe64f0a877ac26fad22576c27e5bb725369/plan.md#L235-L243)
+- [x] 按用户确认的试用反馈结项。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/ebb6fbe64f0a877ac26fad22576c27e5bb725369/plan.md#L235-L243)
 
 ### [x] P11-T02 — 修正并复验阻断问题
 
-- [x] 逐项核对先前反馈对应的修订和回归记录，本轮没有新增待修项。 [原计划步骤与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/ebb6fbe64f0a877ac26fad22576c27e5bb725369/plan.md#L245-L253)
+- [x] 逐项核对先前反馈对应的修订和回归记录，本轮没有新增待修项。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/ebb6fbe64f0a877ac26fad22576c27e5bb725369/plan.md#L245-L253)
 
 ## [ ] 14. P12 — 入门与进阶范围决定及所选交付
 
@@ -431,11 +431,11 @@ P01-T03 风险核对（2026-11-09）：官方三城预约未开放；FAQ 的入�
 | A00-T05 | `issue/a00-t05` | 已完成；从22841e7首次建立，当前源码静态／分场景运行时验收通过 |
 | A00-T06 | `issue/a00-t06` | 已修正切换时序，完整收集模式通过 |
 
-登记时写明发现／受影响项、现象、证据、依赖、阻断关系、动作、验收、状态及history入口。即时修复归原T项，独立问题顺增，复发复开。首次处理才建 `issue/aXX-tYY`，无Git时只登记。关闭或复开同步第2节及关联P项。编号保留、固定分支、累计同步及单命令授权见[AGENTS](AGENTS.md)第3、4节。
+登记须含发现／受影响项、现象、证据、依赖、阻断、动作、验收、状态及history入口。即时修复归原项，独立问题顺增，复发复开；无Git时先登记。关闭或复开同步第2节与关联P项。固定分支与逐命令授权见[开发规则](AGENTS.md)。
 
 ### [x] A00-T01 — GitHub HTTPS 连接超时导致首次推送失败
 
-- [x] 初次远端同步已核引用与回执。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L557-L561)
+- [x] 初次远端同步已核引用与回执。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L557-L561)
 
 ### [ ] A00-T02 — 零预算与线下决赛形式的可行性确认
 
@@ -449,19 +449,19 @@ P01-T03 风险核对（2026-11-09）：官方三城预约未开放；FAQ 的入�
 
 ### [x] A00-T03 — 确认官方工具及数据包许可中的 NDA 前置条件
 
-- [x] 官方针对采用版本澄清无需NDA，保留上游原文。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L573-L577)
+- [x] 官方针对采用版本澄清无需NDA，保留上游原文。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L573-L577)
 
 ### [x] A00-T04 — CLI0.7.0／SDK6.2.8与配套工具版本对齐
 
-- [x] CLI 0.7.0与SDK 6.2.8工具链对齐并通过回归。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L579-L585)
+- [x] CLI 0.7.0与SDK 6.2.8工具链对齐并通过回归。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L579-L585)
 
 ### [x] A00-T05 — CLI0.7全仓Spatial无障碍契约适配
 
-- [x] 正式场景、原型的Spatial静态及运行时契约通过。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L587-L593)
+- [x] 正式场景、原型的Spatial静态及运行时契约通过。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md#L587-L593)
 
 ### [x] A00-T06 — P09完整收集脚本进入投影时同名按钮短暂重复
 
-- [x] P09同名按钮收敛后执行一次，完整收集模式通过。 [步骤、产出与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5a2ba3e5fc8d5821db8c3330a021da4dd2384f91/plan.md#L597-L607)
+- [x] P09同名按钮收敛后执行一次，完整收集模式通过。 [原稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5a2ba3e5fc8d5821db8c3330a021da4dd2384f91/plan.md#L597-L607)
 
 ## [x] 20. 本计划维护规则
 

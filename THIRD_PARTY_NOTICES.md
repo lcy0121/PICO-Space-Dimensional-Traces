@@ -4,7 +4,7 @@
 
 ## 1. 当前范围与原文
 
-原生工程改编自Stage templates 6.1.0，运行时SDK 6.2.8。debug与release各95个唯一外部物理artifact，BOM仅提供版本约束。A00-T04升级11个PICO组件，其余84个坐标和摘要沿用。11月26日复核见[历史](history.md)。
+工程源自Stage templates 6.1.0，运行时SDK 6.2.8。debug／release各95个唯一外部制品。A00-T04升级11个PICO组件，其余84个坐标和摘要沿用。[11月26日核对记录](history.md)
 
 [包内清单](app/src/main/assets/legal/dependencies.json)逐项列出坐标、变体、SHA-256、POM许可及内嵌声明来源。66条内嵌声明按内容归为[两份全文](app/src/main/assets/legal/notices/)，与[项目MIT](app/src/main/assets/legal/project-license.txt)、[PICO工具原许可](app/src/main/assets/legal/pico-spatial-tools-license.txt)一同打包。
 
@@ -17,14 +17,14 @@
 | `androidx.core:core-ktx` | 请求1.13.0，实际1.16.0 | Apache-2.0；AndroidX／Google Maven |
 | `androidx.annotation:annotation` | 请求1.7.0，实际JVM组件1.9.1 | Apache-2.0；AndroidX／Google Maven |
 | `androidx.appcompat:appcompat` | 1.6.1 | Apache-2.0；AndroidX／Google Maven |
-| Compose UI tooling／preview | 1.10.4 Android组件 | Apache-2.0；官方模板引入，两种运行时变体均解析到tooling |
+| Compose UI tooling／preview | 1.10.4 Android组件 | Apache-2.0；模板将tooling列为implementation、preview列为debugImplementation。实际两种运行时均解析到两者 |
 | `org.jetbrains.kotlinx:kotlinx-serialization-json` | 1.7.3（JVM实际组件json-jvm） | Apache-2.0；JetBrains／Maven Central，P05本地JSON解析；POM许可已核对，JAR无额外内嵌notice |
 | `org.jetbrains.kotlinx:kotlinx-coroutines-core` | 1.9.0（复用原有JVM运行时） | Apache-2.0；JetBrains／Maven Central，P05事务与StateFlow |
 | Kotlin标准库 | 2.1.20 | Apache-2.0；JetBrains／Maven Central，由Kotlin插件引入 |
 
 ## 3. 随 APK 分发的传递依赖
 
-全部坐标、来源及许可见包内JSON。主要传递系列为AndroidX Activity 1.10.1、Compose 1.10.4、Lifecycle 2.10.0、SavedState 1.4.0、Fragment 1.8.9、Window 1.5.0，以及Kotlin协程1.9.0／序列化1.7.3、JetBrains annotations 23.0.0、JSpecify 1.0.0、Guava ListenableFuture 1.0。
+逐项坐标、POM许可与内嵌声明见第1节清单。主要传递依赖有AndroidX Activity 1.10.1、Compose 1.10.4、Lifecycle 2.10.0、SavedState 1.4.0、Fragment 1.8.9、Window 1.5.0，以及Kotlin协程1.9.0／序列化1.7.3、JetBrains annotations 23.0.0、JSpecify 1.0.0、Guava ListenableFuture 1.0。
 
 许可按缓存POM和AAR／JAR原文核对。Guava继承自父POM `guava-parent:26.0-android` 的Apache-2.0。PICO衍生的 `com.pico.spatial.ui.foundation:foundation-android` 及 `com.pico.spatial.ui:{ui-android,ui-graphics-android,ui-text-android}` 均为2.1.2，POM列Apache-2.0，AAR另附PICO专有声明，两者均保留。其余7个PICO 6.2.8组件按SDK条款登记。
 
@@ -35,11 +35,11 @@
 | 工具 | 版本／来源／许可与保留位置 |
 | --- | --- |
 | PICO CLI | 0.7.0，官方npm包；PICO Immersive Pte. Ltd.，LICENSE引用[PICO SDK条款](https://developer.picoxr.com/document/distribute/sdk-license-terms/)，ThirdPartyNoticeText.txt随本机包保留 |
-| Editor／Emulator／知识与模板 | 当前6.2.7／6.2.1／agent-vault6.2.1；工程原模板6.1.0，旧6.1工具保留；官方流程；package.xml的pico-spatial-tools-license有旧NDA字样，按第3节具体官方澄清处理，不推定用户签过协议，不改上游原文 |
-| PICO Agent插件 | 项目级spatial0.7.0／用户级general0.2.0，来自[PICO-Intelligent-Plugins](https://github.com/Pico-Developer/PICO-Intelligent-Plugins)，按各文件许可；公共插件许可不扩展至工具下载包。当前General7条Codex hook注册来自host-assets/codex/hooks/hooks.json，Spatial不再单独注册；旧5＋1为历史状态，非APK／Git hooks，注册不表示获批或行为审计通过 |
+| Editor／Emulator／知识与模板 | 当前6.2.7／6.2.1／agent-vault6.2.1；工程原模板6.1.0，旧6.1工具保留；官方package.xml保留pico-spatial-tools-license旧NDA原文，采用版本适用第3节澄清 |
+| PICO Agent插件 | 项目级spatial0.7.0／用户级general0.2.0，来自[PICO-Intelligent-Plugins](https://github.com/Pico-Developer/PICO-Intelligent-Plugins)，按各文件许可；公共插件许可不扩展至工具下载包。General在host-assets/codex/hooks/hooks.json注册7条Codex hook，Spatial无独立注册（旧配置5＋1）。这些是开发端注册记录；权限批准与行为审计另验 |
 | OpenJDK | Homebrew21.0.13（实际build21.0.13.0.3），发行包GPLv2 with Classpath Exception等原告知随本机保留，不扩展至应用代码 |
 | Google Android SDK | cmdtools23.0（Android CLI1.1.16717390）、platform-tools37.0.1、API35r2、Sources35r1、BuildTools35.0.0；[官方目录](https://dl.google.com/android/repository/repository2-1.xml)，~/Library/Android/sdk，适用[SDK许可](https://developer.android.com/studio/terms)与各包NOTICE；licenses/android-sdk-license由官方流程保存，不打入APK |
-| Gradle／Kotlin | Wrapper8.13，本机官方发行生成；脚本Apache-2.0头保留，发行LICENSE／NOTICE留本机。Kotlin JVM／Android插件2.1.20，构建工具不等于应用运行时 |
+| Gradle／Kotlin | Wrapper 8.13脚本和JAR由官方发行生成；脚本保留Apache-2.0头，发行LICENSE／NOTICE留本机。Kotlin JVM／Android插件2.1.20，构建工具不等于应用运行时 |
 | Graphify | uv安装0.6.2，实际METADATA为MIT；用户uv tools目录，仅知识查询 |
 | 飞书CLI／技能 | [@larksuite/cli1.0.99](https://www.npmjs.com/package/@larksuite/cli/v/1.0.99)，[larksuite/cli](https://github.com/larksuite/cli)，MIT，Copyright (c) 2026 Lark Technologies Pte. Ltd.；全文/opt/homebrew/lib/node_modules/@larksuite/cli/LICENSE。lark-shared1.1.0／lark-im1.0.0固定提交8d8357d39dd15ac5e9aa815d4ab2639d56bd3239，各补同提交MIT；2026-11-10安装并只读验证指定话题，未引入聊天／媒体为产品资源 |
 | JVM测试 | junit:junit:4.13.2（实际POM EPL-1.0）、传递org.hamcrest:hamcrest-core:1.3（BSD），仅testImplementation，不进产品APK |
@@ -53,15 +53,17 @@
 
 core投影、3×3 Jacobi PCA、映射、判定与参考TSV为项目原创。[Anderson报告](https://library.eecs.utk.edu/files/ut-cs-00-454.pdf)仅作数学背景；NumPy用于开发机生成数据。存档使用Android AtomicFile，未引入DataStore。
 
-应用的内容、状态、场景、档案、语义绑定和公开动作适配为原创，调用PICO与Android公开API。P07HierarchyProbe仅在测试APK中使用Android UiAutomation；PanelSurfaceProbe只在主机用JDK ImageIO读图。Gradle Wrapper 8.13脚本保留原Apache许可头，JAR由官方发行生成。
+应用内容、状态、场景、档案、语义绑定及动作适配均为原创，使用PICO与Android公开API。P07HierarchyProbe在测试APK内调用UiAutomation；PanelSurfaceProbe在主机用JDK ImageIO读图。
 
 ## 6. 资源与候选
 
-项目原创并按MIT分发的资源包括[四份课程JSON](app/src/main/assets/content/)、确定性枚举数据、中文文案、两份档案、两套配对及结尾。外部字体、课程数据和录音均未引入。
+[四份原创课程JSON](app/src/main/assets/content/)含确定性枚举数据、中文讲解、双档案及配对和结尾，按MIT分发。课程数据与录音均未取自外部。
 
 同伴的 `Dimensional-Traces-P10-Art` 首稿以Python、NumPy、Pillow和CairoSVG生成。当前保留原创矢量启动图标与六个由SVG转制的操作图标。来源包、首稿摘要及投影虚线转换见[原始清单](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/THIRD_PARTY_NOTICES.md#L64-L70)。
 
-十一份[原创Blender源文件](art/p10/)逐件导出为[随包GLB](app/src/main/assets/models/)，包括站体、黑石、底座、控制台、观察腔、坐标仪、三件入口标记、光圈短牌和双轴坐标铭牌。站体替换首稿megastructure，几何、星野、刻尺、金属／粗糙度和底色贴图均为原创，纹理内嵌。项目以MIT分发模型。工具为Blender 5.3.0及随附glTF导出器，[项目脚本](tools/export_p10_blender.py)负责导出；本机应用包在 `Contents/Resources/text/` 附copyright及各许可全文。界面使用PICO OS系统字体，APK无字体文件。
+十一份[原创Blender源文件](art/p10/)逐件导出为[随包GLB](app/src/main/assets/models/)，包括站体、黑石、底座、控制台、观察腔、坐标仪、三件入口标记、光圈短牌和双轴坐标铭牌。站体替换首稿megastructure；几何、星野、刻尺及内嵌金属／粗糙度与底色贴图均按项目MIT分发。Blender 5.3.0及随附glTF导出器的版权和许可在本机应用包 `Contents/Resources/text/`。[导出脚本](tools/export_p10_blender.py)
+
+界面用PICO OS系统字体，APK不含字体文件。
 
 assets/audio含station.m4a（环境声）、signal.m4a（反馈）及17份按步骤ID命名的普通话讲解，讲解来自原创lessons.json。tools/generate_station_audio.py在开发机使用[eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/)与FFmpeg AAC编码；APK仅含生成音频。项目按MIT分发自有文本与音频，[eSpeak作者关于合成输出权利的说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)区分文本／音频权利与引擎本身GPL许可。本次未使用外部音效库、在线语音或生成服务。
 

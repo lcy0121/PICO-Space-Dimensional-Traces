@@ -2,7 +2,7 @@
 
 **机器学习的几何之旅**
 
-在PICO空间转动投影平面、比较重构误差，或把两圈数据抬升到不同高度。面向熟悉坐标、向量及基本函数的初学者，目标PICO OS 6.2及更新版本。两课各按10–15分钟设计，已完成模拟器验收和第一轮试用。
+转动投影平面看重构误差，或把两圈数据抬到不同高度。两课面向熟悉坐标、向量和基本函数的初学者，各按10–15分钟设计。目标为PICO OS 6.2及更新版本；模拟器验收与首轮试用已完成。
 
 [PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/) 参赛作品，报名名“维迹空间团队”。用户与AI开发，同伴参与P10首稿。[仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)为私有，项目采用[MIT](LICENSE)，第三方组件见[许可告知](THIRD_PARTY_NOTICES.md)。
 
@@ -22,19 +22,19 @@
 
 ## 使用
 
-从中枢任选一课或继续上次探索。用目录跳步，用「上一步／下一步」前后移动。三维实验在左、二维记录在右、辅助窗居中；长正文可滚动或翻页。观察与实验分别复位。
+从中枢选课或续学。用目录跳步，或按「上一步／下一步」浏览。左侧做三维实验，右侧读二维坐标，中央辅助窗可滚动或翻页。观察和实验可分别复位。
 
-- **投影**　点选或按编号查看原样本、共享落点、重构和残差。数据窗逐点给出均值、中心化、坐标与误差。可与真实PCA对照，回手动再检查；反馈区分精确、近似和零方差。
-- **映射**　用预置、滑块或步进调节高度参数 t 与分隔平面 h。方块／球区分目标负／正类，浅框标出预测正类，十字探针可查指定位置。
-- **档案**　两份附注可任意顺序匹配、循环查看两级提示或直接阅读。收齐开放结尾，已收集的可重读／重做，重置实验仍保留。
+- **投影**　点选样本或按编号选择，比较原样本位置、共享落点、重构和残差。数据窗列均值、中心化坐标与误差。查看PCA参考后，回到手动平面检查答案；反馈区分精确、近似与零方差。
+- **映射**　用预置、滑块或步进改变抬升程度 t 与分隔高度 h。方块／球表示目标负／正类，浅框标出预测正类。边界题的十字探针固定在 (2,0)。
+- **档案**　两份附注可任选顺序，支持匹配、两级循环提示、直接查看与重做。收齐开放结尾，重置实验保留档案。
 
-点击「检查」才记尝试，回顾显示独立作答及所用帮助。核心离线、无需账号；重启回中枢，可续最近步骤和参数。保存失败可重试，损坏原件保留，未知版本可保留原档退出。清空需确认，卸载或清数据可能移除进度。讲解可朗读、重播或阅读；设置保存静音、三路音量及减少动态。
+点击「检查」才记尝试。回顾列出独立作答与所用帮助。核心离线、免账号；重启回中枢，可续最近步骤和参数。保存失败可重试，损坏原件有备份，遇到未知版本可保留原档退出。清空进度须确认，卸载或清数据可能移除进度。讲解可读、可朗读重播；静音、三路音量及减少动态可保存。
 
-坐姿、手势／手柄、字号与深度、屏幕阅读器及头显性能由P14验证。
+坐姿、手势／手柄、字号与深度、屏幕阅读器和头显性能待P14实测。
 
 ## 开发版构建与运行
 
-使用 Node≥20、PICO CLI 0.7.0、JDK 21、Android SDK 35／Build Tools 35.0.0、Wrapper 8.13。项目用 Spatial SDK 6.2.8、Editor 6.2.7、Emulator 6.2.1。首次取依赖需联网，Android Studio／PDC可选。安装路径与官方许可澄清见[技术栈](technology_stack.md)。在仓库根目录运行：
+工具链为 Node≥20、PICO CLI 0.7.0、JDK 21、Android SDK 35／Build Tools 35.0.0、Gradle Wrapper 8.13、Spatial SDK 6.2.8、Editor 6.2.7、Emulator 6.2.1。首次取依赖需联网，Android Studio／PDC可选。以下命令在仓库根目录执行。[本机路径与许可说明](technology_stack.md)
 
 ```sh
 ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
@@ -59,13 +59,13 @@ pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 
 | 脚本 | 设备验证内容 |
 | --- | --- |
-| `verify_p07.py`、`verify_p08.py` | 两个完整专题；需同时安装产品和 androidTest APK。加 `--smoke` 只走简短路径。 |
-| `verify_p09.py` | 默认走完整档案收集。`--learning-only` 验证零线索学习，`--visual-only` 核对档案画面，`--protected-only` 核对受保护存档退出。 |
-| `verify_panel_layout.py` | 两专题摘要、六个辅助窗、翻页、样本清单、自检反馈和切窗。 |
-| `verify_p10.py` | 美术加载、原生视场、离线声音、静音和退出。 |
-| `verify_a00_t05.py` | 当前公开空间节点、全体启用样本和实际点选／调参。 |
+| `verify_p07.py`、`verify_p08.py` | 两课全程；另装androidTest APK，`--smoke` 走短程。 |
+| `verify_p09.py` | 默认收齐档案；`--learning-only` 零线索学习，`--visual-only` 核档案画面，`--protected-only` 核保护档退出。 |
+| `verify_panel_layout.py` | 两课摘要、六窗、翻页、样本清单、自检反馈及切窗。 |
+| `verify_p10.py` | 模型、原生视场、离线声音、静音与退出。 |
+| `verify_a00_t05.py` | 公开空间节点、全体启用样本、点选与调参。 |
 
-设备脚本用于受信任的开发模拟器，结果及进度原件保存在本机。契约刷新用 `python3 tools/spatial_contract.py`，再运行 `pico-cli accessibility project-audit --project . --format json`。安装包摘要及验收见[历史](history.md)。
+在受信任的开发模拟器运行，报告与进度备份留本机。刷新契约用 `python3 tools/spatial_contract.py`，静态检查用 `pico-cli accessibility project-audit --project . --format json`。[APK摘要与验收](history.md)
 
 ## 开发资料
 
