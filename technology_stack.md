@@ -1,14 +1,14 @@
 # 技术栈与开发工具
 
-2026-11-27。维迹的 namespace 和 applicationId 均为 `com.lcy.spatiallearning`。产品、待办和验收见[设计](design.md)、[计划](plan.md)、[历史](history.md)。
+2026-11-27。namespace／applicationId 均为 `com.lcy.spatiallearning`。[设计](design.md) · [计划](plan.md) · [验收](history.md)
 
 ## 1. 总体路线与边界
 
-Kotlin／Compose 与 Spatial SDK 面向 PICO OS 6.2 起，CLI编排、Gradle构建。纯JVM `core` 用Double计算与判题，`app` 管课程、学习状态、AtomicFile和原生显示。三课、档案、模型、旁白均离线，无账号、后端、在线推理或任意导入。合并Manifest禁备份，无INTERNET，应用内部权限 `com.lcy.spatiallearning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` 为signature级。
+目标PICO OS 6.2起。CLI编排，Gradle构建。JVM core用Double计算与判题，Kotlin／Compose及Spatial SDK实现原生app、课程状态与AtomicFile存档。三课、档案、模型和旁白离线，无账号、后端、在线推理或任意导入。Manifest禁备份，无INTERNET，仅申请内部signature权限 `com.lcy.spatiallearning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`。
 
 ## 2. 安装与验证入口
 
-工具版本与持久路径见第4节，构建命令见[README](README.md)。Spatial项目用CLI setup与configure接入工具，运行前查当前版本help并按[AGENTS](AGENTS.md)保全项目规则。官方入口见[通用初始化](https://developer.picoxr.com/document/pico-cli/quickstart-common/)、[Spatial原生路线](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/)与[PDC说明](https://developer-cn.picoxr.com/document/pico-unity-quickstart/pdc-basic-info/)。
+安装版本见第4节，构建见[README](README.md)。运行CLI setup／configure前查help并按[AGENTS](AGENTS.md)保全根指南。[通用初始化](https://developer.picoxr.com/document/pico-cli/quickstart-common/) · [Spatial原生路线](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/) · [PDC](https://developer-cn.picoxr.com/document/pico-unity-quickstart/pdc-basic-info/)
 
 修改 `art/p10/` 中的Blender 5.3.0源文件后，在仓库根目录导出十一件随包模型。
 
@@ -20,7 +20,7 @@ Kotlin／Compose 与 Spatial SDK 面向 PICO OS 6.2 起，CLI编排、Gradle构�
 
 2026-11-10官方确认本项目采用的PICO工具无需NDA，A00-T03关闭。Tripo与SGS各自核额度、输入及分发权。[安装与答复](history.md) · [工具与许可](THIRD_PARTY_NOTICES.md)
 
-飞书CLI与技能仅供开发话题查询。General 0.2.0注册7个Codex hook（UserPromptSubmit 1、PreToolUse 2、PostToolUse 2、PostToolUseFailure 2）；Spatial 0.7.0无独立注册。包版本、来源与hooks位置见告知，历史5＋1配置、安装和查询记录可从history追溯。
+飞书CLI／技能仅供开发话题查询。General 0.2.0的7条hook按UserPromptSubmit／PreToolUse／PostToolUse／PostToolUseFailure分为1／2／2／2；Spatial 0.7.0无独立注册。路径见告知，旧5＋1配置与实查见历史。
 
 ## 4. 已验证版本与持久路径
 
@@ -37,7 +37,7 @@ A00-T04于2026-11-15验证下列持久安装。安装、诊断和故障恢复细
 
 新登录shell核过JAVA_HOME、ANDROID_HOME、PICO_HOME和PATH。`~/.pico/config.json` 指向 `~/Library/PICO/sdk`，忽略的 `.pico-env.json` 选择spatial／knowledge 6.2。CLI管理的技能与 `.pico/` 留在本机。当时root doctor为PARTIAL、errors=[]（perf、Unity入口及context提示）；setup报告安装Unity CLI 1.0.0，未找到入口。6.2 Editor GUI待验证，6.1 GUI与P03–P08 Codegen失败记录见历史。
 
-P15 的 versionCode 为2，debug 为 `0.1.0-dev`，release 为 `0.1.0-rc1`。A00-T07及以前开发版的versionCode为1。直接依赖、BOM和Wrapper校验和固定；[发布运行时锁](app/gradle.lockfile)采用严格模式。debug／release各95种外部物理artifact（96条解析记录含重复项，计入项目core共97条）。坐标、摘要、告知映射见[运行时清单](app/src/main/assets/legal/dependencies.json)。签名 RC1 的最终 APK 已逐件核对。
+versionCode 2：debug `0.1.0-dev`，release `0.1.0-rc1`（A00-T07及更早为1）。直接依赖、BOM和Wrapper摘要固定，[严格锁](app/gradle.lockfile)覆盖release运行时。每变体96条外部解析记录、95个唯一制品，含项目core共97条记录。[坐标、摘要与许可](app/src/main/assets/legal/dependencies.json)
 
 来源：[CLI0.7.0](https://www.npmjs.com/package/@picoxr/pico-cli/v/0.7.0)、[Stage模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)、[AGP8.13兼容要求](https://developer.android.com/build/releases/agp-8-13-0-release-notes)、[Gradle8.13校验和](https://services.gradle.org/distributions/gradle-8.13-bin.zip.sha256)。失败／恢复／安装摘要见history。
 
@@ -113,9 +113,9 @@ P05 Runner只操作 `filesDir/p05-storage-probe`，配测试APK与verify_p05.py�
 
 ### 6.5 P06中枢、输入队列与原生工作区
 
-三课原生实体与Compose附件共用`LessonStageLayout`，按视线和深度排图、铭牌、摘要与读数。开辅助窗时拉开双图，窗口按公开id/tag复用中央位置，关闭恢复。九视点测试计入壳体厚度；宿主与内容的缩放见6.9。
+三课原生实体与Compose附件共用 `LessonStageLayout`。开辅助窗时双图让位，窗口按公开id/tag复用，关闭复位。九视点测试计入壳厚，宿主缩放见6.9。
 
-当前控件范围：观察yaw±60°／pitch±35°，实验平面yaw±180°／pitch±90°，t∈[0,1]、h∈[−1,12]；与4.1的历史P03平面范围不同。
+观察yaw±60°／pitch±35°，实验平面yaw±180°／pitch±90°，t∈[0,1]，h∈[−1,12]。P03原型另见4.1。
 
 `InputAdapter`是应用唯一的串行输入队列。Set按控件与上下文合并，Drag累计，检查／重置／导航为顺序屏障。上下文含lesson、step、generation；过期动作丢弃，Nudge读最新参数。存储失败时保留旧状态和可重试错误。
 
@@ -123,7 +123,7 @@ P05 Runner只操作 `filesDir/p05-storage-probe`，配测试APK与verify_p05.py�
 
 `NativeLearningScene`持有一个owner、最多8点的池及共享网格、材质和碰撞体。分批创建；`ScenePublication`在池就绪前保留最新快照，销毁后拒绝发布。Tap／Drag、编号、预置、滑块和步进共用输入队列。P03原型独立于正式入口。
 
-[StationType](app/src/main/kotlin/com/lcy/spatiallearning/ui/theme/StationType.kt)用ROM的 Noto Serif／Sans CJK，正文30sp／行高40sp，条目标题33sp。ChartLegend派生38sp铭牌标题，读数启用等宽数字特性。完整字号层级见[空间交互设计](design.md#7-空间交互与舒适度)。
+[StationType](app/src/main/kotlin/com/lcy/spatiallearning/ui/theme/StationType.kt)用ROM Noto Serif／Sans CJK，读数启用等宽数字。ChartLegend派生铭牌样式。[字号与空间排布](design.md#7-空间交互与舒适度)
 
 HubScene承载中枢及摘要。PanelPages按实测行高分页，溢出时翻页，滚动停稳吸附页首。实验控制含观察、参数、自检、对照，界面选项不入档，Mode选择拖动对象。SpatialNavigator以稳定id和single标签复用窗口，切上下文关旧窗。石墨表面关闭系统底材，使用PicoTheme、Button／Slider／Switch。退出按保存、失败、保护状态提示，pending归零可离开。
 
@@ -163,24 +163,23 @@ SDK 6.2.8按宿主根x/y线性换算公开边界。正式场景用公开scale3D(
 
 ## 7. 原生能力与验证边界
 
-已使用Stage／Full Space、原生几何材质、透明面、暖点光、SpatialUI窗口及Tap／Drag入口；基础控件／公共无障碍动作仅证实模拟器路线。真实手部／控制器／指针、坐姿佩戴、立体深度／暗部／字号和GPU帧时间留P14。体积光、雾散射、反射等未验证，概念图不作能力证据。匹配6.2的手势说明为第4节知识目录下`documentation/spatial-sdk_interaction_spatial-gesture.md`，灯光公开API在`api-reference/com.pico.spatial.core.ecs.md`；[Welcome Space](https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-WelcomeSpace)仍仅阅读参考，[Emulator指南](https://developer.picoxr.com/document/pico-cli/emulator-guide/)补充CLI说明。
+模拟器已验证Stage／Full Space、原生几何和材质、透明面、暖点光、SpatialUI、Tap／Drag、精确控件及公共无障碍动作。真实输入、坐姿佩戴、深度／暗部／字号与GPU帧时间留P14。体积光、雾散射、反射未验证。匹配6.2的知识目录见第4节，手势为 `documentation/spatial-sdk_interaction_spatial-gesture.md`，灯光为 `api-reference/com.pico.spatial.core.ecs.md`。[Welcome Space参考](https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-WelcomeSpace) · [Emulator指南](https://developer.picoxr.com/document/pico-cli/emulator-guide/)
 
-共享材质会解绑后再复用时，Kotlin引用不延长原生寿命；cyan／amber／selected用toGlobal持有，owner销毁后close。P07实测2→1→8→1曾复现closed UnlitMaterial后修复；P08中断初始化私有资源由InitializationCleanup覆盖，协议测试不冒称原生内存测量。实体／网格构造均须分批让出主循环，不只分批点池。
+复用已解绑的材质前用toGlobal取得引用，在owner销毁后close。P07的2→1→8→1高亮曾触发closed UnlitMaterial，修复后复验。P08用InitializationCleanup清理未绑定资源，协议测试与原生内存测量分列。池与静态网格均分批构造。
 
-官方 11 月 26 日说明，北京、上海、广州 PICO 工区的真机调试预约时间另行公布。11 月 27 日复核接口返回 `open=false`，官网 FAQ 另列入围后申请的途径。可用机型、OS 构建、SDK、APK 安装和日志权限、时段及费用仍待 P14-T01 落实。[推送](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [预约状态](https://spaceprogram-cn.picoxr.com/api/booking) · [FAQ](https://spaceprogram-cn.picoxr.com/#faq)
+P14首选上海。11月26日推送称京沪穗工区预约时间另行公布，27日接口 `open=false`；FAQ另列入围后申请。机型、OS／SDK、安装与日志权限、时段及费用待落实。[推送](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [预约](https://spaceprogram-cn.picoxr.com/api/booking) · [FAQ](https://spaceprogram-cn.picoxr.com/#faq)
 
 ## 8. 可复现验证与交付
 
-[构建及验证入口](README.md)包含P05存储、P07／P08层级探针与正式产品回归。Python覆盖备份准备失败时恢复及原型三组点池分别取证。P11基线为57／133／46项，当前core／app／Python为60／136／48项。[各轮证据及APK摘要](history.md)
+core／app／Python 测试当前为60／136／48，P11时为57／133／46。Python覆盖备份失败恢复及原型三组点池取证。P05存储、P07／P08层级探针和产品回归见[入口](README.md)及[证据](history.md)。
 
-设备报告按用例核原存档、Wi-Fi与普通启动。P09及后续课程共用备份还原，读取原件或写备份失败会记录原因、保全结果与普通启动。P13同一PID完成58轮、1,808.39秒的OS 6.2模拟器长测，P14验头显与屏幕阅读器。
+P09及后续开发包用例按范围备份、还原存档、Wi-Fi与普通启动，备份失败也须保全原件。P13同一PID长测58轮、1,808.39秒。P15在空白专用模拟器验签名包的续学及网络还原。P14验头显和屏幕阅读器。
 
 发布须留 APK、Commit ID，复核最终权限、依赖闭包、原生库与素材许可。开发Python不入包。告知与Git授权分别见THIRD_PARTY_NOTICES和AGENTS。
 
-
 ### P15 候选构建与核对
 
-在干净的源码提交上执行。release 默认产出未签名 APK。候选采用单独的本地试用证书，签名材料由持有人在仓库外保存。以下环境变量分别指定签名库和仅持有人可读的密码文件，命令不需要在命令行填写密码。使用同一证书可覆盖安装同包名的上一版候选。
+在干净的源码提交上构建。release 默认未签名；本地候选证书和密码文件置于仓库外。下列变量指向签名库及仅持有人可读的密码文件；同包名、同证书候选可覆盖升级。
 
 ```sh
 ./gradlew --offline :app:assembleRelease :app:releaseNoticeInputs
@@ -194,4 +193,4 @@ python3 tools/verify_p15.py --apk "$RC"
 shasum -a 256 "$RC"
 ```
 
-releaseNoticeInputs 从锁定的 Gradle 配置输出制品位置到本机 build 目录。verify_p15 逐件核 SHA-256、内嵌声明、项目资源、原生库和包内许可。免调试权限的设备用例在空白专用模拟器运行 `python3 tools/verify_p15_device.py --device 设备ID --avd 专用AVD名 --apk 候选APK --out 新报告目录`。脚本断网首装，经公开界面操作三课、强停检查续学，最后恢复模拟器网络。
+releaseNoticeInputs 将锁定的制品路径写入本机 build 目录；verify_p15 逐件核摘要、声明、原生库及包内资源。在未装产品的专用模拟器另跑 `python3 tools/verify_p15_device.py --device 设备ID --avd 专用AVD名 --apk 候选APK --out 新报告目录`，经公开界面验断网首装、三课、强停续学及网络还原。

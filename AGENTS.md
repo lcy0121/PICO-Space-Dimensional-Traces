@@ -1,10 +1,10 @@
 # 项目开发规则
 
-2026-11-27。用户决定分工，与AI共同开发。同伴交付P10首稿，AI在原分支优化。按P／A／T编号沟通，事实可追溯。七文档先用固定Git提交保全原文，再压缩。
+2026-11-27。用户定分工，与AI开发；同伴交付P10首稿，AI在原分支续作。按P／A／T编号沟通，事实可追溯。压缩七文档前以固定提交保全原文。
 
 ## 1. 阅读与文档职责
 
-开工读本文件、design.md、technology_stack.md、plan.md第2节，再读所选任务与相关history。七文档固定在根目录，不建 `docs/superpowers/`、`.superpowers/` 或草图目录。
+先读本文件、design、technology_stack、plan第2节，再读相关任务和history。七文档固定在根目录，不建 `docs/superpowers/`、`.superpowers/` 或草图目录。
 
 | 文件 | 职责 |
 | --- | --- |
@@ -22,10 +22,10 @@
 
 - 核心离线，免账号，不开放任意导入。零新增资源预算，仓库先私有。
 - 投影／PCA、显式映射、距离／KNN 三课并列，PCA分类反例延期。视觉与理解并重，暗处仍须辨认黑石、数据和文字。
-- 以原生实现与原图验证空间能力，HTML／生成图不能替代。模拟器与头显分别验收。
-- 按SDK版本核对官方资料、实际模板与本地定义。工具持久安装，用新终端核实，临时／Agent环境仅供审查。
+- 用空间原生实现及原图取证，模拟器与头显分验。HTML／生成图不能代替验收。
+- SDK按匹配版本核对官方资料、模板和本地定义。工具持久安装，新终端核路径；临时／Agent环境仅供审查。
 - setup前暂存AGENTS，事后审差异并合入SDK入口，根目录不留模板或备份。
-- 用户定范围、预算、平台和公开发布。自主实施并记录获选P／T项。讨论文档不授权安装或开发，P02预检、安装、建工程逐项授权。
+- 用户决定范围、预算、平台及公开发布。仅对获选P／T项自主实施并记录。文档讨论不授权安装或开发；P02预检、安装、建工程分别授权。
 
 ## 3. Git权限
 
@@ -45,7 +45,7 @@
 
 - plan各节、任务、步骤用复选框，按实验证据勾选。受阻项保留，可先做独立准备。
 - 每批同时核P与A00，第2节只列顺序、编号、分支和阻碍。优先解决依赖就绪的关键A项，外部等待不阻塞无关任务。
-- 分支对应计划，前置以已交付成果和已确认的SDK能力为准。结论入plan，方法与证据入history。
+- 分支对应计划，以已交付成果和已验证SDK能力为前置。结论入plan，方法、证据入history。
 
 ### 新问题与A00
 
@@ -71,8 +71,8 @@
 
 ## 7. 经验与SDK入口
 
-- CLI编排，SDK提供能力，人工验收另排。新终端核JDK、CLI内部工具与Gradle。系统java可能是占位器，`/usr/bin/pico`是编辑器，CLI 0.6.1 Primer需Java 21。
-- setup／project create会下载知识库和模板，setup传许可接受参数。按版本查package.xml和官方澄清，自动接受不等于独立签约，条件未明的草稿不算交付。11-10无需NDA的答复及原文见history A00-T03。
+- CLI编排，SDK提供能力，人工验收另排。新终端核JDK、CLI内部工具及Gradle。系统java可能是占位器，`/usr/bin/pico`是编辑器，CLI 0.6.1 Primer需Java 21。
+- setup及project create会下载知识与模板，setup传许可接受参数。按实际package.xml及匹配官方澄清判断，自动接受不等于独立签约，条款未明不计交付。11-10答复见history A00-T03。
 - npm跳过生命周期时核验二进制，只按需运行已审包脚本，不全局放开。新登录shell核路径、架构、版本。更新超时先查原错误与入口，以校验过的同版官方包恢复持久安装，仅按命令设置代理、修复已证实的网络原因。
 - 分别检查缩放、平均、平方的非零下溢，无法表示时报范围错误。工厂集合防御复制以保持指标一致。
 - 解绑后复用的材质以匹配SDK的`toGlobal()`持有，owner销毁后`close()`。复验小编号到大编号、清空再选的高亮。
@@ -83,6 +83,6 @@
 - Spatial runtime-audit另核visibleToUser、真实边界、公开动作及业务变化。CLI 0.7只查动态声明代表，池需逐实例核对；query上限100，大池用有界ROM公开snapshot，保留正常可见性和全部必查项。SDK 6.2.8 Full Stage按宿主根x/y线性换算边界；公开scale3D及内容逆变换须核乘积恒等、原图与实际动作，禁止私有根和空几何代理。
 - 大型顶点色GLB为各图元分配独立属性访问器及局部16位索引，用目标SDK、本轮产品PID日志及原生视场验收。
 
-CLI0.7.0的General0.2.0在用户级 `~/.codex/plugins/cache/pico-xr/pico-general-agentic-tools/0.2.0/AGENTS.md`。项目Spatial0.7.0技能在 `.agents/skills/`，迁移读 `spatial-sdk-update/SKILL.md`，API读 `spatial-sdk-guideline/SKILL.md`。SDK6.2.8的本地API在 `~/Library/PICO/sdk/6.2/agent-vault/spatial/`。按knowledge-query协议单独验证活跃MCP、查询后恢复。configure后审查新增根指南，合入入口并移除模板文件，遵守本项目规则。升级同步technology_stack。
+用户级General入口 `~/.codex/plugins/cache/pico-xr/pico-general-agentic-tools/0.2.0/AGENTS.md`；项目Spatial 0.7.0技能在 `.agents/skills/`。迁移读 `spatial-sdk-update/SKILL.md`，API读 `spatial-sdk-guideline/SKILL.md` 与 `~/Library/PICO/sdk/6.2/agent-vault/spatial/`（SDK 6.2.8）。按knowledge-query协议独验活跃MCP，查询后恢复。configure后按第2节整合根指南，升级同步technology_stack。
 
-CLI0.7的help是命令参数依据：知识pull仅下载，use才固定项目选择；模拟器用`--version`；0.6旧参数见history。长任务托管模式须明确选择，默认直接执行，不能用完整P项请求推定获授权启动额外Agent角色；在线SGS素材生成须在对应资源任务确认输入、预算与许可，工具安装不等于生成／登录／发布授权。
+CLI 0.7参数以help为准：知识pull下载、use固定项目选择，模拟器用`--version`，0.6旧参见history。默认直接执行；托管长任务或额外Agent须明确选择。在线SGS生成前确认输入、预算及许可。工具安装不授权生成、登录或发布。
