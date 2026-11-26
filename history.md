@@ -79,6 +79,23 @@ debug SHA-256 `b5e2a68fffd97ab6ffc71c960e3d728a2cd1252fbfc3040e323118dd39077492`
 
 第二轮用同一APK。记录匿名编号、实际包摘要、任务、是否独立完成、卡点／原话、所用帮助、操作或舒适度问题、复测结果及未测原因。先让试用者独立操作，之后再给提示；不适即停止。分别记录学习理解与视觉／操作反馈，首轮的裁切、遮挡、图例问题及新增KNN都要覆盖。发现阻断项后在对应版本修正并复测，再决定候选内容冻结。此表为待执行脚本。
 
+## P15 本地发布候选 RC1
+
+11-27。P14 准备提交为 `e52129f`。从此提交建立 `phase/p15-release-candidate`。用户选用独立本地候选签名。以 `git archive` 导出产品源码提交 `d63bb1ea09722879ffa3b82cdb31a590219c8dbf`，在空目录用离线 Gradle 禁用构建缓存，52 个任务实际执行，随后签名此次构建。后续修改限验收脚本、说明及效果图。
+
+| RC1 产物 | 已核对的值 |
+| --- | --- |
+| 文件与版本 | `app/build/outputs/p15/Dimensional-Traces-0.1.0-rc1.apk`，35,465,691 字节，`com.lcy.spatiallearning`，versionCode 2，min／target API 35，arm64-v8a。 |
+| 签名 APK SHA-256 | `c1e3e02dba30e8701168e4d035f605fb9834b6700756f6186f5a23a1e770530f`。安装后由 Package Manager 定位的 base.apk 摘要相同。 |
+| 签名前 APK SHA-256 | `c8a9b722c9fe4128a8f6e9cb9a5a9e74bd8a12e8a8044146993809f71caa9012`。 |
+| 公共签名证书 SHA-256 | `967c4da9eb3ed08cc701ef879b0823535e2eddab810fcd1dea5763029636586a`。RSA 3072、APK Signature Scheme v3 验证通过，APK 通过 `zipalign -c -P 16 4` 检查。 |
+
+releaseRuntimeClasspath 严格锁定 129 个模块版本（含平台元数据）。重新解析的 95 个唯一外部制品与包内清单逐一比 SHA-256，66 条原始声明对应两份全文。唯一 ARM64 原生库与 AndroidX Graphics Path 1.0.1 的 AAR 成员逐字节相同。46 个源资源与签名包逐件相同，另有两份构建器生成的 baseline profile。包内提供原创资源表、第三方清单和许可。发布 Manifest 只申请应用内部签名级权限，禁用备份，应用不可调试。验证器能拒绝额外资产和缺失制品。
+
+专用 PICO OS 6.2 模拟器（系统构建 6.2.0、Android 16／API 36）飞行模式、Wi-Fi 关闭且无默认网络时首装。三课均从「开始探索」进入。投影查看「同一个落点」和数据窗，映射调 t=1 后符合目标 8/8，KNN 从 K=1 改到 3，再把横轴尺度改到 0.50，预测 A→B→A。强停重开后续到第 4 步，保留三票投 A 与已通过的一道自检，三门课程卡均显示「继续探索」。第一次验收在设置第一页查找学习记录失败；按实际窗口翻至第二页，在空白安装上完整复跑通过。四张 1920×1080 原生视场见 [README](README.md)。测试恢复飞行模式与 Wi-Fi 后，关闭并清理此次专用 AVD；原开发模拟器继续运行。
+
+core／app／Python 测试 60／136／48 项通过。debug、release、androidTest 构建通过，lint 为 0 错／13 警／1 提示，Spatial 静态核查为 0 错／0 警。两变体资源回归覆盖 46 个源资源、23 段旁白。包、签名、Manifest 和断网复跑回执在 `app/build/reports/p15-rc1/{package.json,signature.txt,manifest.xml,device-final/verification.json}`。此前 30 分钟长测属于 P13。P14 的头显操作、性能与第二轮试用待实测，若导致改包，按新版本重签并复验。
+
 ## 下一步
 
-P14待免费兼容头显，验佩戴、手势／手柄、可读性和帧时间，再做第二轮试用。等待期间可准备P15-T01。A00-T02待线下参赛与费用决定。
+P14 待免费兼容头显与可用时段，带同一 RC1 按现场执行单验佩戴、输入、可读性和帧时间，再做第二轮试用。等待期间可准备 P16-T01。A00-T02 待线下参赛与费用决定。

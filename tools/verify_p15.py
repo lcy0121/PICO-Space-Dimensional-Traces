@@ -71,7 +71,8 @@ def verify(apk, inventory):
             require(bundle.read('assets/' + key) == file.read_bytes(), 'Asset differs: ' + key)
         extra = {p for p in paths if p.startswith('assets/') and not p.endswith('/')
                  and p.removeprefix('assets/') not in source}
-        require(extra <= {'assets/dexopt/baseline.prof', 'assets/dexopt/baseline.profm'}, f'Unlisted assets: {extra}')
+        unlisted = extra - {'assets/dexopt/baseline.prof', 'assets/dexopt/baseline.profm'}
+        require(not unlisted, f'Unlisted assets: {sorted(unlisted)}')
         require({p for p in paths if p.endswith('.so')} == native.keys(), 'Unexpected packaged native libraries')
         require(not any(p.lower().endswith(('.ttf', '.otf', '.woff', '.woff2')) for p in paths), 'Unlisted packaged font')
         for key, n in native.items():

@@ -37,7 +37,7 @@ A00-T04于2026-11-15验证下列持久安装。安装、诊断和故障恢复细
 
 新登录shell核过JAVA_HOME、ANDROID_HOME、PICO_HOME和PATH。`~/.pico/config.json` 指向 `~/Library/PICO/sdk`，忽略的 `.pico-env.json` 选择spatial／knowledge 6.2。CLI管理的技能与 `.pico/` 留在本机。当时root doctor为PARTIAL、errors=[]（perf、Unity入口及context提示）；setup报告安装Unity CLI 1.0.0，未找到入口。6.2 Editor GUI待验证，6.1 GUI与P03–P08 Codegen失败记录见历史。
 
-P15 的 versionCode 为2，debug 为 `0.1.0-dev`，release 为 `0.1.0-rc1`。A00-T07及以前开发版的versionCode为1。直接依赖、BOM和Wrapper校验和固定；[发布运行时锁](app/gradle.lockfile)采用严格模式。debug／release各95种外部物理artifact（96条解析记录含重复项，计入项目core共97条）。坐标、摘要、告知映射见[运行时清单](app/src/main/assets/legal/dependencies.json)。P15复核最终release包。
+P15 的 versionCode 为2，debug 为 `0.1.0-dev`，release 为 `0.1.0-rc1`。A00-T07及以前开发版的versionCode为1。直接依赖、BOM和Wrapper校验和固定；[发布运行时锁](app/gradle.lockfile)采用严格模式。debug／release各95种外部物理artifact（96条解析记录含重复项，计入项目core共97条）。坐标、摘要、告知映射见[运行时清单](app/src/main/assets/legal/dependencies.json)。签名 RC1 的最终 APK 已逐件核对。
 
 来源：[CLI0.7.0](https://www.npmjs.com/package/@picoxr/pico-cli/v/0.7.0)、[Stage模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)、[AGP8.13兼容要求](https://developer.android.com/build/releases/agp-8-13-0-release-notes)、[Gradle8.13校验和](https://services.gradle.org/distributions/gradle-8.13-bin.zip.sha256)。失败／恢复／安装摘要见history。
 
@@ -57,9 +57,9 @@ CLI 0.7长任务为可选编排；Three.js迁移面向已有WebGL源，SGS为在
 | `app/src/main/kotlin/com/lcy/spatiallearning/` | `platform/` 启动，`content/` 载入并校验目录（含旧HomeStage），`state/` 集中归约，`data/` 编解码与原子存储，`spatial/` 管场景、输入、生命周期并保留P03原型。 |
 | 同包 `feature/`、`ui/`、`audio/` | hub／projection／mapping／distance／archive 分别呈现中枢、三课及档案。ui含窗口、主题、设置、退出与旧验证控件，audio管理播放与前后台释放。 |
 | `app/src/main/assets/` | content四份schema 1 JSON，legal许可清单与全文，models十一件GLB，audio二十五段M4A。 |
-| `art/p10/`、`media/`、`app/src/main/res/` | 十一份Blender源，十二张效果图（八张模拟器原图、两张原图局部、两张Blender图）。res含启动图标、六个P10操作图标、P12近邻图标、字符串与主题。 |
+| `art/p10/`、`media/`、`app/src/main/res/` | 十一份Blender源，十六张效果图（十二张模拟器原图、两张原图局部、两张Blender图）。res含启动图标、六个P10操作图标、P12近邻图标、字符串与主题。 |
 | `app/src/test/`、`app/src/androidTest/` | 内容／状态／存储／输入及呈现测试；设备探针P05StorageProbe、P07HierarchyProbe。 |
-| `tools/` | 数学参考、模型与音频生成，P03、P05–P10、P12–P13、窗口布局及A00空间契约／同名控件回归。 |
+| `tools/` | 数学参考、模型与音频生成，P03、P05–P10、P12–P13、窗口布局及A00空间契约／同名控件回归，P15候选包许可核对和断网首装验收。 |
 
 LaunchActivity是启动壳，SpatialApplication.onCreate调用 `launch(::mainApp)`。IO协程初始化共享学习服务与输入队列，DefaultStage经LearningAccess显示中枢或课程。Full（style=3）保留immersion及上下限100。Stage复用主内容、两标题、结果四个附件。Main声明INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、DISTANCE_DATA、ARCHIVE七窗。
 

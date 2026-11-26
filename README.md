@@ -6,19 +6,34 @@
 
 “维迹空间团队”的 [PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/) 参赛项目。用户与AI开发，同伴参与P10美术首稿。[私有仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces) · [MIT](LICENSE) · [第三方许可](THIRD_PARTY_NOTICES.md)
 
-![环轨观测站中枢，PICO模拟器原生视场](media/p12-three-topics.png)
+![RC1 模拟器原生中枢，黑石旁并列显示三个专题入口](media/p15-rc1-hub.png)
 
-新版正文见 [A00-T07 原像素局部](media/a07-projection-reading.png)。上图与 [KNN 尺度翻转](media/p12-knn-scale.png) 摄于 P12。P10 模拟器原图包括 [全站](media/p10-observatory.png)、[拱廊](media/p10-observation-bay.png)、[黑石](media/p10-monolith.png)、[档案窗](media/p10-archive-type.png)、[测角仪](media/p10-projection-instrument.png)、[双轴读数](media/p10-mapping-instrument.png)及[铭牌局部](media/p10-lesson-nameplates.png)。Blender 细节图见[轴承导轨](media/p10-chart-detail.png)和[光圈仪表](media/p10-optics-detail.png)。
+| 专题 | 步骤 | 自检 | RC1 实际画面（PICO OS 6.2 模拟器原图） |
+| --- | --- | --- | --- |
+| 投影与 PCA | 8 主线＋2 可选 | 重叠、重构、保留方差、迁移，另有可选零方差题 | [8 个样本投到 4 个位置](media/p15-rc1-projection.png) |
+| 显式特征映射 | 6 主线＋1 可选 | 抬升、分隔平面、原空间边界、迁移 | [抬升后，8 个样本全部符合目标](media/p15-rc1-mapping.png) |
+| 距离与 KNN | 6 主线 | 最近信标、多数票、尺度翻转、新查询点预测 | [K＝3、横轴尺度 0.50，三票投 A](media/p15-rc1-knn.png) |
 
-| 专题 | 步骤 | 自检 |
-| --- | --- | --- |
-| 投影与 PCA | 8 主线＋2 可选 | 重叠、重构、保留方差、迁移，另有可选零方差题 |
-| 显式特征映射 | 6 主线＋1 可选 | 抬升、分隔平面、原空间边界、迁移 |
-| 距离与 KNN | 6 主线 | 最近信标、多数票、尺度翻转、新查询点预测 |
+## 安装本地试用版 RC1
+
+向项目团队取得 `Dimensional-Traces-0.1.0-rc1.apk`。本工作区的成品位于 `app/build/outputs/p15/`。包名为 `com.lcy.spatiallearning`，versionCode 为 2，架构为 arm64-v8a，最低 Android API 35。目标为 PICO OS 6.2 起，当前已在 6.2 模拟器验证，兼容头显机型及佩戴效果待 P14 实测。
+
+在安装了 PICO CLI 的电脑上连接获准的测试设备或启动专用模拟器。将下例中的 APK 路径和设备 ID 换成实际值。先核对 SHA-256，正确值为 `c1e3e02dba30e8701168e4d035f605fb9834b6700756f6186f5a23a1e770530f`。
+
+```sh
+RC=app/build/outputs/p15/Dimensional-Traces-0.1.0-rc1.apk
+shasum -a 256 "$RC"
+pico-cli device list --format json
+DEVICE_ID=在这里填入列表中的设备ID
+pico-cli app install "$RC" --device "$DEVICE_ID"
+pico-cli app launch com.lcy.spatiallearning --device "$DEVICE_ID"
+```
+
+RC1 使用独立的本地试用签名。已有开发版的设备请保留原安装与存档，另选空白测试设备或专用模拟器。同签名候选包升级可在安装命令中加入 `--replace`。应用支持断网运行，随包资源说明可离线读取，命令为 `unzip -p "$RC" assets/legal/resources.txt`。
 
 ## 使用
 
-从黑石中枢选课或续学，按「上一步／下一步」浏览，也可从目录跳步。左侧做实验，右侧读坐标，中央窗口可滚动或翻页。观察和实验可分别复位。
+首次进入黑石中枢，任选一门课点「开始探索」。下次打开时选「继续上次探索」恢复最近的步骤与参数，也可以从三张课程卡分别续学。按「上一步／下一步」浏览，也可从目录跳步。左侧做实验，右侧读坐标，正文可滚动或翻页。观察和实验可分别复位。
 
 - **投影**　点选或按编号选样本，对照共享落点、重构与残差。数据窗列均值、中心化坐标与误差。看过PCA参考后回到手动平面再检查，反馈区分精确、近似和零方差。
 - **映射**　用预置、滑块或步进调抬升程度 t 和分隔高度 h。右板方块、球分别标出负、正类，浅框标预测正类。边界题的十字探针固定在 (2,0)。
@@ -27,7 +42,7 @@
 
 「检查」才记录尝试，回顾区分独立作答与使用帮助。离线免账号，重启回中枢续最近步骤和参数。保存失败可重试，损坏原件有备份，未知版本可保留原档退出。重置实验保留档案，清空进度须确认，卸载或清数据可能移除进度。
 
-投影与映射已完成首轮试用，三课已在模拟器同档离线走完。头显坐姿、手势／手柄、字号与深度、屏幕阅读器和性能待P14实测。
+投影与映射已完成首轮试用，三课已在 P13 模拟器同档离线走完。PCA 分类反例已延期。头显坐姿、手势／手柄、字号与深度、屏幕阅读器和性能待 P14 实测。[正文原像素局部](media/a07-projection-reading.png) · [早期中枢](media/p12-three-topics.png) · [KNN 早期实验](media/p12-knn-scale.png) · [美术与仪器图集](media/)
 
 ## 开发版构建与运行
 
@@ -58,6 +73,7 @@ pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 | --- | --- |
 | `verify_p07.py`、`verify_p08.py` | 两课全程；另装androidTest APK，`--smoke` 走短程。 |
 | `verify_p13.py` | `--case package` 核两包资源与release权限。`fresh-install`、`flow`、`soak` 在专用模拟器验断网首装、三课往返、连续30分钟。 |
+| `verify_p15.py`、`verify_p15_device.py` | 前者核签名 APK 内的资源、依赖与许可。后者在空白专用模拟器断网首装，核三课、KNN 翻转和重启续学。命令见[候选构建与核对](technology_stack.md#p15-候选构建与核对)。 |
 | `verify_p12.py` | KNN 全程、邻居与两次翻转、语音、新点预测及重启续学。 |
 | `verify_p09.py` | 默认收齐档案；`--learning-only` 零线索学习，`--visual-only` 核档案画面，`--protected-only` 核保护档退出。 |
 | `verify_panel_layout.py` | 三课摘要、七个辅助窗、正文翻页、样本清单、自检反馈及切窗。 |
