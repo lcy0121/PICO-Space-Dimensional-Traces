@@ -1,3 +1,5 @@
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -13,14 +15,16 @@ android {
         minSdk = 35
         targetSdk = 35
         testInstrumentationRunner = "com.lcy.spatiallearning.P05StorageProbe"
-        versionCode = 1
-        versionName = "0.1.0-dev"
+        versionCode = 2
+        versionName = "0.1.0"
 
         ndk { abiFilters.add("arm64-v8a") }
     }
 
     buildTypes {
+        debug { versionNameSuffix = "-dev" }
         release {
+            versionNameSuffix = "-rc1"
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -66,5 +70,24 @@ configurations.all {
         exclude("androidx.compose.ui", "ui-graphics")
         exclude("androidx.compose.ui", "ui-text")
         exclude("androidx.compose.foundation", "foundation")
+    }
+}
+
+val releaseRuntime = configurations.matching { it.name == "releaseRuntimeClasspath" }
+releaseRuntime.configureEach { resolutionStrategy.activateDependencyLocking() }
+dependencyLocking { lockMode.set(LockMode.STRICT) }
+
+// Preserve coordinates alongside the exact AAR/JAR files for the APK notice audit.
+tasks.register("releaseNoticeInputs") {
+    val inventory = layout.buildDirectory.file("reports/p15-notices/runtime.tsv")
+    doLast {
+        val rows = releaseRuntime.single().incoming.artifacts.artifacts.mapNotNull { artifact ->
+            val id = artifact.id.componentIdentifier as? ModuleComponentIdentifier
+            id?.let { "${it.group}:${it.module}:${it.version}\t${artifact.file.absolutePath}" }
+        }
+        inventory.get().asFile.apply {
+            parentFile.mkdirs()
+            writeText(rows.sorted().joinToString("\n", postfix = "\n"))
+        }
     }
 }

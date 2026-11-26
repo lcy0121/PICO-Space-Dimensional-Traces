@@ -1,0 +1,18 @@
+维迹 / Dimensional Traces · 离线资源与许可（2026-11-27）
+
+原创内容按项目 MIT 分发，全文见 project-license.txt。
+content/：四份原创 JSON，含三课讲解、七组枚举数据、练习、档案与结尾。
+models/：十一份原创 GLB，几何、材质和嵌入贴图取自项目 art/p10/ 的 Blender 5.3.0 源。
+audio/：station.m4a 和 signal.m4a 为程序合成音，另有二十三段普通话讲解。
+旁白根据步骤文本由 eSpeak NG（espeakng-loader 0.2.4）生成，以 FFmpeg 编码 AAC。
+应用使用系统字体。矢量启动图标及六个操作图标源自团队 P10 首稿，近邻图标由项目自制。
+
+应用基于 PICO 官方 Stage templates 6.1.0 改编，运行时使用 Spatial SDK 6.2.8。
+PICO Immersive Pte. Ltd. and its affiliates. All rights reserved.
+PICO SDK License Terms: https://developer.picoxr.com/document/distribute/sdk-license-terms/
+工具包原文见 pico-spatial-tools-license.txt，组件原声明保存在 notices/。
+2026-11-10，官方澄清本项目采用的工具链版本无需另签 NDA。
+
+dependencies.json 逐项列出制品坐标、摘要、许可及原始声明位置。
+nativeLibraries 标明 AndroidX Graphics Path 1.0.1 的 ARM64 原生库、上游版权及对应的 Apache-2.0 全文。
+相对资源目录均位于 APK 的 assets/，原生库在 lib/arm64-v8a/。

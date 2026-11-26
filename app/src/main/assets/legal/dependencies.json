@@ -1722,5 +1722,18 @@
       ],
       "embeddedNotices": []
     }
+  ],
+  "nativeLibraries": [
+    {
+      "path": "lib/arm64-v8a/libandroidx.graphics.path.so",
+      "coordinate": "androidx.graphics:graphics-path:1.0.1",
+      "origin": "jni/arm64-v8a/libandroidx.graphics.path.so",
+      "sha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+      "copyright": "2006, 2013, 2017, 2022 The Android Open Source Project",
+      "license": "Apache-2.0",
+      "licenseFile": "notices/809fa1ed21450f59827d.txt",
+      "source": "https://android.googlesource.com/platform/frameworks/support/+/8a05a22af450d589ef911d772a001a49dcb05b71/graphics/graphics-path/src/main/cpp/",
+      "verifiedOn": "2026-11-27"
+    }
   ]
 }

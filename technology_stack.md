@@ -37,7 +37,7 @@ A00-T04于2026-11-15验证下列持久安装。安装、诊断和故障恢复细
 
 新登录shell核过JAVA_HOME、ANDROID_HOME、PICO_HOME和PATH。`~/.pico/config.json` 指向 `~/Library/PICO/sdk`，忽略的 `.pico-env.json` 选择spatial／knowledge 6.2。CLI管理的技能与 `.pico/` 留在本机。当时root doctor为PARTIAL、errors=[]（perf、Unity入口及context提示）；setup报告安装Unity CLI 1.0.0，未找到入口。6.2 Editor GUI待验证，6.1 GUI与P03–P08 Codegen失败记录见历史。
 
-`versionCode=1`、`versionName=0.1.0-dev`，本机debug签名；直接依赖、BOM及Wrapper校验和固定，无Gradle依赖锁。debug／release各95种外部物理artifact（96条解析记录含重复项，计入项目core共97条）。坐标、摘要、告知映射见[运行时清单](app/src/main/assets/legal/dependencies.json)。P15复核最终release包。
+P15 的 versionCode 为2，debug 为 `0.1.0-dev`，release 为 `0.1.0-rc1`。A00-T07及以前开发版的versionCode为1。直接依赖、BOM和Wrapper校验和固定；[发布运行时锁](app/gradle.lockfile)采用严格模式。debug／release各95种外部物理artifact（96条解析记录含重复项，计入项目core共97条）。坐标、摘要、告知映射见[运行时清单](app/src/main/assets/legal/dependencies.json)。P15复核最终release包。
 
 来源：[CLI0.7.0](https://www.npmjs.com/package/@picoxr/pico-cli/v/0.7.0)、[Stage模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)、[AGP8.13兼容要求](https://developer.android.com/build/releases/agp-8-13-0-release-notes)、[Gradle8.13校验和](https://services.gradle.org/distributions/gradle-8.13-bin.zip.sha256)。失败／恢复／安装摘要见history。
 
@@ -176,3 +176,22 @@ SDK 6.2.8按宿主根x/y线性换算公开边界。正式场景用公开scale3D(
 设备报告按用例核原存档、Wi-Fi与普通启动。P09及后续课程共用备份还原，读取原件或写备份失败会记录原因、保全结果与普通启动。P13同一PID完成58轮、1,808.39秒的OS 6.2模拟器长测，P14验头显与屏幕阅读器。
 
 发布须留 APK、Commit ID，复核最终权限、依赖闭包、原生库与素材许可。开发Python不入包。告知与Git授权分别见THIRD_PARTY_NOTICES和AGENTS。
+
+
+### P15 候选构建与核对
+
+在干净的源码提交上执行。release 默认产出未签名 APK。候选采用单独的本地试用证书，签名材料由持有人在仓库外保存。以下环境变量分别指定签名库和仅持有人可读的密码文件，命令不需要在命令行填写密码。使用同一证书可覆盖安装同包名的上一版候选。
+
+```sh
+./gradlew --offline :app:assembleRelease :app:releaseNoticeInputs
+mkdir -p app/build/outputs/p15
+BT="$ANDROID_HOME/build-tools/35.0.0"
+RC=app/build/outputs/p15/Dimensional-Traces-0.1.0-rc1.apk
+"$BT/apksigner" sign --ks "$DT_RC_KEYSTORE" --ks-key-alias candidate --ks-pass "file:$DT_RC_PASS_FILE" --v4-signing-enabled false --out "$RC" app/build/outputs/apk/release/app-release-unsigned.apk
+"$BT/apksigner" verify --verbose --print-certs "$RC"
+"$BT/zipalign" -c -P 16 4 "$RC"
+python3 tools/verify_p15.py --apk "$RC"
+shasum -a 256 "$RC"
+```
+
+releaseNoticeInputs 从锁定的 Gradle 配置输出制品位置到本机 build 目录。verify_p15 逐件核 SHA-256、内嵌声明、项目资源、原生库和包内许可。免调试权限的设备用例在空白专用模拟器运行 `python3 tools/verify_p15_device.py --device 设备ID --avd 专用AVD名 --apk 候选APK --out 新报告目录`。脚本断网首装，经公开界面操作三课、强停检查续学，最后恢复模拟器网络。

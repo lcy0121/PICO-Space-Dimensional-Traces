@@ -1,0 +1,117 @@
+"""Exercise the signed candidate on a named, empty PICO emulator using public UI only."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+
+from verify_p09 import PACKAGE
+from verify_p12 import LessonDriver, CONTROLS, TITLE, choose, next_step
+from verify_p13 import airplane, verify_offline
+
+
+def exercise(d):
+    for title in ('投影与PCA', '显式非线性特征映射', TITLE):
+        d.expect(title + '  ·  开始探索')
+    d.picture('hub')
+    d.click_after_transition('投影与PCA  ·  开始探索')
+    next_step(d, '2 / 10 · 同一个落点')
+    d.picture('projection')
+    d.click('投影数据')
+    d.expect('关闭投影数据')
+    d.click('关闭投影数据')
+    d.click('返回中枢')
+    d.click_after_transition('显式非线性特征映射  ·  开始探索')
+    next_step(d, '2 / 7 · 改变特征表示')
+    d.click('实验控制')
+    d.click('对照', role=None)
+    d.click('t=1.000', scroll=CONTROLS)
+    d.click('关闭控制')
+    d.expect('符合目标 8/8')
+    d.picture('mapping')
+    d.click('返回中枢')
+    d.click_after_transition(TITLE + '  ·  开始探索')
+    d.click('实验控制')
+    choose(d, 'A1，预测 A 类')
+    d.click('关闭控制')
+    d.expect('A 类 1 票 · B 类 0 票 · 预测 A')
+    next_step(d, '2 / 6 · 读懂距离排序')
+    next_step(d, '3 / 6 · 改变邻居数')
+    d.click('实验控制')
+    d.click('参数', role=None)
+    d.click('K=3', scroll=CONTROLS)
+    d.click('关闭控制')
+    d.expect('A 类 1 票 · B 类 2 票 · 预测 B')
+    next_step(d, '4 / 6 · 改变度量尺度')
+    d.click('实验控制')
+    d.click('参数', role=None)
+    d.click('尺度 ×0.50', scroll=CONTROLS)
+    d.click('关闭控制')
+    d.expect('A 类 3 票 · B 类 0 票 · 预测 A')
+    d.picture('knn')
+    d.stop()
+    d.launch()
+    d.click_after_transition('继续上次探索')
+    d.expect('4 / 6 · 改变度量尺度')
+    d.expect('A 类 3 票 · B 类 0 票 · 预测 A')
+    d.click('设置')
+    d.expect('距离与 KNN：浏览 4 步，通过 1 道自检')
+    d.click('关闭设置')
+    d.click('返回中枢')
+    for title in ('投影与PCA', '显式非线性特征映射', TITLE):
+        d.expect(title + '  ·  继续探索')
+
+
+def verify(device, avd, apk, out):
+    if not device.startswith('emulator-'):
+        raise ValueError('A dedicated emulator is required')
+    actual = subprocess.check_output(['adb', '-s', device, 'emu', 'avd', 'name'], text=True).splitlines()[0]
+    if actual != avd:
+        raise ValueError(f'Expected AVD {avd}, found {actual}')
+    out.mkdir(parents=True, exist_ok=False)
+    d = LessonDriver(device, out)
+    if 'package:' + PACKAGE in d.shell('pm', 'list', 'packages', PACKAGE).stdout.splitlines():
+        raise ValueError('Use an empty dedicated AVD; existing installs are preserved')
+    wifi = d.shell('settings', 'get', 'global', 'wifi_on').stdout.strip()
+    flight = d.shell('settings', 'get', 'global', 'airplane_mode_on').stdout.strip()
+    if wifi not in ('0', '1') or flight not in ('0', '1'):
+        raise ValueError('Unknown initial network state')
+    sha = hashlib.sha256(apk.read_bytes()).hexdigest()
+    result = dict(passed=False, avd=avd, device=device, apkSha256=sha, networkRestored=False)
+    try:
+        airplane(d, True)
+        d.shell('svc', 'wifi', 'disable')
+        verify_offline(d)
+        d.cli('app', 'install', str(apk.resolve()))
+        base, = [x.removeprefix('package:') for x in d.shell('pm', 'path', PACKAGE).stdout.splitlines() if x.endswith('/base.apk')]
+        result['installedSha256'] = d.shell('sha256sum', base).stdout.split()[0]
+        if result['installedSha256'] != sha:
+            raise ValueError('Installed APK does not match candidate')
+        d.launch()
+        exercise(d)
+        verify_offline(d)
+        result['checksPassed'] = True
+    except Exception as e:
+        result['error'] = str(e)
+        raise
+    finally:
+        try:
+            airplane(d, flight == '1')
+            d.shell('svc', 'wifi', 'enable' if wifi == '1' else 'disable')
+            result['networkRestored'] = d.shell('settings', 'get', 'global', 'wifi_on').stdout.strip() == wifi
+            if not result['networkRestored']:
+                raise RuntimeError('Could not restore emulator Wi-Fi')
+            result['passed'] = result.get('checksPassed', False)
+        finally:
+            result['records'] = d.records
+            (out / 'verification.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--device', required=True)
+    parser.add_argument('--avd', required=True)
+    parser.add_argument('--apk', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    args = parser.parse_args()
+    verify(args.device, args.avd, args.apk, args.out)

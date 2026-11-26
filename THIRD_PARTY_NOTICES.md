@@ -28,6 +28,8 @@ Stage模板6.1.0，运行时SDK 6.2.8。debug／release各95个唯一外部制�
 
 许可按缓存POM和AAR／JAR原文核对。Guava继承自父POM `guava-parent:26.0-android` 的Apache-2.0。PICO衍生的 `com.pico.spatial.ui.foundation:foundation-android` 及 `com.pico.spatial.ui:{ui-android,ui-graphics-android,ui-text-android}` 均为2.1.2，POM列Apache-2.0，AAR另附PICO专有声明，两者均保留。其余7个PICO 6.2.8组件按SDK条款登记。
 
+RC1 的 ARM64 原生库仅有 `libandroidx.graphics.path.so`，来自 AndroidX Graphics Path 1.0.1，逐字节对应 AAR 内 `jni/arm64-v8a/` 成员。Copyright 2006、2013、2017、2022 The Android Open Source Project，Apache-2.0。包内 `assets/legal/dependencies.json` 的 `nativeLibraries` 记录来源、SHA-256 和许可全文位置。[1.0.1 发布源码](https://android.googlesource.com/platform/frameworks/support/+/8a05a22af450d589ef911d772a001a49dcb05b71/graphics/graphics-path/src/main/cpp/) · [资源署名](app/src/main/assets/legal/resources.txt)
+
 工具包保留旧NDA原文。2026-11-10官方确认本项目版本的CLI、Spatial SDK及工具链正式外发、无需签NDA，A00-T03关闭。独立素材按各自许可。[答复记录](history.md)
 
 ## 4. 仅开发／构建工具
