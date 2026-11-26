@@ -213,6 +213,98 @@
         "t=1时可在0.25（不含）与2.25（含）之间选高度，例如1。"
       ],
       "explanation": "先看内圈最高的点和外圈最低的点，再选能分开两圈的高度。"
+    },
+    {
+      "id": "distance.nearest",
+      "lesson": "DISTANCE",
+      "datasetId": "KNN_BEACONS",
+      "kind": "KNN_PREDICTION",
+      "prompt": "K=1 时，哪颗信标给查询点投票？",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A1，预测 A 类"
+        },
+        {
+          "id": "B",
+          "text": "B1，预测 B 类"
+        }
+      ],
+      "correctChoice": "A",
+      "hints": [
+        "比较各点到十字的直线长度。",
+        "A1 离原点 0.75，B1 的距离略大于 1。"
+      ],
+      "explanation": "最近的是 A1，距离 0.75，唯一的一票给 A。"
+    },
+    {
+      "id": "distance.majority",
+      "lesson": "DISTANCE",
+      "datasetId": "KNN_BEACONS",
+      "kind": "KNN_VOTE",
+      "prompt": "调到 K=3、尺度 1。哪两颗新增信标决定了多数？",
+      "choices": [
+        {
+          "id": "twoB",
+          "text": "B1 和 B2 加入，B 类占两票"
+        },
+        {
+          "id": "closest",
+          "text": "A1 最近，因此它独自决定结果"
+        }
+      ],
+      "correctChoice": "twoB",
+      "hints": [
+        "保留 A1，再看排序第二、第三的类别。",
+        "普通 KNN 每个入选邻居各有一票。"
+      ],
+      "explanation": "A1、B1、B2 入选，A 一票、B 两票；最近的 A1 仍在其中。"
+    },
+    {
+      "id": "distance.rescale",
+      "lesson": "DISTANCE",
+      "datasetId": "KNN_BEACONS",
+      "kind": "KNN_SCALE",
+      "prompt": "调到 K=3、横轴 ×0.5。哪个变化解释了预测？",
+      "choices": [
+        {
+          "id": "metric",
+          "text": "A2、A3 的加权距离变短，进入前三"
+        },
+        {
+          "id": "labels",
+          "text": "B1、B2 的训练标签变成了 A"
+        }
+      ],
+      "correctChoice": "metric",
+      "hints": [
+        "比较左右两图。横坐标乘以尺度后再计算距离。",
+        "查前三名，原先的 B1 和 B2 是否还在其中？"
+      ],
+      "explanation": "A1、A2、A3 成为最近三颗。尺度改变了距离排序，五颗信标的标签始终相同。"
+    },
+    {
+      "id": "distance.new_query",
+      "lesson": "DISTANCE",
+      "datasetId": "KNN_BEACONS",
+      "kind": "KNN_PREDICTION",
+      "prompt": "新查询点 (0, −0.85)，K=3。哪组邻居与预测相符？",
+      "choices": [
+        {
+          "id": "B",
+          "text": "B2 最近，预测 B 类"
+        },
+        {
+          "id": "A",
+          "text": "B2、A1、A3 入选，预测 A 类"
+        }
+      ],
+      "correctChoice": "A",
+      "hints": [
+        "先找最靠近新十字的信标，再找另外两个。",
+        "第二和第三近的邻居也各有一票。"
+      ],
+      "explanation": "B2 最近，但 A1 和 A3 各投一票，A 以二比一获胜。"
     }
   ]
 }

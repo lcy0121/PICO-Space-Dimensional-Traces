@@ -64,7 +64,7 @@ class ArchiveStateTest {
     @Test fun schemaTwoRoundTripKeepsFragmentsButDropsTemporaryMatchingAndRoute() {
         val s=apply(solve(r.initial(),projection),LearningAction.OpenArchiveClue(mapping),LearningAction.HintArchive(mapping))
         val codec=ProgressCodec(r);val bytes=codec.encode(SavedProgress.from(s))
-        assertTrue(bytes.toString(Charsets.UTF_8).contains("\"schemaVersion\":3"))
+        assertTrue(bytes.toString(Charsets.UTF_8).contains("\"schemaVersion\":4"))
         val restored=(codec.decode(bytes) as DecodedProgress.Ready).progress.state
         assertEquals(s.clues,restored.clues);assertNull(restored.archive.clueId);assertNull(restored.currentLesson)
         assertEquals(0,restored.archive.hintsUsed)

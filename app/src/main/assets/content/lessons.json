@@ -198,9 +198,110 @@
     },
     {
       "id": "DISTANCE",
-      "title": "距离与KNN",
-      "available": false,
-      "steps": []
+      "title": "距离与 KNN",
+      "available": true,
+      "steps": [
+        {
+          "id": "distance.entry",
+          "datasetId": "KNN_BEACONS",
+          "text": "近邻观测台收到一个未知信标。青色方块属于 A 类，金色圆点属于 B 类，十字是待分类的位置。先找最近的一颗，再猜未知信标属于哪一类。",
+          "adjustable": false,
+          "basis": "XY",
+          "amount": 0,
+          "height": 4,
+          "k": 1,
+          "xScale": 1,
+          "query": [
+            0,
+            0
+          ],
+          "optional": false,
+          "exerciseId": "distance.nearest"
+        },
+        {
+          "id": "distance.ranking",
+          "datasetId": "KNN_BEACONS",
+          "text": "打开距离排序，点选一个信标，对照两轴坐标。横纵差分别平方、相加再开方，就是两点间的直线距离。试着按列表顺序找出前三颗。",
+          "adjustable": false,
+          "basis": "XY",
+          "amount": 0,
+          "height": 4,
+          "k": 1,
+          "xScale": 1,
+          "query": [
+            0,
+            0
+          ],
+          "optional": false
+        },
+        {
+          "id": "distance.vote",
+          "datasetId": "KNN_BEACONS",
+          "text": "保持信标位置和尺度不动，将 K 从一改为三。逐个读出新加入的邻居，数一数它们各投给哪一类，再解释预测为什么翻转。",
+          "adjustable": true,
+          "basis": "XY",
+          "amount": 0,
+          "height": 4,
+          "k": 1,
+          "xScale": 1,
+          "query": [
+            0,
+            0
+          ],
+          "optional": false,
+          "exerciseId": "distance.majority"
+        },
+        {
+          "id": "distance.scale",
+          "datasetId": "KNN_BEACONS",
+          "text": "保持 K 为三。将横轴尺度从一调为零点五，左图的水平距离缩短，右图保留原坐标。观察等距线、距离排序和票数，找出回到邻域的两颗信标。",
+          "adjustable": true,
+          "basis": "XY",
+          "amount": 0,
+          "height": 4,
+          "k": 3,
+          "xScale": 1,
+          "query": [
+            0,
+            0
+          ],
+          "optional": false,
+          "exerciseId": "distance.rescale"
+        },
+        {
+          "id": "distance.transfer",
+          "datasetId": "KNN_BEACONS",
+          "text": "现在把查询点移到纵坐标负零点八五，尺度恢复为一，取三个邻居。先选出你的预测和投票依据，提交后再核对距离线与票数。",
+          "adjustable": false,
+          "basis": "XY",
+          "amount": 0,
+          "height": 4,
+          "k": 3,
+          "xScale": 1,
+          "query": [
+            0,
+            -0.85
+          ],
+          "optional": false,
+          "exerciseId": "distance.new_query"
+        },
+        {
+          "id": "distance.debrief",
+          "datasetId": "KNN_BEACONS",
+          "text": "同一查询点，改变邻居数或度量尺度，都可能改变类别。试着用最近的具名信标解释一次翻转，再把 K 调到五，看看全体投票的结果。",
+          "adjustable": true,
+          "basis": "XY",
+          "amount": 0,
+          "height": 4,
+          "k": 3,
+          "xScale": 1,
+          "query": [
+            0,
+            0
+          ],
+          "optional": false
+        }
+      ]
     }
   ],
   "clues": [

@@ -25,8 +25,9 @@ class LearningReducer(val catalog: ContentCatalog) {
         return try { when(action) {
             is LearningAction.InspectSample -> {
                 val data=current?.let { catalog.datasets.getValue(it.datasetId) }
-                if(s.currentLesson !in setOf(LessonId.PROJECTION,LessonId.MAPPING) || data==null || action.index !in data.points.indices) invalid("Invalid sample")
+                if(s.currentLesson == null || data==null || action.index !in data.points.indices) invalid("Invalid sample")
                 else if(s.currentLesson==LessonId.PROJECTION) s.copy(projection=s.projection.copy(sample=action.index))
+                else if(s.currentLesson==LessonId.DISTANCE) s.copy(distance=s.distance.copy(sample=action.index))
                 else s.copy(mapping=MappingInspection(action.index))
             }
             is LearningAction.PreviewPca -> {
@@ -42,13 +43,13 @@ class LearningReducer(val catalog: ContentCatalog) {
                 val st=if(action.stepId==null) l.steps.first() else l.steps.firstOrNull { it.id==action.stepId } ?: return invalid("Unknown step")
                 val old=s.lessons.getValue(l.id)
                 val visited=java.util.Collections.unmodifiableSet(old.visited+st.id)
-                commit(s.copy(currentLesson=l.id,lastLesson=l.id,observation=ObservationState(),projection=ProjectionInspection(),mapping=MappingInspection(),archive=ArchiveInspection(),feedback=null,
+                commit(s.copy(currentLesson=l.id,lastLesson=l.id,observation=ObservationState(),projection=ProjectionInspection(),mapping=MappingInspection(),distance=DistanceInspection(),archive=ArchiveInspection(),feedback=null,
                     lessons=immutable(s.lessons+(l.id to old.copy(stepId=st.id,parameters=st.initial,visited=visited)))))
             }
             is LearningAction.Continue -> {
                 val id=action.lesson ?: s.lastLesson ?: return s
                 if(catalog.lessons[id]?.available!=true) return invalid("Topic unavailable")
-                commit(s.copy(currentLesson=id,lastLesson=id,observation=ObservationState(),projection=ProjectionInspection(),mapping=MappingInspection(),archive=ArchiveInspection(),feedback=null))
+                commit(s.copy(currentLesson=id,lastLesson=id,observation=ObservationState(),projection=ProjectionInspection(),mapping=MappingInspection(),distance=DistanceInspection(),archive=ArchiveInspection(),feedback=null))
             }
             is LearningAction.Observe -> if(action.yaw.isFinite() && action.pitch.isFinite())
                 s.copy(observation=ObservationState(action.yaw.coerceIn(-60.0,60.0),action.pitch.coerceIn(-35.0,35.0))) else invalid("Invalid observation")
@@ -56,6 +57,7 @@ class LearningReducer(val catalog: ContentCatalog) {
             is LearningAction.SetParameters -> {
                 if(current==null || progress==null || !current.adjustable) return invalid("Parameters locked in this step")
                 val p=action.value
+                if(!p.knn.valid() || (s.currentLesson!=LessonId.DISTANCE && p.knn!=KnnSettings())) return invalid("近邻数或尺度超出范围")
                 if(!p.amount.isFinite() || p.amount !in 0.0..1.0 || !p.height.isFinite() || p.height !in -1.0..12.0) return invalid("Parameters outside limits")
                 val normalized=p.copy(basis=orthonormalBasis(p.basis))
                 commit(update(progress.copy(parameters=normalized)).copy(projection=s.projection.copy(previewPca=false)))
@@ -75,18 +77,19 @@ class LearningReducer(val catalog: ContentCatalog) {
                 if(s.currentLesson==LessonId.PROJECTION && s.projection.previewPca) return invalid("请先返回手动结果，再检查自己的平面。")
                 if(exercise==null || progress==null) return invalid("No exercise")
                 val old=progress.exercises[exercise.id] ?: ExerciseProgress()
-                val feedback=grade(exercise,progress.parameters,old.answer,old.selectedSamples)
+                val feedback=grade(current,exercise,progress.parameters,old.answer,old.selectedSamples)
                 val correct=feedback.isSuccessful
-                val marked=old.copy(attempts=(old.attempts+1).coerceAtMost(1_000_000),solved=old.solved||correct,
+                val reveal = exercise.kind==ExerciseKind.KNN_PREDICTION && old.answer!=null
+                val marked=old.copy(explanationViewed=old.explanationViewed || (reveal && !correct), attempts=(old.attempts+1).coerceAtMost(1_000_000),solved=old.solved||correct,
                     independentCorrect=old.independentCorrect||(correct && old.hintsUsed==0 && !old.explanationViewed),
                     afterExplanationCorrect=old.afterExplanationCorrect||(correct && old.explanationViewed))
-                commit(update(progress.copy(exercises=immutable(progress.exercises+(exercise.id to marked)))).copy(feedback=feedback))
+                commit(update(progress.copy(exercises=immutable(progress.exercises+(exercise.id to marked)))).copy(feedback=feedback,distance=s.distance.copy(revealed=reveal)))
             }
-            LearningAction.Retry -> changeExercise { it.copy(answer=null,selectedSamples=emptyList()) }
+            LearningAction.Retry -> changeExercise { it.copy(answer=null,selectedSamples=emptyList()) }.copy(distance=s.distance.copy(revealed=false))
             LearningAction.Hint -> changeExercise { it.copy(hintsUsed=(it.hintsUsed+1).coerceAtMost(exercise!!.hints.size)) }
-            LearningAction.Explain -> changeExercise { it.copy(explanationViewed=true) }
-            LearningAction.ResetExperiment -> if(current==null || progress==null) s else commit(update(progress.copy(parameters=current.initial)).copy(projection=ProjectionInspection(),mapping=MappingInspection()))
-            LearningAction.ReturnHub -> commit(s.copy(currentLesson=null,observation=ObservationState(),projection=ProjectionInspection(),mapping=MappingInspection(),archive=ArchiveInspection(),feedback=null))
+            LearningAction.Explain -> changeExercise { it.copy(explanationViewed=true) }.copy(distance=s.distance.copy(revealed=exercise?.kind==ExerciseKind.KNN_PREDICTION))
+            LearningAction.ResetExperiment -> if(current==null || progress==null) s else commit(update(progress.copy(parameters=current.initial)).copy(projection=ProjectionInspection(),mapping=MappingInspection(),distance=DistanceInspection()))
+            LearningAction.ReturnHub -> commit(s.copy(currentLesson=null,observation=ObservationState(),projection=ProjectionInspection(),mapping=MappingInspection(),distance=DistanceInspection(),archive=ArchiveInspection(),feedback=null))
             is LearningAction.ReviewArchive -> if(s.archive.clueId==action.id && action.id in s.clues)
                 s.copy(archive=s.archive.copy(review=true,result=null)) else s
             LearningAction.ReadArchiveEnding -> if(archiveComplete(catalog.archive.fragments.keys,s.clues.keys)) s.copy(archive=ArchiveInspection(showEnding=true)) else s
@@ -119,10 +122,20 @@ class LearningReducer(val catalog: ContentCatalog) {
             LearningAction.ClearAll -> initial().copy(revision=Math.addExact(s.revision,1))
         } } catch(e: MathInputException) { s.copy(feedback=AssessmentResult.InvalidInput(e.code,e.message.orEmpty())) }
     }
-    private fun grade(e: Exercise,p: Parameters,answer: String?,selected: List<Int>): AssessmentResult {
+    private fun grade(step: Step,e: Exercise,p: Parameters,answer: String?,selected: List<Int>): AssessmentResult {
         if(answer==null) return AssessmentResult.InvalidInput(MathError.PARAMETER_OUT_OF_RANGE,"Choose an answer first")
         val d=catalog.datasets.getValue(e.datasetId)
         if(e.kind==ExerciseKind.MAPPING_PREDICTION) return assessMapping(e.probe!!,p.amount,p.height,answer=="positive")
+        if(e.lesson == LessonId.DISTANCE) {
+            val result = classifyNeighbors(d.beacons(),step.query!!,p.knn)
+            val matches = when(e.kind) {
+                ExerciseKind.KNN_PREDICTION -> answer == result.prediction
+                ExerciseKind.KNN_VOTE -> p.knn == KnnSettings(3,1.0) && result.votesB == 2 && answer == e.correctChoice
+                ExerciseKind.KNN_SCALE -> p.knn == KnnSettings(3,.5) && result.votesA == 3 && answer == e.correctChoice
+                else -> false
+            }
+            return if(matches) AssessmentResult.Correct else AssessmentResult.TryAgain(Feedback.PREDICTION_MISMATCH)
+        }
         if(answer!=e.correctChoice) return AssessmentResult.TryAgain(Feedback.PREDICTION_MISMATCH)
         return when(e.kind) {
             ExerciseKind.CHOICE -> AssessmentResult.Correct
@@ -140,7 +153,7 @@ class LearningReducer(val catalog: ContentCatalog) {
                     if(e.kind==ExerciseKind.PROJECTION_RATIO) ProjectionTarget.MIN_RETAINED_RATIO else ProjectionTarget.MAX_RECONSTRUCTION_FRACTION,e.threshold!!)
             }
             ExerciseKind.MAPPING_SEPARATION -> assessMappingSeparation(d.points2(),d.labels,p.amount,p.height)
-            ExerciseKind.MAPPING_PREDICTION -> error("Handled above")
+            else -> error("Handled above")
         }
     }
 }

@@ -70,7 +70,7 @@ class LearningReducerTest {
     }
     @Test fun lockedQuestionAndUnavailableLessonRejectChanges() {
         val s=enter();assertEquals(s.lessons,reducer.reduce(s,LearningAction.SetParameters(Parameters(basis("XZ")))).lessons)
-        assertNull(reducer.reduce(reducer.initial(),LearningAction.Enter(LessonId.DISTANCE)).currentLesson)
+        assertNull(reducer.reduce(reducer.initial(),LearningAction.Enter(LessonId.DISTANCE,"distance.missing")).currentLesson)
     }
     @Test fun mappingUsesSameClassifierAndClearAllDiffersFromReset() {
         var s=enter(LessonId.MAPPING,"mapping.separate")

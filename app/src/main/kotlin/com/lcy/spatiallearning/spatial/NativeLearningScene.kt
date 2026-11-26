@@ -13,6 +13,7 @@ import com.lcy.spatiallearning.ui.number
 import com.lcy.spatiallearning.ui.stepTitle
 import com.lcy.spatiallearning.feature.projection.*
 import com.lcy.spatiallearning.feature.mapping.*
+import com.lcy.spatiallearning.feature.distance.*
 import com.lcy.spatiallearning.content.LessonId
 import com.pico.spatial.core.ecs.*
 import com.pico.spatial.core.ecs.resource.*
@@ -58,9 +59,9 @@ fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
             },
         attachments={
             AttachmentPanel("learning-primary") { primary() }
-            AttachmentPanel("projection-original-title") { if(frame.lesson==LessonId.MAPPING) MappingTitle(false) else ProjectionTitle(false) }
-            AttachmentPanel("projection-record-title") { if(frame.lesson==LessonId.MAPPING) MappingTitle(true,frame.mapping) else ProjectionTitle(true,frame.projection) }
-            AttachmentPanel("projection-readout") { if(frame.lesson==LessonId.MAPPING) MappingScene(view,frame.mapping) else ProjectionScene(view,frame.projection) }
+            AttachmentPanel("projection-original-title") { if(frame.lesson==LessonId.DISTANCE) DistanceTitle(false,frame.distance) else if(frame.lesson==LessonId.MAPPING) MappingTitle(false) else ProjectionTitle(false) }
+            AttachmentPanel("projection-record-title") { if(frame.lesson==LessonId.DISTANCE) DistanceTitle(true,frame.distance) else if(frame.lesson==LessonId.MAPPING) MappingTitle(true,frame.mapping) else ProjectionTitle(true,frame.projection) }
+            AttachmentPanel("projection-readout") { if(frame.lesson==LessonId.DISTANCE) DistanceScene(view,frame.distance) else if(frame.lesson==LessonId.MAPPING) MappingScene(view,frame.mapping) else ProjectionScene(view,frame.projection) }
         },
         initial={ content,attachments->
             if(!holder.publication.disposed) {
@@ -159,6 +160,7 @@ private class LearningSceneObjects(private val capacity: Int) {
     private var applied: ExperimentFrame?=null
     private var destroyed=false
     private val projection: ProjectionObjects
+    private var distance: DistanceObjects?=null
     private var mapping: MappingObjects?=null
     // Procedural stand-ins stay until the matching P10 model has loaded; a failed load keeps them visible.
     private val stoneBox=box(Vector3(.87f,2.26f,.22f),PhysicallyBasedMaterial.create().apply {
@@ -238,6 +240,9 @@ private class LearningSceneObjects(private val capacity: Int) {
         delay(16);if(!alive()) return;
         mapping=MappingObjects(capacity,observation,root)
         mapping?.populate(alive)
+        delay(16);if(!alive()) return
+        distance=DistanceObjects(capacity,observation,comparatorMount)
+        distance?.populate(alive)
     }
     /** Loads P10 GLB art one model at a time and retires the matching stand-in only after the model is attached. */
     suspend fun dress(alive: ()->Boolean) {
@@ -319,6 +324,8 @@ private class LearningSceneObjects(private val capacity: Int) {
         }
         val selectedRecord=frame.projection?.inspected?.recordPosition
             ?: frame.mapping?.let { it.samples[it.focus].record }
+        frame.distance?.let { f -> f.boardPoint(f.inspected.position).let { cursor.place(it.x.toFloat(),it.y.toFloat()) } }
+        distance?.apply(frame.distance)
         selectedRecord?.let { cursor.place(it.x.toFloat(),it.y.toFloat()) }
         projection.apply(frame.projection)
         mapping?.apply(frame.mapping)
@@ -335,7 +342,7 @@ private class LearningSceneObjects(private val capacity: Int) {
         val planeDescription=if(parameters==null) "无当前实验" else if(key.lesson==LessonId.PROJECTION) {
             val angles=ExperimentPresenter.angles(parameters.basis)
             "手动平面水平${number(angles.first)}度，俯仰${number(angles.second)}度；${if(view.state.projection.previewPca) "正在显示PCA参考；调整将返回手动平面" else "显示手动平面"}"
-        } else "分隔高度h=${number(parameters.height)}，特征程度t=${number(parameters.amount)}"
+        } else if(key.lesson==LessonId.DISTANCE) "近邻数 ${parameters.knn.k}，横轴尺度 ${number(parameters.knn.xScale)}" else "分隔高度h=${number(parameters.height)}，特征程度t=${number(parameters.amount)}"
         plane.components.set(AccessibilityComponent(label="学习平面",value="$topic；$planeDescription；$viewDescription")
             .apply { isAccessibilityElement=key!=null })
         content.setAccessibilityActions(plane,"learning.plane") {
@@ -344,7 +351,7 @@ private class LearningSceneObjects(private val capacity: Int) {
                     CustomAccessibilityAction("观察向右5度") { view.input.offer(InputIntent.Nudge(Control.VIEW_YAW,5.0,key)) },
                     CustomAccessibilityAction("重置观察") { view.input.offer(InputIntent.Act(com.lcy.spatiallearning.state.LearningAction.ResetObservation,key)) }
                 ) + if(step?.adjustable==true) {
-                    val control=if(key.lesson==LessonId.PROJECTION) Control.PLANE_YAW else Control.HEIGHT
+                    val control=if(key.lesson==LessonId.PROJECTION) Control.PLANE_YAW else if(key.lesson==LessonId.DISTANCE) Control.X_SCALE else Control.HEIGHT
                     val delta=if(key.lesson==LessonId.PROJECTION) 5.0 else 0.25
                     listOf(
                         CustomAccessibilityAction("增加平面参数") { view.input.offer(InputIntent.Nudge(control,delta,key)) },
@@ -356,7 +363,7 @@ private class LearningSceneObjects(private val capacity: Int) {
         points.forEachIndexed { index,point ->
             val sample=applied?.samples?.getOrNull(index)
             point.components.set(AccessibilityComponent(label="学习样本${index+1}",value=
-                "$topic · ${step?.id?.let(::stepTitle).orEmpty()}；${if(sample?.selected==true) "已查看或选中" else "未选中"}；原始坐标${data?.points?.getOrNull(index)?.joinToString { number(it) }}")
+                "${applied?.distance?.beacons?.getOrNull(index)?.id.orEmpty()} $topic · ${step?.id?.let(::stepTitle).orEmpty()}；${if(sample?.selected==true) "已查看或选中" else "未选中"}；原始坐标${data?.points?.getOrNull(index)?.joinToString { number(it) }}")
                 .apply { isAccessibilityElement=sample!=null && key!=null })
             content.setAccessibilityActions(point,"learning.sample.${index+1}") {
                 if(sample!=null && key!=null && view.enabled) onClick(label="查看或选择样本") {
@@ -368,7 +375,7 @@ private class LearningSceneObjects(private val capacity: Int) {
     fun destroy() {
         if(destroyed) return;
         destroyed=true
-        root.destroy();points.clear();mapping?.close();mapping=null
+        root.destroy();points.clear();mapping?.close();mapping=null;distance?.close();distance=null
         listOf(cyan,amber,selected).forEach { it.close() }
         Log.i("P07","shared-palette-released valid=${listOf(cyan,amber,selected).any { it.valid }}")
         Log.i("P06","scene-destroyed owner=0")

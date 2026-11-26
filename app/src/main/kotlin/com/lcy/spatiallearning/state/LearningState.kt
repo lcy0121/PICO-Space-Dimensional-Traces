@@ -7,6 +7,7 @@ import com.lcy.spatiallearning.core.lesson.ArchiveMatchResult
 data class ObservationState(val yaw: Double=0.0,val pitch: Double=0.0)
 data class ProjectionInspection(val sample: Int=0,val previewPca: Boolean=false)
 data class MappingInspection(val sample: Int=0)
+data class DistanceInspection(val sample: Int=0, val revealed: Boolean=false)
 data class ArchiveInspection(val clueId: String?=null,val matches: Map<String,String> = emptyMap(),val hintsUsed: Int=0,val result: ArchiveMatchResult?=null,val showEnding: Boolean=false,val review: Boolean=false)
 data class Settings(val audioEnabled: Boolean=true,val reducedMotion: Boolean=true,
     val ambientLevel: Int=1, val cueLevel: Int=2, val voiceLevel: Int=3) {
@@ -14,7 +15,7 @@ data class Settings(val audioEnabled: Boolean=true,val reducedMotion: Boolean=tr
 }
 data class ExerciseProgress(val attempts: Int=0,val hintsUsed: Int=0,val explanationViewed: Boolean=false,val solved: Boolean=false,val independentCorrect: Boolean=false,val afterExplanationCorrect: Boolean=false,val answer: String?=null,val selectedSamples: List<Int> = emptyList())
 data class LessonProgress(val stepId: String,val parameters: Parameters,val visited: Set<String> = emptySet(),val exercises: Map<String,ExerciseProgress> = emptyMap())
-data class LearningState(val revision: Long=0,val currentLesson: LessonId?=null,val lastLesson: LessonId?=null,val lessons: Map<LessonId,LessonProgress> = emptyMap(),val clues: Map<String,Boolean> = emptyMap(),val settings: Settings=Settings(),val observation: ObservationState=ObservationState(),val feedback: AssessmentResult?=null,val projection: ProjectionInspection=ProjectionInspection(),val mapping: MappingInspection=MappingInspection(),val archive: ArchiveInspection=ArchiveInspection())
+data class LearningState(val revision: Long=0,val currentLesson: LessonId?=null,val lastLesson: LessonId?=null,val lessons: Map<LessonId,LessonProgress> = emptyMap(),val clues: Map<String,Boolean> = emptyMap(),val settings: Settings=Settings(),val observation: ObservationState=ObservationState(),val feedback: AssessmentResult?=null,val projection: ProjectionInspection=ProjectionInspection(),val mapping: MappingInspection=MappingInspection(),val archive: ArchiveInspection=ArchiveInspection(),val distance: DistanceInspection=DistanceInspection())
 sealed interface LearningAction {
     data class Enter(val lesson: LessonId,val stepId: String?=null): LearningAction
     data class Continue(val lesson: LessonId?=null): LearningAction

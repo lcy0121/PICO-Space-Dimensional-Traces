@@ -1,6 +1,6 @@
 package com.lcy.spatiallearning.content
 
-import com.lcy.spatiallearning.core.math.Vec2
+import com.lcy.spatiallearning.core.math.*
 import kotlinx.serialization.json.*
 
 class ContentRepository(private val read: (String)->String) {
@@ -12,10 +12,13 @@ class ContentRepository(private val read: (String)->String) {
             }
         }
         val data=document("datasets.json","datasets").array("datasets").mapIndexed { i,n ->
-            val f=fields(n,"datasets[$i]","id","dimension","generation","points","labels")
+            val f=fields(n,"datasets[$i]","id","dimension","generation","points","labels","sampleIds")
             Dataset(f.text("id"),f.integer("dimension"),f.text("generation"),immutable(f.array("points").mapIndexed { j,p ->
                 immutable((p as? JsonArray ?: f.bad("Point $j must be an array")).map { number(it,"${f.path}.points[$j]") })
-            }),immutable((if("labels" in f.value) f.array("labels") else JsonArray(emptyList())).map { boolean(it,"${f.path}.labels") }))
+            }),immutable((if("labels" in f.value) f.array("labels") else JsonArray(emptyList())).map { boolean(it,"${f.path}.labels") }),
+                immutable(f.value["sampleIds"]?.let { f.array("sampleIds").map { item ->
+                    (item as? JsonPrimitive)?.takeIf { it.isString }?.content ?: f.bad("Invalid sample ID")
+                } }.orEmpty()))
         }
         val exercises=document("exercises.json","exercises").array("exercises").mapIndexed { i,n ->
             val f=fields(n,"exercises[$i]","id","lesson","datasetId","kind","prompt","choices","correctChoice","hints","explanation","threshold","probe")
@@ -29,8 +32,14 @@ class ContentRepository(private val read: (String)->String) {
         val lessons=doc.array("lessons").mapIndexed { i,n ->
             val f=fields(n,"lessons[$i]","id","title","available","steps")
             val steps=f.array("steps").map { node ->
-                val st=fields(node,"${f.path}.steps","id","datasetId","text","adjustable","basis","amount","height","optional","exerciseId","clueId")
-                Step(st.text("id"),st.text("datasetId"),st.text("text"),st.bool("adjustable"),Parameters(basis(st.text("basis")),st.number("amount"),st.number("height")),st.bool("optional"),st.optionalText("exerciseId"),st.optionalText("clueId"))
+                val st=fields(node,"${f.path}.steps","id","datasetId","text","adjustable","basis","amount","height","optional","exerciseId","clueId","query","k","xScale")
+                val knn = if ("k" in st.value || "xScale" in st.value) KnnSettings(st.integer("k"), st.number("xScale")) else KnnSettings()
+                val query = st.value["query"]?.let {
+                    val q = st.array("query")
+                    if (q.size != 2) st.bad("Expected two query coordinates")
+                    Vec2(number(q[0],st.path), number(q[1],st.path))
+                }
+                Step(st.text("id"),st.text("datasetId"),st.text("text"),st.bool("adjustable"),Parameters(basis(st.text("basis")),st.number("amount"),st.number("height"),knn),st.bool("optional"),st.optionalText("exerciseId"),st.optionalText("clueId"),query)
             }
             Lesson(enumValue(f.text("id"),f.path),f.text("title"),f.bool("available"),immutable(steps))
         }

@@ -65,7 +65,7 @@ core投影、3×3 Jacobi PCA、映射、判定与参考TSV为项目原创。[And
 
 界面用PICO OS系统字体，APK不含字体文件。
 
-assets/audio含station.m4a（环境声）、signal.m4a（反馈）及17份按步骤ID命名的普通话讲解，讲解来自原创lessons.json。tools/generate_station_audio.py在开发机使用[eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/)与FFmpeg AAC编码；APK仅含生成音频。项目按MIT分发自有文本与音频，[eSpeak作者关于合成输出权利的说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)区分文本／音频权利与引擎本身GPL许可。本次未使用外部音效库、在线语音或生成服务。
+assets/audio含station.m4a（环境声）、signal.m4a（反馈）及23份按步骤ID命名的普通话讲解，讲解来自原创lessons.json。tools/generate_station_audio.py在开发机使用[eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/)与FFmpeg AAC编码；APK仅含生成音频。项目按MIT分发自有文本与音频，[eSpeak作者关于合成输出权利的说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)区分文本／音频权利与引擎本身GPL许可。本次未使用外部音效库、在线语音或生成服务。
 
 Tripo赛事公告与SGS是候选资源通路。2026-11-09转录的“每队5000积分／约200模型”及[教程](https://my.feishu.cn/docx/A6mPdVeUeo7VR2xCCs9c9SS6nPb?from=from_copylink)未形成到账、使用或分发记录。二者的额度和条件分别核实。
 

@@ -113,7 +113,7 @@ fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnSc
         horizontalArrangement=Arrangement.spacedBy(26.dp)) {
         Text("维迹", style=StationType.wordmark, color=LearningPalette.heading)
         Column {
-            Text("环轨观测站", style=StationType.control, color=LearningPalette.heading)
+            Text("环轨观测站 · 从这里开始", style=StationType.control, color=LearningPalette.heading)
             Text("机器学习的几何之旅", style=StationType.body, color=PicoTheme.colorScheme.labelPrimaryLight)
         }
     }
@@ -158,7 +158,7 @@ fun CourseKey(title: String, action: String, question: String, @DrawableRes icon
     val message=when(val s=view.storage) {
         LearningStatus.Loading -> "正在恢复进度…"
         is LearningStatus.Blocked -> s.detail
-        is LearningStatus.Ready -> s.saveError ?: view.inputStatus.error ?: if(s.notices.isNotEmpty() && s.notices.all { it.startsWith("MIGRATED_") }) "已读取旧版进度，声音设置已就绪。" else if(s.notices.isNotEmpty()) "存档已恢复，异常原件已保留；部分记录或参数已调整。" else null
+        is LearningStatus.Ready -> s.saveError ?: view.inputStatus.error ?: if(s.notices.isNotEmpty() && s.notices.all { it.startsWith("MIGRATED_") }) "已迁移旧版学习进度。" else if(s.notices.isNotEmpty()) "存档已恢复，异常原件已保留；部分记录或参数已调整。" else null
     }
     if(message!=null) Text(message,style=StationType.control,color=PicoTheme.colorScheme.alert)
     if (view.inputStatus.pending > 0) Caption("正在保存…")
@@ -168,6 +168,7 @@ object LearningWindows {
     const val INFO="learning-info"
     const val CONTROLS="learning-controls"
     const val SETTINGS="learning-settings"
+    const val DISTANCE_DATA="distance-data"
     const val MAPPING_DATA="mapping-data"
     const val PROJECTION_DATA="learning-projection-data"
     const val TAG="single"

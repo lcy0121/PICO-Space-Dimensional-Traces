@@ -16,9 +16,11 @@ import com.lcy.spatiallearning.spatial.*
 import com.lcy.spatiallearning.feature.projection.*
 import com.lcy.spatiallearning.feature.mapping.*
 import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
+import com.lcy.spatiallearning.feature.distance.*
 import java.util.Locale
 
 fun stepTitle(id: String): String = when(id.substringAfter('.')) {
+    "ranking"->"读懂距离排序";"vote"->"改变邻居数";"scale"->"改变度量尺度"
     "entry"->"开始观察";"overlap"->"同一个落点";"mean_plane"->"中心与平面";"reconstruction"->"记录与重构"
     "metrics"->"保留与丢失";"orientation"->"寻找方向";"transfer"->"换一组数据";"debrief"->"回顾与自由探索"
     "optional_zero"->"没有变化的样本";"optional_annotation"->"可选记录附注";"lift"->"改变特征表示";"separate"->"寻找分隔平面";"boundary"->"边界上的样本";else->id
@@ -52,6 +54,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
         StorageNotice(view)
 
         Caption("已浏览 ${p.visited.size} 步 · 已通过 ${p.exercises.values.count { it.solved }} 道自检")
+        if(step.id=="distance.debrief") DistanceReview(view)
         if(id==LessonId.PROJECTION && step.id=="projection.debrief") ProjectionCompletionPanel(view)
         if(id==LessonId.MAPPING && step.id=="mapping.debrief") MappingCompletionPanel(view)
     }
@@ -68,8 +71,8 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
             val app=androidx.compose.ui.platform.LocalContext.current.applicationContext as com.lcy.spatiallearning.platform.SpatialApplication
             DisposableEffect(step.id) { onDispose { app.audio.stopVoice() } }
             Action("朗读／重播本步讲解",view.enabled && view.state.settings.audioEnabled && view.state.settings.voiceLevel>0) { app.audio.narrate(step.id) }
-            val archive=view.service.reducer.catalog.archive.fragments.values.single { it.lesson==id }
-            if(step.id.endsWith(".entry") || step.id.endsWith(".debrief")) {
+            val archive=view.service.reducer.catalog.archive.fragments.values.singleOrNull { it.lesson==id }
+            if(archive!=null && (step.id.endsWith(".entry") || step.id.endsWith(".debrief"))) {
                 Caption("虚构档案 · 可选")
                 Body(if(step.id.endsWith(".entry")) archive.opening else archive.closing)
             }
@@ -146,7 +149,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
                     }
                     Parameter(view,"平面偏航",Control.PLANE_YAW,angles.first,-180f..180f,5.0)
                     Parameter(view,"平面俯仰",Control.PLANE_PITCH,angles.second,-90f..90f,5.0)
-                } else {
+                } else if(frame.distance!=null) DistanceParameters(view,frame.distance) else {
                     Parameter(view,"抬升 t",Control.AMOUNT,p.parameters.amount,0f..1f,0.1)
                     Parameter(view,"平面 h",Control.HEIGHT,p.parameters.height,-1f..12f,0.25)
                 }
@@ -185,12 +188,16 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
             }
                     if(step.exerciseId==null) Caption("本步没有自检，可以继续观察或切换步骤。")
                 }
-                else -> if(projection!=null) ProjectionComparisonControls(view,projection) else if(mapping!=null) MappingComparisonControls(view,mapping)
+                else -> if(projection!=null) ProjectionComparisonControls(view,projection) else if(mapping!=null) MappingComparisonControls(view,mapping) else if(frame.distance!=null) {
+                    val nav=LocalSpatialNavigator.current
+                    Body("对照左侧的加权坐标与右侧的原坐标，查看每个训练样本的距离。")
+                    Action("距离排序") { LearningWindows.open(nav,LearningWindows.DISTANCE_DATA) }
+                }
             }
         }
     }
 }
-@Composable private fun Parameter(view: LearningView,label: String,control: Control,value: Double,range: ClosedFloatingPointRange<Float>,step: Double) {
+@Composable internal fun Parameter(view: LearningView,label: String,control: Control,value: Double,range: ClosedFloatingPointRange<Float>,step: Double) {
     Body("$label ${number(value)}")
     com.pico.spatial.ui.design.Slider(value=value.toFloat(),onValueChange={view.set(control,it.toDouble())},valueRange=range,enabled=view.enabled)
     Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {

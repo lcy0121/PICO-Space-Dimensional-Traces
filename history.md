@@ -33,6 +33,14 @@ P11-T02沿用 `ebb6fbe` 的已验证修订，本轮无新增修复。用户提�
 
 debug APK SHA-256 为 `8b453dc719c1ba60a8bdb20046b0bfe5c9400c161356ad01212ce94b372f0b96`。P11沿用 `ebb6fbe` 的程序和验证脚本，核对同包在emulator-5554上的五份已有报告，位于 `app/build/reports/p10-nameplates/{art,windows,spatial}/verification.json` 及 `app/build/reports/dt-20261126-main/{p09,p10}/verification.json`。用户授权本次七文档单独提交、整合至main及全分支推送；整合前仅P11在main之外。
 
+## P12 近邻观测台
+
+11-26 至 11-27，从 `d73d61b` 在固定分支 `phase/p12-extensions` 开发。用户确定 KNN 与另两课并列，P12-T03 的可选 PCA 分类反例延期。新增六步、四题、六段与字幕同稿的普通话旁白，三课共23步、13题。中枢三键同级，沿用黑金仪器，在左仪器看加权坐标、邻居射线，右板看原坐标、第 K 近邻的等距线和查看样本的游标。近邻数、尺度和作答可续学；存档升为 v4，旧两课进度继续有效。领域测试覆盖排序、同距、零方差、范围、预测揭示、帮助记录与迁移。
+
+最终 debug APK SHA-256 为 `4e032cbd8302955111af6126300359d20be43ff1cd2402121059ebce75d8d744`。60 项 core、136 项 app、46 项 Python 单测通过，离线 debug／未签名 release、测试 APK、lint（0 错误，13 警告，1 提示）及静态 Spatial 审计（9 项，0 错误／警告）通过。两变体内课程、11 个 GLB、25 段音频等全部源 assets 字节逐项相符。未增加第三方运行时依赖。
+
+原 AVD 第一次运行出现系统 Launcher 持续被容器服务终止；报告保留了原存档和 Wi-Fi，重启既有 AVD 后产品能正常启动。修正“距离排序”的多义选择器，让动作定位到当次可见的唯一按钮；核图后缩短铭牌并显示具名信标。最终 `app/build/reports/p12-knn-final/verification.json`（emulator-5554，79.536 秒）四项检查／恢复全部通过。原尺度 K=1 为 A，K=3 为 B，横轴 ×0.5 后三个近邻都属 A。新点 B2、A1、A3 以 2:1 投 A；四题均在界面独立通过。原存档逐字恢复，普通启动正常，crash 缓冲为空，未新增产品 ANR。[三课中枢](media/p12-three-topics.png) · [尺度翻转原图](media/p12-knn-scale.png)
+
 ## 下一步
 
-P12-T01确定独立KNN的交付范围及可选PCA分类反例，再做P12-T02。P13-T02留两项工具收尾，P14待免费兼容头显，A00-T02待线下参赛与费用决定。
+P13 全链路回归、断网首次安装、存档恢复和连续30分钟稳定性；P14待免费兼容头显，A00-T02待线下参赛与费用决定。

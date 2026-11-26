@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.*
 
 data class InputContext(val lesson: LessonId,val stepId: String,val generation: Long)
 enum class ManipulationMode { OBSERVE, PARAMETERS }
-enum class Control { PLANE_YAW, PLANE_PITCH, AMOUNT, HEIGHT, VIEW_YAW, VIEW_PITCH }
+enum class Control { PLANE_YAW, PLANE_PITCH, AMOUNT, HEIGHT, KNN_K, X_SCALE, VIEW_YAW, VIEW_PITCH }
 sealed interface InputIntent {
     data class Open(val lesson: LessonId): InputIntent
     data object Resume: InputIntent
@@ -138,6 +138,8 @@ class InputAdapter(private val service: LearningService, scope: CoroutineScope) 
                     if(intent.context.lesson==LessonId.PROJECTION) {
                         val a=ExperimentPresenter.angles(p.basis)
                         LearningAction.SetParameters(p.copy(basis=ExperimentPresenter.plane((a.first+intent.dx*0.15).coerceIn(-180.0,180.0),(a.second-intent.dy*0.15).coerceIn(-90.0,90.0))))
+                    } else if(intent.context.lesson==LessonId.DISTANCE) {
+                        adjust(Control.X_SCALE,intent.dx*.005,true)
                     } else LearningAction.SetParameters(p.copy(height=(p.height-intent.dy*0.02).coerceIn(-1.0,12.0)))
                 }
             }
@@ -161,6 +163,12 @@ class InputAdapter(private val service: LearningService, scope: CoroutineScope) 
         return when(control) {
             Control.PLANE_YAW -> LearningAction.SetParameters(p.copy(basis=ExperimentPresenter.plane(next(angles.first,-180.0,180.0),angles.second)))
             Control.PLANE_PITCH -> LearningAction.SetParameters(p.copy(basis=ExperimentPresenter.plane(angles.first,next(angles.second,-90.0,90.0))))
+            Control.KNN_K -> {
+                val k = next(p.knn.k.toDouble(),1.0,5.0)
+                require(k in listOf(1.0,3.0,5.0))
+                LearningAction.SetParameters(p.copy(knn=p.knn.copy(k=k.toInt())))
+            }
+            Control.X_SCALE -> LearningAction.SetParameters(p.copy(knn=p.knn.copy(xScale=next(p.knn.xScale,.5,1.5))))
             Control.AMOUNT -> LearningAction.SetParameters(p.copy(amount=next(p.amount,0.0,1.0)))
             Control.HEIGHT -> LearningAction.SetParameters(p.copy(height=next(p.height,-1.0,12.0)))
             Control.VIEW_YAW -> LearningAction.Observe(next(s.observation.yaw,-60.0,60.0),s.observation.pitch)

@@ -5,11 +5,12 @@ import com.lcy.spatiallearning.core.math.*
 import com.lcy.spatiallearning.state.*
 import com.lcy.spatiallearning.feature.projection.*
 import kotlin.math.*
+import com.lcy.spatiallearning.feature.distance.*
 import com.lcy.spatiallearning.feature.mapping.*
 
 data class SceneSample(val index: Int, val position: Vec3, val positive: Boolean, val selected: Boolean)
 data class PlanePose(val position: Vec3, val yaw: Double, val pitch: Double)
-data class ExperimentFrame(val lesson: LessonId?,val stepId: String?,val samples: List<SceneSample>,val plane: PlanePose?,val observation: ObservationState,val retainedRatio: Double?=null,val mse: Double?=null,val projection: ProjectionFrame?=null,val mapping: MappingFrame?=null)
+data class ExperimentFrame(val lesson: LessonId?,val stepId: String?,val samples: List<SceneSample>,val plane: PlanePose?,val observation: ObservationState,val retainedRatio: Double?=null,val mse: Double?=null,val projection: ProjectionFrame?=null,val mapping: MappingFrame?=null,val distance: DistanceFrame?=null)
 
 /** Explicit experiment→world adaptation. Observation is a parent transform, never applied to math. */
 object ExperimentPresenter {
@@ -27,6 +28,14 @@ object ExperimentPresenter {
             val a=angles(f.displayed.basis)
             ExperimentFrame(id,step.id,f.points.map { SceneSample(it.index,it.worldOriginal,false,it.index in f.focusedSamples) },
                 PlanePose(Vec3.ZERO,a.first,a.second),state.observation,f.manual.retainedRatio,f.manual.reconstructionMse,f)
+        } else if(id==LessonId.DISTANCE) {
+            val blind = catalog.exercises[step.exerciseId]?.kind == ExerciseKind.KNN_PREDICTION
+            val f = distanceFrame(data,step,p,state.distance,blind)
+            val samples = f.beacons.mapIndexed { i, beacon ->
+                val point = f.metricPoint(beacon.position)
+                SceneSample(i,Vec3(point.x,point.y,.04),beacon.classB,i==f.focus)
+            }
+            ExperimentFrame(id,step.id,samples,PlanePose(Vec3.ZERO,0.0,0.0),state.observation,distance=f)
         } else {
             val exercise=step.exerciseId?.let { catalog.exercises.getValue(it) }
             val f=MappingPresenter.present(data.points2(),data.labels,p.amount,p.height,state.mapping.sample,exercise?.probe)

@@ -10,10 +10,10 @@ class ContentValidatorTest {
         try { ContentRepository { file -> File(System.getProperty("content.dir"),file).readText().let { if(file==name) transform(it) else it } }.loadCatalog(); fail("Bad content accepted") }
         catch(e: ContentException) { assertTrue(e.message!!.isNotBlank()) }
     }
-    @Test fun actualAssetsFormAClosedTwoLessonCatalog() {
-        val c=catalog(); assertEquals(2,c.lessons.values.count { it.available });assertFalse(c.lessons.getValue(LessonId.DISTANCE).available)
+    @Test fun actualAssetsFormAClosedThreeLessonCatalog() {
+        val c=catalog(); assertEquals(3,c.lessons.values.count { it.available });assertTrue(c.lessons.getValue(LessonId.DISTANCE).available)
         assertEquals(10,c.lessons.getValue(LessonId.PROJECTION).steps.size);assertEquals(7,c.lessons.getValue(LessonId.MAPPING).steps.size)
-        assertEquals(9,c.exercises.size);assertEquals(8,c.datasets.getValue("PROJ_BOX_B").points.size)
+        assertEquals(6,c.lessons.getValue(LessonId.DISTANCE).steps.size);assertEquals(13,c.exercises.size);assertEquals(8,c.datasets.getValue("PROJ_BOX_B").points.size)
     }
     @Test fun invalidOptionalLabelsAreRejected() = rejected("datasets.json") { it.replace("\"dimension\": 3", "\"labels\": true, \"dimension\": 3") }
     @Test fun predictionMustUseLockedParametersAndMatchingAnswer() {

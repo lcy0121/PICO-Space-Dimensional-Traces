@@ -18,7 +18,7 @@ class StaleProgress: IllegalStateException("Refusing stale or conflicting progre
 class ProgressRepository(private val storage: ProgressStorage,val codec: ProgressCodec) {
     private val mutex=Mutex()
     private fun needsRecoveryCopy(result: DecodedProgress.Ready) =
-        result.notices.any { it != "MIGRATED_V1" && it != "MIGRATED_V2" }
+        result.notices.any { it != "MIGRATED_V1" && it != "MIGRATED_V2" && it != "MIGRATED_V3" }
 
     suspend fun load(): LoadResult = withContext(Dispatchers.IO) { mutex.withLock {
         try {

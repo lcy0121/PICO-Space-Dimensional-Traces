@@ -34,7 +34,7 @@ def tones():
         encode(name,rate,pcm)
 
 
-def narration():
+def narration(topic=None):
     lib=C.CDLL(engine.get_library_path())
     rate=lib.espeak_Initialize(2,0,str(Path(engine.get_data_path()).parent).encode(),0)
     if rate<=0 or lib.espeak_SetVoiceByName(b"cmn")!=0: raise RuntimeError("Mandarin voice unavailable")
@@ -47,6 +47,8 @@ def narration():
     lib.espeak_SetSynthCallback(collect)
     lessons=json.loads((ASSETS/"content/lessons.json").read_text())["lessons"]
     for lesson in lessons:
+        if topic is not None and lesson["id"] != topic:
+            continue
         for step in lesson["steps"]:
             text=step["text"].replace("PCA","主成分分析").replace("≥","大于等于").replace("φ","特征映射")
             pcm.clear()

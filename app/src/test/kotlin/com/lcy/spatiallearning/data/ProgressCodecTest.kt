@@ -23,7 +23,7 @@ class ProgressCodecTest {
     }
     @Test fun oldV2MutedSaveGainsIndependentMixWithoutChangingProgress() {
         val current=String(codec.encode(sample()))
-        val legacy=current.replace("\"schemaVersion\":3","\"schemaVersion\":2")
+        val legacy=current.replace("\"schemaVersion\":4","\"schemaVersion\":2")
             .replace(Regex(""","levels":\[[0-9,]+\]"""),"")
         val restored=codec.decode(legacy.toByteArray()) as DecodedProgress.Ready
         assertEquals(sample(),restored.progress)
@@ -52,7 +52,7 @@ class ProgressCodecTest {
     }
     @Test fun corruptBytesAndUnknownCurrentFieldsAreNotFirstUse() {
         assertTrue(codec.decode(byteArrayOf(0,-1,4)) is DecodedProgress.Corrupt)
-        val text=String(codec.encode(sample())).replace("\"schemaVersion\":3","\"schemaVersion\":3,\"unknown\":true")
+        val text=String(codec.encode(sample())).replace("\"schemaVersion\":4","\"schemaVersion\":4,\"unknown\":true")
         assertTrue(codec.decode(text.toByteArray()) is DecodedProgress.Corrupt)
     }
     @Test fun outOfBoundsParametersRecoverWithAnExplicitNotice() {
@@ -69,7 +69,7 @@ class ProgressCodecTest {
     }
     @Test fun knownV1FormatMigratesWithoutInventingPriorReleaseHistory() {
         val current=String(codec.encode(sample()))
-        val old=current.replace(",\"levels\":[1,2,3]","").replace("\"schemaVersion\":3","\"schemaVersion\":1").replace("\"settings\":{\"audioEnabled\":false,\"reducedMotion\":true}","\"soundEnabled\":false,\"reducedMotion\":true")
+        val old=current.replace(",\"levels\":[1,2,3]","").replace("\"schemaVersion\":4","\"schemaVersion\":1").replace("\"settings\":{\"audioEnabled\":false,\"reducedMotion\":true}","\"soundEnabled\":false,\"reducedMotion\":true")
         val read=codec.decode(old.toByteArray()) as DecodedProgress.Ready
         assertFalse(read.progress.state.settings.audioEnabled);assertTrue(read.notices.contains("MIGRATED_V1"))
     }

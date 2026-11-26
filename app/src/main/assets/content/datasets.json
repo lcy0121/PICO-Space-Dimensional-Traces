@@ -206,6 +206,47 @@
         true,
         true
       ]
+    },
+    {
+      "id": "KNN_BEACONS",
+      "dimension": 2,
+      "generation": "原创五信标，依次为 A1、A2、A3、B1、B2。",
+      "points": [
+        [
+          0.75,
+          0
+        ],
+        [
+          1.1,
+          0.45
+        ],
+        [
+          1.2,
+          -0.4
+        ],
+        [
+          0.1,
+          1
+        ],
+        [
+          -0.1,
+          -1.1
+        ]
+      ],
+      "labels": [
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "sampleIds": [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2"
+      ]
     }
   ]
 }

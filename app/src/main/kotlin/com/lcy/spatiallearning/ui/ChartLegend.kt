@@ -19,18 +19,18 @@ import com.lcy.spatiallearning.ui.theme.StationType
 import com.pico.spatial.ui.design.Text
 
 internal data class ChartCoordinates(val sample: Int, val firstAxis: String, val first: String,
-                                     val secondAxis: String, val second: String)
+                                     val secondAxis: String, val second: String, val label: String = "样本 $sample")
 
 // The metal blade and register wells are authored in metres. The native attachments share their centres.
 private val legendHeading = StationType.heading.copy(fontSize=33.sp, lineHeight=40.sp,
     shadow=Shadow(LearningPalette.recess, Offset(0f, 1f), 3f))
 
 @Composable
-internal fun OpticsLegend(projection: Boolean) {
+internal fun OpticsLegend(projection: Boolean,title: String = if(projection) "投影与重构" else "特征映射", subtitle: String = "高度  z = t(x² + y²)") {
     Row(Modifier.size(480.dp, 108.dp).padding(start=116.dp, end=12.dp),
         verticalAlignment=Alignment.CenterVertically) {
         Column(verticalArrangement=Arrangement.spacedBy(3.dp)) {
-            Text(if (projection) "投影与重构" else "特征映射", style=legendHeading,
+            Text(title, style=legendHeading,
                 color=LearningPalette.keyLabel)
             if (projection) {
                 Row(Modifier.clearAndSetSemantics {
@@ -39,7 +39,7 @@ internal fun OpticsLegend(projection: Boolean) {
                     ProjectionMark.entries.forEach { mark -> ProjectionKey(mark) }
                 }
             } else {
-                Text("高度  z = t(x² + y²)", style=StationType.body, color=LearningPalette.caption)
+                Text(subtitle, style=StationType.body, color=LearningPalette.caption)
             }
         }
     }
@@ -78,7 +78,7 @@ internal fun CoordinateLegend(title: String, scale: String, coordinates: ChartCo
         Column(Modifier.weight(1f), verticalArrangement=Arrangement.spacedBy(3.dp)) {
             Row(verticalAlignment=Alignment.CenterVertically, horizontalArrangement=Arrangement.spacedBy(12.dp)) {
                 Text(title, style=legendHeading, color=LearningPalette.keyLabel)
-                coordinates?.let { Text("样本 ${it.sample}", style=StationType.caption, color=LearningPalette.heading) }
+                coordinates?.let { Text(it.label, style=StationType.caption, color=LearningPalette.heading) }
             }
             Text(scale, style=StationType.caption, color=LearningPalette.caption)
         }

@@ -26,6 +26,9 @@ fun mainApp(scope: SpatialAppScope) = with(scope) {
     WindowContainer(LearningWindows.PROJECTION_DATA,form=Form.Planar,defaultSize=WindowContainerSize(820.dp,780.dp),enableMaterialBackground=false) {
         LearningWindows.Content(LearningWindows.PROJECTION_DATA) { PicoTheme { LearningAccess { ProjectionDataPanel(it) } } }
     }
+    WindowContainer(LearningWindows.DISTANCE_DATA,form=Form.Planar,defaultSize=WindowContainerSize(840.dp,760.dp),enableMaterialBackground=false) {
+        LearningWindows.Content(LearningWindows.DISTANCE_DATA) { PicoTheme { LearningAccess { com.lcy.spatiallearning.feature.distance.DistanceDataPanel(it) } } }
+    }
     WindowContainer(LearningWindows.MAPPING_DATA,form=Form.Planar,defaultSize=WindowContainerSize(840.dp,760.dp),enableMaterialBackground=false) {
         LearningWindows.Content(LearningWindows.MAPPING_DATA) { PicoTheme { LearningAccess { MappingDataPanel(it) } } }
     }

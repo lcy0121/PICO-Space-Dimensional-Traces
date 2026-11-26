@@ -4,7 +4,7 @@
 
 ## 1. 总体路线与边界
 
-Kotlin／Compose＋PICO Spatial SDK。CLI编排、Gradle构建，目标为PICO OS 6.2及更新版本。纯JVM `core` 用Double计算数学和判定，`app` 负责内容、单一学习状态、AtomicFile存档及原生空间显示。两专题、档案、模型和旁白均可离线使用。无账号、后端、在线推理或任意数据导入。合并Manifest禁备份，无INTERNET；自定义权限为应用内部signature级 `com.lcy.spatiallearning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`。
+Kotlin／Compose＋PICO Spatial SDK。CLI编排、Gradle构建，目标为PICO OS 6.2及更新版本。纯JVM `core` 用Double计算数学和判定，`app` 负责内容、单一学习状态、AtomicFile存档及原生空间显示。三专题、档案、模型和旁白均可离线使用。无账号、后端、在线推理或任意数据导入。合并Manifest禁备份，无INTERNET；自定义权限为应用内部signature级 `com.lcy.spatiallearning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`。
 
 ## 2. 安装与验证入口
 
@@ -61,7 +61,7 @@ app/src/main/kotlin/com/lcy/spatiallearning/
   platform/                     Application、LaunchActivity
   content/                      JSON目录与严格校验、旧HomeStage
   state/                        唯一学习状态、Reducer、Service
-  data/                         schema3 Codec、Repository、AtomicFile
+  data/                         schema4 Codec、Repository、AtomicFile
   spatial/                      场景／输入／生命周期及旧Prototype验证源
   feature/hub/                  中枢／摘要
   feature/projection/           投影呈现、对象池、完成回顾
@@ -77,11 +77,11 @@ app/src/androidTest/            P05StorageProbe、P07HierarchyProbe
 tools/                         数学参考生成、美术／声音生成、P03／P05–P10及A00-T05／T06验证工具
 ```
 
-Manifest指定LaunchActivity为Spatial启动壳；SpatialApplication调用launch(::mainApp)，在IO协程初始化共享学习服务和输入队列。DefaultStage由LearningAccess呈现中枢或课程。Main有6个WindowContainer：INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、ARCHIVE；Stage有主内容＋两标题＋结果共4个附件槽，标题／结果按专题复用。Manifest选择Full（style=3），并保留immersion及上下限配置100。P12将实现可进入、可续学的KNN专题。
+Manifest指定LaunchActivity为Spatial启动壳；SpatialApplication调用launch(::mainApp)，在IO协程初始化共享学习服务和输入队列。DefaultStage由LearningAccess呈现中枢或课程。Main有7个WindowContainer：INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、DISTANCE_DATA、ARCHIVE；Stage有主内容＋两标题＋结果共4个附件槽，标题／结果按专题复用。Manifest选择Full（style=3），并保留immersion及上下限配置100。三课共用中枢选课、存档与导航。
 
-`SceneArt` 逐件异步加载十一件本地GLB。站体16个图元、4张内嵌图，控制台／黑石／底座各1图元、2张图，观察腔／坐标仪各2图元，三件入口标记与两块铭牌各1图元。进入课程隐藏黑石、底座与标记，站体位于实验区后方。石体与观察衬板在对应模型就绪后切换。仪器外壳仅承担显示，数据与点选仍由原生实体驱动。双导轨坐标台的主网格0.2m、边尺0.05m；`CoordinateCursor` 分批建两条虚线和两个指针，跟随当前查看样本更新。两专题的铭牌模型与原生文字附件共用 `LessonStageLayout` 锚点。左侧光圈短牌宽480dp，右侧双轴读数条宽640dp，均高108dp。
+`SceneArt` 逐件异步加载十一件本地GLB。站体16个图元、4张内嵌图，控制台／黑石／底座各1图元、2张图，观察腔／坐标仪各2图元，三件入口标记与两块铭牌各1图元。进入课程隐藏黑石、底座与标记，站体位于实验区后方。石体与观察衬板在对应模型就绪后切换。仪器外壳仅承担显示，数据与点选仍由原生实体驱动。双导轨坐标台的主网格0.2m、边尺0.05m；`CoordinateCursor` 分批建两条虚线和两个指针，跟随当前查看样本更新。三专题的铭牌模型与原生文字附件共用 `LessonStageLayout` 锚点。左侧光圈短牌宽480dp，右侧双轴读数条宽640dp，均高108dp。
 
-`AudioController` 管理环境底噪、反馈音和按步骤ID索引的17段普通话旁白。切步、静音、前后台和离开会更新或释放相应播放器，讲解支持重播。模型、图标、音频生成方式与许可见[第三方告知](THIRD_PARTY_NOTICES.md)。
+`AudioController` 管理环境底噪、反馈音和按步骤ID索引的23段普通话旁白。切步、静音、前后台和离开会更新或释放相应播放器，讲解支持重播。模型、图标、音频生成方式与许可见[第三方告知](THIRD_PARTY_NOTICES.md)。
 
 ## 6. 数学与状态约定
 
@@ -117,19 +117,19 @@ Boundary2D描述**等值集合**`amount*(x²+y²)=height`，不混称为正类�
 
 ### 6.4 P05内容、学习状态与存档
 
-`ContentRepository.loadCatalog()` 加载APK四份schema 1 JSON，一次校验ID、引用、维度、参数、题型、数据与答案。任一出错返回可定位的ContentException。PROJECTION、MAPPING可学，DISTANCE为空占位。原创枚举数据与讲解覆盖9题、每题两级提示和两条内嵌线索；独立archive.json见6.8，映射迁移半径为0.5／1.5。
+`ContentRepository.loadCatalog()` 加载APK四份schema 1 JSON，一次校验ID、引用、维度、参数、题型、数据与答案。任一出错返回可定位的ContentException。PROJECTION、MAPPING、DISTANCE 均可学。原创枚举数据与讲解覆盖13题、每题两级提示和两条内嵌线索；独立archive.json见6.8，映射迁移半径为0.5／1.5。
 
 `LearningReducer` 调用core，`LearningState` 保留各课最近步骤与参数、浏览、答题、帮助、线索及设置。步骤自由进入，只有Check判题。重叠题选两个从0起算的样本索引，按二维落点接受全部4对。Retry清选择、保留历史帮助与成绩，独立正确和看解释后正确分别记录。ResetExperiment恢复当前步骤参数、清反馈与临时查看状态，ClearAll清进度。Observe／ResetObservation只改视图，不递增存档revision。
 
 `SpatialApplication` 在IO协程加载一次目录及唯一LearningService／ProgressRepository。服务用Mutex串行动作，写入确认后发布StateFlow；保存失败保留旧状态并报saveError，写盘成功到内存发布间推迟取消。大厅与课程共用LearningAccess的加载、恢复与保护提示。P03验证台角度单独管理。
 
-Android内部 `filesDir/progress.json` 使用schema 3、AtomicFile与回读确认。每个路径只设一个加锁的Repository。持久化上述进度，路由、观察、临时反馈留在内存。启动回中枢，Continue恢复最近参数及默认视角。v1迁移平铺的声音／动态设置，v2保留总开关并补三轨音量。每次保存前重读旧档，拒绝未知版本、过期或冲突revision。遇损坏／可恢复越界，先留一份最新 `progress.json.recovery`，带提示恢复，首次读不覆盖原件。健康迁移保留已有异常备份。超1MiB或I/O失败时保留原件并阻止操作。
+Android内部 `filesDir/progress.json` 使用schema 4、AtomicFile与回读确认。每个路径只设一个加锁的Repository。持久化上述进度，路由、观察、临时反馈留在内存。启动回中枢，Continue恢复最近参数及默认视角。v1迁移平铺的声音／动态设置，v2保留总开关并补三轨音量，v3保留两课历史并初始化第三课。KNN 的 K 与横轴尺度随步骤保存。每次保存前重读旧档，拒绝未知版本、过期或冲突revision。遇损坏／可恢复越界，先留一份最新 `progress.json.recovery`，带提示恢复，首次读不覆盖原件。健康迁移保留已有异常备份。超1MiB或I/O失败时保留原件并阻止操作。
 
 P05自定义Runner只操作 `filesDir/p05-storage-probe`，测试APK与 `tools/verify_p05.py` 配套，结束检查测试目录清理、Wi-Fi恢复；清理失败计入失败。其他设备入口见[README](README.md)。
 
 ### 6.5 P06中枢、输入队列与原生工作区
 
-两课原生实体与Compose附件共用`LessonStageLayout`，按视线和深度排图、铭牌、摘要与读数。开辅助窗时拉开双图，窗口按公开id/tag复用中央位置，关闭恢复。九视点测试计入壳体厚度；宿主与内容的缩放见6.9。
+三课原生实体与Compose附件共用`LessonStageLayout`，按视线和深度排图、铭牌、摘要与读数。开辅助窗时拉开双图，窗口按公开id/tag复用中央位置，关闭恢复。九视点测试计入壳体厚度；宿主与内容的缩放见6.9。
 
 当前控件范围：观察yaw±60°／pitch±35°，实验平面yaw±180°／pitch±90°，t∈[0,1]、h∈[−1,12]；与4.1的历史P03平面范围不同。
 
@@ -172,6 +172,10 @@ P05自定义Runner只操作 `filesDir/p05-storage-probe`，测试APK与 `tools/v
 SDK 6.2.8按宿主根x/y线性换算公开边界。正式场景用公开scale3D(20)与0.05逆变换，世界坐标、内容尺寸和相机保持原值。A00-T05早期10×0.1的原图对比、CLI解析器限制与修正见[原始证据](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/e0ba7fba65dc3c8f797204c837ebb0673418be55/technology_stack.md#L224-L232)。
 
 `tools/spatial_contract.py` 由官方inventory／contract init刷新契约，再补两个计算ID家族。静态9项（7直接＋2契约），0排除。`verify_a00_t05.py` 另核正式8→4→8、原型32→128→32实例的公开属性与实际动作；query最多100项，大池取有界公开snapshot。P03用临时原型入口，随后恢复正式包。原型全池快照分场景留存列P13-T02，头显与屏幕阅读器列P14。
+
+### 6.10 P12 距离与 KNN
+
+纯 JVM 的 `classifyNeighbors` 计算加权欧氏距离，用距离和稳定信标 ID 排序，返回排名、前 K 项、票数和预测。DistanceFrame 同时驱动观察窗、原坐标板、选样与距离表，观察旋转独立于度量。左图按每单位 0.43 m 显示加权坐标，右图按 0.30 m 显示原坐标。右图等距椭圆的横纵半轴为第 K 近邻距离除以横轴尺度、该距离。每课共享池，图元分批建立并随场景释放。预测题在检查前隐藏邻域、排名和票数，错误预测揭示后的重做保留帮助来源。
 
 ## 7. 原生能力与验证边界
 

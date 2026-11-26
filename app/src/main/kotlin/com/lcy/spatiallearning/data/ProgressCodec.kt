@@ -11,7 +11,7 @@ class ProgressCodec(val reducer: LearningReducer) {
     fun encode(progress: SavedProgress): ByteArray {
         val s=progress.state
         val json=buildJsonObject {
-            put("schemaVersion",3);put("revision",s.revision);put("lastLesson",s.lastLesson?.let { JsonPrimitive(it.name) } ?: JsonNull)
+            put("schemaVersion",4);put("revision",s.revision);put("lastLesson",s.lastLesson?.let { JsonPrimitive(it.name) } ?: JsonNull)
             putJsonObject("settings") { put("audioEnabled",s.settings.audioEnabled);put("reducedMotion",s.settings.reducedMotion)
                 putJsonArray("levels") { add(s.settings.ambientLevel); add(s.settings.cueLevel); add(s.settings.voiceLevel) }
             }
@@ -20,6 +20,7 @@ class ProgressCodec(val reducer: LearningReducer) {
                 put("stepId",p.stepId)
                 putJsonObject("parameters") {
                     put("u",vector(p.parameters.basis.u));put("v",vector(p.parameters.basis.v));put("amount",p.parameters.amount);put("height",p.parameters.height)
+                    if (id == LessonId.DISTANCE) { put("k",p.parameters.knn.k); put("xScale",p.parameters.knn.xScale) }
                 }
                 put("visited",JsonArray(p.visited.sorted().map(::JsonPrimitive)))
                 putJsonObject("exercises") { p.exercises.forEach { (k,e)->putJsonObject(k) {
@@ -40,7 +41,7 @@ class ProgressCodec(val reducer: LearningReducer) {
         val text=Charsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(bytes)).toString()
         val raw=parse(text,"save") as? JsonObject ?: throw ContentException("save","Expected object")
         val version=(raw["schemaVersion"] as? JsonPrimitive)?.takeUnless { it.isString }?.intOrNull ?: throw ContentException("save","Missing integer version")
-        if(version !in 1..3) DecodedProgress.Unsupported(version) else {
+        if(version !in 1..4) DecodedProgress.Unsupported(version) else {
             val notes=linkedSetOf<String>()
             val root=if(version==1) {
                 fields(raw,"v1","schemaVersion","revision","lastLesson","lessons","clues","soundEnabled","reducedMotion")
@@ -62,19 +63,26 @@ class ProgressCodec(val reducer: LearningReducer) {
                 if (levels.size != 3) sf.bad("Expected three audio levels")
                 Settings(sf.bool("audioEnabled"),sf.bool("reducedMotion"),levels[0],levels[1],levels[2])
             }
+            if(version==3) notes.add("MIGRATED_V3")
             val initial=reducer.initial()
             val lessonObjects=f.node("lessons") as? JsonObject ?: f.bad("Invalid lessons")
             if(lessonObjects.keys.any { key -> initial.lessons.keys.none { it.name==key } }) f.bad("Unknown lesson in save")
             val lessons=initial.lessons.mapValues { (id,default)->
                 val n=lessonObjects[id.name]
-                if(n==null) { notes.add("MISSING_LESSON:$id");default } else {
+                if(n==null) { if(id!=LessonId.DISTANCE || version>=4) notes.add("MISSING_LESSON:$id");default } else {
                     val lf=fields(n,id.name,"stepId","parameters","visited","exercises")
                     val l=reducer.catalog.lessons.getValue(id)
                     val step=l.steps.firstOrNull { it.id==lf.text("stepId") } ?: l.steps.first().also { notes.add("UNKNOWN_STEP:$id") }
-                    val pf=fields(lf.node("parameters"),"$id.parameters","u","v","amount","height")
+                    val extra = if(id == LessonId.DISTANCE) arrayOf("k","xScale") else emptyArray()
+                    val pf=fields(lf.node("parameters"),"$id.parameters","u","v","amount","height",*extra)
                     val basis=try { orthonormalBasis(PlaneBasis(readVector(pf.node("u")),readVector(pf.node("v")))) } catch(e: MathInputException) { notes.add("INVALID_BASIS:$id");step.initial.basis }
                     val amount=pf.number("amount");val height=pf.number("height")
                     var params=Parameters(basis,amount.coerceIn(0.0,1.0),height.coerceIn(-1.0,12.0))
+                    if(id == LessonId.DISTANCE) {
+                        val stored = KnnSettings(pf.integer("k"),pf.number("xScale"))
+                        if(!stored.valid()) notes.add("PARAMETERS_RECOVERED:$id")
+                        params = params.copy(knn=if(stored.valid()) stored else step.initial.knn)
+                    }
                     if(params.amount!=amount || params.height!=height) notes.add("PARAMETERS_RECOVERED:$id")
                     if(!step.adjustable && params!=step.initial) { params=step.initial;notes.add("LOCKED_PARAMETERS_RESET:$id") }
                     val visited=lf.array("visited").map { (it as? JsonPrimitive)?.takeIf { v->v.isString }?.content ?: lf.bad("Invalid visited ID") }
