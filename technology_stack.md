@@ -1,6 +1,6 @@
 # 技术栈与开发工具
 
-2026-11-23。维迹的 namespace 和 applicationId 均为 `com.lcy.spatiallearning`。产品、待办和验收见[设计](design.md)、[计划](plan.md)、[历史](history.md)。
+2026-11-26。维迹的 namespace 和 applicationId 均为 `com.lcy.spatiallearning`。产品、待办和验收见[设计](design.md)、[计划](plan.md)、[历史](history.md)。
 
 ## 1. 总体路线与边界
 
@@ -10,7 +10,7 @@ Kotlin／Compose＋PICO Spatial SDK。CLI编排、Gradle构建，目标为PICO O
 
 工具版本与持久路径见第4节，构建命令见[README](README.md)。Spatial项目用CLI setup与configure接入工具，运行前查当前版本help并按[AGENTS](AGENTS.md)保全项目规则。官方入口见[通用初始化](https://developer.picoxr.com/document/pico-cli/quickstart-common/)、[Spatial原生路线](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/)与[PDC说明](https://developer-cn.picoxr.com/document/pico-unity-quickstart/pdc-basic-info/)。
 
-P10 的九件随包模型均有本机 Blender 5.3.0 可编辑源文件。修改相应的 `.blend` 后，在仓库根目录执行以下命令，重新导出到应用的模型目录。
+P10 的十一件随包模型均有本机 Blender 5.3.0 可编辑源文件。修改相应的 `.blend` 后，在仓库根目录执行以下命令，重新导出到应用的模型目录。
 
 ```sh
 /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python tools/export_p10_blender.py
@@ -77,35 +77,27 @@ app/src/main/kotlin/com/lcy/spatiallearning/
   feature/archive/              原生档案、关系匹配、可选结尾
   audio/                        AudioController与前后台资源释放
   ui/                           窗口／设置／退出／主题及旧验证控件
-app/src/main/assets/            content四份schema1 JSON、legal清单／许可、models九个GLB、audio十九段M4A
-art/p10/、media/                 九份内嵌纹理的Blender源文件；六张模拟器原图、两张Blender细节图
+app/src/main/assets/            content四份schema1 JSON、legal清单／许可、models十一件GLB、audio十九段M4A
+art/p10/、media/                 十一份内嵌纹理的Blender源文件；六张模拟器原图、一张铭牌局部、两张Blender细节图
 app/src/main/res/               原创启动图标、6个P10线性UI图标、字符串、主题
 app/src/test/                   内容／状态／存储／输入／Presenter回归
 app/src/androidTest/            P05StorageProbe、P07HierarchyProbe
 tools/                         数学参考生成、美术／声音生成、P03／P05–P10及A00-T05／T06验证工具
 ```
 
-SpatialApplication.launch(::mainApp)→Main.DefaultStage→LearningAccess→HubScene／NativeLearningScene。Main有6个WindowContainer：INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、ARCHIVE；Stage有主内容＋两标题＋结果共4个附件槽，标题／结果按专题复用。Manifest选择Full（style=3），并保留immersion及上下限配置100。KNN入口待P12实现。
+Manifest指定LaunchActivity为Spatial启动壳；SpatialApplication调用launch(::mainApp)，在IO协程初始化共享学习服务和输入队列。DefaultStage由LearningAccess呈现中枢或课程。Main有6个WindowContainer：INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、ARCHIVE；Stage有主内容＋两标题＋结果共4个附件槽，标题／结果按专题复用。Manifest选择Full（style=3），并保留immersion及上下限配置100。KNN入口待P12实现。
 
-`SceneArt` 逐件异步加载九个本地GLB。站体16个图元、4张内嵌图，控制台／黑石／底座各1图元、2张图，观察腔／坐标仪各2图元，三件入口标记各1图元。进入课程隐藏黑石、底座与标记，站体位于实验区后方。石体与观察衬板在对应模型就绪后切换。仪器外壳仅承担显示，数据与点选仍由原生实体驱动。双导轨坐标台的主网格0.2m、边尺0.05m；`CoordinateCursor` 分批建两条虚线和两个指针，跟随当前查看样本更新。两专题共用 `LessonStageLayout`。
+`SceneArt` 逐件异步加载十一件本地GLB。站体16个图元、4张内嵌图，控制台／黑石／底座各1图元、2张图，观察腔／坐标仪各2图元，三件入口标记与两块铭牌各1图元。进入课程隐藏黑石、底座与标记，站体位于实验区后方。石体与观察衬板在对应模型就绪后切换。仪器外壳仅承担显示，数据与点选仍由原生实体驱动。双导轨坐标台的主网格0.2m、边尺0.05m；`CoordinateCursor` 分批建两条虚线和两个指针，跟随当前查看样本更新。两专题的铭牌模型与原生文字附件共用 `LessonStageLayout` 锚点。左侧光圈短牌宽480dp，右侧双轴读数条宽640dp，均高108dp。
 
 `AudioController` 管理环境底噪、反馈音和按步骤ID索引的17段普通话旁白。切步、静音、前后台和离开会更新或释放相应播放器，讲解支持重播。模型、图标、音频生成方式与许可见[第三方告知](THIRD_PARTY_NOTICES.md)。
 
 ## 6. 数学与状态约定
 
-- 课程用有界确定性枚举，随机数学参考固定种子；拒绝NaN／Infinity，不把退化静默算成功。
-- PCA 使用中心化总体协方差 `C = Σ(x-μ)(x-μ)ᵀ / N`，参考结果采用同一约定。主方向按特征值降序，比较子空间而非向量符号。
-- 基础数值测试默认绝对／相对容差 `1e-9 / 1e-8`；退化阈值和题目通过阈值独立配置，不能把机器误差当作操作精度。
-- 手动投影使用经过数据均值的正交平面，只调整方向；保留方差为 `trace(BᵀCB)`，重构误差来自实际残差。全零方差时比例显示“不适用”，不除以零。移动世界中的显示对象不改变数学平面的定义。
-- 映射 `φₜ(x₁,x₂)=(x₁,x₂,t(x₁²+x₂²))`，`t∈[0,1]`；完全映射时平面 `z=h` 对应 `x₁²+x₂²=h`，中间状态不称为训练进度。
-- 一个学习状态驱动三维与二维结果；观察不修改数学参数；重置实验不清除线索或其他专题进度。映射公式的第三坐标在 SDK 中怎样对应世界竖直轴，由渲染适配层统一转换并保证标签一致。
-- 设置和进度采用带版本的存储，优先单次事务；提供损坏、迁移和无效参数恢复。检查合并 Manifest，禁用不必要的联网及云备份能力，实际验收离线启动。
-
-以下为当前数学／状态契约；SDK与设备证明范围另见第7节。
+课程样本按有界规则枚举；独立数学参考固定种子。数值测试常用绝对／相对容差1e−9／1e−8，另设退化阈值与操作门槛。拒绝非有限输入及无法表示的结果。单一学习状态驱动三维和二维结果，观察只改变视图。
 
 ### 6.1 正交投影
 
-等权样本以总体均值中心化，正交基 B=[u v]，二维表示 Bᵀ(x−μ)，重构 μ+BBᵀ(x−μ)。总方差等于保留方差加重构MSE。零总方差时比例为空；显示比例、操作容差和浮点精度分别处理。在实验坐标中计算，世界和观察变换仅用于显示。
+等权样本以总体均值中心化，正交基 B=[u v]，二维表示 Bᵀ(x−μ)，重构 μ+BBᵀ(x−μ)。总体协方差 C=Σ(x−μ)(x−μ)ᵀ/N；保留方差 trace(BᵀCB)，总方差等于保留方差加残差MSE。零总方差时比例为空；显示比例、操作容差和浮点精度分别处理。在实验坐标中计算，世界和观察变换仅用于显示。
 
 设计第4.1节列出平面内、箱体、斜向、迁移与常量案例。输入校验、上下溢、退化、基校验以及 A–D 的逐点独立解析结果均可[逐行还原](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/technology_stack.md#L124-L218)；执行规格见[数学实现](core/src/main/kotlin/com/lcy/spatiallearning/core/math/)和[参考测试](core/src/test/)。
 
@@ -149,17 +141,15 @@ P05自定义Runner只操作 `filesDir/p05-storage-probe`，测试APK与 `tools/v
 
 当前控件范围：观察yaw±60°／pitch±35°，实验平面yaw±180°／pitch±90°，t∈[0,1]、h∈[−1,12]；与4.1的历史P03平面范围不同。
 
-Application在加载LearningService后创建唯一InputAdapter；所有正式窗口只采集这份StateFlow并提交类型化InputIntent，不创建Repository或各自答案。InputAdapter是非阻塞邮箱，串行消费动作；Set值按控件和InputContext合并，Drag累计增量合并，检查／重置／导航是顺序屏障。Context含lesson／step／generation，导航、重置和停止当前调整后拒绝旧上下文输入。Nudge读取处理时的最新参数；各设置字段分别按最新设置更新，避免不同窗口覆盖彼此。保存失败不发布新领域状态，输入队列保留错误后仍可重试。
+`InputAdapter`是应用唯一的串行输入队列。Set按控件与上下文合并，Drag累计，检查／重置／导航为顺序屏障。上下文含lesson、step、generation；过期动作丢弃，Nudge读最新参数。存储失败时保留旧状态和可重试错误。
 
-`ExperimentPresenter`为纯Kotlin，计算当前场景快照与Euler法向适配；PICO仅接收最终Float坐标。投影以均值为中心按固定原始数据尺度显示，改变平面不缩放点云；映射使用固定0.13m／实验单位及(x,y,z)→(x,z,−y)，第三特征沿世界上方向。观察是整组父变换，平面是其子变换；原样本、数学基和判定不从渲染反读。原始／抬升点和当前平面沿用公共场景，完整投影／映射对照见6.6／6.7。
+`ExperimentPresenter`在实验坐标计算，渲染层转Float并适配世界方向。观察旋转只作用于实验几何；二维板、控件与答案独立。`LessonStageLayout`管理双图、铭牌、摘要、读数及中央辅助窗的净空；九视点测试计入壳体厚度。
 
-`NativeLearningScene`在SpatialView.initial建立一份owner和按目录最大数据量分配的点池（当前8点），共享网格／材质／碰撞形状，更新只设enabled、位姿和材质槽。切专题复用池，离开组合销毁owner，无每次进入累积对象或伪FPS统计。ScenePublication在整池就绪前只保留最新快照，初始闭包不覆盖较新更新，释放后拒绝发布；分批让出前后检查存活，不依赖未确认的initial／update回调顺序。交互复用已验证的Tap／Drag及Collision＋Interactable，直接空间手势仍待真机；编号按钮、预置、滑块／步进与重置提供基础通路。
+`NativeLearningScene`持有一个owner、最多8点的池及共享网格、材质和碰撞体。分批创建；`ScenePublication`在池就绪前保留最新快照，销毁后拒绝发布。Tap／Drag、编号、预置、滑块和步进共用输入队列。P03原型独立于正式入口。
 
-[StationType](app/src/main/kotlin/com/lcy/spatiallearning/ui/theme/StationType.kt)集中定义中枢字标、标题、正文、说明、按钮与读数的字体、字号和行高。字标和标题走系统serif，正文／操作走sans-serif，数值读数启用OpenType `tnum`。默认中文模拟器的系统字体表为两类分别提供Noto Serif CJK及Noto Sans CJK。
+[StationType](app/src/main/kotlin/com/lcy/spatiallearning/ui/theme/StationType.kt)定义宋体字标／章节标题、黑体正文／操作及等宽数字。图例牌在ChartLegend里派生33sp宋体，普通条目标题用28sp黑体；模拟器ROM提供Noto Serif／Sans CJK。
 
-`HubScene`承载中枢和学习摘要；PanelPages在原生滚动容器内按实际测量的行高排版，仅溢出时显示翻页栏，滚动停稳后吸附至页首；控制窗口的观察／参数／自检以官方SegmentControl分组，分组仅为界面状态，切组通过同一Mode意图选择拖动对象，不复制答案／参数。讲解／控制／设置通过稳定id和tag=single打开，使用官方SpatialNavigator的id/tag定向关闭，路由变化关闭旧上下文窗口。Main保持薄入口，不更换Full Stage或SDK。P03原验证源保留但不在产品路径；正式操作不读PrototypeController。独立窗口关闭系统底材，使用单层不透明石墨表面，PicoTheme、原生Button／Slider／Switch与主题前景，未导入Material／Material3或HTML。
-
-退出确认区分已确认保存、保存失败与受保护原档；pending归零后均可离开，Blocked不禁用无写入的退出。
+`HubScene`承载中枢与摘要。PanelPages按原生实际行高分页，溢出才显示翻页，滚动停稳吸附页首。SegmentControl切换观察、参数、自检，仅保存界面状态，拖动对象由同一Mode意图选择。SpatialNavigator按稳定id和single标签开关窗口，上下文变化关闭旧窗。窗口关闭系统底材，使用石墨表面、PicoTheme及原生Button／Slider／Switch。退出提示区分已保存、保存失败、受保护；pending归零即可离开。
 
 `verify_p06.py` 可选 `--protected-exit-only` 或 `--layout-only`。磁盘修改前保存含摘要的原件／不存在清单并fsync，验证备份后逐字节恢复。窗口无layer-id时按真实根尺寸唯一匹配可见窗口，重取XML后再操作。
 
@@ -201,7 +191,7 @@ SDK 6.2.8按宿主根x/y线性换算公开边界。正式场景用公开scale3D(
 
 ## 8. 可复现验证与交付
 
-构建、主机测试、lint、模拟器启停和各设备脚本见[README](README.md)。11月23日整合树通过57项core、133项app及46项Python测试，含A00-T06两项切窗测试。P05配存储探针，P07／P08配层级探针；P09／P10和正式Spatial检查使用产品包。
+构建、lint、模拟器与设备命令见[README](README.md)。P10有44项Python测试，main另含A00-T06的两项切窗测试。P05配存储探针，P07／P08配层级探针；P09／P10与正式Spatial回归使用产品包。各轮结果及APK摘要见[历史](history.md)。
 
 设备脚本检查原存档、Wi-Fi与普通启动，模式不同则以各自报告为准。P13-T02仍跟进P09准备失败时的收尾，以及P03大点池原始快照分场景留存。P11学习试用、P13长稳、P14头显和屏幕阅读器留在相应任务。
 

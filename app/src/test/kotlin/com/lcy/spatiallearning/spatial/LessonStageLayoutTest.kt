@@ -75,8 +75,8 @@ class LessonStageLayoutTest {
             "experiment" to experiment(layout.model,lesson,eye),
             "backing" to housing(layout.baffle,2.98,2.81,0f,.028f,-.23f,eye),
             "grid" to housing(layout.board,1.96,1.88,0f,.022f,-.17f,eye),
-            "experiment title" to panel(layout.modelTitle,1.61,.29,eye),
-            "grid title" to panel(layout.boardTitle,1.61,.29,eye),
+            "experiment title" to housing(layout.modelTitle,1.25,.29,0f,0f,-.055f,eye),
+            "grid title" to housing(layout.boardTitle,1.61,.29,0f,0f,-.055f,eye),
             "lesson" to housing(layout.summary,1.53,1.11,.0924f,.06f,-.19f,eye),
             "results" to panel(layout.readout,2.12,.73,eye)
         )

@@ -40,6 +40,8 @@ class ChartInstrumentTest(unittest.TestCase):
         # Same enclosing volumes as LessonStageLayoutTest and the existing hub markers.
         limits = {
             'optical_chamber': ((-1.49, -1.405, -.23), (1.49, 1.405, .028)),
+            'legend_optics': ((-.615, -.133, -.055), (.585, .133, -.005)),
+            'legend_register': ((-.79, -.123, -.055), (.79, .123, -.005)),
             'coordinate_comparator': ((-.980, -.94, -.17), (.980, .94, .022)),
             **{name: ((-.102, 0, -.102), (.102, .26, .102)) for name in
                ('marker_projection', 'marker_mapping', 'marker_archive')},

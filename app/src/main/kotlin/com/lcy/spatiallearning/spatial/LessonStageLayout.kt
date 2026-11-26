@@ -12,7 +12,7 @@ internal class LessonStageLayout private constructor(spread: Boolean, modelDepth
     val model = at(left, .10f, modelDepth)
     val board = at(right, .13f, boardDepth)
     val modelTitle = at(left, .505f, 3.85f)
-    val boardTitle = Vector3(board.x, board.y + 1.13f, board.z)
+    val boardTitle = Vector3(board.x, board.y + 1.18f, board.z)
     val summary = at(if (spread) -.90f else left, -.439f, 3.15f)
     val readout = at(right, -.435f, if (spread) 3.35f else 2.85f)
     val hub = if (spread) at(-.89f, 0f, 3.55f) else Vector3(0f, EYE_HEIGHT, -2.35f)

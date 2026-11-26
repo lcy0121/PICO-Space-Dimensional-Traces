@@ -1,9 +1,7 @@
 package com.lcy.spatiallearning.ui
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -12,70 +10,95 @@ import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.lcy.spatiallearning.ui.theme.LearningPalette
 import com.lcy.spatiallearning.ui.theme.StationType
 import com.pico.spatial.ui.design.Text
 
 internal data class ChartCoordinates(val sample: Int, val firstAxis: String, val first: String,
                                      val secondAxis: String, val second: String)
-internal enum class ChartSymbol { PROJECTION, MAPPING, COORDINATES }
 
-/** A non-interactive instrument legend in the existing 640 × 110 dp Stage attachment. */
+// The metal blade and register wells are authored in metres. The native attachments share their centres.
+private val legendHeading = StationType.heading.copy(fontSize=33.sp, lineHeight=40.sp,
+    shadow=Shadow(LearningPalette.recess, Offset(0f, 1f), 3f))
+
 @Composable
-internal fun ChartLegend(symbol: ChartSymbol, title: String, detail: String, coordinates: ChartCoordinates?=null) {
-    val shape = RoundedCornerShape(12.dp)
-    Row(Modifier.size(640.dp, 110.dp)
-        .background(Brush.horizontalGradient(listOf(LearningPalette.key, LearningPalette.panel,
-            LearningPalette.panel)), shape)
-        .padding(horizontal=16.dp), verticalAlignment=Alignment.CenterVertically,
-        horizontalArrangement=Arrangement.spacedBy(18.dp)) {
-        Canvas(Modifier.size(76.dp).background(LearningPalette.recess, RoundedCornerShape(9.dp))
-            .padding(9.dp)) {
-            val unit = size.minDimension
-            fun p(x: Float,y: Float) = Offset(x*unit,y*unit)
-            val metal=LearningPalette.trim
-            val light=LearningPalette.heading
-            fun line(a: Float,b: Float,c: Float,d: Float,bright: Boolean=false) =
-                drawLine(if(bright) light else metal,p(a,b),p(c,d),unit*.039f)
-            when (symbol) {
-                ChartSymbol.PROJECTION -> {
-                    line(.20f,.28f,.73f,.71f)
-                    drawCircle(LearningPalette.signalCyan,unit*.13f,p(.20f,.28f))
-                    drawRect(light,p(.60f,.60f),Size(.23f*unit,.23f*unit),style=Stroke(unit*.055f))
+internal fun OpticsLegend(projection: Boolean) {
+    Row(Modifier.size(480.dp, 108.dp).padding(start=116.dp, end=12.dp),
+        verticalAlignment=Alignment.CenterVertically) {
+        Column(verticalArrangement=Arrangement.spacedBy(3.dp)) {
+            Text(if (projection) "投影与重构" else "特征映射", style=legendHeading,
+                color=LearningPalette.keyLabel)
+            if (projection) {
+                Row(Modifier.clearAndSetSemantics {
+                    text=AnnotatedString("实心圆是原样本，空心方框是重构，十字是中心，细线是残差")
+                }, horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                    ProjectionMark.entries.forEach { mark -> ProjectionKey(mark) }
                 }
-                ChartSymbol.MAPPING -> {
-                    line(.08f,.64f,.92f,.64f)
-                    line(.73f,.64f,.73f,.26f)
-                    drawRect(LearningPalette.signalCyan,p(.18f,.74f),Size(.19f*unit,.19f*unit))
-                    drawCircle(light,.12f*unit,p(.73f,.26f))
-                }
-                ChartSymbol.COORDINATES -> {
-                    line(.12f,.79f,.90f,.79f,true)
-                    line(.22f,.90f,.22f,.10f,true)
-                    for (i in 1..3) {
-                        val tick=.22f+i*.18f
-                        line(tick,.73f,tick,.85f)
-                        line(.16f,1.01f-tick,.28f,1.01f-tick)
-                    }
-                    line(.22f,.10f,.31f,.23f,true)
-                    line(.90f,.79f,.78f,.70f,true)
-                }
+            } else {
+                Text("高度  z = t(x² + y²)", style=StationType.body, color=LearningPalette.caption)
             }
         }
-        Column(Modifier.weight(1f)) {
-            Text(title, style=StationType.title, color=LearningPalette.heading)
-            Text(detail, style=StationType.caption, color=LearningPalette.caption)
+    }
+}
+
+private enum class ProjectionMark(val label: String) {
+    SAMPLE("原样本"), RECONSTRUCTION("重构"), CENTRE("中心"), RESIDUAL("残差")
+}
+
+@Composable
+private fun ProjectionKey(mark: ProjectionMark) {
+    Row(verticalAlignment=Alignment.CenterVertically, horizontalArrangement=Arrangement.spacedBy(4.dp)) {
+        Canvas(Modifier.size(18.dp)) {
+            val edge=size.minDimension
+            val ink=LearningPalette.heading
+            val stroke=edge*.14f
+            when (mark) {
+                ProjectionMark.SAMPLE -> drawCircle(LearningPalette.signalCyan, radius=edge*.42f)
+                ProjectionMark.RECONSTRUCTION -> drawRect(ink, Offset(stroke,stroke),
+                    Size(edge-2*stroke,edge-2*stroke), style=Stroke(stroke))
+                ProjectionMark.CENTRE -> {
+                    drawLine(ink, Offset(0f,center.y), Offset(edge,center.y),stroke)
+                    drawLine(ink, Offset(center.x,0f), Offset(center.x,edge),stroke)
+                }
+                ProjectionMark.RESIDUAL -> drawLine(ink, Offset(0f,center.y),Offset(edge,center.y),stroke)
+            }
+        }
+        Text(mark.label, style=StationType.caption.copy(fontSize=22.sp), color=LearningPalette.caption)
+    }
+}
+
+@Composable
+internal fun CoordinateLegend(title: String, scale: String, coordinates: ChartCoordinates?) {
+    Row(Modifier.size(640.dp, 108.dp).padding(start=32.dp, end=32.dp),
+        verticalAlignment=Alignment.CenterVertically) {
+        Column(Modifier.weight(1f), verticalArrangement=Arrangement.spacedBy(3.dp)) {
+            Row(verticalAlignment=Alignment.CenterVertically, horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                Text(title, style=legendHeading, color=LearningPalette.keyLabel)
+                coordinates?.let { Text("样本 ${it.sample}", style=StationType.caption, color=LearningPalette.heading) }
+            }
+            Text(scale, style=StationType.caption, color=LearningPalette.caption)
         }
         if (coordinates != null) {
-            Column(Modifier.width(214.dp), horizontalAlignment=Alignment.End) {
-                Text("样本 ${coordinates.sample}", style=StationType.caption, color=LearningPalette.heading)
-                Text("${coordinates.firstAxis}  ${coordinates.first}   ${coordinates.secondAxis}  ${coordinates.second}",
-                    style=StationType.caption.copy(fontFeatureSettings="tnum"), color=LearningPalette.keyLabel)
+            val pair = "${coordinates.firstAxis}  ${coordinates.first}   ${coordinates.secondAxis}  ${coordinates.second}"
+            Row(Modifier.clearAndSetSemantics { text=AnnotatedString(pair) },
+                horizontalArrangement=Arrangement.spacedBy(10.dp)) {
+                RegisterValue(coordinates.firstAxis,coordinates.first)
+                RegisterValue(coordinates.secondAxis,coordinates.second)
             }
         }
+    }
+}
+
+@Composable
+private fun RegisterValue(axis: String, value: String) {
+    Column(Modifier.width(142.dp), horizontalAlignment=Alignment.CenterHorizontally) {
+        Text(axis, style=StationType.control, color=LearningPalette.heading)
+        val digits=StationType.reading.copy(fontSize=if (value.length > 7) 22.sp else 29.sp, lineHeight=34.sp)
+        Text(value, style=digits, color=LearningPalette.keyLabel, maxLines=1)
     }
 }
 
