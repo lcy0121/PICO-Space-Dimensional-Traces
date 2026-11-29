@@ -50,7 +50,7 @@ debug SHA-256 `b5e2a68fffd97ab6ffc71c960e3d728a2cd1252fbfc3040e323118dd39077492`
 
 11-27，从 `e39a01b` 建立 `phase/p14-device-validation`。本机只列出模拟器；当日[官方预约接口](https://spaceprogram-cn.picoxr.com/api/booking)返回 `open=false`。设备、许可时段、刷新率和第二轮参与者尚待落实。模拟器画面可用于预演。
 
-**带机材料。** P14备份开发包为 `app/build/outputs/p14/Dimensional-Traces-0.1.0-dev.apk`（源码基线 `e39a01b`，SHA-256同A00-T07）。现场优先用下节签名RC1，记实际包摘要、证书指纹、源码提交、机型、OS／SDK、连接、刷新率、时段、输入与获准指标。按[安装说明](README.md)用 `pico-cli device list --format json` 确认设备。首次安装选获准的空白环境，同包名异签名无法覆盖，保留借用设备原应用及存档。
+**带机材料。** P14备份开发包为 `app/build/outputs/p14/Dimensional-Traces-0.1.0-dev.apk`（源码基线 `e39a01b`，SHA-256同A00-T07）。现场优先用已签名的RC2，记实际包摘要、证书指纹、源码提交、机型、OS／SDK、连接、刷新率、时段、输入与获准指标。按[安装说明](README.md)用 `pico-cli device list --format json` 确认设备。首次安装选获准的空白环境，同包名异签名无法覆盖，保留借用设备原应用及存档。
 
 | 现场顺序（建议用时） | 交给试用者的任务 | 观察者核对 |
 | --- | --- | --- |
@@ -109,8 +109,16 @@ core／app／Python 60／136／48通过，构建debug、release、androidTest；
 
 6.2模拟器三套断网回归均还原原档、Wi-Fi、普通启动且无新增ANR／崩溃。视听回归78.873秒，验证映射 t＝1时高度1.000、8/8符合目标；K＝3时尺度1→0.5，A2、A3替换B1、B2，B占2票变A占3票。日志核三类轨迹与提示音，验静音、减少动态及重启盲测。KNN六步四题独立回归80.328秒；三课同档23步、12主线＋1可选题、重启续KNN回顾207.643秒。报告在 `a08-{instruments,knn-full,offline-three}/verification.json`，轨迹在 `a08-instruments/feedback.log`。[四张原图](README.md#开发版构建与运行) · [完整条件、过程与证据](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/c2db5378fa300858783625bde0ccb262cee501bf/history.md#L104-L114)
 
-11-29首轮七文档审计以页首提交保全原稿，逐件核对247个跟踪文件、54个T项（48已验／6待办）、模拟器回执、两种运行时及候选签名。按用户要求，接下来制作RC2。
+11-29首轮七文档审计以页首提交保全原稿，逐件核对247个跟踪文件、54个T项（48已验／6待办）、模拟器回执、两种运行时及候选签名。首轮审计提交 `7733964`。
+
+## P15 本地发布候选 RC2
+
+11-29按用户授权在既有P15分支执行 `git merge --ff-only issue/a00-t08`，从 `b0c3fa7` 快进到第一轮审计 `7733964`。从产品提交 `22b0fa6f74355b18a8357ec386a830cd84e13e58` 的 Git 归档离线构建，禁构建缓存，52个任务全部执行。版本 `0.1.1-rc2`，versionCode 3，包名、API、ABI和独立候选证书同RC1。该版纳入A00-T08三课视听改进。
+
+签名成品 `app/build/outputs/p15/Dimensional-Traces-0.1.1-rc2.apk`，35,469,940字节；SHA-256 `d987f8d2446c3ad23d47ad70512e6590dd837b0b2a0a7ec0a7fcad429902031e`，签名前 `9f4a822265c0d14e6bb73ab2344ec3e49f3a6b9bffa455df5d3bcac700443d2f`。已核v3签名及同一RSA 3072证书、16KiB对齐、禁备份、不可调试与内部签名权限。核95个运行时制品、66条声明／两份全文、唯一ARM64库及48份源资产。[安装及原图](README.md) · [许可](THIRD_PARTY_NOTICES.md)
+
+PICO OS 6.2.0（模拟器6.2.1、Android 16／API 36、arm64）飞行模式、无默认网络下跑两套独立试验。空白首装以系统 base.apk 摘要核同一签名成品，依次检查中枢、投影共享落点、映射高度1.000与8/8、KNN在尺度0.5时A2、A3替换B1、B2及强停续学；四张1920×1080原图随README。另从空白安装已验RC1，三课各留下2／2／4步和0／0／1题成绩，直接覆盖为RC2。更新后保留KNN第4步、K＝3与尺度0.5、原票数和三课进度，新版邻居替换文字可见。两次均还原网络，安装包摘要与本机一致。回执见 `p15-rc2/{package.json,signature.txt,manifest.xml,fresh/verification.json,upgrade/verification.json}`。RC1原包保留。
 
 ## 下一步
 
-先推进 P16-T01 的最终素材、版本说明和评审可读的提交。RC1 是目前已签名的试用候选；若选用含 A00-T08 的版本，按选定源码重签并复验，现场安装包与投稿素材对应同一版。上海调试时段落实后按现场执行单验佩戴、输入、可读性和帧时间。第二轮人选确定后安排三课试用。
+以RC2及对应源码准备P16-T01最终素材、版本说明与评审读取权限。上海时段落实后按现场执行单验佩戴、输入、可读性和帧时间，再按已确认人选安排第二轮三课试用。真机修订若改包，按新源码重签复验并同步投稿材料。

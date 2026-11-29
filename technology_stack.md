@@ -37,7 +37,7 @@ A00-T04于2026-11-15验证下列持久安装。安装、诊断和故障恢复细
 
 新登录shell核过JAVA_HOME、ANDROID_HOME、PICO_HOME和PATH。`~/.pico/config.json` 指向 `~/Library/PICO/sdk`，忽略的 `.pico-env.json` 选择spatial／knowledge 6.2。CLI管理的技能与 `.pico/` 留在本机。当时root doctor为PARTIAL、errors=[]（perf、Unity入口及context提示）；setup报告安装Unity CLI 1.0.0，未找到入口。6.2 Editor GUI待验证，6.1 GUI与P03–P08 Codegen失败记录见历史。
 
-A00-T08 versionCode 3，debug `0.1.1-dev`、未签名release `0.1.1-preview`。P15为2（debug 0.1.0-dev、签名RC1 0.1.0-rc1），A00-T07及更早为1。直接依赖、BOM和Wrapper摘要固定，[严格锁](app/gradle.lockfile)覆盖release运行时。每变体96条外部解析记录、95个唯一制品，含项目core共97条记录。[坐标、摘要与许可](app/src/main/assets/legal/dependencies.json)
+A00-T08 versionCode 3，debug `0.1.1-dev`、原预览 `0.1.1-preview`，当前release `0.1.1-rc2`。RC1为2（debug 0.1.0-dev、签名RC1 0.1.0-rc1），A00-T07及更早为1。直接依赖、BOM和Wrapper摘要固定，[严格锁](app/gradle.lockfile)覆盖release运行时。每变体96条外部解析记录、95个唯一制品，含项目core共97条记录。[坐标、摘要与许可](app/src/main/assets/legal/dependencies.json)
 
 来源：[CLI0.7.0](https://www.npmjs.com/package/@picoxr/pico-cli/v/0.7.0)、[Stage模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)、[AGP8.13兼容要求](https://developer.android.com/build/releases/agp-8-13-0-release-notes)、[Gradle8.13校验和](https://services.gradle.org/distributions/gradle-8.13-bin.zip.sha256)。失败／恢复／安装摘要见history。
 
@@ -57,7 +57,7 @@ CLI 0.7长任务为可选编排；Three.js迁移面向已有WebGL源，SGS为在
 | `app/src/main/kotlin/com/lcy/spatiallearning/` | `platform/` 启动，`content/` 载入并校验目录（含旧HomeStage），`state/` 集中归约，`data/` 编解码与原子存储，`spatial/` 管场景、输入、生命周期并保留P03原型。 |
 | 同包 `feature/`、`ui/`、`audio/` | hub／projection／mapping／distance／archive 分别呈现中枢、三课及档案。ui含窗口、主题、设置、退出与旧验证控件，audio管理播放与前后台释放。 |
 | `app/src/main/assets/` | content四份schema 1 JSON，legal许可清单与全文，models十一件GLB，audio共27段M4A（23旁白、1环境、3反馈）。 |
-| `art/p10/`、`media/`、`app/src/main/res/` | 十一份Blender源，20张图（16张模拟器原图、2张原图局部、2张Blender图）。res含启动图标、六个P10操作图标、P12近邻图标、字符串与主题。 |
+| `art/p10/`、`media/`、`app/src/main/res/` | 十一份Blender源，24张图（20张模拟器原图、2张原图局部、2张Blender图）。res含启动图标、六个P10操作图标、P12近邻图标、字符串与主题。 |
 | `app/src/test/`、`app/src/androidTest/` | 内容／状态／存储／输入及呈现测试；设备探针P05StorageProbe、P07HierarchyProbe。 |
 | `tools/` | 数学参考、模型与音频生成，P03、P05–P10、P12–P13、窗口布局及A00空间契约／同名控件回归，P15候选包许可核对和断网首装验收。 |
 
@@ -183,13 +183,13 @@ P09及后续开发包用例按范围备份、还原存档、Wi-Fi与普通启动
 
 ### P15 候选构建与核对
 
-复现已验收的RC1须使用干净的产品提交 `d63bb1e`。A00-T08为开发预览，另选产物名称并按实际源码重新验收。release 默认未签名；本地候选证书和密码文件置于仓库外。下列变量指向签名库及仅持有人可读的密码文件；同包名、同证书候选可覆盖升级。
+RC2产品源码为 `22b0fa6f74355b18a8357ec386a830cd84e13e58`，RC1为 `d63bb1e`。从对应提交的干净副本构建。release 默认未签名；本地候选证书和密码文件置于仓库外。下列变量指向签名库及仅持有人可读的密码文件；同包名、同证书候选可覆盖升级。
 
 ```sh
-./gradlew --offline :app:assembleRelease :app:releaseNoticeInputs
+./gradlew --offline --no-build-cache :app:assembleRelease :app:releaseNoticeInputs
 mkdir -p app/build/outputs/p15
 BT="$ANDROID_HOME/build-tools/35.0.0"
-RC=app/build/outputs/p15/Dimensional-Traces-0.1.0-rc1.apk
+RC=app/build/outputs/p15/Dimensional-Traces-0.1.1-rc2.apk
 "$BT/apksigner" sign --ks "$DT_RC_KEYSTORE" --ks-key-alias candidate --ks-pass "file:$DT_RC_PASS_FILE" --v4-signing-enabled false --out "$RC" app/build/outputs/apk/release/app-release-unsigned.apk
 "$BT/apksigner" verify --verbose --print-certs "$RC"
 "$BT/zipalign" -c -P 16 4 "$RC"
@@ -197,4 +197,4 @@ python3 tools/verify_p15.py --apk "$RC"
 shasum -a 256 "$RC"
 ```
 
-releaseNoticeInputs 将锁定制品路径写入本机 build 目录；verify_p15 逐件核摘要、声明、原生库及包内资源。在未装产品的专用模拟器另跑 `python3 tools/verify_p15_device.py --device 设备ID --avd 专用AVD名 --apk 候选APK --out 新报告目录`，经公开界面验断网首装、三课、强停续学及网络还原。
+releaseNoticeInputs 将锁定制品路径写入本机 build 目录；verify_p15 逐件核摘要、声明、原生库及包内资源。在未装产品的专用模拟器另跑 `python3 tools/verify_p15_device.py --device 设备ID --avd 专用AVD名 --apk 候选APK --out 新报告目录`，RC2加 `--check-instrument-feedback` 核原生读数；另一次从空白环境加 `--upgrade-from RC1的APK`，先用RC1留下三课进度，再覆盖升级并核对旧成绩、KNN步号／尺度与新读数。两次均核断网及网络还原。

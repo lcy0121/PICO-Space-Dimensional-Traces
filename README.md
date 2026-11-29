@@ -6,22 +6,22 @@
 
 “维迹空间团队”的 [PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/) 参赛项目。用户与AI开发，同伴参与P10美术首稿。[私有仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces) · [MIT](LICENSE) · [第三方许可](THIRD_PARTY_NOTICES.md)
 
-![RC1 模拟器原生中枢，黑石旁并列显示三个专题入口](media/p15-rc1-hub.png)
+![RC2 模拟器原生中枢，黑石旁并列显示三个专题入口](media/p15-rc2-hub.png)
 
-| 专题 | 步骤 | 自检 | RC1 实际画面（PICO OS 6.2 模拟器原图） |
+| 专题 | 步骤 | 自检 | RC2 实际画面（PICO OS 6.2 模拟器原图） |
 | --- | --- | --- | --- |
-| 投影与 PCA | 8 主线＋2 可选 | 重叠、重构、保留方差、迁移，另有可选零方差题 | [8 个样本投到 4 个位置](media/p15-rc1-projection.png) |
-| 显式特征映射 | 6 主线＋1 可选 | 抬升、分隔平面、原空间边界、迁移 | [抬升后，8 个样本全部符合目标](media/p15-rc1-mapping.png) |
-| 距离与 KNN | 6 主线 | 最近信标、多数票、尺度翻转、新查询点预测 | [K＝3、横轴尺度 0.50，三票投 A](media/p15-rc1-knn.png) |
+| 投影与 PCA | 8 主线＋2 可选 | 重叠、重构、保留方差、迁移，另有可选零方差题 | [8 个样本投到 4 个位置](media/p15-rc2-projection.png) |
+| 显式特征映射 | 6 主线＋1 可选 | 抬升、分隔平面、原空间边界、迁移 | [抬升后，8 个样本全部符合目标](media/p15-rc2-mapping.png) |
+| 距离与 KNN | 6 主线 | 最近信标、多数票、尺度翻转、新查询点预测 | [K＝3、横轴尺度 0.50，三票投 A](media/p15-rc2-knn.png) |
 
-## 安装本地试用版 RC1
+## 安装本地试用版 RC2
 
-向团队取得 `Dimensional-Traces-0.1.0-rc1.apk`，本工作区成品在 `app/build/outputs/p15/`。包名 `com.lcy.spatiallearning`，versionCode 2，arm64-v8a，最低 Android API 35。目标 PICO OS 6.2 起，已验 6.2 模拟器，头显兼容性待 P14。
+向团队取得 `Dimensional-Traces-0.1.1-rc2.apk`，本工作区成品在 `app/build/outputs/p15/`。包名 `com.lcy.spatiallearning`，versionCode 3，arm64-v8a，最低 Android API 35。目标 PICO OS 6.2 起，已验 6.2 模拟器，头显兼容性待 P14。
 
-连接测试设备或启动专用模拟器，用 PICO CLI 按实际路径和设备 ID 安装。先核 SHA-256 `c1e3e02dba30e8701168e4d035f605fb9834b6700756f6186f5a23a1e770530f`。
+连接测试设备或启动专用模拟器，用 PICO CLI 按实际路径和设备 ID 安装。先核 SHA-256 `d987f8d2446c3ad23d47ad70512e6590dd837b0b2a0a7ec0a7fcad429902031e`。
 
 ```sh
-RC=app/build/outputs/p15/Dimensional-Traces-0.1.0-rc1.apk
+RC=app/build/outputs/p15/Dimensional-Traces-0.1.1-rc2.apk
 shasum -a 256 "$RC"
 pico-cli device list --format json
 DEVICE_ID=在这里填入列表中的设备ID
@@ -29,7 +29,7 @@ pico-cli app install "$RC" --device "$DEVICE_ID"
 pico-cli app launch com.lcy.spatiallearning --device "$DEVICE_ID"
 ```
 
-RC1 采用独立试用签名。已有开发版时保留其存档，另选空白设备／模拟器；同签名升级可加 `--replace`。离线读取素材告知用 `unzip -p "$RC" assets/legal/resources.txt`。
+RC2 沿用 RC1 的独立试用签名。已有 RC1 时用 `pico-cli app install "$RC" --replace --device "$DEVICE_ID"` 原位升级，保留学习进度。已有异签名开发版时请保留原档，另选空白设备／模拟器。离线读取素材告知用 `unzip -p "$RC" assets/legal/resources.txt`。
 
 ## 使用
 
@@ -65,7 +65,7 @@ pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 
 更新后 stop → launch 清理旧任务，结束用 stop。A00-T08 开发包 `0.1.1-dev`（versionCode 3）用本机 debug 签名，API 35起、arm64-v8a。core可单独在JVM测试。
 
-开发版在右板给所查坐标加开角框。投影可沿残差找重构点，映射可看所查样本的抬升高度。KNN 固定查询点和 K＝3，将横轴尺度从 1 调到 0.5，A2、A3 替换 B1、B2，预测由 B 翻为 A。关闭默认开启的「减少动态」可看亮点沿计算路径走一遍。切步、答对和需复查各有一种提示音，静音时仍可看到全部结果。[投影原图](media/a08-projection.png) · [映射原图](media/a08-mapping.png) · [KNN 尺度 1](media/a08-knn-unit.png) · [KNN 尺度 0.5](media/a08-knn-half.png)
+RC2 与开发版均在右板给所查坐标加开角框。投影可沿残差找重构点，映射可看所查样本的抬升高度。KNN 固定查询点和 K＝3，将横轴尺度从 1 调到 0.5，A2、A3 替换 B1、B2，预测由 B 翻为 A。关闭默认开启的「减少动态」可看亮点沿计算路径走一遍。切步、答对和需复查各有一种提示音，静音时仍可看到全部结果。[投影原图](media/a08-projection.png) · [映射原图](media/a08-mapping.png) · [KNN 尺度 1](media/a08-knn-unit.png) · [KNN 尺度 0.5](media/a08-knn-half.png)
 
 ## 验证
 
@@ -76,7 +76,7 @@ pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 | `verify_p05.py` | 配合 androidTest APK 验证存储、写入中断及旧档迁移，结束时清理探针数据并恢复 Wi-Fi。 |
 | `verify_p07.py`、`verify_p08.py` | 两课全程；另装androidTest APK，`--smoke` 走短程。 |
 | `verify_p13.py` | `--case package` 核两包资源与release权限。`fresh-install`、`flow`、`soak` 在专用模拟器验断网首装、三课往返、连续30分钟。 |
-| `verify_p15.py`、`verify_p15_device.py` | 核 APK 资源、依赖和许可；空白专用模拟器验断网首装、三课、KNN 翻转和续学。签名与证书另用 apksigner 核对。[命令](technology_stack.md#p15-候选构建与核对) |
+| `verify_p15.py`、`verify_p15_device.py` | 核 APK 资源、依赖和许可；空白专用模拟器验断网首装、三课、KNN 翻转和续学。可用 `--upgrade-from` 验旧包进度，`--check-instrument-feedback` 验新版读数；签名另用 apksigner 核对。[命令](technology_stack.md#p15-候选构建与核对) |
 | `verify_a00_t08.py` | 三课轨迹、KNN揭示与尺度对照、三种反馈音、减少动态、静音及续学。 |
 | `verify_p12.py` | KNN 全程、邻居与两次翻转、语音、新点预测及重启续学。 |
 | `verify_p09.py` | 默认收齐档案；`--learning-only` 零线索学习，`--visual-only` 核档案画面，`--protected-only` 核保护档退出。 |

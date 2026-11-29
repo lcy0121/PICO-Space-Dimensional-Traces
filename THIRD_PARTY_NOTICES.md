@@ -28,7 +28,7 @@ AndroidX Activity 1.10.1、Compose 1.10.4、Lifecycle 2.10.0、SavedState 1.4.0�
 
 许可按缓存POM和AAR／JAR原文核对。Guava继承自父POM `guava-parent:26.0-android` 的Apache-2.0。PICO衍生的 `com.pico.spatial.ui.foundation:foundation-android` 及 `com.pico.spatial.ui:{ui-android,ui-graphics-android,ui-text-android}` 均为2.1.2，POM列Apache-2.0，AAR另附PICO专有声明，两者均保留。其余7个PICO 6.2.8组件按SDK条款登记。
 
-RC1 唯一原生库 `libandroidx.graphics.path.so` 与 AndroidX Graphics Path 1.0.1 AAR 的 `jni/arm64-v8a/` 成员逐字节相同。Copyright 2006、2013、2017、2022 The Android Open Source Project，Apache-2.0。清单 `nativeLibraries` 列来源、SHA-256及全文位置。[上游源码](https://android.googlesource.com/platform/frameworks/support/+/8a05a22af450d589ef911d772a001a49dcb05b71/graphics/graphics-path/src/main/cpp/) · [资源署名](app/src/main/assets/legal/resources.txt)
+RC1、RC2 唯一原生库 `libandroidx.graphics.path.so` 与 AndroidX Graphics Path 1.0.1 AAR 的 `jni/arm64-v8a/` 成员逐字节相同。Copyright 2006、2013、2017、2022 The Android Open Source Project，Apache-2.0。清单 `nativeLibraries` 列来源、SHA-256及全文位置。[上游源码](https://android.googlesource.com/platform/frameworks/support/+/8a05a22af450d589ef911d772a001a49dcb05b71/graphics/graphics-path/src/main/cpp/) · [资源署名](app/src/main/assets/legal/resources.txt)
 
 保留工具包旧NDA原文。2026-11-10官方确认本项目所用CLI、Spatial SDK及工具链可正式外发，无需签NDA。独立素材按各自许可。[A00-T03答复](history.md)
 
@@ -77,4 +77,4 @@ Tripo赛事公告与SGS是候选资源通路。2026-11-09转录的“每队5000�
 
 按APK直接／传递依赖、开发工具、改编代码及资源登记：名称、版本／提交／摘要、来源与取得日、版权许可和证据、用途／路径、修改、入包状态、署名／NOTICE／全文位置、核对日及状态。原创数据另记种子或枚举，生成资源另记工具、输入授权、任务／提示词、原件摘要及修改。
 
-变更依赖、素材或发布包时，同步本文件与包内映射，按成品复核。[RC1 记录](history.md#p15-本地发布候选-rc1)
+变更依赖、素材或发布包时，同步本文件与包内映射，按成品复核。[RC1](history.md#p15-本地发布候选-rc1) · [RC2](history.md#p15-本地发布候选-rc2)
