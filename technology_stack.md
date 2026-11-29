@@ -35,7 +35,7 @@ A00-T04于2026-11-15验证下列持久安装。安装、诊断和故障恢复细
 | JDK与Android | Homebrew 21.0.13.0.3在 `~/Library/Java/JavaVirtualMachines/openjdk-21.jdk`；Android SDK在 `~/Library/Android/sdk`，cmdtools 23.0（Android CLI 1.1.16717390）、platform-tools 37.0.1、API 35 r2、Sources 35 r1、Build Tools 35.0.0。 |
 | 模板与构建 | Stage templates 6.1.0、AGP 8.13.2、Kotlin 2.1.20、Gradle Wrapper 8.13（固定官方SHA）。compile／target／min均为35，arm64-v8a，JVM 11。 |
 
-新登录shell核过JAVA_HOME、ANDROID_HOME、PICO_HOME和PATH。`~/.pico/config.json` 指向 `~/Library/PICO/sdk`，忽略的 `.pico-env.json` 选择spatial／knowledge 6.2。CLI管理的技能与 `.pico/` 留在本机。当时root doctor为PARTIAL、errors=[]（perf、Unity入口及context提示）；setup报告安装Unity CLI 1.0.0，未找到入口。6.2 Editor GUI待验证，6.1 GUI与P03–P08 Codegen失败记录见历史。
+新登录shell核过JAVA_HOME、ANDROID_HOME、PICO_HOME、PATH。`~/.pico/config.json` 指向 `~/Library/PICO/sdk`；本机忽略的 `.pico-env.json` 选Spatial／knowledge 6.2，CLI技能与 `.pico/` 留本机。A00-T04当时doctor为PARTIAL、errors=[]（perf、Unity入口、context提示）；setup报装Unity CLI 1.0.0，未找到入口。6.2 Editor GUI待验，6.1 GUI及P03–P08 Codegen故障见历史。
 
 A00-T08 versionCode 3，debug `0.1.1-dev`、原预览 `0.1.1-preview`，当前release `0.1.1-rc2`。RC1为2（debug 0.1.0-dev、签名RC1 0.1.0-rc1），A00-T07及更早为1。直接依赖、BOM和Wrapper摘要固定，[严格锁](app/gradle.lockfile)覆盖release运行时。每变体96条外部解析记录、95个唯一制品，含项目core共97条记录。[坐标、摘要与许可](app/src/main/assets/legal/dependencies.json)
 
@@ -85,17 +85,15 @@ AudioController按步骤ID索引23段旁白，另管环境、反馈。切步、�
 
 ### 6.3 P04-T03：特征映射、边界与判定
 
-FeatureMapping 的 `lift`、`classify`、`boundary` 共用高度 t(x²+y²)。t有限且在[0,1]，h和坐标有限。lift允许空列表，投影／PCA要求非空。必要时先缩放再平方，非零高度下溢或结果不可表示即报范围错误。分类严格按高度≥h，独立于操作容差。
+FeatureMapping 的 `lift`、`classify`、`boundary` 共用 t(x²+y²)。t∈[0,1]，参数及坐标须有限；lift可空，投影／PCA须非空。必要时缩放后平方，非零高度下溢或不可表示报范围错误。按高度≥h判正，独立于操作容差。
 
-Boundary2D返回等值集合 t(x²+y²)=h。下表 amount=t、height=h。
-
-| 条件 | 返回／分类含义 |
+| 参数 | Boundary2D等值集合／正类 |
 | --- | --- |
-| amount>0、height>0 | Circle(sqrt(height/amount))，外部及圆上为正类 |
-| amount>0、height=0 | Circle(0)，等值集合为原点；分类处处为正 |
-| amount=0、height=0 | WholePlane，分类处处为正 |
-| amount=0、height>0 | None(false)，处处为负 |
-| height<0 | None(true)，处处为正 |
+| t>0，h>0 | Circle(√(h/t))，圆上及圆外 |
+| t>0，h=0 | Circle(0)，等值集合仅原点，全平面判正 |
+| t=0，h=0 | WholePlane，全正 |
+| t=0，h>0 | None(false)，全负 |
+| h<0 | None(true)，全正 |
 
 边界半径也采用缩放计算，超出可表示范围时报错。`AssessmentResult` 有 Correct、AcceptedApproximation、TryAgain、InvalidInput、NotApplicable 五种结果。通用投影默认允许相对最优损失0.02，另有1e−10计算余量；课程门槛见设计第4节。公开数学结果列表不可修改。core仅依赖Kotlin标准库，JUnit用于测试。
 
@@ -131,7 +129,7 @@ HubScene承载中枢及摘要。PanelPages按实测行高分页，溢出时翻�
 
 ### 6.6 P07投影、PCA参考与自检
 
-`ProjectionPresenter` 将原始点、重构与二维记录按 `0.72/max(1,max‖x−μ‖)` 缩放，按数据坐标二维距离≤1e−9归组合点，保留样本ID。观察变换仅作用于三维组。残差可同时显示两个样本；当前查看样本单独驱动游标、图例牌与详情。`ProjectionObjects` 分批建方框、网格和连线，更新只改位姿与可见性。
+`ProjectionPresenter` 将原始点、重构与二维记录按 `0.72/max(1,max‖x−μ‖)` 缩放，按数据坐标二维距离≤1e−9归组合点，保留样本ID。观察变换仅作用于三维组。残差可同时显示两个样本；当前查看样本驱动游标、图例牌与详情。`ProjectionObjects` 分批建方框、网格和连线，更新只改位姿与可见性。
 
 `ProjectionInspection` 保存临时焦点／参考模式，不入存档。PCA预览调用 `fitPca`，保留手动平面；编辑即退预览，检查受UI与Reducer双重保护。查看参考记录帮助来源。精确、近似、重试和零方差反馈按实际指标给出。
 
@@ -155,7 +153,7 @@ HubScene承载中枢及摘要。PanelPages按实测行高分页，溢出时翻�
 
 SDK 6.2.8按宿主根x/y线性换算公开边界。正式场景用公开scale3D(20)与0.05逆变换，世界坐标、内容尺寸和相机保持原值。A00-T05早期10×0.1的原图对比、CLI解析器限制与修正见[原始证据](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/e0ba7fba65dc3c8f797204c837ebb0673418be55/technology_stack.md#L224-L232)。
 
-`tools/spatial_contract.py` 由官方inventory／contract init刷新契约，再补两个计算ID家族。静态9项（7直接＋2契约），0排除。`verify_a00_t05.py` 另核投影8→4→8、映射8、KNN五个信标及原型32→128→32实例的公开属性与实际动作；query最多100项，大池取有界公开snapshot。P03用临时原型入口，随后恢复正式包。P13 为原型 32→128→32 各存一份原始 ROM 树、一份规范化树及实查数，头显与屏幕阅读器列P14。
+`tools/spatial_contract.py` 由官方inventory／contract init刷新契约，再补两个计算ID家族。静态9项（7直接＋2契约），0排除。`verify_a00_t05.py` 另核投影8→4→8、映射8、KNN五个信标及原型32→128→32实例的公开属性与实际动作；query最多100项，大池取有界公开snapshot。P03用临时原型入口，再恢复正式包。P13为原型 32→128→32 各存一份原始 ROM 树、一份规范化树及实查数，头显与屏幕阅读器列P14。
 
 ### 6.10 P12 距离与 KNN
 
@@ -169,7 +167,7 @@ SDK 6.2.8按宿主根x/y线性换算公开边界。正式场景用公开scale3D(
 
 模拟器已验证Stage／Full Space、原生几何和材质、透明面、暖点光、SpatialUI、Tap／Drag、精确控件及公共无障碍动作。真实输入、坐姿佩戴、深度／暗部／字号与GPU帧时间留P14。体积光、雾散射、反射未验证。匹配6.2的知识目录见第4节，手势为 `documentation/spatial-sdk_interaction_spatial-gesture.md`，灯光为 `api-reference/com.pico.spatial.core.ecs.md`。[Welcome Space参考](https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-WelcomeSpace) · [Emulator指南](https://developer.picoxr.com/document/pico-cli/emulator-guide/)
 
-复用已解绑的材质前用toGlobal取得引用，在owner销毁后close。P07的2→1→8→1高亮曾触发closed UnlitMaterial，修复后复验。P08用InitializationCleanup清理未绑定资源，协议测试与原生内存测量分列。池与静态网格均分批构造。
+解绑材质复用前以toGlobal持有，owner销毁后close。P07的2→1→8→1高亮曾触发closed UnlitMaterial，修复后复验。P08用InitializationCleanup清理未绑定资源，协议测试与原生内存测量分列。池与静态网格均分批构造。
 
 P14首选上海。11月26日推送称京沪穗工区预约时间另行公布，11月29日复核接口仍为 `open=false`；FAQ另列入围后申请。机型、OS／SDK、安装与日志权限、时段及费用待落实。[推送](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [预约](https://spaceprogram-cn.picoxr.com/api/booking) · [FAQ](https://spaceprogram-cn.picoxr.com/#faq)
 

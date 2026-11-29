@@ -1,6 +1,6 @@
 # 开发历史
 
-七文档原稿按提交固定，本轮 `c2db5378fa300858783625bde0ccb262cee501bf`，可用 `git show c2db537:文件名` 逐字还原。此前依次为 `9601241`、`7b782a5`、`2df1c24`、`661b25f`（同期main `580073a`）。设备报告默认相对 `app/build/reports/`。
+七文档原稿按提交固定，本轮 `b703215c2883632cc820b64b531792afc0fc2fed`，上一轮 `c2db537`，用 `git show 提交:文件名` 逐字还原。此前依次为 `9601241`、`7b782a5`、`2df1c24`、`661b25f`（同期main `580073a`）。设备报告默认相对 `app/build/reports/`。
 
 | 日期 | 结果与原始证据 |
 | --- | --- |
@@ -29,10 +29,12 @@ P13从 `fd094e8` 起，在独立OS 6.2 AVD断网首装；保留原开发机进�
 
 | 用例 | 设备结果与本机证据 |
 | --- | --- |
-| 三课离线 | 从映射开始，同档走完23步、12核心题及1可选题、零线索。验静音／减少动态、参数极值、停止／重置，观察不改记录；重开续映射，强停续KNN回顾。飞行模式下KNN旁白与环境声可同播。183.631秒，三课原图与报告在 `p13-flow/`。 |
-| 存储与错误注入 | 探针验半写、并发、未知版本、v3迁移、KNN尺度损坏与原件保存。读取／备份失败均回中枢，六条存档路径及Wi-Fi还原。见 `p13-storage/storage.json`、`p13-preparation/fault-injection.json`。档案、模型、音频见 `p13-{archive,art-audio}/verification.json`，保护档退出见P09回执。 |
-| 连续运行 | 断网1,808.39秒，58轮三课交替，PID始终5132。核其余进度、关窗、停用节点、唯一环境声实例及映射反复调参／复位。首末各三次中位数差为PSS +3,288 KiB、FD +2、线程 +7，20分钟至末段新增两条Binder线程。Views／ViewRootImpl／Activities均为51／6／2。无crash或新增产品ANR，原档、Wi-Fi、普通启动恢复。采样与内存原件见 `p13-soak/`。 |
-| 空间与还原 | 正式中枢、投影8→4→8、映射8、KNN五信标。实选B2核读数，空间调横轴核落盘。P03临时原型32→128→32逐实例从三份ROM原树复核，各留规范化树，随后装回正式包。删除专用AVD，原开发机六个存档路径按原摘要／缺失状态复原，投影与映射显示继续，KNN显示开始。见 `p13-spatial/`、`p13-prototype/`、`p13-original-restored/verification.json`。 |
+| 三课离线 | 映射先入，同档23步、12核心＋1可选、零线索；验静音、减少动态、参数极值、停调／复位、观察不改记录、重启续映射与KNN、断网旁白并播环境声。183.631秒，见 `p13-flow/`。 |
+| 存储与错误注入 | 验半写、并发、未知版、v3迁移、损坏尺度与原件；读／备份失败回中枢，还原六条路径及Wi-Fi。见 `p13-storage/storage.json`、`p13-preparation/fault-injection.json`、`p13-{archive,art-audio}/verification.json`；保护档退出见P09。 |
+| 连续运行 | `p13-soak/` 断网1,808.39秒，58轮，PID 5132。首末三次中位差PSS +3,288 KiB、FD +2、线程 +7；20分钟后增两条Binder线程，Views／ViewRootImpl／Activities为51／6／2。正常还原，无crash或新增产品ANR。 |
+| 空间与还原 | 投影8→4→8、映射8、KNN五信标，实选B2并调尺度核落盘；P03临时入口32→128→32逐实例核ROM原树与规范化树。恢复正式包、原开发机六个存档与续学入口，清理专用AVD。见 `p13-spatial/`、`p13-prototype/`、`p13-original-restored/verification.json`。 |
+
+[四项测试的完整条件与记录](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/c2db5378fa300858783625bde0ccb262cee501bf/history.md#L26-L37)
 
 core／app／Python 60／136／48项通过，离线三包、lint（0错／13警／1提示）及Spatial静态（9项零错警）通过。P12、P13分别在固定分支提交。
 
@@ -74,11 +76,7 @@ debug SHA-256 `b5e2a68fffd97ab6ffc71c960e3d728a2cd1252fbfc3040e323118dd39077492`
 | 签名前 APK SHA-256 | `c8a9b722c9fe4128a8f6e9cb9a5a9e74bd8a12e8a8044146993809f71caa9012`。 |
 | 公共签名证书 SHA-256 | `967c4da9eb3ed08cc701ef879b0823535e2eddab810fcd1dea5763029636586a`。RSA 3072、APK Signature Scheme v3 验证通过，APK 通过 `zipalign -c -P 16 4` 检查。 |
 
-严格锁定129个release模块（含平台元数据）。95个唯一外部制品、66条声明／两份全文、AndroidX Graphics Path 1.0.1的ARM64库及46个源资源逐件匹配，另有两份生成的baseline profile。包内含资源表、清单及许可。Manifest仅申请内部签名级权限、禁备份、不可调试。注入额外资源或删去制品记录均被拒绝。
-
-专用模拟器PICO OS 6.2.0（Android 16／API 36）开飞行模式、关Wi-Fi、无默认网络时首装。三课从首次入口进入：投影看共享落点和数据窗，映射t=1时8/8，KNN改K及横轴尺度实现A→B→A。强停续第4步、保留三票投A与一道已过自检，三课均可继续。首次脚本在设置首页找记录失败，改翻第二页后空白首装全程通过。四张1920×1080原图见[README](README.md)。还原网络并清理专用AVD，保留原开发模拟器。
-
-core／app／Python 60／136／48通过，构建debug、release、androidTest；lint 0错／13警／1提示，Spatial静态0错警。两变体各46个源资源、23段旁白。见 `p15-rc1/{package.json,signature.txt,manifest.xml,device-final/verification.json}`。30分钟长测属P13，头显及二轮试用留P14，若改包须重签复验。
+RC1核129个锁定模块、95个外部制品、66条声明／两份全文、1个ARM64库和46份源资产＋两份baseline profile。Manifest禁调试／备份，仅内部签名权限；负例注入额外资源、删制品记录均被拒绝。专用OS 6.2.0、Android 16／API 36断网首装，三课可续，KNN验证A→B→A，强停保留尺度与已答题。修正设置翻页后完成，四张原图、安装／签名与工具回执归 `p15-rc1/`。三包、60／136／48项测试通过，lint 0错／13警／1提示，Spatial静态零错警。保留原开发AVD，30分钟长测归P13，头显和二轮归P14。[RC1完整条件、四图及回执](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/c2db5378fa300858783625bde0ccb262cee501bf/history.md#L66-L81)
 
 ## P16 作品提交说明核对
 
@@ -109,7 +107,7 @@ core／app／Python 60／136／48通过，构建debug、release、androidTest；
 
 6.2模拟器三套断网回归均还原原档、Wi-Fi、普通启动且无新增ANR／崩溃。视听回归78.873秒，验证映射 t＝1时高度1.000、8/8符合目标；K＝3时尺度1→0.5，A2、A3替换B1、B2，B占2票变A占3票。日志核三类轨迹与提示音，验静音、减少动态及重启盲测。KNN六步四题独立回归80.328秒；三课同档23步、12主线＋1可选题、重启续KNN回顾207.643秒。报告在 `a08-{instruments,knn-full,offline-three}/verification.json`，轨迹在 `a08-instruments/feedback.log`。[四张原图](README.md#开发版构建与运行) · [完整条件、过程与证据](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/c2db5378fa300858783625bde0ccb262cee501bf/history.md#L104-L114)
 
-11-29首轮七文档审计以页首提交保全原稿，逐件核对247个跟踪文件、54个T项（48已验／6待办）、模拟器回执、两种运行时及候选签名。首轮审计提交 `7733964`。
+11-29首轮七文档审计以 `c2db537` 保全原稿，逐件核对247个跟踪文件、54个T项（48已验／6待办）、模拟器回执、两种运行时及候选签名。首轮审计提交 `7733964`。
 
 ## P15 本地发布候选 RC2
 
@@ -118,6 +116,8 @@ core／app／Python 60／136／48通过，构建debug、release、androidTest；
 签名成品 `app/build/outputs/p15/Dimensional-Traces-0.1.1-rc2.apk`，35,469,940字节；SHA-256 `d987f8d2446c3ad23d47ad70512e6590dd837b0b2a0a7ec0a7fcad429902031e`，签名前 `9f4a822265c0d14e6bb73ab2344ec3e49f3a6b9bffa455df5d3bcac700443d2f`。已核v3签名及同一RSA 3072证书、16KiB对齐、禁备份、不可调试与内部签名权限。核95个运行时制品、66条声明／两份全文、唯一ARM64库及48份源资产。[安装及原图](README.md) · [许可](THIRD_PARTY_NOTICES.md)
 
 PICO OS 6.2.0（模拟器6.2.1、Android 16／API 36、arm64）飞行模式、无默认网络下跑两套独立试验。空白首装以系统 base.apk 摘要核同一签名成品，依次检查中枢、投影共享落点、映射高度1.000与8/8、KNN在尺度0.5时A2、A3替换B1、B2及强停续学；四张1920×1080原图随README。另从空白安装已验RC1，三课各留下2／2／4步和0／0／1题成绩，直接覆盖为RC2。更新后保留KNN第4步、K＝3与尺度0.5、原票数和三课进度，新版邻居替换文字可见。两次均还原网络，安装包摘要与本机一致。回执见 `p15-rc2/{package.json,signature.txt,manifest.xml,fresh/verification.json,upgrade/verification.json}`。RC1原包保留。
+
+第二轮七文档审计固定以上验收版原文，遍历251个跟踪文件，逐项核对54个任务、6个待办全文、两套APK的安装摘要、升级回执与四张RC2原图。用户授权本地提交后将所有分支合入main、原子推送全部分支至origin。
 
 ## 下一步
 

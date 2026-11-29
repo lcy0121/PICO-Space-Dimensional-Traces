@@ -1,10 +1,10 @@
 # Third-Party Notices
 
-2026-11-29。项目源码采用[MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方组件适用各自许可与声明。
+2026-11-29。源码[MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方组件依各自许可及声明。
 
 ## 1. 当前范围与原文
 
-Stage模板6.1.0、Spatial SDK 6.2.8。debug／release各95个唯一外部制品；A00-T04更新11个PICO组件，84项坐标、摘要沿用。[核对记录](history.md)
+Stage模板6.1.0，Spatial SDK 6.2.8。两变体各95个唯一外部制品，A00-T04更新11个PICO组件，84项坐标、摘要沿用。[核对记录](history.md)
 
 [随包清单](app/src/main/assets/legal/dependencies.json)列坐标、变体、SHA-256、POM许可及声明来源。66条内嵌声明对应[两份全文](app/src/main/assets/legal/notices/)。另附[项目MIT](app/src/main/assets/legal/project-license.txt)、[PICO工具许可](app/src/main/assets/legal/pico-spatial-tools-license.txt)。
 
@@ -17,7 +17,7 @@ Stage模板6.1.0、Spatial SDK 6.2.8。debug／release各95个唯一外部制品
 | `androidx.core:core-ktx` | 请求1.13.0，实际1.16.0 | Apache-2.0；AndroidX／Google Maven |
 | `androidx.annotation:annotation` | 请求1.7.0，实际JVM组件1.9.1 | Apache-2.0；AndroidX／Google Maven |
 | `androidx.appcompat:appcompat` | 1.6.1 | Apache-2.0；AndroidX／Google Maven |
-| Compose UI tooling／preview | 1.10.4 Android组件 | Apache-2.0；模板将tooling列为implementation、preview列为debugImplementation。实际两种运行时均解析到两者 |
+| Compose UI tooling／preview | 1.10.4 Android组件 | Apache-2.0；模板将tooling列为implementation、preview列为debugImplementation。两运行时均含两者 |
 | `org.jetbrains.kotlinx:kotlinx-serialization-json` | 1.7.3（JVM实际组件json-jvm） | Apache-2.0；JetBrains／Maven Central，P05本地JSON解析；POM许可已核对，JAR无额外内嵌notice |
 | `org.jetbrains.kotlinx:kotlinx-coroutines-core` | 1.9.0（复用原有JVM运行时） | Apache-2.0；JetBrains／Maven Central，P05事务与StateFlow |
 | Kotlin标准库 | 2.1.20 | Apache-2.0；JetBrains／Maven Central，由Kotlin插件引入 |

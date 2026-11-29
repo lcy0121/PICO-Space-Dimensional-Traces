@@ -4,7 +4,7 @@
 
 转动平面看投影损失，抬升同心环找分隔平面，改近邻数或尺度看分类翻转。三课并列，面向懂坐标、向量和基本函数的初学者。
 
-“维迹空间团队”的 [PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/) 参赛项目。用户与AI开发，同伴参与P10美术首稿。[私有仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces) · [MIT](LICENSE) · [第三方许可](THIRD_PARTY_NOTICES.md)
+维迹空间团队参加 [PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/)。用户与AI开发，同伴交付P10美术首稿。[私有仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces) · [MIT](LICENSE) · [第三方许可](THIRD_PARTY_NOTICES.md)
 
 ![RC2 模拟器原生中枢，黑石旁并列显示三个专题入口](media/p15-rc2-hub.png)
 
@@ -16,7 +16,7 @@
 
 ## 安装本地试用版 RC2
 
-向团队取得 `Dimensional-Traces-0.1.1-rc2.apk`，本工作区成品在 `app/build/outputs/p15/`。包名 `com.lcy.spatiallearning`，versionCode 3，arm64-v8a，最低 Android API 35。目标 PICO OS 6.2 起，已验 6.2 模拟器，头显兼容性待 P14。
+RC2可向团队获取，本机产物路径见下方命令。包名 `com.lcy.spatiallearning`，versionCode 3，arm64-v8a，最低 Android API 35。目标 PICO OS 6.2 起，已验6.2模拟器，头显待P14。
 
 连接测试设备或启动专用模拟器，用 PICO CLI 按实际路径和设备 ID 安装。先核 SHA-256 `d987f8d2446c3ad23d47ad70512e6590dd837b0b2a0a7ec0a7fcad429902031e`。
 
