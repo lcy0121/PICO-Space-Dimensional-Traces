@@ -11,7 +11,7 @@ from verify_p13 import airplane, verify_offline
 from verify_panel_layout import last_page
 
 
-def exercise(d):
+def exercise(d, check_new_feedback):
     for title in ('投影与PCA', '显式非线性特征映射', TITLE):
         d.expect(title + '  ·  开始探索')
     d.picture('hub')
@@ -29,6 +29,8 @@ def exercise(d):
     d.click('t=1.000', scroll=CONTROLS)
     d.click('关闭控制')
     d.expect('符合目标 8/8')
+    if check_new_feedback:
+        d.expect('抬升高度 1.000')
     d.picture('mapping')
     d.click('返回中枢')
     d.click_after_transition(TITLE + '  ·  开始探索')
@@ -49,6 +51,8 @@ def exercise(d):
     d.click('尺度 ×0.50', scroll=CONTROLS)
     d.click('关闭控制')
     d.expect('A 类 3 票 · B 类 0 票 · 预测 A')
+    if check_new_feedback:
+        d.expect('A2、A3 入选，B1、B2 退出')
     d.picture('knn')
     d.stop()
     d.launch()
@@ -66,7 +70,30 @@ def exercise(d):
         d.expect(title + '  ·  继续探索')
 
 
-def verify(device, avd, apk, out):
+def installed_digest(d):
+    paths = d.shell('pm', 'path', PACKAGE).stdout.splitlines()
+    base, = [p.removeprefix('package:') for p in paths if p.endswith('/base.apk')]
+    return d.shell('sha256sum', base).stdout.split()[0]
+
+
+def check_upgrade(d):
+    for title in ('投影与PCA', '显式非线性特征映射', TITLE):
+        d.expect(title + '  ·  继续探索')
+    d.click_after_transition('继续上次探索')
+    d.expect('4 / 6 · 改变度量尺度')
+    d.expect('A 类 3 票 · B 类 0 票 · 预测 A')
+    d.expect('A2、A3 入选，B1、B2 退出')
+    d.expect('已浏览 4 步 · 已通过 1 道自检')
+    d.picture('upgraded-knn')
+    d.click('设置')
+    last_page(d, '关闭设置')
+    for text in ('投影与PCA：浏览 2 步，通过 0 道自检', '显式非线性特征映射：浏览 2 步，通过 0 道自检',
+                 '距离与 KNN：浏览 4 步，通过 1 道自检'):
+        d.expect(text)
+    d.click('关闭设置')
+
+
+def verify(device, avd, apk, out, upgrade_from=None, check_new_feedback=False):
     if not device.startswith('emulator-'):
         raise ValueError('A dedicated emulator is required')
     actual = subprocess.check_output(['adb', '-s', device, 'emu', 'avd', 'name'], text=True).splitlines()[0]
@@ -86,13 +113,29 @@ def verify(device, avd, apk, out):
         airplane(d, True)
         d.shell('svc', 'wifi', 'disable')
         verify_offline(d)
-        d.cli('app', 'install', str(apk.resolve()))
-        base, = [x.removeprefix('package:') for x in d.shell('pm', 'path', PACKAGE).stdout.splitlines() if x.endswith('/base.apk')]
-        result['installedSha256'] = d.shell('sha256sum', base).stdout.split()[0]
+        if upgrade_from:
+            previous_sha = hashlib.sha256(upgrade_from.read_bytes()).hexdigest()
+            if previous_sha == sha:
+                raise ValueError('Upgrade needs two different APKs')
+            d.cli('app', 'install', str(upgrade_from.resolve()))
+            if installed_digest(d) != previous_sha:
+                raise ValueError('Installed source of upgrade differs from the supplied APK')
+            result['upgradeFromSha256'] = previous_sha
+            d.launch()
+            exercise(d, check_new_feedback=False)
+            d.stop()
+            d.cli('app', 'install', str(apk.resolve()), '--replace')
+        else:
+            d.cli('app', 'install', str(apk.resolve()))
+        result['installedSha256'] = installed_digest(d)
         if result['installedSha256'] != sha:
             raise ValueError('Installed APK does not match candidate')
         d.launch()
-        exercise(d)
+        if upgrade_from:
+            check_upgrade(d)
+            result['progressPreservedOnUpgrade'] = True
+        else:
+            exercise(d, check_new_feedback=check_new_feedback)
         verify_offline(d)
         result['checksPassed'] = True
     except Exception as e:
@@ -119,5 +162,7 @@ if __name__ == '__main__':
     parser.add_argument('--avd', required=True)
     parser.add_argument('--apk', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--upgrade-from', type=Path, help='Install this older candidate, create progress, then upgrade')
+    parser.add_argument('--check-instrument-feedback', action='store_true', help='Check the three-course improvements in RC2')
     args = parser.parse_args()
-    verify(args.device, args.avd, args.apk, args.out)
+    verify(args.device, args.avd, args.apk, args.out, args.upgrade_from, args.check_instrument_feedback)

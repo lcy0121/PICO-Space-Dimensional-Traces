@@ -24,7 +24,7 @@ android {
     buildTypes {
         debug { versionNameSuffix = "-dev" }
         release {
-            versionNameSuffix = "-preview"
+            versionNameSuffix = "-rc2"
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
