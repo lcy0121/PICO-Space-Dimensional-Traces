@@ -18,7 +18,7 @@
 
 向团队取得 `Dimensional-Traces-0.1.0-rc1.apk`，本工作区成品在 `app/build/outputs/p15/`。包名 `com.lcy.spatiallearning`，versionCode 2，arm64-v8a，最低 Android API 35。目标 PICO OS 6.2 起，已验 6.2 模拟器，头显兼容性待 P14。
 
-在装有 PICO CLI 的电脑上连接测试设备或启动专用模拟器。替换 APK 路径及设备 ID，核对 SHA-256 为 `c1e3e02dba30e8701168e4d035f605fb9834b6700756f6186f5a23a1e770530f` 后安装。
+连接测试设备或启动专用模拟器，用 PICO CLI 按实际路径和设备 ID 安装。先核 SHA-256 `c1e3e02dba30e8701168e4d035f605fb9834b6700756f6186f5a23a1e770530f`。
 
 ```sh
 RC=app/build/outputs/p15/Dimensional-Traces-0.1.0-rc1.apk
@@ -33,7 +33,7 @@ RC1 采用独立试用签名。已有开发版时保留其存档，另选空白�
 
 ## 使用
 
-在黑石中枢任选课点「开始探索」。重开可选「继续上次探索」或从课程卡续学。用上下步或目录导航，正文可滚动或翻页。左侧实验、右侧读坐标，观察和实验可分别复位。
+在黑石中枢任选课「开始探索」，重开可从最近步骤或课程卡续学。上下步或目录导航，正文可滚动、翻页。左侧实验、右侧读坐标，观察与实验分别复位。
 
 - **投影**　点选或按编号选样本，对照共享落点、重构与残差。数据窗列均值、中心化坐标与误差。看过PCA参考后回到手动平面再检查，反馈区分精确、近似和零方差。
 - **映射**　用预置、滑块或步进调抬升程度 t 和分隔高度 h。右板方块、球分别标出负、正类，浅框标预测正类。边界题的十字探针固定在 (2,0)。
@@ -42,7 +42,7 @@ RC1 采用独立试用签名。已有开发版时保留其存档，另选空白�
 
 「检查」才记录尝试，回顾区分独立作答与使用帮助。离线免账号，重启回中枢续最近步骤和参数。保存失败可重试，损坏原件有备份，未知版本可保留原档退出。重置实验保留档案，清空进度须确认，卸载或清数据可能移除进度。
 
-投影与映射已完成首轮试用，三课已在 P13 模拟器同档离线走完。PCA 分类反例已延期。头显坐姿、手势／手柄、字号与深度、屏幕阅读器和性能待 P14 实测。[正文原像素局部](media/a07-projection-reading.png) · [早期中枢](media/p12-three-topics.png) · [KNN 早期实验](media/p12-knn-scale.png) · [美术与仪器图集](media/)
+投影与映射已完成首轮试用，P13 已在模拟器同档离线走完三课。PCA 分类反例已延期。头显坐姿、手势／手柄、字号与深度、屏幕阅读器和性能待 P14 实测。[正文原像素局部](media/a07-projection-reading.png) · [早期中枢](media/p12-three-topics.png) · [KNN 早期实验](media/p12-knn-scale.png) · [美术与仪器图集](media/)
 
 ## 开发版构建与运行
 
@@ -55,7 +55,7 @@ pico-cli emulator start --avd Dimensional_Traces_6_2 --version 6.2 --yes
 pico-cli device list --format json
 ```
 
-AVD不存在时先执行`pico-cli emulator create --avd Dimensional_Traces_6_2 --version 6.2 --yes`。确认目标后，以实际设备ID替换下例：
+缺少 AVD 时执行`pico-cli emulator create --avd Dimensional_Traces_6_2 --version 6.2 --yes`。下例换为实际设备 ID。
 
 ```sh
 pico-cli app install app/build/outputs/apk/debug/app-debug.apk --replace --device emulator-5554

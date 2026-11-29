@@ -1,6 +1,6 @@
 # 开发历史
 
-本轮七文档原稿固定在 `96012419623c97d6bffa776939f92cc10e9dc1a3`，可用 `git show 9601241:文件名` 逐字还原。上一轮 `7b782a579045c2593c12ac014d5acc8a335c5ca9`；P11 `2df1c248a2dc2de55edb86011315cb2a21c06318`；P10 `661b25f`、同期main `580073a`。设备报告路径默认相对本机 `app/build/reports/`。
+七文档原稿按提交固定，本轮 `c2db5378fa300858783625bde0ccb262cee501bf`，可用 `git show c2db537:文件名` 逐字还原。此前依次为 `9601241`、`7b782a5`、`2df1c24`、`661b25f`（同期main `580073a`）。设备报告默认相对 `app/build/reports/`。
 
 | 日期 | 结果与原始证据 |
 | --- | --- |
@@ -99,19 +99,17 @@ core／app／Python 60／136／48通过，构建debug、release、androidTest；
 
 ## 11-27 · RC1 后七文档审计
 
-以页首提交保全原稿，遍历当前238个跟踪文件。按课程数据、源码、Gradle与产物核实三课、窗口、运行时及许可；比对53个T项及6个待办的完整步骤与验收。重跑core／app／Python 60／136／48项及三包构建，lint 0错／13警／1提示，Spatial静态9项零错警。11件Blender重导与随包GLB逐字节相符，签名RC1与P15安装回执摘要相同。设备实测沿用各版本原报告。用户授权顺序为本地提交、合入main、推送各分支。
+以 `9601241` 保全原稿，遍历当时238个跟踪文件。按课程数据、源码、Gradle与产物核实三课、窗口、运行时及许可；比对53个T项及6个待办的完整步骤与验收。重跑core／app／Python 60／136／48项及三包构建，lint 0错／13警／1提示，Spatial静态9项零错警。11件Blender重导与随包GLB逐字节相符，签名RC1与P15安装回执摘要相同。设备实测沿用各版本原报告。用户授权顺序为本地提交、合入main、推送各分支。
 
 ## A00-T08 三课实验的视听反馈
 
-11-29从整合RC1的 `4967e31` 建 `issue/a00-t08`。在P10仪器与P12近邻课上，取PixelFX的开角框和Elemental Sandbox按顺序显现路径的做法，直接用Spatial SDK几何绘制。三课均在右板标出所查坐标；左侧用残差、抬升量杆和近邻连线分别解释实验。KNN右板保留原坐标，短线标参与投票的信标。尺度题固定查询点和K，与尺度1的邻居直接对照。首次模拟器检查发现替换名单落在读数第二页，调整到票数下方后重新取证。[项目推送](https://mp.weixin.qq.com/s/laNhGy_pKe-3kGtBA6aLuA) · [素材来源及许可](THIRD_PARTY_NOTICES.md)
+11-29从RC1累计提交 `4967e31` 建 `issue/a00-t08`，产品提交 `c2db537`。三课采用原生开角定位和一次性计算轨迹，分别显示残差、抬升与按距离排序的投票。KNN首次验收发现替换名单在第二页，移到票数下方。默认减少动态，盲测提交前隐藏邻域，静音保留读数。Earshot `7a7f7c5` 以种子7生成切步、答对、复查提示音；解码无削波，复生成品逐字节一致。[项目推送](https://mp.weixin.qq.com/s/laNhGy_pKe-3kGtBA6aLuA) · [资源许可](THIRD_PARTY_NOTICES.md)
 
-Earshot固定在 `7a7f7c5`，用种子7分别生成切步、答对和需复查三种声音。三段AAC分别解码检查无削波，重新生成后逐字节相同。开发版预设减少动态；打开动效时仅沿实际计算出的非零线段播放，投影重构、映射高度与KNN票数可全程静态阅读。
+开发包 SHA-256 `fde6bda422ed39f7b7f5705c060cf03b0542b92a9fec3e5f250c0be56d9ecddf`，未签名预览 `be67ab8aa850809ec30c39f9039c18cbbababb5f3c699c58ad8fd27d93b73b79`。两包48份源资产、23段旁白，95个外部制品、66条内嵌声明、1个原生库。core／app／Python 60／137／48项通过，lint 0错／13警／1提示，Spatial静态9项零错警。见 `a08-final-package/package.json`。
 
-开发包 `0.1.1-dev`（versionCode 3）SHA-256 为 `fde6bda422ed39f7b7f5705c060cf03b0542b92a9fec3e5f250c0be56d9ecddf`，未签名的 `0.1.1-preview` 为 `be67ab8aa850809ec30c39f9039c18cbbababb5f3c699c58ad8fd27d93b73b79`。两包各含48份源资产、23步旁白，release许可复核95个外部制品、66条内嵌声明与1个原生库。core、app、Python 分别通过60、137、48项测试，lint 0错／13警／1提示，Spatial静态9项零错警。包检查见 `a08-final-package/package.json`。
+6.2模拟器三套断网回归均还原原档、Wi-Fi、普通启动且无新增ANR／崩溃。视听回归78.873秒，验证映射 t＝1时高度1.000、8/8符合目标；K＝3时尺度1→0.5，A2、A3替换B1、B2，B占2票变A占3票。日志核三类轨迹与提示音，验静音、减少动态及重启盲测。KNN六步四题独立回归80.328秒；三课同档23步、12主线＋1可选题、重启续KNN回顾207.643秒。报告在 `a08-{instruments,knn-full,offline-three}/verification.json`，轨迹在 `a08-instruments/feedback.log`。[四张原图](README.md#开发版构建与运行) · [完整条件、过程与证据](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/c2db5378fa300858783625bde0ccb262cee501bf/history.md#L104-L114)
 
-在PICO OS 6.2模拟器关闭Wi-Fi复验三课。静态投影能读共享落点，启用动效后日志可见残差和抬升两条轨迹均完成。映射 t＝1 时所查样本抬升1.000、8/8符合目标。KNN同一查询点、K＝3，横轴尺度从1改为0.5后由B占2票变为A占3票，原坐标板上A2、A3替换B1、B2。初始题与迁移题提交前隐藏反馈，静音并恢复减少动态后切步及重启均保留盲测。逐进程核实三种提示音和三类轨迹，脚本临时开启并恢复轨迹日志级别。78.873秒通过，原档、Wi-Fi、普通启动恢复，未出现新增产品ANR或崩溃。见 `a08-instruments/verification.json`、`feedback.log`。[投影](media/a08-projection.png) · [映射](media/a08-mapping.png) · [KNN原尺度](media/a08-knn-unit.png) · [KNN半尺度](media/a08-knn-half.png)
-
-同一APK另跑两套既有回归。KNN六步、四道题独立通过，覆盖排序、A→B→A两次翻转、语音、改尺度后的续学和新查询点（80.328秒）。三课同档断网共走23步，完成12道主线自检与1道可选题，重启回到KNN回顾（207.643秒）。两套均恢复原存档、Wi-Fi及普通启动，无新增ANR或崩溃。回执分别在 `a08-knn-full/verification.json`、`a08-offline-three/verification.json`。
+11-29首轮七文档审计以页首提交保全原稿，逐件核对247个跟踪文件、54个T项（48已验／6待办）、模拟器回执、两种运行时及候选签名。按用户要求，接下来制作RC2。
 
 ## 下一步
 

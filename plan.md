@@ -1,6 +1,6 @@
 # 维迹 / Dimensional Traces Implementation Plan（开发计划）
 
-> 已验收T项保留结论。括号内提交和行号可定位原步骤、产出与验收。[5b93144](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md) · [ebb6fbe](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/ebb6fbe64f0a877ac26fad22576c27e5bb725369/plan.md) · [5a2ba3e](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5a2ba3e5fc8d5821db8c3330a021da4dd2384f91/plan.md)。待办保留全文，按编号用 `superpowers:executing-plans` 推进。[分支与授权](AGENTS.md)
+> 已验T项保留结论，提交及行号定位原步骤、产出与验收。[5b93144](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md) · [ebb6fbe](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/ebb6fbe64f0a877ac26fad22576c27e5bb725369/plan.md) · [5a2ba3e](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5a2ba3e5fc8d5821db8c3330a021da4dd2384f91/plan.md)。待办保留全文，按编号用 `superpowers:executing-plans` 推进。[分支与授权](AGENTS.md)
 
 ## [x] 1. 产品内容与开发工具
 
@@ -40,13 +40,13 @@ P01–P16、A00及各T项永久保号，返工复用固定分支。第1、2、20
 | P16 参赛交付与维护基线 | `phase/p16-submission` | P15；外部上传／push 等另获具体授权 |
 | A00 辅助问题 | 每个T项各自一个，见第19节 | 登记可在发现问题的P项分支完成；实际处理使用该T项固定分支 |
 
-已有P01–P16与A00-T01–T07的固定分支。新分支起于已验证累计提交，旧分支同步见AGENTS第3节。
+P01–P16、A00-T01–T08均有固定分支。新建与同步见AGENTS第3节。
 
 体验、反馈、试用与账号操作原排约42小时。[逐周分配](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/6d16a59ce53f540d408d53fb8cc6ce0f93ec7bdc/plan.md#L45)。进度偏离时按第1.2节裁剪，保留稳定性与交付缓冲。
 
 ### [x] 1.4 文件边界与验证入口
 
-任务中的包路径使用以下简写。`core/…` 指 `core/src/main/kotlin/com/lcy/spatiallearning/core/`，`app/…` 指 `app/src/main/kotlin/com/lcy/spatiallearning/`；`coreTest/…`、`appTest/…` 分别将对应路径的 `main` 换为 `test`。课程在 `app/src/main/assets/content/`，场景入口随SDK模板更新技术文档。
+包路径简写如下。`core/…` 指 `core/src/main/kotlin/com/lcy/spatiallearning/core/`，`app/…` 指 `app/src/main/kotlin/com/lcy/spatiallearning/`；`coreTest/…`、`appTest/…` 分别将对应路径的 `main` 换为 `test`。课程在 `app/src/main/assets/content/`，场景入口随SDK模板更新技术文档。
 
 设备探针在 `app/src/androidTest/` 的 `kotlin/`（P05存储）与 `java/`（P07层级）。P05／P07／P08先装产品与测试APK。[构建与验证](README.md)
 
