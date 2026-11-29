@@ -39,7 +39,8 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
             "映射程度 t", metric(f.amount), "分隔高度 h", metric(f.height))
         Reading("预测正类 ${f.truePositive+f.falsePositive} / 负类 ${f.trueNegative+f.falseNegative} · 符合目标 ${f.correct}/${f.samples.size}")
         Caption(f.boundaryText())
-        Caption("原空间：方块为目标负类、球为目标正类；浅色外框表示预测正类。")
+        val sample = f.samples[f.focus]
+        Caption("样本 ${sample.index+1} · 原坐标 (${metric(sample.original.x)}, ${metric(sample.original.y)}) · 抬升高度 ${metric(sample.lifted.z)}")
         f.probe?.let { Caption("探针（原空间十字、映射空间亮球）：(${metric(it.original.x)}, ${metric(it.original.y)}) → 高度 ${metric(it.lifted.z)}，预测${if(it.positive) "正" else "负"}类") }
 
     }
@@ -56,6 +57,7 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
             return@Panel
         }
         Body("φₜ(x,y) = (x,y,t(x²+y²))；t控制样本抬升的高度。")
+        Caption("方块为目标负类、球为目标正类；浅色外框表示预测正类。")
         Body("统一判别：t(x²+y²) ≥ h 为正类，等号包含在内。")
         f.samples.indices.chunked(4).forEach { group->Row(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
             group.forEach { i->Action("查看${i+1}",view.enabled) { view.act(LearningAction.InspectSample(i)) } }

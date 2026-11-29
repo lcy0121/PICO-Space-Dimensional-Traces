@@ -63,7 +63,9 @@ pico-cli app stop com.lcy.spatiallearning --device emulator-5554
 pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 ```
 
-更新后 stop → launch 清理旧任务，结束用 stop。开发包 `0.1.0-dev` 用本机 debug 签名，API 35起、arm64-v8a。core可单独在JVM测试。
+更新后 stop → launch 清理旧任务，结束用 stop。A00-T08 开发包 `0.1.1-dev`（versionCode 3）用本机 debug 签名，API 35起、arm64-v8a。core可单独在JVM测试。
+
+开发版在右板给所查坐标加开角框。投影可沿残差找重构点，映射可看所查样本的抬升高度。KNN 固定查询点和 K＝3，将横轴尺度从 1 调到 0.5，A2、A3 替换 B1、B2，预测由 B 翻为 A。关闭默认开启的「减少动态」可看亮点沿计算路径走一遍。切步、答对和需复查各有一种提示音，静音时仍可看到全部结果。[投影原图](media/a08-projection.png) · [映射原图](media/a08-mapping.png) · [KNN 尺度 1](media/a08-knn-unit.png) · [KNN 尺度 0.5](media/a08-knn-half.png)
 
 ## 验证
 
@@ -75,6 +77,7 @@ pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 | `verify_p07.py`、`verify_p08.py` | 两课全程；另装androidTest APK，`--smoke` 走短程。 |
 | `verify_p13.py` | `--case package` 核两包资源与release权限。`fresh-install`、`flow`、`soak` 在专用模拟器验断网首装、三课往返、连续30分钟。 |
 | `verify_p15.py`、`verify_p15_device.py` | 核 APK 资源、依赖和许可；空白专用模拟器验断网首装、三课、KNN 翻转和续学。签名与证书另用 apksigner 核对。[命令](technology_stack.md#p15-候选构建与核对) |
+| `verify_a00_t08.py` | 三课轨迹、KNN揭示与尺度对照、三种反馈音、减少动态、静音及续学。 |
 | `verify_p12.py` | KNN 全程、邻居与两次翻转、语音、新点预测及重启续学。 |
 | `verify_p09.py` | 默认收齐档案；`--learning-only` 零线索学习，`--visual-only` 核档案画面，`--protected-only` 核保护档退出。 |
 | `verify_panel_layout.py` | 三课摘要、七个辅助窗、正文翻页、样本清单、自检反馈及切窗。 |

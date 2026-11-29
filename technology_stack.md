@@ -1,6 +1,6 @@
 # 技术栈与开发工具
 
-2026-11-27。namespace／applicationId 均为 `com.lcy.spatiallearning`。[设计](design.md) · [计划](plan.md) · [验收](history.md)
+2026-11-29。namespace／applicationId 均为 `com.lcy.spatiallearning`。[设计](design.md) · [计划](plan.md) · [验收](history.md)
 
 ## 1. 总体路线与边界
 
@@ -37,7 +37,7 @@ A00-T04于2026-11-15验证下列持久安装。安装、诊断和故障恢复细
 
 新登录shell核过JAVA_HOME、ANDROID_HOME、PICO_HOME和PATH。`~/.pico/config.json` 指向 `~/Library/PICO/sdk`，忽略的 `.pico-env.json` 选择spatial／knowledge 6.2。CLI管理的技能与 `.pico/` 留在本机。当时root doctor为PARTIAL、errors=[]（perf、Unity入口及context提示）；setup报告安装Unity CLI 1.0.0，未找到入口。6.2 Editor GUI待验证，6.1 GUI与P03–P08 Codegen失败记录见历史。
 
-versionCode 2：debug `0.1.0-dev`，release `0.1.0-rc1`（A00-T07及更早为1）。直接依赖、BOM和Wrapper摘要固定，[严格锁](app/gradle.lockfile)覆盖release运行时。每变体96条外部解析记录、95个唯一制品，含项目core共97条记录。[坐标、摘要与许可](app/src/main/assets/legal/dependencies.json)
+A00-T08用versionCode 3，debug `0.1.1-dev`、未签名release `0.1.1-preview`。此前P15为versionCode 2（debug 0.1.0-dev、签名RC1 0.1.0-rc1），A00-T07及更早为1。直接依赖、BOM和Wrapper摘要固定，[严格锁](app/gradle.lockfile)覆盖release运行时。每变体96条外部解析记录、95个唯一制品，含项目core共97条记录。[坐标、摘要与许可](app/src/main/assets/legal/dependencies.json)
 
 来源：[CLI0.7.0](https://www.npmjs.com/package/@picoxr/pico-cli/v/0.7.0)、[Stage模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)、[AGP8.13兼容要求](https://developer.android.com/build/releases/agp-8-13-0-release-notes)、[Gradle8.13校验和](https://services.gradle.org/distributions/gradle-8.13-bin.zip.sha256)。失败／恢复／安装摘要见history。
 
@@ -161,6 +161,10 @@ SDK 6.2.8按宿主根x/y线性换算公开边界。正式场景用公开scale3D(
 
 `classifyNeighbors` 按加权欧氏距离、稳定信标ID排序，取前K项等权投票。DistanceFrame驱动左右图、点选及排序表。左图加权坐标每单位0.43m，右图原坐标每单位0.30m；等距线横、纵半轴分别为第K邻距离除以横轴尺度、该距离。跨步骤复用实体池，分批创建、随场景释放。初始和迁移预测题在检查前隐藏邻域、排名和票数，揭示后重做保留帮助记录。
 
+### 6.11 A00-T08 选样与反馈
+
+坐标板共用 `CoordinateCursor` 的四个开角。实验实体按当前帧提供静态几何；可选亮点复用一个无碰撞体，取自所查点的投影残差、映射高度或按实际距离排序的K条线段。路径切换、减少动态和销毁会取消进行中的轨迹。声音按三类事件派发，经现有音量、生命周期及旁白优先规则播放；开发期的Earshot工具不进入Gradle依赖。
+
 ## 7. 原生能力与验证边界
 
 模拟器已验证Stage／Full Space、原生几何和材质、透明面、暖点光、SpatialUI、Tap／Drag、精确控件及公共无障碍动作。真实输入、坐姿佩戴、深度／暗部／字号与GPU帧时间留P14。体积光、雾散射、反射未验证。匹配6.2的知识目录见第4节，手势为 `documentation/spatial-sdk_interaction_spatial-gesture.md`，灯光为 `api-reference/com.pico.spatial.core.ecs.md`。[Welcome Space参考](https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-WelcomeSpace) · [Emulator指南](https://developer.picoxr.com/document/pico-cli/emulator-guide/)
@@ -171,7 +175,7 @@ P14首选上海。11月26日推送称京沪穗工区预约时间另行公布，2
 
 ## 8. 可复现验证与交付
 
-core／app／Python 测试当前为60／136／48，P11时为57／133／46。Python覆盖备份失败恢复及原型三组点池取证。P05存储、P07／P08层级探针和产品回归见[入口](README.md)及[证据](history.md)。
+core／app／Python 测试当前为60／137／48，P11时为57／133／46。Python覆盖备份失败恢复及原型三组点池取证。P05存储、P07／P08层级探针和产品回归见[入口](README.md)及[证据](history.md)。
 
 P09及后续开发包用例按范围备份、还原存档、Wi-Fi与普通启动，备份失败也须保全原件。P13同一PID长测58轮、1,808.39秒。P15在空白专用模拟器验签名包的续学及网络还原。P14验头显和屏幕阅读器。
 
@@ -179,7 +183,7 @@ P09及后续开发包用例按范围备份、还原存档、Wi-Fi与普通启动
 
 ### P15 候选构建与核对
 
-在干净的源码提交上构建。release 默认未签名；本地候选证书和密码文件置于仓库外。下列变量指向签名库及仅持有人可读的密码文件；同包名、同证书候选可覆盖升级。
+复现已验收的RC1须使用干净的产品提交 `d63bb1e`。A00-T08为开发预览，另选产物名称并按实际源码重新验收。release 默认未签名；本地候选证书和密码文件置于仓库外。下列变量指向签名库及仅持有人可读的密码文件；同包名、同证书候选可覆盖升级。
 
 ```sh
 ./gradlew --offline :app:assembleRelease :app:releaseNoticeInputs

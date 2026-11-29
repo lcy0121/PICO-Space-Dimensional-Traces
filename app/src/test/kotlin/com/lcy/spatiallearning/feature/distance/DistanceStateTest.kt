@@ -4,6 +4,7 @@ import com.lcy.spatiallearning.content.*
 import com.lcy.spatiallearning.core.lesson.AssessmentResult
 import com.lcy.spatiallearning.core.math.KnnSettings
 import com.lcy.spatiallearning.data.*
+import com.lcy.spatiallearning.spatial.traceLegs
 import com.lcy.spatiallearning.spatial.ExperimentPresenter
 import com.lcy.spatiallearning.state.*
 import kotlinx.serialization.json.*
@@ -15,6 +16,24 @@ class DistanceStateTest {
     private val codec=ProgressCodec(reducer)
     private fun enter(step: String) = reducer.reduce(reducer.initial(),LearningAction.Enter(LessonId.DISTANCE,"distance.$step"))
     private fun frame(s: LearningState) = ExperimentPresenter.present(reducer.catalog,s).distance!!
+
+    @Test fun instrumentTraceHonorsBlindPredictionAndUsesActualMetricNeighbors() {
+        var state = enter("entry")
+        fun traces() = ExperimentPresenter.present(reducer.catalog,state).traceLegs()
+        assertTrue(traces().isEmpty())
+        state = reducer.reduce(state,LearningAction.SelectAnswer("A"))
+        assertTrue(traces().isEmpty())
+        state = enter("scale")
+        val p = state.lessons.getValue(LessonId.DISTANCE).parameters
+        state = reducer.reduce(state,LearningAction.SetParameters(p.copy(knn=KnnSettings(3,.5))))
+        val f = frame(state)
+        assertEquals("与原尺度相比：A2、A3 入选，B1、B2 退出。", f.scaleComparison())
+        assertEquals(f.result.neighbors.map { f.metricPoint(it.beacon.position).x }, traces().map { it.to.x })
+        val original = traces()
+        state = reducer.reduce(state,LearningAction.Observe(25.0,10.0))
+        assertEquals(original,traces())
+        assertNull(f.copy(revealed=false).scaleComparison())
+    }
 
     @Test fun unseenQueryRequiresSubmittedPredictionAndRecordsAssistance() {
         var s=enter("transfer")

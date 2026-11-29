@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-2026-11-27。项目源码采用[MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方组件适用各自许可与声明。
+2026-11-29。项目源码采用[MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方组件适用各自许可与声明。
 
 ## 1. 当前范围与原文
 
@@ -65,7 +65,11 @@ RC1 唯一原生库 `libandroidx.graphics.path.so` 与 AndroidX Graphics Path 1.
 
 界面用PICO OS系统字体，APK不含字体文件。
 
-随包M4A含环境声station、反馈音signal及按步骤ID命名的23段普通话讲解。生成脚本 `tools/generate_station_audio.py` 在开发机用 [eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/) 和FFmpeg AAC编码原创声音与lessons.json文案，仅成品入包。项目文本及音频按MIT分发，引擎适用其GPL许可。未用外部音效库或在线生成。[输出权利说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)
+环境音 station 由项目合成。23段普通话讲解按步骤ID命名，由 `tools/generate_station_audio.py` 使用 [eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/) 朗读原创课文，FFmpeg编码AAC；引擎适用其GPL，项目文本及输出按MIT分发。[输出权利说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)
+
+A00-T08三段反馈音由 Leon Lin 的 Earshot 1.0.0（2026-11-29取用）在开发机渲染。配方、种子、响度和编码参数见 [生成脚本](tools/generate_feedback_audio.py)。代码MIT；上游允许渲染者自由使用产物，包括商业用途，无署名要求。APK仅含AAC音频，资源表标来源。RC1原有单一反馈音来自项目合成。[固定源码及输出条款](https://github.com/Leonxlnx/earshot/tree/7a7f7c5c70d4a763a1eca4b3666af7c77e313f97#licence)
+
+三课聚焦框与一次性轨迹由项目用PICO原生几何编写。参考 [PixelFX Scanner](https://github.com/patch-gg/pixelfx/blob/main/src/fx/scifi/scanner.js) 的开角取景框与 [Elemental Sandbox](https://github.com/achrefelouafi/LinearAbiltyCastingThreeJS) 的路径、边界及时序表现。两库代码、字体、角色、环境图与精灵表均未入包。
 
 Tripo赛事公告与SGS是候选资源通路。2026-11-09转录的“每队5000积分／约200模型”及[教程](https://my.feishu.cn/docx/A6mPdVeUeo7VR2xCCs9c9SS6nPb?from=from_copylink)未形成到账、使用或分发记录。二者的额度和条件分别核实。
 

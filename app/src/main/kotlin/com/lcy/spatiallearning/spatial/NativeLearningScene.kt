@@ -24,6 +24,8 @@ import com.pico.spatial.ui.foundation.effect3d.scale3D
 import com.pico.spatial.ui.foundation.content.setAccessibilityActions
 import com.pico.spatial.ui.foundation.content.SpatialView
 import com.pico.spatial.ui.foundation.gesture.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.coroutines.cancellation.CancellationException
@@ -66,7 +68,7 @@ fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
         initial={ content,attachments->
             if(!holder.publication.disposed) {
                 holder.publication.seed(frame)
-                val objects=LearningSceneObjects(view.service.reducer.catalog.datasets.values.maxOf { it.points.size })
+                val objects=LearningSceneObjects(view.service.reducer.catalog.datasets.values.maxOf { it.points.size }, artScope)
                 holder.objects=objects
                 objects.root.transform().scaleBy(1f/CONTENT_FRAME_SCALE)
                 content.addEntity(objects.root)
@@ -98,7 +100,7 @@ fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
                 objects.populate { !holder.publication.disposed }
                 val latest=holder.publication.ready()
                 if(latest!=null) {
-                    objects.apply(latest)
+                    objects.apply(latest, holder.view!!.state.settings.reducedMotion)
                     holder.place(latest.lesson)
                     objects.publishAccessibility(content,holder.view!!)
                     Log.i("P06","scene-created owner=1 capacity=${objects.points.size} bounds=${objects.root.getVisualBounds(objects.root)}")
@@ -109,7 +111,7 @@ fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
         },
         update={ content,_->
             holder.publication.offer(frame)?.let {
-                holder.objects?.apply(it)
+                holder.objects?.apply(it, view.state.settings.reducedMotion)
                 holder.place(it.lesson, layout)
                 holder.objects?.publishAccessibility(content,view)
             }
@@ -146,7 +148,7 @@ private class LearningSceneHolder {
 }
 
 /** One stable native owner and one bounded point pool. Topic switches never accumulate objects. */
-private class LearningSceneObjects(private val capacity: Int) {
+private class LearningSceneObjects(private val capacity: Int, private val scope: CoroutineScope) {
     val root=Entity()
     private val observation=Entity()
     val plane=Entity()
@@ -175,6 +177,15 @@ private class LearningSceneObjects(private val capacity: Int) {
     private val opticsLegendMount = Entity()
     private val registerLegendMount = Entity()
     private val cursor=CoordinateCursor(comparatorMount)
+    private val tracer = ModelEntity(sphere, unlit(1f,.91f,.68f)).apply {
+        setName("instrument_trace")
+        enabled = false
+        transform().setScaleVector(Vector3(.55f,.55f,.55f))
+        observation.addChild(this)
+    }
+    private var traceJob: Job? = null
+    private var traceLegs = emptyList<TraceLeg>()
+    private var reducedMotion = true
     private val hubArt = Entity()
     private var backdrop: Entity? = null
     init {
@@ -302,8 +313,33 @@ private class LearningSceneObjects(private val capacity: Int) {
         projection.placeBoard(layout.board)
         mapping?.placeBoard(layout.board)
     }
-    fun apply(frame: ExperimentFrame) {
-        if(frame==applied) return;
+    // One pooled light travels the exact computed segments once; settled geometry remains readable.
+    private fun showTrace(frame: ExperimentFrame, reduced: Boolean) {
+        val legs = if (reduced) emptyList() else frame.traceLegs().filter { (it.to - it.from).norm() > 1e-8 }
+        if (legs == traceLegs && frame.stepId == applied?.stepId) return
+        traceJob?.cancel()
+        traceLegs = legs
+        tracer.enabled = false
+        if (legs.isEmpty()) return
+        traceJob = scope.launch {
+            Log.d("A08Trace","start ${frame.stepId} legs=${legs.size}")
+            for (leg in legs) {
+                for (tick in 0..8) {
+                    val p = leg.from + (leg.to - leg.from) * (tick / 8.0)
+                    tracer.transform().setPosition(Vector3(p.x.toFloat(),p.y.toFloat(),p.z.toFloat()))
+                    tracer.enabled = true
+                    delay(25)
+                }
+            }
+            tracer.enabled = false
+            Log.d("A08Trace","settled ${frame.stepId}")
+        }
+    }
+
+    fun apply(frame: ExperimentFrame, reduced: Boolean) {
+        if (frame == applied && reduced == reducedMotion) return
+        reducedMotion = reduced
+        showTrace(frame, reduced)
         observation.enabled=frame.lesson!=null
         observation.transform().setEulerAngles(EulerAngles(frame.observation.pitch.toFloat(),frame.observation.yaw.toFloat(),0f))
         frame.plane?.let { p->
@@ -375,6 +411,7 @@ private class LearningSceneObjects(private val capacity: Int) {
     fun destroy() {
         if(destroyed) return;
         destroyed=true
+        traceJob?.cancel()
         root.destroy();points.clear();mapping?.close();mapping=null;distance?.close();distance=null
         listOf(cyan,amber,selected).forEach { it.close() }
         Log.i("P07","shared-palette-released valid=${listOf(cyan,amber,selected).any { it.valid }}")
