@@ -1,6 +1,6 @@
 # 技术栈与开发工具
 
-2026-11-29。namespace／applicationId 均为 `com.lcy.spatiallearning`。[设计](design.md) · [计划](plan.md) · [验收](history.md)
+2026-12-01。namespace／applicationId 均为 `com.lcy.spatiallearning`。[设计](design.md) · [计划](plan.md) · [验收](history.md)
 
 ## 1. 总体路线与边界
 
@@ -32,14 +32,14 @@ A00-T04于2026-11-15验证下列持久安装。安装、诊断和故障恢复细
 | SDK与插件 | BOM 6.2.8，见 `gradle/libs.versions.toml`，制品缓存在 `~/.gradle`。General 0.2.0在用户级 `~/.codex/plugins/cache/pico-xr/`，Spatial 0.7.0在项目 `.agents/skills/`。 |
 | 知识 | agent-vault 6.2.1／knowledge 6.2在 `~/Library/PICO/sdk/6.2/agent-vault/spatial`。pull下载，use固定项目版本；实际MCP激活、查询及恢复成功，5,750节点／105,121边。Graphify 0.6.2在 `~/.local/bin/graphify`，uv环境为 `~/.local/share/uv/tools/graphify-vault`，doctor与stdio通过。 |
 | Editor与Emulator | 在 `~/Library/PICO/sdk/6.2/` 下，Editor 6.2.7为 `editor/Spatial Editor.app`（doctor可引导），Emulator 6.2.1在 `emulator/`。AVD `~/.pico/avd/Dimensional_Traces_6_2.avd` 对应测试设备emulator-5554，启动完成，客体显示6.2.0、Android API 36。旧6.1 AVD保留。 |
-| JDK与Android | Homebrew 21.0.13.0.3在 `~/Library/Java/JavaVirtualMachines/openjdk-21.jdk`；Android SDK在 `~/Library/Android/sdk`，cmdtools 23.0（Android CLI 1.1.16717390）、platform-tools 37.0.1、API 35 r2、Sources 35 r1、Build Tools 35.0.0。 |
-| 模板与构建 | Stage templates 6.1.0、AGP 8.13.2、Kotlin 2.1.20、Gradle Wrapper 8.13（固定官方SHA）。compile／target／min均为35，arm64-v8a。app 与 core 的 Java／Kotlin 字节码目标均为 11，core 另显式指定 JDK 21 工具链。 |
+| JDK与Android | 本轮 Homebrew JDK 17.0.21.1 在 `/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home`；开发工具仍可用原有 JDK 21；Android SDK在 `~/Library/Android/sdk`，cmdtools 23.0（Android CLI 1.1.16717390）、platform-tools 37.0.1、API 35 r2、Sources 35 r1、Build Tools 35.0.0。 |
+| 模板与构建 | Stage templates 6.1.0、AGP 8.13.2、Kotlin 2.1.20、Gradle Wrapper 8.13（固定官方SHA）。compile／target／min均为35，arm64-v8a。app 与 core 的 Java／Kotlin 字节码目标均为 11，core 使用启动 Gradle 的 JDK。 |
 
-Vibe Lab 的 Android Spatial 云端构建使用 JDK 17，要求工程的编译目标和 toolchain 均不高于 17。RC2 的 `core/build.gradle.kts` 仍指定 `jvmToolchain(21)`，投稿前须按 P16-T01 修正并复验。Unity 6（6000.x）及以上的编辑器要求适用于 Unity 导出路线。[官方技术栈要求](https://developer-cn.picoxr.com/document/distribute/pico-vibelab-requirements/) · [本机复建证据](history.md#p16-t01-云打包自查)
+Vibe Lab 的 Android Spatial 云端构建使用 JDK 17，要求工程的编译目标和 toolchain 均不高于 17。RC3 移除了 RC2 的 `jvmToolchain(21)`，只提供 JDK 17 时已从干净归档构建。Unity 6（6000.x）及以上的编辑器要求适用于 Unity 导出路线。[官方技术栈要求](https://developer-cn.picoxr.com/document/distribute/pico-vibelab-requirements/) · [RC3 验证](history.md#p16-t01-jdk-17-与-rc3)
 
 新登录shell核过JAVA_HOME、ANDROID_HOME、PICO_HOME、PATH。`~/.pico/config.json` 指向 `~/Library/PICO/sdk`；本机忽略的 `.pico-env.json` 选Spatial／knowledge 6.2，CLI技能与 `.pico/` 留本机。A00-T04当时doctor为PARTIAL、errors=[]（perf、Unity入口、context提示）；setup报装Unity CLI 1.0.0，未找到入口。6.2 Editor GUI待验，6.1 GUI及P03–P08 Codegen故障见历史。
 
-A00-T08 versionCode 3，debug `0.1.1-dev`、原预览 `0.1.1-preview`，当前release `0.1.1-rc2`。RC1为2（debug 0.1.0-dev、签名RC1 0.1.0-rc1），A00-T07及更早为1。直接依赖、BOM和Wrapper摘要固定，[严格锁](app/gradle.lockfile)覆盖release运行时。每变体96条外部解析记录、95个唯一制品，含项目core共97条记录。[坐标、摘要与许可](app/src/main/assets/legal/dependencies.json)
+当前 versionCode 4，debug 为 `0.1.1-dev`，release 为 `0.1.1-rc3`。A00-T08、预览 0.1.1-preview 和 RC2 为 3。RC1为2（debug 0.1.0-dev、签名RC1 0.1.0-rc1），A00-T07及更早为1。直接依赖、BOM和Wrapper摘要固定，[严格锁](app/gradle.lockfile)覆盖release运行时。每变体96条外部解析记录、95个唯一制品，含项目core共97条记录。[坐标、摘要与许可](app/src/main/assets/legal/dependencies.json)
 
 来源：[CLI0.7.0](https://www.npmjs.com/package/@picoxr/pico-cli/v/0.7.0)、[Stage模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)、[AGP8.13兼容要求](https://developer.android.com/build/releases/agp-8-13-0-release-notes)、[Gradle8.13校验和](https://services.gradle.org/distributions/gradle-8.13-bin.zip.sha256)。失败／恢复／安装摘要见history。
 
@@ -183,13 +183,13 @@ P09及后续开发包用例按范围备份、还原存档、Wi-Fi与普通启动
 
 ### P15 候选构建与核对
 
-RC2产品源码为 `22b0fa6f74355b18a8357ec386a830cd84e13e58`，RC1为 `d63bb1e`。从对应提交的干净副本构建。release 默认未签名；本地候选证书和密码文件置于仓库外。下列变量指向签名库及仅持有人可读的密码文件；同包名、同证书候选可覆盖升级。
+RC3 产品源码为 `cecf52a9dc4ed25af7d5e9437f8ae5c4c984ebec`，RC2 为 `22b0fa6f74355b18a8357ec386a830cd84e13e58`，RC1为 `d63bb1e`。从对应提交的干净副本构建。release 默认未签名；本地候选证书和密码文件置于仓库外。下列变量指向签名库及仅持有人可读的密码文件；同包名、同证书候选可覆盖升级。
 
 ```sh
-./gradlew --offline --no-build-cache :app:assembleRelease :app:releaseNoticeInputs
+JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ./gradlew --offline --no-build-cache assembleRelease :app:releaseNoticeInputs
 mkdir -p app/build/outputs/p15
 BT="$ANDROID_HOME/build-tools/35.0.0"
-RC=app/build/outputs/p15/Dimensional-Traces-0.1.1-rc2.apk
+RC=app/build/outputs/p15/Dimensional-Traces-0.1.1-rc3.apk
 "$BT/apksigner" sign --ks "$DT_RC_KEYSTORE" --ks-key-alias candidate --ks-pass "file:$DT_RC_PASS_FILE" --v4-signing-enabled false --out "$RC" app/build/outputs/apk/release/app-release-unsigned.apk
 "$BT/apksigner" verify --verbose --print-certs "$RC"
 "$BT/zipalign" -c -P 16 4 "$RC"
@@ -197,4 +197,4 @@ python3 tools/verify_p15.py --apk "$RC"
 shasum -a 256 "$RC"
 ```
 
-releaseNoticeInputs 将锁定制品路径写入本机 build 目录；verify_p15 逐件核摘要、声明、原生库及包内资源。在未装产品的专用模拟器另跑 `python3 tools/verify_p15_device.py --device 设备ID --avd 专用AVD名 --apk 候选APK --out 新报告目录`，RC2加 `--check-instrument-feedback` 核原生读数；另一次从空白环境加 `--upgrade-from RC1的APK`，先用RC1留下三课进度，再覆盖升级并核对旧成绩、KNN步号／尺度与新读数。两次均核断网及网络还原。
+releaseNoticeInputs 将锁定制品路径写入本机 build 目录；verify_p15 逐件核摘要、声明、原生库及包内资源。在未装产品的专用模拟器另跑 `python3 tools/verify_p15_device.py --device 设备ID --avd 专用AVD名 --apk 候选APK --out 新报告目录`，RC2 起加 `--check-instrument-feedback` 核原生读数；另一次从空白环境加 `--upgrade-from 上一候选APK`，先用旧版留下三课进度，再覆盖升级并核对旧成绩、KNN步号／尺度与新读数。两次均核断网及网络还原。

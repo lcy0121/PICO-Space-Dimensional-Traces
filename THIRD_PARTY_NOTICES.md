@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-2026-11-29。源码[MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方组件依各自许可及声明。
+2026-12-01。源码[MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方组件依各自许可及声明。
 
 ## 1. 当前范围与原文
 
@@ -28,7 +28,7 @@ AndroidX Activity 1.10.1、Compose 1.10.4、Lifecycle 2.10.0、SavedState 1.4.0�
 
 许可按缓存POM和AAR／JAR原文核对。Guava继承自父POM `guava-parent:26.0-android` 的Apache-2.0。PICO衍生的 `com.pico.spatial.ui.foundation:foundation-android` 及 `com.pico.spatial.ui:{ui-android,ui-graphics-android,ui-text-android}` 均为2.1.2，POM列Apache-2.0，AAR另附PICO专有声明，两者均保留。其余7个PICO 6.2.8组件按SDK条款登记。
 
-RC1、RC2 唯一原生库 `libandroidx.graphics.path.so` 与 AndroidX Graphics Path 1.0.1 AAR 的 `jni/arm64-v8a/` 成员逐字节相同。Copyright 2006、2013、2017、2022 The Android Open Source Project，Apache-2.0。清单 `nativeLibraries` 列来源、SHA-256及全文位置。[上游源码](https://android.googlesource.com/platform/frameworks/support/+/8a05a22af450d589ef911d772a001a49dcb05b71/graphics/graphics-path/src/main/cpp/) · [资源署名](app/src/main/assets/legal/resources.txt)
+RC1 至 RC3 的唯一原生库 `libandroidx.graphics.path.so` 与 AndroidX Graphics Path 1.0.1 AAR 的 `jni/arm64-v8a/` 成员逐字节相同。Copyright 2006、2013、2017、2022 The Android Open Source Project，Apache-2.0。清单 `nativeLibraries` 列来源、SHA-256及全文位置。[上游源码](https://android.googlesource.com/platform/frameworks/support/+/8a05a22af450d589ef911d772a001a49dcb05b71/graphics/graphics-path/src/main/cpp/) · [资源署名](app/src/main/assets/legal/resources.txt)
 
 保留工具包旧NDA原文。2026-11-10官方确认本项目所用CLI、Spatial SDK及工具链可正式外发，无需签NDA。独立素材按各自许可。[A00-T03答复](history.md)
 
@@ -39,7 +39,7 @@ RC1、RC2 唯一原生库 `libandroidx.graphics.path.so` 与 AndroidX Graphics P
 | PICO CLI | 0.7.0，官方npm包；PICO Immersive Pte. Ltd.，LICENSE引用[PICO SDK条款](https://developer.picoxr.com/document/distribute/sdk-license-terms/)，ThirdPartyNoticeText.txt随本机包保留 |
 | Editor／Emulator／知识与模板 | 当前6.2.7／6.2.1／agent-vault6.2.1；工程原模板6.1.0，旧6.1工具保留；官方package.xml保留pico-spatial-tools-license旧NDA原文，采用版本适用第3节澄清 |
 | PICO Agent插件 | 项目Spatial 0.7.0、用户General 0.2.0，来自[PICO-Intelligent-Plugins](https://github.com/Pico-Developer/PICO-Intelligent-Plugins)，按文件许可，工具下载包另计。General的host-assets/codex/hooks/hooks.json注册7条hook，Spatial无独立注册（旧配置5＋1）。权限与行为另验。 |
-| OpenJDK | Homebrew21.0.13（实际build21.0.13.0.3），发行包GPLv2 with Classpath Exception等原告知随本机保留，不扩展至应用代码 |
+| OpenJDK | RC3 用 Homebrew OpenJDK 17.0.21.1，既有开发环境使用 JDK 21。JDK 的 GPLv2 with Classpath Exception 等告知随本机发行包保留 |
 | Google Android SDK | cmdtools23.0（Android CLI1.1.16717390）、platform-tools37.0.1、API35r2、Sources35r1、BuildTools35.0.0；[官方目录](https://dl.google.com/android/repository/repository2-1.xml)，~/Library/Android/sdk，适用[SDK许可](https://developer.android.com/studio/terms)与各包NOTICE；licenses/android-sdk-license由官方流程保存，不打入APK |
 | Gradle／Kotlin | Wrapper 8.13脚本和JAR由官方发行生成；脚本保留Apache-2.0头，发行LICENSE／NOTICE留本机。Kotlin JVM／Android插件2.1.20，构建工具不等于应用运行时 |
 | Graphify | uv安装0.6.2，实际METADATA为MIT；用户uv tools目录，仅知识查询 |
@@ -77,4 +77,4 @@ Tripo赛事公告与SGS是候选资源通路。2026-11-09转录的“每队5000�
 
 按APK直接／传递依赖、开发工具、改编代码及资源登记：名称、版本／提交／摘要、来源与取得日、版权许可和证据、用途／路径、修改、入包状态、署名／NOTICE／全文位置、核对日及状态。原创数据另记种子或枚举，生成资源另记工具、输入授权、任务／提示词、原件摘要及修改。
 
-变更依赖、素材或发布包时，同步本文件与包内映射，按成品复核。[RC1](history.md#p15-本地发布候选-rc1) · [RC2](history.md#p15-本地发布候选-rc2)
+变更依赖、素材或发布包时，同步本文件与包内映射，按成品复核。[RC1](history.md#p15-本地发布候选-rc1) · [RC2](history.md#p15-本地发布候选-rc2) · [RC3 验证](history.md#p16-t01-jdk-17-与-rc3)

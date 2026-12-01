@@ -126,12 +126,25 @@ PICO OS 6.2.0（模拟器6.2.1、Android 16／API 36、arm64）飞行模式、�
 | 核对项 | RC2 的实测结果或待办 |
 | --- | --- |
 | 提交源码 | 核验产品提交 `22b0fa6f74355b18a8357ec386a830cd84e13e58`。Gradle 工程在仓库根，唯一 Application 模块为 `:app`，`:core` 为 Kotlin/JVM 库。两个启动脚本、Wrapper JAR 和配置均已入 Git，源码归档无 `local.properties`、签名库或 APK。包名为 `com.lcy.spatiallearning`，平台占用情况待实际提交核实。 |
-| 工具链阻断 | Gradle 8.13、AGP 8.13.2、compile／target／min SDK 35 及 Java／Kotlin 字节码目标 11 符合要求。云端 JDK 为 17，工程 toolchain 上限亦为 17；`core/build.gradle.kts` 第 4 行固定为 21。仅提供 JDK 17 的构建及平台审核均待验证。 |
+| RC2 工具链阻断 | Gradle 8.13、AGP 8.13.2、compile／target／min SDK 35 及 Java／Kotlin 字节码目标 11 符合要求。云端 JDK 为 17，工程 toolchain 上限亦为 17。RC2 的 `core/build.gradle.kts` 第 4 行固定为 21，后续在 RC3 完成 JDK 17 本机复验。 |
 | 依赖与签名 | Gradle 配置使用 Google、Maven Central、Plugin Portal 与 PICO 公开 Volcengine 仓库。构建脚本无本机 Maven、私有凭据、固定 Java 安装路径、Node 或 Spatial Editor 构建步骤，无 release 签名配置。无自编 C/C++，成品仅含一个预编译 ARM64 库。 |
 | 干净复建 | 从该产品提交导出独立源码，使用本机 OpenJDK 21.0.13.1 和已缓存依赖，从根执行 `./gradlew --offline --no-build-cache assembleRelease`。51 个任务执行成功，只生成一个未签名 release APK，逐字节比对与 P15 干净归档的签名前原件一致（SHA-256 `9f4a822265c0d14e6bb73ab2344ec3e49f3a6b9bffa455df5d3bcac700443d2f`）。 |
 | 本地试用包 | 复核已签名 RC2 的 SHA-256、v3 签名、16 KiB ZIP 对齐、Manifest、95 个外部制品、66 条声明及 48 份源资产。既有模拟器首装和 RC1 升级回执的已安装 APK 摘要均与成品一致。Vibe Lab 根据仓库地址和完整 40 位 Commit ID 拉源码并统一签名，不接受直接上传此 APK。[成品与回执](#p15-本地发布候选-rc2) |
 | 素材差异 | 平台通用指南列图标选填、宽幅海报必填、详情截图 1–7 张。赛事规则另列图标和方形海报，参赛按两者备齐。检查当前仓库的 24 张 PNG，无 2560×1440 详情图，也无已跟踪的 JPG/JPEG 图标或海报。RC2 中枢、投影、映射、KNN 四张原图均为 1920×1080，每张小于 5 MB。[赛事规则](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf) · [P16-T01 素材清单](plan.md) |
 
+## P16-T01 JDK 17 与 RC3
+
+12月1日在 P16 固定分支用 Homebrew OpenJDK 17.0.21.1（arm64）复现 RC2 的阻断。关闭 Gradle 工具链自动检测和下载后，旧版 `:core:compileKotlin` 因找不到 JDK 21 失败。移除 core 对 21 的固定要求，沿用 app、core 的 Java／Kotlin 11 编译目标。产品提交 `cecf52a9dc4ed25af7d5e9437f8ae5c4c984ebec` 同时将本地候选升至 `0.1.1-rc3`（versionCode 4）。[构建配置](core/build.gradle.kts) · [安装方法](README.md#安装本地试用版-rc3)
+
+| 验证 | 证据 |
+| --- | --- |
+| 干净源码 | 从同一 Git 提交独立导出两份工程，均无 `local.properties`、工程缓存及构建产物。Gradle 8.13 离线使用已缓存的锁定依赖，禁用构建缓存，工具链清单仅见 JDK 17，Kotlin 在同一进程编译。首次从根运行 `assembleRelease` 并导出依赖清单；第二份单跑 `assembleRelease`，51 个任务全部执行。两份未签名 release APK 的 SHA-256 均为 `4c54e844908380b6a7c4ba53115f6ca79e1ee1f211b3c0e70a28734597292aed`。 |
+| 测试 | core 60 项，app 的 debug、release 各 137 项，Python 48 项均通过。开发包和测试包构建成功。Android lint 为 0 错误、13 警告、1 提示，Spatial 静态核查 9 项零错警。实读 app 294 个和 core 46 个产品 class 文件，版本均为 55（Java 11）。另以原有 JDK 21 独立复验 core 60 项，release APK 签名前摘要与 JDK 17 一致。 |
+| 签名与包内容 | 签名 RC3 为 35,469,940 字节，SHA-256 `a7c9f1ea3140606c15daacfe9b18c9bce3de779f69a888f41a0992c06f4e6bf7`。v3 签名与 RC2 同证书，ZIP 通过 16 KiB 对齐检查。复核包名、SDK 35、禁调试／备份和内部签名权限，逐件核验 95 个依赖制品、66 条声明、两份许可全文、一个 ARM64 库及 48 份源资产。与 RC2 比较，524 个 ZIP 条目名称一致，内容差异限于 Manifest 和三个签名条目，全部 DEX 和课程资源字节相同。 |
+| 断网首装与升级 | PICO 模拟器 6.2.1、客体 OS 6.2.0／API 36、arm64。RC3 首装走通中枢、投影共享落点、映射高度 1.000 与 8/8、KNN 在 K＝3 时缩放横轴由 B 翻为 A，强停后可续学。独立从 RC2 建档再覆盖 RC3，三课保留 2／2／4 步和 0／0／1 道已通过自检，KNN 续在第 4 步，仍为 A 类 3 票。两轮均核对已安装 base.apk 的 SHA-256，结束后还原网络。 |
+
+本地明细在 `p16-rc3/` 下的 `package.json`、`build-verification.json`、`signature.txt`、`manifest.xml`、构建日志和 `fresh/verification.json`、`upgrade/verification.json`。P14 使用签名 RC3 进行头显验证，平台云端构建及审核回执归 P16-T02。
+
 ## 下一步
 
-P16-T01 先修正 core 工具链，并在仅有 JDK 17 的环境以最终源码构建验包。同期可准备图标、双海报、详情图及版本说明，投稿时核对私有仓库读取权限和平台回执。上海时段落实后按现场执行单验佩戴、输入、可读性和帧时间，再按已确认人选安排第二轮三课试用。真机修订若改包，按新源码重签复验并同步投稿材料。
+上海调试时段落实后带 RC3 验佩戴、输入、可读性及帧时间，再按已确认人选安排第二轮三课试用。提交素材由同伴准备。若真机修订影响产品，须按新源码重签复验并同步候选版本记录。

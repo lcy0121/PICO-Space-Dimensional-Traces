@@ -14,14 +14,14 @@
 | 显式特征映射 | 6 主线＋1 可选 | 抬升、分隔平面、原空间边界、迁移 | [抬升后，8 个样本全部符合目标](media/p15-rc2-mapping.png) |
 | 距离与 KNN | 6 主线 | 最近信标、多数票、尺度翻转、新查询点预测 | [K＝3、横轴尺度 0.50，三票投 A](media/p15-rc2-knn.png) |
 
-## 安装本地试用版 RC2
+## 安装本地试用版 RC3
 
-RC2可向团队获取，本机产物路径见下方命令。包名 `com.lcy.spatiallearning`，versionCode 3，arm64-v8a，最低 Android API 35。目标 PICO OS 6.2 起，已验6.2模拟器，头显待P14。
+RC3 可向团队获取，本机产物路径见下方命令。包名 `com.lcy.spatiallearning`，versionCode 4，arm64-v8a，最低 Android API 35。目标 PICO OS 6.2 起，已验6.2模拟器，头显待P14。
 
-连接测试设备或启动专用模拟器，用 PICO CLI 按实际路径和设备 ID 安装。先核 SHA-256 `d987f8d2446c3ad23d47ad70512e6590dd837b0b2a0a7ec0a7fcad429902031e`。
+连接测试设备或启动专用模拟器，用 PICO CLI 按实际路径和设备 ID 安装。先核 SHA-256 `a7c9f1ea3140606c15daacfe9b18c9bce3de779f69a888f41a0992c06f4e6bf7`。
 
 ```sh
-RC=app/build/outputs/p15/Dimensional-Traces-0.1.1-rc2.apk
+RC=app/build/outputs/p15/Dimensional-Traces-0.1.1-rc3.apk
 shasum -a 256 "$RC"
 pico-cli device list --format json
 DEVICE_ID=在这里填入列表中的设备ID
@@ -29,7 +29,7 @@ pico-cli app install "$RC" --device "$DEVICE_ID"
 pico-cli app launch com.lcy.spatiallearning --device "$DEVICE_ID"
 ```
 
-RC2 沿用 RC1 的独立试用签名。已有 RC1 时用 `pico-cli app install "$RC" --replace --device "$DEVICE_ID"` 原位升级，保留学习进度。已有异签名开发版时请保留原档，另选空白设备／模拟器。离线读取素材告知用 `unzip -p "$RC" assets/legal/resources.txt`。
+RC3 沿用 RC1、RC2 的独立试用签名。已有 RC2 时用 `pico-cli app install "$RC" --replace --device "$DEVICE_ID"` 原位升级，保留学习进度。已有异签名开发版时请保留原档，另选空白设备／模拟器。离线读取素材告知用 `unzip -p "$RC" assets/legal/resources.txt`。
 
 ## 使用
 
@@ -46,10 +46,10 @@ RC2 沿用 RC1 的独立试用签名。已有 RC1 时用 `pico-cli app install "
 
 ## 开发版构建与运行
 
-仓库根目录构建。PICO CLI 0.7.0 用 Node≥20。本地 RC2 使用 JDK 21、Gradle Wrapper 8.13、Android SDK 35／Build Tools 35.0.0 和 Spatial SDK 6.2.8。首次解析依赖需联网。已验证模拟器 6.2.1；Editor 6.2.7、Android Studio、PDC 可选。Vibe Lab 的 Android Spatial 云端使用 JDK 17，当前 core 工具链适配待办。[工具路径](technology_stack.md) · [投稿自查](history.md#p16-t01-云打包自查)
+仓库根目录构建。PICO CLI 0.7.0 用 Node≥20。RC3 使用 JDK 17、Gradle Wrapper 8.13、Android SDK 35／Build Tools 35.0.0 和 Spatial SDK 6.2.8。首次解析依赖需联网。已验证模拟器 6.2.1；Editor 6.2.7、Android Studio、PDC 可选。在本机切换 Gradle 的 JDK 可按下例为单条命令设置 JAVA_HOME。[工具路径](technology_stack.md) · [RC3 验证](history.md#p16-t01-jdk-17-与-rc3)
 
 ```sh
-./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
+JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
 python3 -m unittest discover -s tools -p 'test_*.py'
 pico-cli emulator start --avd Dimensional_Traces_6_2 --version 6.2 --yes
 pico-cli device list --format json
@@ -63,9 +63,9 @@ pico-cli app stop com.lcy.spatiallearning --device emulator-5554
 pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 ```
 
-更新后 stop → launch 清理旧任务，结束用 stop。A00-T08 开发包 `0.1.1-dev`（versionCode 3）用本机 debug 签名，API 35起、arm64-v8a。core可单独在JVM测试。
+更新后 stop → launch 清理旧任务，结束用 stop。当前开发包 `0.1.1-dev`（versionCode 4）用本机 debug 签名，API 35起、arm64-v8a。core可单独在JVM测试。
 
-RC2 与开发版均在右板给所查坐标加开角框。投影可沿残差找重构点，映射可看所查样本的抬升高度。KNN 固定查询点和 K＝3，将横轴尺度从 1 调到 0.5，A2、A3 替换 B1、B2，预测由 B 翻为 A。关闭默认开启的「减少动态」可看亮点沿计算路径走一遍。切步、答对和需复查各有一种提示音，静音时仍可看到全部结果。[投影原图](media/a08-projection.png) · [映射原图](media/a08-mapping.png) · [KNN 尺度 1](media/a08-knn-unit.png) · [KNN 尺度 0.5](media/a08-knn-half.png)
+从 RC2 起，候选版与开发版均在右板给所查坐标加开角框。投影可沿残差找重构点，映射可看所查样本的抬升高度。KNN 固定查询点和 K＝3，将横轴尺度从 1 调到 0.5，A2、A3 替换 B1、B2，预测由 B 翻为 A。关闭默认开启的「减少动态」可看亮点沿计算路径走一遍。切步、答对和需复查各有一种提示音，静音时仍可看到全部结果。[投影原图](media/a08-projection.png) · [映射原图](media/a08-mapping.png) · [KNN 尺度 1](media/a08-knn-unit.png) · [KNN 尺度 0.5](media/a08-knn-half.png)
 
 ## 验证
 

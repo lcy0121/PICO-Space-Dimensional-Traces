@@ -64,7 +64,7 @@ P01–P16、A00-T01–T08均有固定分支。新建与同步见AGENTS第3节。
 
 54个T项已验48、待办6。P01–P13、P15及A00完成。P13三课离线及30分钟长测、P15 RC1／RC2首装、RC1→RC2带档升级各有对应模拟器证据。A00-T08开发版另验三课视听反馈。
 
-- [ ] **P16-T01** `phase/p16-submission`。优先解决 `:core` 要求 JDK 21 与 Vibe Lab 云端 JDK 17 的冲突，可在拿到头显前完成。图标、双海报、详情图及版本说明可同步准备，最终核对参赛包与可读取的源码提交。
+- [ ] **P16-T01** `phase/p16-submission`。JDK 17 干净构建及签名 RC3 已验。提交素材由同伴准备，最终核对评审可读取的源码与候选版本。
 - [ ] **P14-T01** `phase/p14-device-validation`。首选上海，待预约开放与兼容设备时段。取得设备做T02，T03试用人选待定。
 
 ## [x] 3. P01 — 文档和本地版本基线
@@ -287,7 +287,7 @@ P11 基线及 P12 三项原步骤见 `git show d73d61b:plan.md`。
 
 - [x] 用户确认上海 PICO 工区为首选调试点。
 - [ ] 落实免费兼容设备、预约时段及现场条件。联系、预约与出行由用户办理或另行授权。
-- [x] 备好离线 APK、构建提交、校验值和恢复说明。现场优先用 RC2，见[安装步骤](README.md#安装本地试用版-rc2)。
+- [x] 备好离线 APK、构建提交、校验值和恢复说明。现场优先用 RC3，见[安装步骤](README.md#安装本地试用版-rc3)。
 - [ ] 拿到头显后，记录实际型号、OS、刷新率、连接方式及本次安装的构建提交。
 - [x] 排定现场优先顺序，备好三课同版试用脚本、匿名记录字段与退出恢复步骤，见[现场执行单](history.md#p14-真机现场执行单)。
 
@@ -347,7 +347,7 @@ P13后在 `phase/p15-release-candidate` 从 `d63bb1e` 干净构建，以独立�
 
 - [x] 11月27日对照推送、官网空白确认表和规则 PDF，核对赛程、必填字段、私有仓库读取方式与平台素材规格。[核对记录](history.md#p16-作品提交说明核对)
 - [x] 12月1日按 Android Spatial（Kotlin）要求核查 RC2 工程、成品及素材。RC2 在本机 JDK 21 重建出相同的未签名 APK，Unity 编辑器要求仅适用于 Unity 路线。[自查证据](history.md#p16-t01-云打包自查)
-- [ ] 将 `:core` 的 Java toolchain 调整到云端支持的版本。在仅提供 JDK 17 的干净源码副本从根运行 `./gradlew assembleRelease`，验唯一 release APK 并复验受影响的测试。以通过的产品提交更新候选包、摘要和版本记录；P14 若再改包，重签复验。
+- [x] 解决 `:core` 的工具链冲突。从产品提交 `cecf52a` 的两份干净归档在仅提供 JDK 17 的条件下运行 `assembleRelease`，生成相同的唯一 release APK。已更新签名 RC3、摘要及测试记录。P14 若改包，重签复验。[RC3 验证](history.md#p16-t01-jdk-17-与-rc3)
 - [ ] 备赛事可安装包、对应 GitHub 仓库地址及完整 40 位 Commit ID、团队与联系人、测试条件和操作说明。平台选择「Android Spatial／应用」，填写作品名（≤50 字符）、一句话简介（≤80）、应用简介（≤1000，以 `【PICO Space Program 参赛作品】` 开头）、内容标签（最多 10 个）、至少一项有依据的特性标签、AI IDE 与主要模型、版本名称（≤50）和版本说明（≤1000）。[发布表单指南](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
 - [ ] 按赛事正式规则备图标（JPG/JPEG，1024×1024，≤4 MB）及宽幅和方形海报（JPG/JPEG，2560×1440 和 1024×1024，各 ≤5 MB）。平台通用表将图标列为选填，海报列宽幅一款。详情截图须有 1–7 张（JPG/JPEG/PNG，2560×1440，各 ≤5 MB），视频选填。中枢、投影、映射、KNN 的 RC2 原图均为 1920×1080，待按目标分辨率取证。[赛事规则](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf) · [平台规格](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
 - [ ] 提交前走完中枢→三课→回顾／退出，修复阻断。用真实版本核对图标、详情图与更新说明。多窗口、手柄／手势的实测环境随证据标明，头显结果见 P14。
