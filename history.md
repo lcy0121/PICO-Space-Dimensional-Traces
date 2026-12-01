@@ -119,6 +119,19 @@ PICO OS 6.2.0（模拟器6.2.1、Android 16／API 36、arm64）飞行模式、�
 
 第二轮七文档审计固定以上验收版原文，遍历251个跟踪文件，逐项核对54个任务、6个待办全文、两套APK的安装摘要、升级回执与四张RC2原图。用户授权本地提交后将所有分支合入main、原子推送全部分支至origin。
 
+## P16-T01 云打包自查
+
+12月1日按用户授权在 `phase/p16-submission` 执行一次 `git merge --ff-only main`，从 `21f4d3e` 快进到 `5e700f5`。用户提供的赛事群答复确认了 Unity 的编辑器要求。两份官方指南区分 Android Spatial 和 Unity 两条云打包路线。Unity 要提交本地导出的 Android Gradle 工程，编辑器要求 Unity 6（6000.x）及以上，使用 6000.0 时至少为 6000.0.38f1。本项目按 Android Spatial（Kotlin）核对。[技术栈要求](https://developer-cn.picoxr.com/document/distribute/pico-vibelab-requirements/) · [大陆发布指南](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
+
+| 核对项 | RC2 的实测结果或待办 |
+| --- | --- |
+| 提交源码 | 核验产品提交 `22b0fa6f74355b18a8357ec386a830cd84e13e58`。Gradle 工程在仓库根，唯一 Application 模块为 `:app`，`:core` 为 Kotlin/JVM 库。两个启动脚本、Wrapper JAR 和配置均已入 Git，源码归档无 `local.properties`、签名库或 APK。包名为 `com.lcy.spatiallearning`，平台占用情况待实际提交核实。 |
+| 工具链阻断 | Gradle 8.13、AGP 8.13.2、compile／target／min SDK 35 及 Java／Kotlin 字节码目标 11 符合要求。云端 JDK 为 17，工程 toolchain 上限亦为 17；`core/build.gradle.kts` 第 4 行固定为 21。仅提供 JDK 17 的构建及平台审核均待验证。 |
+| 依赖与签名 | Gradle 配置使用 Google、Maven Central、Plugin Portal 与 PICO 公开 Volcengine 仓库。构建脚本无本机 Maven、私有凭据、固定 Java 安装路径、Node 或 Spatial Editor 构建步骤，无 release 签名配置。无自编 C/C++，成品仅含一个预编译 ARM64 库。 |
+| 干净复建 | 从该产品提交导出独立源码，使用本机 OpenJDK 21.0.13.1 和已缓存依赖，从根执行 `./gradlew --offline --no-build-cache assembleRelease`。51 个任务执行成功，只生成一个未签名 release APK，逐字节比对与 P15 干净归档的签名前原件一致（SHA-256 `9f4a822265c0d14e6bb73ab2344ec3e49f3a6b9bffa455df5d3bcac700443d2f`）。 |
+| 本地试用包 | 复核已签名 RC2 的 SHA-256、v3 签名、16 KiB ZIP 对齐、Manifest、95 个外部制品、66 条声明及 48 份源资产。既有模拟器首装和 RC1 升级回执的已安装 APK 摘要均与成品一致。Vibe Lab 根据仓库地址和完整 40 位 Commit ID 拉源码并统一签名，不接受直接上传此 APK。[成品与回执](#p15-本地发布候选-rc2) |
+| 素材差异 | 平台通用指南列图标选填、宽幅海报必填、详情截图 1–7 张。赛事规则另列图标和方形海报，参赛按两者备齐。检查当前仓库的 24 张 PNG，无 2560×1440 详情图，也无已跟踪的 JPG/JPEG 图标或海报。RC2 中枢、投影、映射、KNN 四张原图均为 1920×1080，每张小于 5 MB。[赛事规则](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf) · [P16-T01 素材清单](plan.md) |
+
 ## 下一步
 
-以RC2及对应源码准备P16-T01最终素材、版本说明与评审读取权限。上海时段落实后按现场执行单验佩戴、输入、可读性和帧时间，再按已确认人选安排第二轮三课试用。真机修订若改包，按新源码重签复验并同步投稿材料。
+P16-T01 先修正 core 工具链，并在仅有 JDK 17 的环境以最终源码构建验包。同期可准备图标、双海报、详情图及版本说明，投稿时核对私有仓库读取权限和平台回执。上海时段落实后按现场执行单验佩戴、输入、可读性和帧时间，再按已确认人选安排第二轮三课试用。真机修订若改包，按新源码重签复验并同步投稿材料。

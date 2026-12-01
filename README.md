@@ -46,7 +46,7 @@ RC2 沿用 RC1 的独立试用签名。已有 RC1 时用 `pico-cli app install "
 
 ## 开发版构建与运行
 
-仓库根目录构建。PICO CLI 0.7.0 用 Node≥20，Gradle Wrapper 8.13 用 JDK 21、Android SDK 35／Build Tools 35.0.0、Spatial SDK 6.2.8。首次解析依赖需联网。已验证模拟器 6.2.1；Editor 6.2.7、Android Studio、PDC 可选。[工具路径](technology_stack.md)
+仓库根目录构建。PICO CLI 0.7.0 用 Node≥20。本地 RC2 使用 JDK 21、Gradle Wrapper 8.13、Android SDK 35／Build Tools 35.0.0 和 Spatial SDK 6.2.8。首次解析依赖需联网。已验证模拟器 6.2.1；Editor 6.2.7、Android Studio、PDC 可选。Vibe Lab 的 Android Spatial 云端使用 JDK 17，当前 core 工具链适配待办。[工具路径](technology_stack.md) · [投稿自查](history.md#p16-t01-云打包自查)
 
 ```sh
 ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug

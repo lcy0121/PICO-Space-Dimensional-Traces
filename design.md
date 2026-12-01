@@ -151,7 +151,7 @@ schema 4在本机按课保存步骤、参数、浏览、作答、选择及帮助
 
 ## 10. 发布与权限
 
-参赛赛道为PICO Spatial（Kotlin）。P15交付含三课视听反馈的签名RC2、原图及说明。组长先上传Vibe Lab再在官网确认，为评审开通私有仓库对应提交的读取权限。[安装](README.md) · [提交计划](plan.md) · [权限](AGENTS.md) · [资源许可](THIRD_PARTY_NOTICES.md)
+参赛赛道为 PICO Spatial（Kotlin），Vibe Lab 表单选「Android Spatial」。P15 交付含三课视听反馈的本地签名 RC2、原图及说明。组长先向 Vibe Lab 提交私有仓库地址、可读取的完整 Commit ID 及作品材料，由平台构建签名，再在赛事官网确认。[安装](README.md) · [提交计划](plan.md) · [权限](AGENTS.md) · [资源许可](THIRD_PARTY_NOTICES.md)
 
 交稿自评：创新25、功能25看学习者能否解释投影损失、映射分隔和KNN翻转；视觉15、交互15看图例、字号、多窗口及输入是否清晰自然，真机手柄／手势留P14。完成度10看选课、自检、回顾、续学和退出，开源及二次开发可加分；路演10在入围后准备。[交稿说明](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [评分表](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf)
 

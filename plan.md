@@ -64,7 +64,7 @@ P01–P16、A00-T01–T08均有固定分支。新建与同步见AGENTS第3节。
 
 54个T项已验48、待办6。P01–P13、P15及A00完成。P13三课离线及30分钟长测、P15 RC1／RC2首装、RC1→RC2带档升级各有对应模拟器证据。A00-T08开发版另验三课视听反馈。
 
-- [ ] **P16-T01** `phase/p16-submission`。提交流程及规格已核。备图标、双海报、详情图和版本说明，核评审能读取对应提交。以RC2和对应源码备料；P14若改包，重签复验并更新材料。
+- [ ] **P16-T01** `phase/p16-submission`。优先解决 `:core` 要求 JDK 21 与 Vibe Lab 云端 JDK 17 的冲突，可在拿到头显前完成。图标、双海报、详情图及版本说明可同步准备，最终核对参赛包与可读取的源码提交。
 - [ ] **P14-T01** `phase/p14-device-validation`。首选上海，待预约开放与兼容设备时段。取得设备做T02，T03试用人选待定。
 
 ## [x] 3. P01 — 文档和本地版本基线
@@ -346,8 +346,10 @@ P13后在 `phase/p15-release-candidate` 从 `d63bb1e` 干净构建，以独立�
 文件：README、notices、history 的交付记录；产物放正常构建输出，不新建根目录长报告。
 
 - [x] 11月27日对照推送、官网空白确认表和规则 PDF，核对赛程、必填字段、私有仓库读取方式与平台素材规格。[核对记录](history.md#p16-作品提交说明核对)
-- [ ] 按 PICO Spatial SDK（Kotlin）赛道准备安装包、对应 Commit ID、仓库链接、测试条件、操作说明、一句话简介、标签、AI 工具使用说明和本版改动。作品描述以 `【PICO Space Program 参赛作品】` 开头。
-- [ ] 准备最终图标（JPG/JPEG，1024×1024，≤4 MB）、宽幅和方形海报（JPG/JPEG，2560×1440 和 1024×1024，各 ≤5 MB）、至少一张详情图（JPG/JPEG/PNG，2560×1440，各 ≤5 MB）。视频可选。RC2 的四张原图为 1920×1080，详情图仍需按规格出图。
+- [x] 12月1日按 Android Spatial（Kotlin）要求核查 RC2 工程、成品及素材。RC2 在本机 JDK 21 重建出相同的未签名 APK，Unity 编辑器要求仅适用于 Unity 路线。[自查证据](history.md#p16-t01-云打包自查)
+- [ ] 将 `:core` 的 Java toolchain 调整到云端支持的版本。在仅提供 JDK 17 的干净源码副本从根运行 `./gradlew assembleRelease`，验唯一 release APK 并复验受影响的测试。以通过的产品提交更新候选包、摘要和版本记录；P14 若再改包，重签复验。
+- [ ] 备赛事可安装包、对应 GitHub 仓库地址及完整 40 位 Commit ID、团队与联系人、测试条件和操作说明。平台选择「Android Spatial／应用」，填写作品名（≤50 字符）、一句话简介（≤80）、应用简介（≤1000，以 `【PICO Space Program 参赛作品】` 开头）、内容标签（最多 10 个）、至少一项有依据的特性标签、AI IDE 与主要模型、版本名称（≤50）和版本说明（≤1000）。[发布表单指南](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
+- [ ] 按赛事正式规则备图标（JPG/JPEG，1024×1024，≤4 MB）及宽幅和方形海报（JPG/JPEG，2560×1440 和 1024×1024，各 ≤5 MB）。平台通用表将图标列为选填，海报列宽幅一款。详情截图须有 1–7 张（JPG/JPEG/PNG，2560×1440，各 ≤5 MB），视频选填。中枢、投影、映射、KNN 的 RC2 原图均为 1920×1080，待按目标分辨率取证。[赛事规则](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf) · [平台规格](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
 - [ ] 提交前走完中枢→三课→回顾／退出，修复阻断。用真实版本核对图标、详情图与更新说明。多窗口、手柄／手势的实测环境随证据标明，头显结果见 P14。
 - [ ] 需创建远端或配置读取权限时，展示具体操作供授权；访问密钥不写公开材料，GitHub 不自动公开。
 
@@ -358,7 +360,7 @@ P13后在 `phase/p15-release-candidate` 从 `d63bb1e` 干净构建，以独立�
 产出：真实提交／授权回执及版本记录。
 
 - [ ] 每次 push、merge 或等价操作先列明一条具体命令及目标，获得本次授权后只执行这一条；失败不自动重试。
-- [ ] 首次投稿先上传到 [Vibe Lab](https://developer-cn.picoxr.com/vibelab/myapp)。使用 PICO 账号网页填报，或采用官方推荐的 PICO CLI 打包上传。由用户亲自执行或另行明确授权，核对平台作品名、版本与构建来源。
+- [ ] 首次投稿由用户亲自执行或另行授权。在 Vibe Lab 提交作品资料、私有 GitHub 仓库地址和完整 40 位 Commit ID。按表单为该仓库添加平台提供的只读 Deploy Key 公钥并确认。Android Spatial 由平台拉取锁定源码、构建并统一签名；保存提交回执，跟踪自动打包及人工审核结果。[创作者平台](https://developer-cn.picoxr.com/vibelab/myapp) · [打包要求](https://developer-cn.picoxr.com/document/distribute/pico-vibelab-requirements/)
 - [ ] 上传成功后，每队仅需组长到[赛事官网](https://spaceprogram-cn.picoxr.com/)点「提交作品」，用报名时的 11 位手机号、作品名称、对应 GitHub 仓库链接填写确认表，并据实选择「是否均已 VibeLab」。保存官网确认结果。
 - [ ] 截止前修订同一作品，直接更新 Vibe Lab 原条目即可，免重复官网确认。多作品分别确认，重名或复用同一 GitHub 链接会覆盖先前提交。对照两处回执、截止时有效安装包、Commit ID 和材料；截止后补正遵循主办方通知。
 

@@ -33,7 +33,9 @@ A00-T04于2026-11-15验证下列持久安装。安装、诊断和故障恢复细
 | 知识 | agent-vault 6.2.1／knowledge 6.2在 `~/Library/PICO/sdk/6.2/agent-vault/spatial`。pull下载，use固定项目版本；实际MCP激活、查询及恢复成功，5,750节点／105,121边。Graphify 0.6.2在 `~/.local/bin/graphify`，uv环境为 `~/.local/share/uv/tools/graphify-vault`，doctor与stdio通过。 |
 | Editor与Emulator | 在 `~/Library/PICO/sdk/6.2/` 下，Editor 6.2.7为 `editor/Spatial Editor.app`（doctor可引导），Emulator 6.2.1在 `emulator/`。AVD `~/.pico/avd/Dimensional_Traces_6_2.avd` 对应测试设备emulator-5554，启动完成，客体显示6.2.0、Android API 36。旧6.1 AVD保留。 |
 | JDK与Android | Homebrew 21.0.13.0.3在 `~/Library/Java/JavaVirtualMachines/openjdk-21.jdk`；Android SDK在 `~/Library/Android/sdk`，cmdtools 23.0（Android CLI 1.1.16717390）、platform-tools 37.0.1、API 35 r2、Sources 35 r1、Build Tools 35.0.0。 |
-| 模板与构建 | Stage templates 6.1.0、AGP 8.13.2、Kotlin 2.1.20、Gradle Wrapper 8.13（固定官方SHA）。compile／target／min均为35，arm64-v8a，JVM 11。 |
+| 模板与构建 | Stage templates 6.1.0、AGP 8.13.2、Kotlin 2.1.20、Gradle Wrapper 8.13（固定官方SHA）。compile／target／min均为35，arm64-v8a。app 与 core 的 Java／Kotlin 字节码目标均为 11，core 另显式指定 JDK 21 工具链。 |
+
+Vibe Lab 的 Android Spatial 云端构建使用 JDK 17，要求工程的编译目标和 toolchain 均不高于 17。RC2 的 `core/build.gradle.kts` 仍指定 `jvmToolchain(21)`，投稿前须按 P16-T01 修正并复验。Unity 6（6000.x）及以上的编辑器要求适用于 Unity 导出路线。[官方技术栈要求](https://developer-cn.picoxr.com/document/distribute/pico-vibelab-requirements/) · [本机复建证据](history.md#p16-t01-云打包自查)
 
 新登录shell核过JAVA_HOME、ANDROID_HOME、PICO_HOME、PATH。`~/.pico/config.json` 指向 `~/Library/PICO/sdk`；本机忽略的 `.pico-env.json` 选Spatial／knowledge 6.2，CLI技能与 `.pico/` 留本机。A00-T04当时doctor为PARTIAL、errors=[]（perf、Unity入口、context提示）；setup报装Unity CLI 1.0.0，未找到入口。6.2 Editor GUI待验，6.1 GUI及P03–P08 Codegen故障见历史。
 
