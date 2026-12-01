@@ -14,6 +14,8 @@
 | 显式特征映射 | 6 主线＋1 可选 | 抬升、分隔平面、原空间边界、迁移 | [抬升后，8 个样本全部符合目标](media/p15-rc1-mapping.png) |
 | 距离与 KNN | 6 主线 | 最近信标、多数票、尺度翻转、新查询点预测 | [K＝3、横轴尺度 0.50，三票投 A](media/p15-rc1-knn.png) |
 
+参赛美术有 A–F 六套候选，每套含图标、宽幅海报、方形海报和详情图。[六套对比](art/p16/previews/overview.png) · [逐套查看与素材来源](art/p16/README.md)
+
 ## 安装本地试用版 RC1
 
 向项目团队取得 `Dimensional-Traces-0.1.0-rc1.apk`。本工作区的成品位于 `app/build/outputs/p15/`。包名为 `com.lcy.spatiallearning`，versionCode 为 2，架构为 arm64-v8a，最低 Android API 35。目标为 PICO OS 6.2 起，当前已在 6.2 模拟器验证，兼容头显机型及佩戴效果待 P14 实测。

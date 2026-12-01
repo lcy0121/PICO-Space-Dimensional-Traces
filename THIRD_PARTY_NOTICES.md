@@ -65,6 +65,8 @@ CN APS 0.1.7、Auth 0.1.21、Release 0.1.10、SGS 0.1.13保存在 `~/.pico/bin` 
 
 界面用PICO OS系统字体，APK不含字体文件。
 
+P16 参赛美术候选单独保存在 `art/p16/`。A–F 采用项目原创插画、课程数据和 RC1 模拟器截图，D 沿用 P10 启动矢量。A–C 用 Noto Sans/Serif CJK，D–F 用思源黑体和思源宋体简中版，均以 SIL OFL 1.1 发布。仓库收录字形已栅格化的图片，字体仅用于开发端排版。这批素材独立于 APK。[素材与来源](art/p16/README.md) · [Noto CJK](https://github.com/notofonts/noto-cjk) · [思源黑体](https://github.com/adobe-fonts/source-han-sans) · [思源宋体](https://github.com/adobe-fonts/source-han-serif)
+
 随包M4A含环境声station、反馈音signal及按步骤ID命名的23段普通话讲解。生成脚本 `tools/generate_station_audio.py` 在开发机用 [eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/) 和FFmpeg AAC编码原创声音与lessons.json文案，仅成品入包。项目文本及音频按MIT分发，引擎适用其GPL许可。未用外部音效库或在线生成。[输出权利说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)
 
 Tripo赛事公告与SGS是候选资源通路。2026-11-09转录的“每队5000积分／约200模型”及[教程](https://my.feishu.cn/docx/A6mPdVeUeo7VR2xCCs9c9SS6nPb?from=from_copylink)未形成到账、使用或分发记录。二者的额度和条件分别核实。
