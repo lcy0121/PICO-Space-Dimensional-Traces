@@ -18,7 +18,7 @@ P01–P16、A00及各T项永久保号，返工复用固定分支。第1、2、20
 
 ### [x] 1.3 P项依赖、分支与时间窗口
 
-11月27日复核赛程（2026年，北京时间）。11月25日开放投稿，12月19日09:00报名与作品提交同时截止并锁定评审版本。12月19–23日初筛，12月24日09:00公布入围名单，12月26日北京线下决赛。团队目标仍为12月17日成包、18日备齐交付材料。首次投稿须先上传 Vibe Lab，再由组长在官网确认。[官网赛程](https://spaceprogram-cn.picoxr.com/#timeline) · [官方提交说明](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [正式规则](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf)
+赛程（2026年，北京时间，11月27日复核）：11月25日开放投稿；12月19日09:00报名和提交截止，锁定评审版本；19–23日初筛，24日09:00公布入围名单，26日北京决赛。团队目标为12月17日成包、18日备齐材料。先交 Vibe Lab，组长再在官网确认。[赛程](https://spaceprogram-cn.picoxr.com/#timeline) · [提交说明](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [规则](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf)
 
 | P项／A项 | 固定工作分支 | 前置／允许提前准备 |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ P01–P16、A00-T01–T08均有固定分支。新建与同步见AGENTS第3节。
 
 ### [x] 1.4 文件边界与验证入口
 
-包路径简写如下。`core/…` 指 `core/src/main/kotlin/com/lcy/spatiallearning/core/`，`app/…` 指 `app/src/main/kotlin/com/lcy/spatiallearning/`；`coreTest/…`、`appTest/…` 分别将对应路径的 `main` 换为 `test`。课程在 `app/src/main/assets/content/`，场景入口随SDK模板更新技术文档。
+`core/…`、`app/…` 分别指 `core/src/main/kotlin/com/lcy/spatiallearning/core/`、`app/src/main/kotlin/com/lcy/spatiallearning/`；测试简写 coreTest、appTest 将 main 换为 test。课程在 `app/src/main/assets/content/`，场景入口随 SDK 模板更新技术文档。
 
 设备探针在 `app/src/androidTest/` 的 `kotlin/`（P05存储）与 `java/`（P07层级）。P05／P07／P08先装产品与测试APK。[构建与验证](README.md)
 
@@ -62,7 +62,7 @@ P01–P16、A00-T01–T08均有固定分支。新建与同步见AGENTS第3节。
 
 ## [ ] 2. 下一批待办
 
-54个T项已验48、待办6。P01–P13、P15及A00完成。P13三课离线及30分钟长测、P15 RC1／RC2首装、RC1→RC2带档升级各有对应模拟器证据。A00-T08开发版另验三课视听反馈。
+54个T项已验48、待办6。P01–P13、P15及A00已完成。模拟器已验 P13 三课离线／30分钟长测、A00-T08 视听反馈及 RC1–RC3 首装、相邻候选带档升级。
 
 - [ ] **P16-T01** `phase/p16-submission`。JDK 17 干净构建及签名 RC3 已验。提交素材由同伴准备，最终核对评审可读取的源码与候选版本。
 - [ ] **P14-T01** `phase/p14-device-validation`。首选上海，待预约开放与兼容设备时段。取得设备做T02，T03试用人选待定。
@@ -257,7 +257,7 @@ P11 基线及 P12 三项原步骤见 `git show d73d61b:plan.md`。
 
 ## [x] 15. P13 — 全链路、离线与稳定性回归
 
-分支 `phase/p13-hardening`，从 `fd094e8` 开始。原步骤与验收口径可用 `git show fd094e8:plan.md` 恢复。详细数据见 [P13 验收记录](history.md#p13-离线与稳定性回归)。
+`phase/p13-hardening` 起于 `fd094e8`。原步骤及验收见 `git show fd094e8:plan.md`，实测见[P13 记录](history.md#p13-离线与稳定性回归)。
 
 ### [x] P13-T01 — 完整路径与设置组合
 
@@ -277,9 +277,9 @@ P11 基线及 P12 三项原步骤见 `git show d73d61b:plan.md`。
 
 ## [ ] 16. P14 — 真机验证与第二轮试用
 
-分支：`phase/p14-device-validation`。免费渠道是外部前置，未满足时本节保持未完成。拿到设备即可提前验关键风险，不必等待 P13 才第一次戴上设备。
+`phase/p14-device-validation` 等待免费真机渠道。取得设备即可验关键风险，可早于 P13。
 
-11月26日官方推送确认京沪穗工区将开放调试，日期待公告，11月29日复核预约接口仍为 `open=false`。FAQ另列入围后申请途径。本队免费时段、机型及 OS／SDK 待确认。[官方推送](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [预约](https://spaceprogram-cn.picoxr.com/api/booking) · [FAQ](https://spaceprogram-cn.picoxr.com/#faq)
+京沪穗工区调试时间待公告，12月1日复核预约接口仍为 `open=false`。FAQ另列入围后申请。本队免费时段、机型和 OS／SDK 待定。[11月26日推送](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [预约](https://spaceprogram-cn.picoxr.com/api/booking) · [FAQ](https://spaceprogram-cn.picoxr.com/#faq)
 
 ### [ ] P14-T01 — 兼容设备与测试准备
 
@@ -315,7 +315,7 @@ P11 基线及 P12 三项原步骤见 `git show d73d61b:plan.md`。
 
 ## [x] 17. P15 — 发布候选与用户文档
 
-P13后在 `phase/p15-release-candidate` 从 `d63bb1e` 干净构建，以独立本地证书签名。RC2从 `22b0fa6` 干净构建，同证书签名，复验首装与带档升级。真机与二轮留P14；改包重签复验。[RC2记录](history.md#p15-本地发布候选-rc2) [RC1记录](history.md#p15-本地发布候选-rc1) · [三项原步骤与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/96012419623c97d6bffa776939f92cc10e9dc1a3/plan.md#L320-L348)
+P15 固定分支分别从 `d63bb1e`、`22b0fa6` 干净构建 RC1、RC2，同一本地证书签名并验首装、带档升级。P14 负责真机与二轮，改包后重签复验。[RC1](history.md#p15-本地发布候选-rc1) · [RC2](history.md#p15-本地发布候选-rc2) · [原步骤与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/96012419623c97d6bffa776939f92cc10e9dc1a3/plan.md#L320-L348)
 
 ### [x] P15-T01 — 发布依赖与资源告知
 
@@ -386,7 +386,7 @@ P13后在 `phase/p15-release-candidate` 从 `d63bb1e` 干净构建，以独立�
 | A00-T02 | `issue/a00-t02` | 已确认入围赴京、决赛差旅费不设上限 |
 | A00-T03 | `issue/a00-t03` | 已完成，返工复用 |
 | A00-T04 | `issue/a00-t04` | CLI0.7.0／SDK6.2.8与配套工具对齐、主机及模拟器回归完成 |
-| A00-T05 | `issue/a00-t05` | 已完成；从22841e7首次建立，当前源码静态／分场景运行时验收通过 |
+| A00-T05 | `issue/a00-t05` | 起于22841e7，当期静态及分场景运行时验收通过 |
 | A00-T06 | `issue/a00-t06` | 已修正切换时序，完整收集模式通过 |
 | A00-T07 | `issue/a00-t07` | 三专题共用字号与阅读区 |
 | A00-T08 | `issue/a00-t08` | 三课实验的视听反馈 |
@@ -399,7 +399,7 @@ P13后在 `phase/p15-release-candidate` 从 `d63bb1e` 干净构建，以独立�
 
 ### [x] A00-T02 — 零预算与线下决赛形式的可行性确认
 
-- [x] 11 月 27 日用户确认若入围就赴北京参加线下决赛，差旅费不设预算上限。按现场参赛方案结项，P16 已同步。原计划中查询远程替代或费用减免的条件不适用。[决定记录](history.md#a00-t02-线下参赛决定)
+- [x] 11月27日确认入围赴京、决赛差旅不限预算，已同步P16。原计划的远程替代或费用减免条件不适用。[决定记录](history.md#a00-t02-线下参赛决定)
 
 ### [x] A00-T03 — 确认官方工具及数据包许可中的 NDA 前置条件
 
@@ -428,4 +428,4 @@ P13后在 `phase/p15-release-candidate` 从 `d63bb1e` 干净构建，以独立�
 
 ## [x] 20. 本计划维护规则
 
-新任务列归属、依赖、文件／接口、操作及验收。第2节调度，完成结论留此，证据归[历史](history.md)。编号与分支按[规则](AGENTS.md)第3／4节。
+新任务记归属、依赖、文件／接口、操作与验收。第2节排期，本文件留结论，证据归[历史](history.md)。编号和分支按[规则](AGENTS.md)第3、4节。

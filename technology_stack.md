@@ -24,22 +24,22 @@
 
 ## 4. 已验证版本与持久路径
 
-A00-T04于2026-11-15验证下列持久安装。安装、诊断和故障恢复细节见[环境原始记录](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/2df1c248a2dc2de55edb86011315cb2a21c06318/technology_stack.md#L27-L50)，P02–P08的旧版本见历史。
+A00-T04 于 11月15日核实 SDK 工具，P16 于 12月1日补验 JDK 17。安装、诊断、恢复及 P02–P08 旧版本见[环境原始记录](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/2df1c248a2dc2de55edb86011315cb2a21c06318/technology_stack.md#L27-L50)及 history。
 
 | 组件 | 已验证版本与位置 |
 | --- | --- |
 | 宿主与命令行 | macOS 26.6 (25G72)，arm64 Apple M5、24GiB；单模拟器。Node 26.13.1、npm 11.20.0、Git 2.56.1及PICO CLI public 0.7.0在 `/opt/homebrew/bin`，新登录shell已核。 |
 | SDK与插件 | BOM 6.2.8，见 `gradle/libs.versions.toml`，制品缓存在 `~/.gradle`。General 0.2.0在用户级 `~/.codex/plugins/cache/pico-xr/`，Spatial 0.7.0在项目 `.agents/skills/`。 |
 | 知识 | agent-vault 6.2.1／knowledge 6.2在 `~/Library/PICO/sdk/6.2/agent-vault/spatial`。pull下载，use固定项目版本；实际MCP激活、查询及恢复成功，5,750节点／105,121边。Graphify 0.6.2在 `~/.local/bin/graphify`，uv环境为 `~/.local/share/uv/tools/graphify-vault`，doctor与stdio通过。 |
-| Editor与Emulator | 在 `~/Library/PICO/sdk/6.2/` 下，Editor 6.2.7为 `editor/Spatial Editor.app`（doctor可引导），Emulator 6.2.1在 `emulator/`。AVD `~/.pico/avd/Dimensional_Traces_6_2.avd` 对应测试设备emulator-5554，启动完成，客体显示6.2.0、Android API 36。旧6.1 AVD保留。 |
+| Editor与Emulator | `~/Library/PICO/sdk/6.2/` 下有 Editor 6.2.7（`editor/Spatial Editor.app`，doctor可引导）和 Emulator 6.2.1（`emulator/`）。开发AVD `~/.pico/avd/Dimensional_Traces_6_2.avd` 曾以 emulator-5554 启动，客体 OS 6.2.0／API 36；每次运行核实际设备 ID。保留旧6.1 AVD。 |
 | JDK与Android | 本轮 Homebrew JDK 17.0.21.1 在 `/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home`；开发工具仍可用原有 JDK 21；Android SDK在 `~/Library/Android/sdk`，cmdtools 23.0（Android CLI 1.1.16717390）、platform-tools 37.0.1、API 35 r2、Sources 35 r1、Build Tools 35.0.0。 |
 | 模板与构建 | Stage templates 6.1.0、AGP 8.13.2、Kotlin 2.1.20、Gradle Wrapper 8.13（固定官方SHA）。compile／target／min均为35，arm64-v8a。app 与 core 的 Java／Kotlin 字节码目标均为 11，core 使用启动 Gradle 的 JDK。 |
 
-Vibe Lab 的 Android Spatial 云端构建使用 JDK 17，要求工程的编译目标和 toolchain 均不高于 17。RC3 移除了 RC2 的 `jvmToolchain(21)`，只提供 JDK 17 时已从干净归档构建。Unity 6（6000.x）及以上的编辑器要求适用于 Unity 导出路线。[官方技术栈要求](https://developer-cn.picoxr.com/document/distribute/pico-vibelab-requirements/) · [RC3 验证](history.md#p16-t01-jdk-17-与-rc3)
+Vibe Lab 的 Android Spatial 云端使用 JDK 17，编译目标及 toolchain 上限均为 17。RC3 移除 `jvmToolchain(21)` 后已在纯 JDK 17 环境从干净归档构建。Unity 6（6000.x）及以上限 Unity 导出路线。[官方要求](https://developer-cn.picoxr.com/document/distribute/pico-vibelab-requirements/) · [RC3 验证](history.md#p16-t01-jdk-17-与-rc3)
 
 新登录shell核过JAVA_HOME、ANDROID_HOME、PICO_HOME、PATH。`~/.pico/config.json` 指向 `~/Library/PICO/sdk`；本机忽略的 `.pico-env.json` 选Spatial／knowledge 6.2，CLI技能与 `.pico/` 留本机。A00-T04当时doctor为PARTIAL、errors=[]（perf、Unity入口、context提示）；setup报装Unity CLI 1.0.0，未找到入口。6.2 Editor GUI待验，6.1 GUI及P03–P08 Codegen故障见历史。
 
-当前 versionCode 4，debug 为 `0.1.1-dev`，release 为 `0.1.1-rc3`。A00-T08、预览 0.1.1-preview 和 RC2 为 3。RC1为2（debug 0.1.0-dev、签名RC1 0.1.0-rc1），A00-T07及更早为1。直接依赖、BOM和Wrapper摘要固定，[严格锁](app/gradle.lockfile)覆盖release运行时。每变体96条外部解析记录、95个唯一制品，含项目core共97条记录。[坐标、摘要与许可](app/src/main/assets/legal/dependencies.json)
+versionCode 4 对应 `0.1.1-dev`／`0.1.1-rc3`；3 对应 A00-T08、`0.1.1-preview` 及 RC2；2 对应 `0.1.0-dev`／`0.1.0-rc1`；A00-T07 及更早为 1。直接依赖、BOM、Wrapper 摘要固定，release 运行时用[严格锁](app/gradle.lockfile)。每变体含 core 共 97 条记录，外部 96 条、95 个唯一制品。[坐标、摘要与许可](app/src/main/assets/legal/dependencies.json)
 
 来源：[CLI0.7.0](https://www.npmjs.com/package/@picoxr/pico-cli/v/0.7.0)、[Stage模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)、[AGP8.13兼容要求](https://developer.android.com/build/releases/agp-8-13-0-release-notes)、[Gradle8.13校验和](https://services.gradle.org/distributions/gradle-8.13-bin.zip.sha256)。失败／恢复／安装摘要见history。
 
@@ -171,19 +171,19 @@ SDK 6.2.8按宿主根x/y线性换算公开边界。正式场景用公开scale3D(
 
 解绑材质复用前以toGlobal持有，owner销毁后close。P07的2→1→8→1高亮曾触发closed UnlitMaterial，修复后复验。P08用InitializationCleanup清理未绑定资源，协议测试与原生内存测量分列。池与静态网格均分批构造。
 
-P14首选上海。11月26日推送称京沪穗工区预约时间另行公布，11月29日复核接口仍为 `open=false`；FAQ另列入围后申请。机型、OS／SDK、安装与日志权限、时段及费用待落实。[推送](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [预约](https://spaceprogram-cn.picoxr.com/api/booking) · [FAQ](https://spaceprogram-cn.picoxr.com/#faq)
+P14 首选上海。11月26日推送称京沪穗工区开放时间另行公布，12月1日复核预约接口仍为 `open=false`。FAQ另列入围后申请。机型、OS／SDK、安装与日志权限、时段及费用待确认。[推送](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [预约](https://spaceprogram-cn.picoxr.com/api/booking) · [FAQ](https://spaceprogram-cn.picoxr.com/#faq)
 
 ## 8. 可复现验证与交付
 
-core／app／Python 测试当前为60／137／48，P11时为57／133／46。Python覆盖备份失败恢复及原型三组点池取证。P05存储、P07／P08层级探针和产品回归见[入口](README.md)及[证据](history.md)。
+RC3 的 core／app／Python 单测为60／137（每变体）／48，P11为57／133／46。Python覆盖备份失败恢复及原型三组点池取证。P05存储、P07／P08层级探针和产品回归见[入口](README.md)及[证据](history.md)。
 
-P09及后续开发包用例按范围备份、还原存档、Wi-Fi与普通启动，备份失败也须保全原件。P13同一PID长测58轮、1,808.39秒。P15在空白专用模拟器验签名包的续学及网络还原。P14验头显和屏幕阅读器。
+P09及后续开发包用例按范围备份、还原存档、Wi-Fi与普通启动，备份失败也须保全原件。P13同一PID长测58轮、1,808.39秒。P15／P16 用空白专用模拟器验候选包断网首装、续学、升级与网络还原。P14验头显和屏幕阅读器。
 
 发布须留 APK、Commit ID，复核最终权限、依赖闭包、原生库与素材许可。开发Python不入包。告知与Git授权分别见THIRD_PARTY_NOTICES和AGENTS。
 
 ### P15 候选构建与核对
 
-RC3 产品源码为 `cecf52a9dc4ed25af7d5e9437f8ae5c4c984ebec`，RC2 为 `22b0fa6f74355b18a8357ec386a830cd84e13e58`，RC1为 `d63bb1e`。从对应提交的干净副本构建。release 默认未签名；本地候选证书和密码文件置于仓库外。下列变量指向签名库及仅持有人可读的密码文件；同包名、同证书候选可覆盖升级。
+RC3 产品提交 `cecf52a9dc4ed25af7d5e9437f8ae5c4c984ebec`，RC2 为 `22b0fa6f74355b18a8357ec386a830cd84e13e58`，RC1 为 `d63bb1e`。从相应提交的干净副本构建，release 默认未签名。以下变量指向仓库外的候选签名库和仅持有人可读的密码文件；同包名、同证书可覆盖升级。
 
 ```sh
 JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ./gradlew --offline --no-build-cache assembleRelease :app:releaseNoticeInputs
@@ -197,4 +197,4 @@ python3 tools/verify_p15.py --apk "$RC"
 shasum -a 256 "$RC"
 ```
 
-releaseNoticeInputs 将锁定制品路径写入本机 build 目录；verify_p15 逐件核摘要、声明、原生库及包内资源。在未装产品的专用模拟器另跑 `python3 tools/verify_p15_device.py --device 设备ID --avd 专用AVD名 --apk 候选APK --out 新报告目录`，RC2 起加 `--check-instrument-feedback` 核原生读数；另一次从空白环境加 `--upgrade-from 上一候选APK`，先用旧版留下三课进度，再覆盖升级并核对旧成绩、KNN步号／尺度与新读数。两次均核断网及网络还原。
+`releaseNoticeInputs` 在本机 build 目录列出锁定制品路径，`verify_p15` 逐件核摘要、声明、原生库和资源。空白专用模拟器执行 `python3 tools/verify_p15_device.py --device 设备ID --avd 专用AVD名 --apk 候选APK --out 新报告目录`。RC2 起加 `--check-instrument-feedback` 核三课读数；另从空白环境加 `--upgrade-from 上一候选APK`，验三课进度、成绩、KNN 步号／尺度及新版读数。两轮均验断网与网络还原。

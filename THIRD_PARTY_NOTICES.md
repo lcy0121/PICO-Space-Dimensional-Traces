@@ -4,9 +4,9 @@
 
 ## 1. 当前范围与原文
 
-Stage模板6.1.0，Spatial SDK 6.2.8。两变体各95个唯一外部制品，A00-T04更新11个PICO组件，84项坐标、摘要沿用。[核对记录](history.md)
+Stage 模板 6.1.0，Spatial SDK 6.2.8。每变体含 95 个唯一外部制品；A00-T04 更新 11 个 PICO 组件，沿用其余 84 项坐标与摘要。[核对记录](history.md)
 
-[随包清单](app/src/main/assets/legal/dependencies.json)列坐标、变体、SHA-256、POM许可及声明来源。66条内嵌声明对应[两份全文](app/src/main/assets/legal/notices/)。另附[项目MIT](app/src/main/assets/legal/project-license.txt)、[PICO工具许可](app/src/main/assets/legal/pico-spatial-tools-license.txt)。
+[随包清单](app/src/main/assets/legal/dependencies.json)列坐标、变体、SHA-256、POM许可和声明来源。66条内嵌声明复用[两份全文](app/src/main/assets/legal/notices/)，另附[项目MIT](app/src/main/assets/legal/project-license.txt)与[PICO工具许可](app/src/main/assets/legal/pico-spatial-tools-license.txt)。
 
 ## 2. 随 APK 分发的直接依赖
 
@@ -26,7 +26,7 @@ Stage模板6.1.0，Spatial SDK 6.2.8。两变体各95个唯一外部制品，A00
 
 AndroidX Activity 1.10.1、Compose 1.10.4、Lifecycle 2.10.0、SavedState 1.4.0、Fragment 1.8.9、Window 1.5.0、协程1.9.0／序列化1.7.3、JetBrains annotations 23.0.0、JSpecify 1.0.0、Guava ListenableFuture 1.0 等传递依赖的逐项许可见随包清单。
 
-许可按缓存POM和AAR／JAR原文核对。Guava继承自父POM `guava-parent:26.0-android` 的Apache-2.0。PICO衍生的 `com.pico.spatial.ui.foundation:foundation-android` 及 `com.pico.spatial.ui:{ui-android,ui-graphics-android,ui-text-android}` 均为2.1.2，POM列Apache-2.0，AAR另附PICO专有声明，两者均保留。其余7个PICO 6.2.8组件按SDK条款登记。
+已核缓存 POM、AAR／JAR 原文。Guava 继承父 POM `guava-parent:26.0-android` 的 Apache-2.0。PICO 的 `com.pico.spatial.ui.foundation:foundation-android` 与 `com.pico.spatial.ui:{ui-android,ui-graphics-android,ui-text-android}` 均为 2.1.2，保留 POM 所列 Apache-2.0 和 AAR 内 PICO 专有声明。其余 7 个 6.2.8 组件按 PICO SDK 条款登记。
 
 RC1 至 RC3 的唯一原生库 `libandroidx.graphics.path.so` 与 AndroidX Graphics Path 1.0.1 AAR 的 `jni/arm64-v8a/` 成员逐字节相同。Copyright 2006、2013、2017、2022 The Android Open Source Project，Apache-2.0。清单 `nativeLibraries` 列来源、SHA-256及全文位置。[上游源码](https://android.googlesource.com/platform/frameworks/support/+/8a05a22af450d589ef911d772a001a49dcb05b71/graphics/graphics-path/src/main/cpp/) · [资源署名](app/src/main/assets/legal/resources.txt)
 
@@ -47,13 +47,13 @@ RC1 至 RC3 的唯一原生库 `libandroidx.graphics.path.so` 与 AndroidX Graph
 | JVM测试 | junit:junit:4.13.2（实际POM EPL-1.0）、传递org.hamcrest:hamcrest-core:1.3（BSD），仅testImplementation，不进产品APK |
 | 独立数学参考 | 本机NumPy2.5.3，License-Expression为BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0，原文／原生组件告知留本机；[eigh文档](https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigh.html)。仅开发生成原创TSV，不复制NumPy源码或打包Python |
 
-开发端另有 CN APS 0.1.7、Auth 0.1.21、Release 0.1.10、SGS 0.1.13，位置 `~/.pico/bin` 及CLI管理目录。已核版本，保留原包LICENSE／NOTICE和CLI的ThirdPartyNoticeText.txt。setup报告Unity CLI 1.0.0，事后未找到入口。以上工具及npm依赖不入APK。
+开发端 CN APS 0.1.7、Auth 0.1.21、Release 0.1.10、SGS 0.1.13 位于 `~/.pico/bin` 及 CLI 管理目录。版本已验，原包 LICENSE／NOTICE 和 CLI 的 ThirdPartyNoticeText.txt 留本机。setup 报装 Unity CLI 1.0.0，未找到入口。这些工具及 npm 依赖不入 APK。
 
 ## 5. 改编代码与阅读参考
 
 工程改编自[官方Stage 6.1.0模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)，沿用PICO版权及SDK条款。保留SpatialApplication／LaunchActivity／DefaultStage，改包名、名称、版本，替换示例模型、PNG、图标、占位测试。A00-T04升级SDK沿用模板来源。Welcome Space、SpatialUI Samples与Three.js仅供阅读。
 
-投影、3×3 Jacobi PCA、显式映射、KNN、判题与参考TSV为项目原创。NumPy仅生成测试数据，[Anderson报告](https://library.eecs.utk.edu/files/ut-cs-00-454.pdf)为数学参考。原创内容、状态、场景、档案、语义及动作使用公开API。存档用Android AtomicFile，无DataStore依赖。测试APK内P07HierarchyProbe调用UiAutomation，主机PanelSurfaceProbe用JDK ImageIO读图。
+投影、3×3 Jacobi PCA、显式映射、KNN、判题及参考 TSV 均为原创。NumPy 生成测试数据，[Anderson 报告](https://library.eecs.utk.edu/files/ut-cs-00-454.pdf)供数学参考。内容、状态、场景、档案、语义和动作使用公开 API；存档用 Android AtomicFile，无 DataStore。测试包 P07HierarchyProbe 用 UiAutomation，主机 PanelSurfaceProbe 用 JDK ImageIO 读图。
 
 ## 6. 资源与候选
 
@@ -67,7 +67,7 @@ RC1 至 RC3 的唯一原生库 `libandroidx.graphics.path.so` 与 AndroidX Graph
 
 环境音 station 由项目合成。23段普通话讲解按步骤ID命名，由 `tools/generate_station_audio.py` 使用 [eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/) 朗读原创课文，FFmpeg编码AAC；引擎适用其GPL，项目文本及输出按MIT分发。[输出权利说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)
 
-A00-T08在开发机用 Leon Lin 的 Earshot 1.0.0（2026-11-29取用）渲染三段反馈音。配方、种子、响度及编码见 [生成脚本](tools/generate_feedback_audio.py)。代码MIT；渲染者可自由使用成品，含商用，免署名。APK仅含AAC音频，资源表标来源。RC1原有单一反馈音来自项目合成。[固定源码及输出条款](https://github.com/Leonxlnx/earshot/tree/7a7f7c5c70d4a763a1eca4b3666af7c77e313f97#licence)
+A00-T08 用 Leon Lin 的 Earshot 1.0.0（2026-11-29取用）在开发机渲染三段反馈音。[脚本](tools/generate_feedback_audio.py)保留配方、种子、响度和编码。代码 MIT，成品可商用、免署名。APK 只含 AAC，资源表记来源。RC1 的单一反馈音由项目合成。[固定源码与条款](https://github.com/Leonxlnx/earshot/tree/7a7f7c5c70d4a763a1eca4b3666af7c77e313f97#licence)
 
 三课聚焦框与一次性轨迹由项目用PICO原生几何编写。参考 [PixelFX Scanner](https://github.com/patch-gg/pixelfx/blob/main/src/fx/scifi/scanner.js) 的开角取景框与 [Elemental Sandbox](https://github.com/achrefelouafi/LinearAbiltyCastingThreeJS) 的路径、边界及时序表现。两库代码、字体、角色、环境图与精灵表均未入包。
 
@@ -75,6 +75,6 @@ Tripo赛事公告与SGS是候选资源通路。2026-11-09转录的“每队5000�
 
 ## 7. 登记与发布核对
 
-按APK直接／传递依赖、开发工具、改编代码及资源登记：名称、版本／提交／摘要、来源与取得日、版权许可和证据、用途／路径、修改、入包状态、署名／NOTICE／全文位置、核对日及状态。原创数据另记种子或枚举，生成资源另记工具、输入授权、任务／提示词、原件摘要及修改。
+按直接／传递依赖、工具、改编代码和资源登记名称、版本／提交／摘要、来源与取得日、版权许可及证据、用途／路径、修改、入包状态、署名／NOTICE／全文位置、核对日及状态。原创数据记种子或枚举；生成资源记工具、输入授权、任务／提示词、原件摘要与修改。
 
 变更依赖、素材或发布包时，同步本文件与包内映射，按成品复核。[RC1](history.md#p15-本地发布候选-rc1) · [RC2](history.md#p15-本地发布候选-rc2) · [RC3 验证](history.md#p16-t01-jdk-17-与-rc3)

@@ -16,9 +16,9 @@
 
 ## 安装本地试用版 RC3
 
-RC3 可向团队获取，本机产物路径见下方命令。包名 `com.lcy.spatiallearning`，versionCode 4，arm64-v8a，最低 Android API 35。目标 PICO OS 6.2 起，已验6.2模拟器，头显待P14。
+向团队获取 RC3。包名 `com.lcy.spatiallearning`，versionCode 4，arm64-v8a，最低 API 35。目标 PICO OS 6.2 起，已验模拟器，头显待 P14。
 
-连接测试设备或启动专用模拟器，用 PICO CLI 按实际路径和设备 ID 安装。先核 SHA-256 `a7c9f1ea3140606c15daacfe9b18c9bce3de779f69a888f41a0992c06f4e6bf7`。
+连接测试设备或启动专用模拟器，替换包路径和设备 ID，核对 SHA-256 `a7c9f1ea3140606c15daacfe9b18c9bce3de779f69a888f41a0992c06f4e6bf7`。
 
 ```sh
 RC=app/build/outputs/p15/Dimensional-Traces-0.1.1-rc3.apk
@@ -29,7 +29,7 @@ pico-cli app install "$RC" --device "$DEVICE_ID"
 pico-cli app launch com.lcy.spatiallearning --device "$DEVICE_ID"
 ```
 
-RC3 沿用 RC1、RC2 的独立试用签名。已有 RC2 时用 `pico-cli app install "$RC" --replace --device "$DEVICE_ID"` 原位升级，保留学习进度。已有异签名开发版时请保留原档，另选空白设备／模拟器。离线读取素材告知用 `unzip -p "$RC" assets/legal/resources.txt`。
+RC1–RC3 同用本地试用证书。已有 RC2 时用 `pico-cli app install "$RC" --replace --device "$DEVICE_ID"` 升级，可续学。异签名开发版请保留原档，另选空白设备／模拟器。离线查看资源告知用 `unzip -p "$RC" assets/legal/resources.txt`。
 
 ## 使用
 
@@ -46,7 +46,7 @@ RC3 沿用 RC1、RC2 的独立试用签名。已有 RC2 时用 `pico-cli app ins
 
 ## 开发版构建与运行
 
-仓库根目录构建。PICO CLI 0.7.0 用 Node≥20。RC3 使用 JDK 17、Gradle Wrapper 8.13、Android SDK 35／Build Tools 35.0.0 和 Spatial SDK 6.2.8。首次解析依赖需联网。已验证模拟器 6.2.1；Editor 6.2.7、Android Studio、PDC 可选。在本机切换 Gradle 的 JDK 可按下例为单条命令设置 JAVA_HOME。[工具路径](technology_stack.md) · [RC3 验证](history.md#p16-t01-jdk-17-与-rc3)
+在仓库根目录构建。RC3 用 JDK 17、Gradle Wrapper 8.13、Android SDK 35／Build Tools 35.0.0 和 Spatial SDK 6.2.8。首次解析依赖需联网。PICO CLI 0.7.0 需 Node≥20；模拟器已验 6.2.1，Editor 6.2.7、Android Studio、PDC 可选。下例单次指定本机 JDK。[工具路径](technology_stack.md) · [RC3 验证](history.md#p16-t01-jdk-17-与-rc3)
 
 ```sh
 JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
@@ -63,13 +63,13 @@ pico-cli app stop com.lcy.spatiallearning --device emulator-5554
 pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 ```
 
-更新后 stop → launch 清理旧任务，结束用 stop。当前开发包 `0.1.1-dev`（versionCode 4）用本机 debug 签名，API 35起、arm64-v8a。core可单独在JVM测试。
+更新后 stop → launch 清理旧任务，退出用 stop。开发版 `0.1.1-dev`（versionCode 4，API 35 起，arm64-v8a）用本机 debug 签名。core 可单独做 JVM 测试。
 
-从 RC2 起，候选版与开发版均在右板给所查坐标加开角框。投影可沿残差找重构点，映射可看所查样本的抬升高度。KNN 固定查询点和 K＝3，将横轴尺度从 1 调到 0.5，A2、A3 替换 B1、B2，预测由 B 翻为 A。关闭默认开启的「减少动态」可看亮点沿计算路径走一遍。切步、答对和需复查各有一种提示音，静音时仍可看到全部结果。[投影原图](media/a08-projection.png) · [映射原图](media/a08-mapping.png) · [KNN 尺度 1](media/a08-knn-unit.png) · [KNN 尺度 0.5](media/a08-knn-half.png)
+从 RC2 起，右板用开角标出所查坐标。投影用残差定位重构点，映射显示抬升高度。KNN 固定查询点、K＝3，横轴尺度 1→0.5 时 A2、A3 替换 B1、B2，预测 B→A。关闭默认开启的「减少动态」可看亮点沿计算路径走一遍。切步、答对、复查各有提示音，静音仍可读结果。[投影](media/a08-projection.png) · [映射](media/a08-mapping.png) · [KNN 尺度 1](media/a08-knn-unit.png) · [尺度 0.5](media/a08-knn-half.png)
 
 ## 验证
 
-开发模拟器一般用 `python3 tools/脚本名 --device 设备ID --out 独立报告目录`。P13另选用例，P15参数见候选构建说明。
+模拟器脚本通用格式为 `python3 tools/脚本名 --device 设备ID --out 独立报告目录`。P13 另选用例，P15 另传候选参数。
 
 | 脚本 | 设备验证内容 |
 | --- | --- |
