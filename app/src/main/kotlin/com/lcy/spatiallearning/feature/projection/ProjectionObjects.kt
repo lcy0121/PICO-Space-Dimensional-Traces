@@ -58,8 +58,11 @@ class ProjectionObjects(private val capacity: Int,private val observation: Entit
         val angles=ExperimentPresenter.angles(frame.displayed.basis)
         // Draw one hollow reconstruction marker per distinct landing, avoiding coincident z-fighting.
         val representatives=frame.landings.map { it.indices.first() }.toSet()
+        val inspectedGroup=frame.landings.first { frame.inspected.index in it.indices }.indices.first()
         recon.forEachIndexed { i,entity ->
             entity.enabled=i in representatives
+            val size=if(i==inspectedGroup) 1.6f else 1f
+            entity.transform().setScaleVector(Vector3(size,size,size))
             frame.points.getOrNull(i)?.let { p->
                 entity.transform().setPosition(p.worldReconstructed.native())
                 entity.transform().setEulerAngles(EulerAngles(angles.second.toFloat(),angles.first.toFloat(),0f))
@@ -78,7 +81,8 @@ class ProjectionObjects(private val capacity: Int,private val observation: Entit
             val line=frame.residuals.getOrNull(i);entity.enabled=line!=null && line.length>1e-10
             if(line!=null && line.length>1e-10) {
                 entity.transform().setPosition(line.midpoint.native())
-                entity.transform().setScaleVector(Vector3(.008f,.008f,line.length.toFloat()))
+                val width=if(line.sample==frame.inspected.index) .016f else .008f
+                entity.transform().setScaleVector(Vector3(width,width,line.length.toFloat()))
                 entity.transform().setEulerAngles(EulerAngles(line.pitch.toFloat(),line.yaw.toFloat(),0f))
             }
         }

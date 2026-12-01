@@ -27,7 +27,7 @@ internal class DistanceObjects(private val capacity: Int, observation: Entity, c
     private val gold = ink(1f,.66f,.27f)
     private val ivory = ink(1f,.95f,.78f)
     private val grid = ink(.28f,.41f,.47f)
-    private data class Mark(val square: Entity,val disc: Entity,val ray: Entity,val leftSquare: Entity)
+    private data class Mark(val square: Entity,val disc: Entity,val ray: Entity,val leftSquare: Entity,val voteTick: Entity)
     private val marks = mutableListOf<Mark>()
     private val arcs = mutableListOf<Entity>()
     private val qLeft = Entity()
@@ -56,7 +56,8 @@ internal class DistanceObjects(private val capacity: Int, observation: Entity, c
             delay(16); if(!alive()) return
             val square=bar(right,cyan,.055f,.055f,.012f)
             val disc=ModelEntity(sphere,gold).also { right.addChild(it) }
-            marks.add(Mark(square,disc,bar(left,ivory,1f,.009f,.022f),bar(left,cyan,.071f,.071f,.077f)))
+            marks.add(Mark(square,disc,bar(left,ivory,1f,.009f,.022f),bar(left,cyan,.071f,.071f,.077f),
+                bar(right,ivory,.057f,.009f,.034f)))
         }
         repeat(48) { i ->
             if(i%4==0) delay(16)
@@ -84,9 +85,11 @@ internal class DistanceObjects(private val capacity: Int, observation: Entity, c
             m.square.enabled=beacon?.classB==false; m.disc.enabled=beacon?.classB==true
             m.leftSquare.enabled=m.square.enabled
             m.ray.enabled=f.revealed && beacon?.id in included
+            m.voteTick.enabled=m.ray.enabled
             if(beacon!=null) {
                 val record=f.boardPoint(beacon.position); val metric=f.metricPoint(beacon.position)
                 position(m.square,record,.025f); position(m.disc,record,.025f)
+                if(m.voteTick.enabled) position(m.voteTick,Vec2(record.x,record.y-.046),.034f)
                 position(m.leftSquare,metric,.038f)
                 m.leftSquare.transform().setEulerAngles(EulerAngles(0f,0f,45f))
                 if(m.ray.enabled) segment(m.ray,source,metric,.010f,.025f)

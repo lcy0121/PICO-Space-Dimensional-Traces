@@ -10,6 +10,7 @@ import kotlinx.coroutines.delay
 
 /** Two movable hairlines on the comparator. The scale is in board metres for both topics. */
 internal class CoordinateCursor(private val mount: Entity) {
+    private val target = Entity()
     private val horizontal = Entity()
     private val vertical = Entity()
     private val ruleEdge = -.8f
@@ -34,6 +35,12 @@ internal class CoordinateCursor(private val mount: Entity) {
                 transform().setScaleVector(Vector3(w,h,.001f))
                 parent.addChild(this)
             }
+        // Open corners mark the inspected coordinate without obscuring its class glyph or grid.
+        mount.addChild(target)
+        for (sx in listOf(-1f, 1f)) for (sy in listOf(-1f, 1f)) {
+            mark(target,index,sx*.050f,sy*.067f,.038f,.007f)
+            mark(target,index,sx*.067f,sy*.050f,.007f,.038f)
+        }
         val count=12
         for (i in 0 until count) {
             if (i % 4 == 0) delay(16)
@@ -48,8 +55,9 @@ internal class CoordinateCursor(private val mount: Entity) {
 
     fun place(x: Float,y: Float) {
         // End each guide just before the selected marker so its centre remains visible.
-        val width=x-ruleEdge-.040f
-        val height=y-ruleEdge-.040f
+        target.transform().setPosition(Vector3(x,y,.050f))
+        val width=x-ruleEdge-.070f
+        val height=y-ruleEdge-.070f
         horizontal.enabled=width>0
         vertical.enabled=height>0
         horizontal.transform().setPosition(Vector3(ruleEdge,y,0f))

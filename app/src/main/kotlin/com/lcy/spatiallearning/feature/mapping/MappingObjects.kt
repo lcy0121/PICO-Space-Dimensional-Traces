@@ -1,6 +1,7 @@
 package com.lcy.spatiallearning.feature.mapping
 
 import android.util.Log
+import com.lcy.spatiallearning.spatial.liftTrace
 import com.lcy.spatiallearning.spatial.transform
 import com.lcy.spatiallearning.spatial.InitializationCleanup
 import com.lcy.spatiallearning.core.math.Boundary2D
@@ -22,7 +23,9 @@ class MappingObjects(private val capacity: Int,observation: Entity,owner: Entity
     private data class Point(val root: Entity,val negative: Entity,val positive: Entity,val predicted: Entity,val focus: Entity)
     private val points=mutableListOf<Point>();private val predictions=mutableListOf<Entity>();private val curve=mutableListOf<Entity>()
     private val center=Entity();private val probe=Entity();private val probe3d=ModelEntity(sphere,pale)
+    private val liftGuide = bar(Vector3(.009f,1f,.009f),Vector3(0f,0f,0f),cyan)
     init {
+        mapped.addChild(liftGuide)
         board.setName("mapping_original_space");owner.addChild(board)
         mapped.setName("mapping_predictions");observation.addChild(mapped)
         board.addChild(center);board.addChild(probe);mapped.addChild(probe3d)
@@ -62,6 +65,13 @@ class MappingObjects(private val capacity: Int,observation: Entity,owner: Entity
     fun apply(f: MappingFrame?) {
         board.enabled=f!=null;mapped.enabled=f!=null
         if(f==null) return
+        val lift = f.samples[f.focus].liftTrace()
+        val length = (lift.to.y - lift.from.y).toFloat()
+        liftGuide.enabled = length > .00001f
+        if (liftGuide.enabled) {
+            liftGuide.transform().setPosition(Vector3(lift.from.x.toFloat(), ((lift.from.y + lift.to.y)/2).toFloat(), lift.from.z.toFloat()))
+            liftGuide.transform().setScaleVector(Vector3(.010f,length,.010f))
+        }
         points.forEachIndexed { i,p->
             val s=f.samples.getOrNull(i);p.root.enabled=s!=null
             if(s!=null) {

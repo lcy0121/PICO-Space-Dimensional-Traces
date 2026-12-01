@@ -27,7 +27,8 @@ import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
             "横轴尺度",number(f.settings.xScale))
         if(f.revealed) {
             Reading("A 类 ${f.result.votesA} 票 · B 类 ${f.result.votesB} 票 · 预测 ${f.result.prediction}")
-            Caption("入选信标  "+f.result.neighbors.joinToString("、") { it.beacon.id })
+            val change = if (view.context?.stepId == "distance.scale") f.scaleComparison() else null
+            Caption(change ?: ("入选信标  "+f.result.neighbors.joinToString("、") { it.beacon.id }))
         } else Reading("先到「实验控制 → 自检」提交预测，再看邻居与票数。")
         Caption("查询点 (${number(f.query.x)}, ${number(f.query.y)}) · 当前查看 ${f.inspected.id}")
     }

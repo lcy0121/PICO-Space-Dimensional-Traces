@@ -2,28 +2,28 @@
 
 **机器学习的几何之旅**
 
-转动平面观察投影损失，抬升同心环寻找分隔平面，改变近邻数或尺度看信标分类翻转。三课并列，适合懂坐标、向量和基本函数的初学者。目标平台为 PICO OS 6.2 起。
+转动平面看投影损失，抬升同心环找分隔平面，改近邻数或尺度看分类翻转。三课并列，面向懂坐标、向量和基本函数的初学者。
 
-“维迹空间团队”的 [PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/) 参赛项目。用户与AI开发，同伴参与P10美术首稿。[私有仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces) · [MIT](LICENSE) · [第三方许可](THIRD_PARTY_NOTICES.md)
+维迹空间团队参加 [PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/)。用户与AI开发，同伴交付P10美术首稿。[私有仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces) · [MIT](LICENSE) · [第三方许可](THIRD_PARTY_NOTICES.md)
 
-![RC1 模拟器原生中枢，黑石旁并列显示三个专题入口](media/p15-rc1-hub.png)
+![RC2 模拟器原生中枢，黑石旁并列显示三个专题入口](media/p15-rc2-hub.png)
 
-| 专题 | 步骤 | 自检 | RC1 实际画面（PICO OS 6.2 模拟器原图） |
+| 专题 | 步骤 | 自检 | RC2 实际画面（PICO OS 6.2 模拟器原图） |
 | --- | --- | --- | --- |
-| 投影与 PCA | 8 主线＋2 可选 | 重叠、重构、保留方差、迁移，另有可选零方差题 | [8 个样本投到 4 个位置](media/p15-rc1-projection.png) |
-| 显式特征映射 | 6 主线＋1 可选 | 抬升、分隔平面、原空间边界、迁移 | [抬升后，8 个样本全部符合目标](media/p15-rc1-mapping.png) |
-| 距离与 KNN | 6 主线 | 最近信标、多数票、尺度翻转、新查询点预测 | [K＝3、横轴尺度 0.50，三票投 A](media/p15-rc1-knn.png) |
+| 投影与 PCA | 8 主线＋2 可选 | 重叠、重构、保留方差、迁移，另有可选零方差题 | [8 个样本投到 4 个位置](media/p15-rc2-projection.png) |
+| 显式特征映射 | 6 主线＋1 可选 | 抬升、分隔平面、原空间边界、迁移 | [抬升后，8 个样本全部符合目标](media/p15-rc2-mapping.png) |
+| 距离与 KNN | 6 主线 | 最近信标、多数票、尺度翻转、新查询点预测 | [K＝3、横轴尺度 0.50，三票投 A](media/p15-rc2-knn.png) |
 
-参赛美术有 A–F 六套候选，每套含图标、宽幅海报、方形海报和详情图。[六套对比](art/p16/previews/overview.png) · [逐套查看与素材来源](art/p16/README.md)
+A–F 六套参赛美术候选已按 P16 规格出图。其中的应用画面取自 RC1 模拟器，最终选稿待与参赛版本核对。[六套对比](art/p16/previews/overview.png) · [素材与来源](art/p16/README.md)
 
-## 安装本地试用版 RC1
+## 安装本地试用版 RC3
 
-向项目团队取得 `Dimensional-Traces-0.1.0-rc1.apk`。本工作区的成品位于 `app/build/outputs/p15/`。包名为 `com.lcy.spatiallearning`，versionCode 为 2，架构为 arm64-v8a，最低 Android API 35。目标为 PICO OS 6.2 起，当前已在 6.2 模拟器验证，兼容头显机型及佩戴效果待 P14 实测。
+向团队获取 RC3。包名 `com.lcy.spatiallearning`，versionCode 4，arm64-v8a，最低 API 35。目标 PICO OS 6.2 起，已验模拟器，头显待 P14。
 
-在安装了 PICO CLI 的电脑上连接获准的测试设备或启动专用模拟器。将下例中的 APK 路径和设备 ID 换成实际值。先核对 SHA-256，正确值为 `c1e3e02dba30e8701168e4d035f605fb9834b6700756f6186f5a23a1e770530f`。
+连接测试设备或启动专用模拟器，替换包路径和设备 ID，核对 SHA-256 `a7c9f1ea3140606c15daacfe9b18c9bce3de779f69a888f41a0992c06f4e6bf7`。
 
 ```sh
-RC=app/build/outputs/p15/Dimensional-Traces-0.1.0-rc1.apk
+RC=app/build/outputs/p15/Dimensional-Traces-0.1.1-rc3.apk
 shasum -a 256 "$RC"
 pico-cli device list --format json
 DEVICE_ID=在这里填入列表中的设备ID
@@ -31,11 +31,11 @@ pico-cli app install "$RC" --device "$DEVICE_ID"
 pico-cli app launch com.lcy.spatiallearning --device "$DEVICE_ID"
 ```
 
-RC1 使用独立的本地试用签名。已有开发版的设备请保留原安装与存档，另选空白测试设备或专用模拟器。同签名候选包升级可在安装命令中加入 `--replace`。应用支持断网运行，随包资源说明可离线读取，命令为 `unzip -p "$RC" assets/legal/resources.txt`。
+RC1–RC3 同用本地试用证书。已有 RC2 时用 `pico-cli app install "$RC" --replace --device "$DEVICE_ID"` 升级，可续学。异签名开发版请保留原档，另选空白设备／模拟器。离线查看资源告知用 `unzip -p "$RC" assets/legal/resources.txt`。
 
 ## 使用
 
-首次进入黑石中枢，任选一门课点「开始探索」。下次打开时选「继续上次探索」恢复最近的步骤与参数，也可以从三张课程卡分别续学。按「上一步／下一步」浏览，也可从目录跳步。左侧做实验，右侧读坐标，正文可滚动或翻页。观察和实验可分别复位。
+在黑石中枢任选课「开始探索」，重开可从最近步骤或课程卡续学。上下步或目录导航，正文可滚动、翻页。左侧实验、右侧读坐标，观察与实验分别复位。
 
 - **投影**　点选或按编号选样本，对照共享落点、重构与残差。数据窗列均值、中心化坐标与误差。看过PCA参考后回到手动平面再检查，反馈区分精确、近似和零方差。
 - **映射**　用预置、滑块或步进调抬升程度 t 和分隔高度 h。右板方块、球分别标出负、正类，浅框标预测正类。边界题的十字探针固定在 (2,0)。
@@ -44,20 +44,20 @@ RC1 使用独立的本地试用签名。已有开发版的设备请保留原安�
 
 「检查」才记录尝试，回顾区分独立作答与使用帮助。离线免账号，重启回中枢续最近步骤和参数。保存失败可重试，损坏原件有备份，未知版本可保留原档退出。重置实验保留档案，清空进度须确认，卸载或清数据可能移除进度。
 
-投影与映射已完成首轮试用，三课已在 P13 模拟器同档离线走完。PCA 分类反例已延期。头显坐姿、手势／手柄、字号与深度、屏幕阅读器和性能待 P14 实测。[正文原像素局部](media/a07-projection-reading.png) · [早期中枢](media/p12-three-topics.png) · [KNN 早期实验](media/p12-knn-scale.png) · [美术与仪器图集](media/)
+投影与映射已完成首轮试用，P13 已在模拟器同档离线走完三课。PCA 分类反例已延期。头显坐姿、手势／手柄、字号与深度、屏幕阅读器和性能待 P14 实测。[正文原像素局部](media/a07-projection-reading.png) · [早期中枢](media/p12-three-topics.png) · [KNN 早期实验](media/p12-knn-scale.png) · [美术与仪器图集](media/)
 
 ## 开发版构建与运行
 
-在仓库根目录执行下列命令。需 Node≥20、PICO CLI 0.7.0、JDK 21、Android SDK 35／Build Tools 35.0.0、Gradle Wrapper 8.13、Spatial SDK 6.2.8、Editor 6.2.7、Emulator 6.2.1。首次获取依赖需联网，Android Studio／PDC可选。[本机路径](technology_stack.md)
+在仓库根目录构建。RC3 用 JDK 17、Gradle Wrapper 8.13、Android SDK 35／Build Tools 35.0.0 和 Spatial SDK 6.2.8。首次解析依赖需联网。PICO CLI 0.7.0 需 Node≥20；模拟器已验 6.2.1，Editor 6.2.7、Android Studio、PDC 可选。下例单次指定本机 JDK。[工具路径](technology_stack.md) · [RC3 验证](history.md#p16-t01-jdk-17-与-rc3)
 
 ```sh
-./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
+JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
 python3 -m unittest discover -s tools -p 'test_*.py'
 pico-cli emulator start --avd Dimensional_Traces_6_2 --version 6.2 --yes
 pico-cli device list --format json
 ```
 
-AVD不存在时先执行`pico-cli emulator create --avd Dimensional_Traces_6_2 --version 6.2 --yes`。确认目标后，以实际设备ID替换下例：
+缺少 AVD 时执行`pico-cli emulator create --avd Dimensional_Traces_6_2 --version 6.2 --yes`。下例换为实际设备 ID。
 
 ```sh
 pico-cli app install app/build/outputs/apk/debug/app-debug.apk --replace --device emulator-5554
@@ -65,17 +65,21 @@ pico-cli app stop com.lcy.spatiallearning --device emulator-5554
 pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 ```
 
-更新后用 stop → launch 清理旧任务，结束时用 stop。开发包为 `0.1.0-dev`、本机debug签名、API 35起、arm64-v8a。core测试可单独在JVM运行。
+更新后 stop → launch 清理旧任务，退出用 stop。开发版 `0.1.1-dev`（versionCode 4，API 35 起，arm64-v8a）用本机 debug 签名。core 可单独做 JVM 测试。
+
+从 RC2 起，右板用开角标出所查坐标。投影用残差定位重构点，映射显示抬升高度。KNN 固定查询点、K＝3，横轴尺度 1→0.5 时 A2、A3 替换 B1、B2，预测 B→A。关闭默认开启的「减少动态」可看亮点沿计算路径走一遍。切步、答对、复查各有提示音，静音仍可读结果。[投影](media/a08-projection.png) · [映射](media/a08-mapping.png) · [KNN 尺度 1](media/a08-knn-unit.png) · [尺度 0.5](media/a08-knn-half.png)
 
 ## 验证
 
-设备用例执行 `python3 tools/脚本名 --device emulator-5554 --out 输出目录`，每次单独保存报告与备份。
+模拟器脚本通用格式为 `python3 tools/脚本名 --device 设备ID --out 独立报告目录`。P13 另选用例，P15 另传候选参数。
 
 | 脚本 | 设备验证内容 |
 | --- | --- |
+| `verify_p05.py` | 配合 androidTest APK 验证存储、写入中断及旧档迁移，结束时清理探针数据并恢复 Wi-Fi。 |
 | `verify_p07.py`、`verify_p08.py` | 两课全程；另装androidTest APK，`--smoke` 走短程。 |
 | `verify_p13.py` | `--case package` 核两包资源与release权限。`fresh-install`、`flow`、`soak` 在专用模拟器验断网首装、三课往返、连续30分钟。 |
-| `verify_p15.py`、`verify_p15_device.py` | 前者核签名 APK 内的资源、依赖与许可。后者在空白专用模拟器断网首装，核三课、KNN 翻转和重启续学。命令见[候选构建与核对](technology_stack.md#p15-候选构建与核对)。 |
+| `verify_p15.py`、`verify_p15_device.py` | 核 APK 资源、依赖和许可；空白专用模拟器验断网首装、三课、KNN 翻转和续学。可用 `--upgrade-from` 验旧包进度，`--check-instrument-feedback` 验新版读数；签名另用 apksigner 核对。[命令](technology_stack.md#p15-候选构建与核对) |
+| `verify_a00_t08.py` | 三课轨迹、KNN揭示与尺度对照、三种反馈音、减少动态、静音及续学。 |
 | `verify_p12.py` | KNN 全程、邻居与两次翻转、语音、新点预测及重启续学。 |
 | `verify_p09.py` | 默认收齐档案；`--learning-only` 零线索学习，`--visual-only` 核档案画面，`--protected-only` 核保护档退出。 |
 | `verify_panel_layout.py` | 三课摘要、七个辅助窗、正文翻页、样本清单、自检反馈及切窗。 |

@@ -3,6 +3,7 @@ package com.lcy.spatiallearning.feature.hub
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import com.lcy.spatiallearning.core.lesson.isSuccessful
 import com.lcy.spatiallearning.R
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
@@ -19,7 +20,11 @@ fun HubScene(view: LearningView) {
     val app=androidx.compose.ui.platform.LocalContext.current.applicationContext as com.lcy.spatiallearning.platform.SpatialApplication
     DisposableEffect(app) { onDispose { app.audio.closeStage() } }
     SideEffect { app.audio.update(view.state.settings,step) }
-    LaunchedEffect(view.state.feedback) { if (view.state.feedback!=null) app.audio.signal() }
+    val exerciseId = view.service.reducer.step(view.state)?.exerciseId
+    val attempts = view.state.lessons[lesson]?.exercises?.get(exerciseId)?.attempts
+    LaunchedEffect(step, attempts, view.state.feedback) {
+        view.state.feedback?.let { app.audio.assessment(it.isSuccessful) }
+    }
     // Fixed id+tag reuses each native window. Context windows close when their data context leaves.
     LaunchedEffect(lesson,step) {
         navigator.closeWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG)

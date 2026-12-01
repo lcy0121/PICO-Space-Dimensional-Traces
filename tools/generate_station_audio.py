@@ -18,20 +18,17 @@ def encode(name, rate, pcm):
                     str(OUT/(name+".m4a"))],input=pcm,check=True)
 
 
-def tones():
+def ambient():
     rate=24000
-    for name,seconds in (("station",12),("signal",.55)):
-        pcm=bytearray()
-        for i in range(round(rate*seconds)):
-            t=i/rate
-            if name=="station":
-                # Integer cycles per loop, slowly beating mechanical resonances.
-                value=sum(gain*math.sin(math.tau*f*t+depth*math.sin(math.tau*t/seconds))
-                          for f,gain,depth in [(55,.19,.36),(82.5,.08,.15),(110,.06,.54),(166,.025,.82)])
-            else:
-                value=(math.sin(math.tau*523.25*t)+.45*math.sin(math.tau*784*t))*.32*min(1,t/.016)*math.exp(-9*t)
-            pcm.extend(struct.pack("<h",round(32767*value)))
-        encode(name,rate,pcm)
+    seconds=12
+    pcm=bytearray()
+    for i in range(rate*seconds):
+        t=i/rate
+        # Integer cycles per loop, slowly beating mechanical resonances.
+        value=sum(gain*math.sin(math.tau*f*t+depth*math.sin(math.tau*t/seconds))
+                  for f,gain,depth in [(55,.19,.36),(82.5,.08,.15),(110,.06,.54),(166,.025,.82)])
+        pcm.extend(struct.pack("<h",round(32767*value)))
+    encode("station",rate,pcm)
 
 
 def narration(topic=None):
@@ -61,5 +58,5 @@ def narration(topic=None):
 
 if __name__=="__main__":
     OUT.mkdir(exist_ok=True)
-    tones()
+    ambient()
     narration()

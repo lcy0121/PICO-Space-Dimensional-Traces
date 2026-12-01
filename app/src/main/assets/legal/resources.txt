@@ -1,9 +1,12 @@
-维迹 / Dimensional Traces · 离线资源与许可（2026-11-27）
+维迹 / Dimensional Traces · 离线资源与许可（2026-11-29）
 
 原创内容按项目 MIT 分发，全文见 project-license.txt。
 content/：四份原创 JSON，含三课讲解、七组枚举数据、练习、档案与结尾。
 models/：十一份原创 GLB，几何、材质和嵌入贴图取自项目 art/p10/ 的 Blender 5.3.0 源。
-audio/：station.m4a 和 signal.m4a 为程序合成音，另有二十三段普通话讲解。
+audio/：station.m4a 为原创合成底噪，另有二十三段普通话讲解。
+signal、signal_confirm、signal_review 为 Earshot 1.0.0 在开发机渲染的提示音（tick/key、success/rise、error/knock；seed 7）。
+https://github.com/Leonxlnx/earshot/tree/7a7f7c5c70d4a763a1eca4b3666af7c77e313f97
+工具 MIT，作者允许渲染者自由使用成品。
 旁白根据步骤文本由 eSpeak NG（espeakng-loader 0.2.4）生成，以 FFmpeg 编码 AAC。
 应用使用系统字体。矢量启动图标及六个操作图标源自团队 P10 首稿，近邻图标由项目自制。
 

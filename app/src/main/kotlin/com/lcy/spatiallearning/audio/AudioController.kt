@@ -27,7 +27,7 @@ class AudioController(private val app: Application) : Application.ActivityLifecy
         stepId = step
         settings = mix
         refresh()
-        if (moved) signal()
+        if (moved) playCue("signal")
     }
 
     fun closeStage() {
@@ -80,10 +80,12 @@ class AudioController(private val app: Application) : Application.ActivityLifecy
         cue = null
     }
 
-    fun signal() {
+    fun assessment(successful: Boolean) = playCue(if (successful) "signal_confirm" else "signal_review")
+
+    private fun playCue(name: String) {
         if (!audible || settings.cueLevel == 0 || voice != null) return
         cue?.release()
-        cue = play("signal",settings.cueLevel)
+        cue = play(name,settings.cueLevel)
     }
 
     fun narrate(step: String) {
