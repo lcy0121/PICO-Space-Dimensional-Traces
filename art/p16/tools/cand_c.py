@@ -7,7 +7,7 @@ from PIL import ImageDraw
 from common import C, font, SERIF_B, SANS_B, SANS_R, text, export
 from fx import vgrad, glow, stars, arc, line
 from cand_a import fit
-from c_shapes import panel, projection, lift, knn, dot, sq
+from c_shapes import CHART, panel, projection, lift, knn, dot, sq
 
 CAND = 'C_geometry'
 CREAM, DIM = (240, 232, 214), (150, 168, 188)
@@ -16,9 +16,15 @@ LESSONS = [('01', '投影与 PCA', '压成二维时，保留了什么，又丢�
            ('03', '距离与 KNN', '同一个信标，为什么会得到两种预测？', '改 K 或横轴尺度，看预测翻转。', knn)]
 
 
-def base(w, h, seed):
-    img = vgrad(w, h, (7, 10, 18), (3, 4, 9))
-    stars(img, seed, w * h // 5000)
+POSTER = {**CHART, 'top': (7, 10, 18), 'bottom': (3, 4, 9),
+          'masthead': C['textWarm'], 'imprint': C['gold'], 'subtitle': CREAM,
+          'muted': DIM, 'stars': True}
+
+
+def base(w, h, seed, palette=POSTER):
+    img = vgrad(w, h, palette['top'], palette['bottom'])
+    if palette['stars']:
+        stars(img, seed, w * h // 5000)
     return img
 
 
@@ -44,36 +50,36 @@ def c_icon():
     return img
 
 
-def c_wide():
-    img = base(2560, 1440, 41)
-    glow(img, 2000, 120, 700, C['warm'], .10)
-    text(img, (150, 70), '维迹', font(SERIF_B, 190), C['textWarm'], 'l', 20, 3)
-    text(img, (640, 112), 'DIMENSIONAL TRACES', font(SANS_B, 52), C['gold'], 'l', 10)
-    fit(img, (640, 190), '机器学习的几何之旅', SERIF_B, 84, 900, CREAM, 'l', 8)
-    ImageDraw.Draw(img).line((150, 320, 2410, 320), fill=C['gold'], width=3)
+def c_wide(palette=POSTER):
+    img = base(2560, 1440, 41, palette)
+    glow(img, 2000, 120, 700, palette['warm'], .10)
+    text(img, (150, 70), '维迹', font(SERIF_B, 190), palette['masthead'], 'l', 20, 3)
+    text(img, (640, 112), 'DIMENSIONAL TRACES', font(SANS_B, 52), palette['imprint'], 'l', 10)
+    fit(img, (640, 190), '机器学习的几何之旅', SERIF_B, 84, 900, palette['subtitle'], 'l', 8)
+    ImageDraw.Draw(img).line((150, 320, 2410, 320), fill=palette['imprint'], width=3)
     for i, (n, t, q, a, fn) in enumerate(LESSONS):
         x = 70 + i * 820
-        panel(img, (x, 360, x + 780, 1340))
-        fn(img, (x + 30, 400, x + 750, 1090))
-        text(img, (x + 40, 1120), n, font(SERIF_B, 70), C['gold'])
-        fit(img, (x + 170, 1128), t, SANS_B, 56, 570, C['textWarm'])
-        fit(img, (x + 40, 1230), q, SANS_R, 38, 700, C['textSec'])
-        fit(img, (x + 40, 1280), a, SANS_R, 30, 700, DIM)
+        panel(img, (x, 360, x + 780, 1340), palette=palette)
+        fn(img, (x + 30, 400, x + 750, 1090), palette)
+        text(img, (x + 40, 1120), n, font(SERIF_B, 70), palette['gold'])
+        fit(img, (x + 170, 1128), t, SANS_B, 56, 570, palette['textWarm'])
+        fit(img, (x + 40, 1230), q, SANS_R, 38, 700, palette['textSec'])
+        fit(img, (x + 40, 1280), a, SANS_R, 30, 700, palette['muted'])
     return img
 
 
-def c_square():
-    img = base(1024, 1024, 43)
-    text(img, (512, 36), '维迹', font(SERIF_B, 130), C['textWarm'], 'm', 14, 3)
-    text(img, (512, 182), 'DIMENSIONAL TRACES', font(SANS_B, 26), C['gold'], 'm', 8)
-    fit(img, (512, 228), '机器学习的几何之旅', SERIF_B, 42, 860, CREAM, 'm', 6)
+def c_square(palette=POSTER):
+    img = base(1024, 1024, 43, palette)
+    text(img, (512, 36), '维迹', font(SERIF_B, 130), palette['masthead'], 'm', 14, 3)
+    text(img, (512, 182), 'DIMENSIONAL TRACES', font(SANS_B, 26), palette['imprint'], 'm', 8)
+    fit(img, (512, 228), '机器学习的几何之旅', SERIF_B, 42, 860, palette['subtitle'], 'm', 6)
     for i, (n, t, q, a, fn) in enumerate(LESSONS):
         y = 330 + i * 226
-        panel(img, (42, y, 982, y + 202), 22)
-        fn(img, (54, y + 8, 254, y + 194))
-        text(img, (290, y + 26), n, font(SERIF_B, 46), C['gold'])
-        fit(img, (370, y + 30), t, SANS_B, 40, 590, C['textWarm'])
-        fit(img, (290, y + 100), q, SANS_R, 27, 670, C['textSec'])
+        panel(img, (42, y, 982, y + 202), 22, palette)
+        fn(img, (54, y + 8, 254, y + 194), palette)
+        text(img, (290, y + 26), n, font(SERIF_B, 46), palette['gold'])
+        fit(img, (370, y + 30), t, SANS_B, 40, 590, palette['textWarm'])
+        fit(img, (290, y + 100), q, SANS_R, 27, 670, palette['textSec'])
     return img
 
 

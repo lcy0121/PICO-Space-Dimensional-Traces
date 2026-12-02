@@ -14,7 +14,7 @@
 | 显式特征映射 | 6 主线＋1 可选 | 抬升、分隔平面、原空间边界、迁移 | [抬升后，8 个样本全部符合目标](media/p15-rc2-mapping.png) |
 | 距离与 KNN | 6 主线 | 最近信标、多数票、尺度翻转、新查询点预测 | [K＝3、横轴尺度 0.50，三票投 A](media/p15-rc2-knn.png) |
 
-A–F 六套参赛美术候选已按 P16 规格出图。其中的应用画面取自 RC1 模拟器，最终选稿待与参赛版本核对。[六套对比](art/p16/previews/overview.png) · [素材与来源](art/p16/README.md)
+参赛美术候选已按 P16 规格出图。A–F 使用的应用画面来自 RC1，X、Y 分别以紫绿和黑金配色展示 RC2 中枢及三课。最终选稿待与参赛版本核对。[X、Y 对照](art/p16/previews/overview_XY.png) · [八套总览](art/p16/previews/overview.png) · [素材与来源](art/p16/README.md)
 
 ## 安装本地试用版 RC3
 

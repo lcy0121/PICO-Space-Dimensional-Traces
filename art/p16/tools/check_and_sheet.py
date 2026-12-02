@@ -3,11 +3,12 @@ import hashlib
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from PIL import Image
+from PIL import Image, ImageDraw
 from common import ROOT, OUT, SPEC, NAMES, C, font, SANS_B, text
 
 CANDS = sorted(d for d in os.listdir(OUT) if os.path.isdir(os.path.join(OUT, d)))
-required = {'A_monolith', 'B_observatory', 'C_geometry', 'D_orbital', 'E_projection', 'F_signal'}
+pair = {'X_neon': 'X   电光紫与荧光青柠', 'Y_station': 'Y   黑金观测站'}
+required = {'A_monolith', 'B_observatory', 'C_geometry', 'D_orbital', 'E_projection', 'F_signal'} | pair.keys()
 missing = required.difference(CANDS)
 if missing:
     sys.exit('Missing candidate directories: ' + ', '.join(sorted(missing)))
@@ -21,8 +22,11 @@ def path(c, kind):
 
 ok, manifest = True, []
 for c in CANDS:
-    for kind in NAMES:
-        p = path(c, kind)
+    files = list(NAMES.items())
+    if c in pair:
+        files.extend(('detail', f'detail_{i:02d}_2560x1440.jpg') for i in range(2, 5))
+    for kind, filename in files:
+        p = os.path.join(OUT, c, filename)
         if not os.path.exists(p):
             print('MISSING', c, kind)
             ok = False
@@ -33,10 +37,10 @@ for c in CANDS:
             im.load()
             good = im.format == 'JPEG' and im.size == (w, h) and size <= lim
             ok = ok and good
-            print('%-14s %-28s %s %dx%d %9d B (limit %d) %s' % (c, NAMES[kind], im.format, im.width, im.height, size, lim, 'OK' if good else 'FAIL'))
+            print('%-14s %-28s %s %dx%d %9d B (limit %d) %s' % (c, filename, im.format, im.width, im.height, size, lim, 'OK' if good else 'FAIL'))
         with open(p, 'rb') as source:
             digest = hashlib.sha256(source.read()).hexdigest()
-        manifest.append('%s  %s/%s  %dx%d  %d' % (digest, c, NAMES[kind], w, h, size))
+        manifest.append('%s  %s/%s  %dx%d  %d' % (digest, c, filename, w, h, size))
 if not ok:
     sys.exit(1)
 open(os.path.join(OUT, 'MANIFEST.txt'), 'w').write('\n'.join(manifest) + '\n')
@@ -74,4 +78,25 @@ for i, c in enumerate(CANDS):
         S2.paste(Image.open(path(c, 'icon')).convert('RGB').resize((s, s), Image.LANCZOS), (x, y + (256 - s) // 2))
         x += s + G
 S2.save(os.path.join(PRE, 'icons_small.png'))
+
+# Two columns put the same asset at the same height in each colourway.
+comparison = Image.new('RGB', (1800, 996), '#18191e')
+for col, (candidate, label) in enumerate(pair.items()):
+    x = 26 + col * 898
+    ink = '#d1baff' if col == 0 else '#ebc787'
+    ImageDraw.Draw(comparison).line((x, 88, x + 848, 88), fill=ink, width=2)
+    text(comparison, (x, 21), label, font(SANS_B, 39), ink)
+    groups = [
+        (NAMES['icon'], '图标', 0, 118, (170, 170)),
+        (NAMES['square'], '方形海报', 192, 118, (170, 170)),
+        (NAMES['wide'], '宽幅海报', 384, 118, (464, 261)),
+    ]
+    for i, topic in enumerate(('黑石中枢', '投影与 PCA', '显式特征映射', '距离与 KNN')):
+        groups.append((f'detail_{i+1:02d}_2560x1440.jpg', topic,
+                       (i % 2) * 432, 432 + (i // 2) * 278, (416, 234)))
+    for filename, caption, left, top, size in groups:
+        with Image.open(os.path.join(OUT, candidate, filename)) as source:
+            comparison.paste(source.resize(size, Image.Resampling.LANCZOS), (x + left, top))
+        text(comparison, (x + left, top + size[1] + 8), caption, font(SANS_B, 21), '#dddde5')
+comparison.save(os.path.join(PRE, 'overview_XY.png'))
 print('sheets saved:', sorted(os.listdir(PRE)))

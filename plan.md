@@ -64,7 +64,7 @@ P01–P16、A00-T01–T08均有固定分支。新建与同步见AGENTS第3节。
 
 54个T项已验48、待办6。P01–P13、P15及A00已完成。模拟器已验 P13 三课离线／30分钟长测、A00-T08 视听反馈及 RC1–RC3 首装、相邻候选带档升级。
 
-- [ ] **P16-T01** `phase/p16-submission`。JDK 17 干净构建及签名 RC3 已验。同伴准备最终提交素材。基于 RC1 的六套美术候选已入库，24 张图通过规格校验，待选稿并核对评审可读取的源码与候选版本。
+- [ ] **P16-T01** `phase/p16-submission`。JDK 17 干净构建及签名 RC3 已验。同伴准备最终提交素材。已有 A–F 六套及 X、Y 两套配色候选，共 38 张图通过规格校验，待选稿并核对评审可读取的源码与候选版本。
 - [ ] **P14-T01** `phase/p14-device-validation`。首选上海，待预约开放与兼容设备时段。取得设备做T02，T03试用人选待定。
 
 ## [x] 3. P01 — 文档和本地版本基线
@@ -349,7 +349,7 @@ P15 固定分支分别从 `d63bb1e`、`22b0fa6` 干净构建 RC1、RC2，同一�
 - [x] 12月1日按 Android Spatial（Kotlin）要求核查 RC2 工程、成品及素材。RC2 在本机 JDK 21 重建出相同的未签名 APK，Unity 编辑器要求仅适用于 Unity 路线。[自查证据](history.md#p16-t01-云打包自查)
 - [x] 解决 `:core` 的工具链冲突。从产品提交 `cecf52a` 的两份干净归档在仅提供 JDK 17 的条件下运行 `assembleRelease`，生成相同的唯一 release APK。已更新签名 RC3、摘要及测试记录。P14 若改包，重签复验。[RC3 验证](history.md#p16-t01-jdk-17-与-rc3)
 - [ ] 备赛事可安装包、对应 GitHub 仓库地址及完整 40 位 Commit ID、团队与联系人、测试条件和操作说明。平台选择「Android Spatial／应用」，填写作品名（≤50 字符）、一句话简介（≤80）、应用简介（≤1000，以 `【PICO Space Program 参赛作品】` 开头）、内容标签（最多 10 个）、至少一项有依据的特性标签、AI IDE 与主要模型、版本名称（≤50）和版本说明（≤1000）。[发布表单指南](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
-- [ ] 按赛事正式规则备图标（JPG/JPEG，1024×1024，≤4 MB）及宽幅和方形海报（JPG/JPEG，2560×1440 和 1024×1024，各 ≤5 MB）。平台通用表将图标列为选填，海报列宽幅一款。详情截图须有 1–7 张（JPG/JPEG/PNG，2560×1440，各 ≤5 MB），视频选填。[基于 RC1 的六套候选](art/p16/README.md)已按尺寸备齐，最终采用的图片须与参赛版本核对。中枢、投影、映射、KNN 的 RC2 原图均为 1920×1080，待按目标分辨率取证。[赛事规则](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf) · [平台规格](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
+- [ ] 按赛事正式规则备图标（JPG/JPEG，1024×1024，≤4 MB）及宽幅和方形海报（JPG/JPEG，2560×1440 和 1024×1024，各 ≤5 MB）。平台通用表将图标列为选填，海报列宽幅一款。详情截图须有 1–7 张（JPG/JPEG/PNG，2560×1440，各 ≤5 MB），视频选填。[美术候选](art/p16/README.md)已按尺寸备齐。X、Y 各含四张以 RC2 模拟器原图排版的详情图，最终采用的图片须与参赛版本核对。中枢、投影、映射、KNN 的 RC2 原图均为 1920×1080，待按目标分辨率取证。[赛事规则](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf) · [平台规格](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
 - [ ] 提交前走完中枢→三课→回顾／退出，修复阻断。用真实版本核对图标、详情图与更新说明。多窗口、手柄／手势的实测环境随证据标明，头显结果见 P14。
 - [ ] 需创建远端或配置读取权限时，展示具体操作供授权；访问密钥不写公开材料，GitHub 不自动公开。
 

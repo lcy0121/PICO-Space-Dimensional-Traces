@@ -52,16 +52,17 @@ def signal(size, labels=True):
     return im.resize((size,size), Image.Resampling.LANCZOS)
 
 
-def f_icon():
-    im = Image.new('RGB', (2048,2048), RED)
+def f_icon(ground=RED, dial=BLACK, links=PAPER, nodes=LIME, *, align_right=False):
+    im = Image.new('RGB', (2048,2048), ground)
     d = ImageDraw.Draw(im)
-    d.ellipse((154,154,1894,1894), fill=BLACK)
+    d.ellipse((154,154,1894,1894), fill=dial)
     hub = (747,1050)
-    for x, y in [(1120,541),(1445,1003),(1120,1490)]:
-        d.line([hub,(x,y)], fill=PAPER, width=66)
-        d.rectangle((x-105,y-105,x+105,y+105), fill=LIME)
-    d.rectangle((hub[0]-140,hub[1]-37,hub[0]+140,hub[1]+37),fill=RED)
-    d.rectangle((hub[0]-37,hub[1]-140,hub[0]+37,hub[1]+140),fill=RED)
+    right_y = hub[1] if align_right else 1003
+    for x, y in [(1120,541),(1445,right_y),(1120,1490)]:
+        d.line([hub,(x,y)], fill=links, width=66)
+        d.rectangle((x-105,y-105,x+105,y+105), fill=nodes)
+    d.rectangle((hub[0]-140,hub[1]-37,hub[0]+140,hub[1]+37),fill=ground)
+    d.rectangle((hub[0]-37,hub[1]-140,hub[0]+37,hub[1]+140),fill=ground)
     return im.resize((1024,1024), Image.Resampling.LANCZOS)
 
 
