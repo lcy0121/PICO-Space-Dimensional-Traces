@@ -198,3 +198,24 @@ shasum -a 256 "$RC"
 ```
 
 `releaseNoticeInputs` 在本机 build 目录列出锁定制品路径，`verify_p15` 逐件核摘要、声明、原生库和资源。空白专用模拟器执行 `python3 tools/verify_p15_device.py --device 设备ID --avd 专用AVD名 --apk 候选APK --out 新报告目录`。RC2 起加 `--check-instrument-feedback` 核三课读数；另从空白环境加 `--upgrade-from 上一候选APK`，验三课进度、成绩、KNN 步号／尺度及新版读数。两轮均验断网与网络还原。
+
+### P16 维护交接
+
+- **接手基线。** RC3 的 APK、完整源码提交、签名与构建回执见上节及 [RC3 版本记录](history.md#p16-t01-jdk-17-与-rc3)。本地签名包供试用，签名材料由持有人单独保管。Vibe Lab 按团队提交的源码另行构建签名。选用 [Y 系列 7 图](art/p16/selected/Y_station/)，作品字段从[投稿文案](art/p16/submission_copy_draft.md)取用。
+- **定位问题。** 课程步骤、样本与选项在 [content](app/src/main/assets/content/)，数学和判题在 [core](core/src/main/kotlin/com/lcy/spatiallearning/core/)，窗口、实验呈现和输入在 [app](app/src/main/kotlin/com/lcy/spatiallearning/)。修订后复验受影响的专题，再核对截图与入选素材。三课均可单独从中枢进入。
+- **存档和覆盖升级。** 本地存档为 schema 4，支持 v1–v3 迁移。同包名同证书可覆盖安装，已有 RC2 到 RC3 的带档升级记录。保存失败时先保留原档并重试，遇到未知版本时按界面提示退出。排查从 [ProgressRepository](app/src/main/kotlin/com/lcy/spatiallearning/data/ProgressRepository.kt) 与 [ProgressCodec](app/src/main/kotlin/com/lcy/spatiallearning/data/ProgressCodec.kt) 开始，核对进度、题目记录、KNN 参数及最近一步。
+- **验收和交付。** 开发版的构建与单测见 README，候选包签名与验包见上节，签名包回归用下方命令。P14 在头显验证坐姿、阅读、手柄／手势、性能并收集第二轮反馈。P16 由组长确认主要模型、表单字段与锁定版本，办理平台读取权限、云打包及官网确认。[开发版测试命令](README.md#开发版构建与运行) · [任务与未决条件](plan.md) · [第三方告知](THIRD_PARTY_NOTICES.md)
+
+**复跑签名包全流程和长测。** 在仓库根目录准备签名 APK、对应的 SHA-256 和独立空白的 PICO 模拟器。将下例的设备 ID、AVD 名称和报告路径替换为本轮实际值，各用例使用新报告目录。脚本先核 AVD 和空安装状态，再核安装后 base.apk 的摘要。它经公开界面操作产品，用例结束后还原网络并移除本轮在空白 AVD 上的测试安装。
+
+```sh
+RC=app/build/outputs/p15/Dimensional-Traces-0.1.1-rc3.apk
+RC_SHA=a7c9f1ea3140606c15daacfe9b18c9bce3de779f69a888f41a0992c06f4e6bf7
+pico-cli device list --format json
+DEVICE_ID=模拟器设备ID
+AVD_NAME=专用AVD名
+python3 tools/verify_p16_device.py --device "$DEVICE_ID" --avd "$AVD_NAME" --apk "$RC" --sha256 "$RC_SHA" --case flow --out app/build/reports/p16-repeat/flow
+python3 tools/verify_p16_device.py --device "$DEVICE_ID" --avd "$AVD_NAME" --apk "$RC" --sha256 "$RC_SHA" --case soak --out app/build/reports/p16-repeat/soak
+```
+
+`flow` 逐步检查三课、13 道自检、正常退出及重启恢复。`soak` 在同一产品进程往返三课至少 30 分钟，每轮改变步号、打开数据窗口、记录 PSS，随后冷启动核对进度。两者各留 `verification.json`、产品 PID 日志与 ANR 基线，长测还留 `samples.jsonl`。模拟器结果与 P14 实机帧时间分别记录。

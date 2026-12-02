@@ -44,7 +44,9 @@ RC1–RC3 同用本地试用证书。已有 RC2 时用 `pico-cli app install "$R
 
 「检查」才记录尝试，回顾区分独立作答与使用帮助。离线免账号，重启回中枢续最近步骤和参数。保存失败可重试，损坏原件有备份，未知版本可保留原档退出。重置实验保留档案，清空进度须确认，卸载或清数据可能移除进度。
 
-投影与映射已完成首轮试用，P13 已在模拟器同档离线走完三课。PCA 分类反例已延期。头显坐姿、手势／手柄、字号与深度、屏幕阅读器和性能待 P14 实测。[正文原像素局部](media/a07-projection-reading.png) · [早期中枢](media/p12-three-topics.png) · [KNN 早期实验](media/p12-knn-scale.png) · [美术与仪器图集](media/)
+投影与映射已完成首轮试用。签名 RC3 在断网模拟器上用同一存档走完三课 23 步、通过 13 道自检。正常退出并冷启动后，三课成绩保留，可续到 KNN 回顾页。另一台模拟器连续运行 30 分 8 秒，往返三课 70 轮，未观察到崩溃或应用无响应。[RC3 实测记录](history.md#p16-t01-rc3-全流程与长测)
+
+PCA 分类反例已延期。头显坐姿、手势／手柄、字号与深度、屏幕阅读器和性能待 P14 实测。[正文原像素局部](media/a07-projection-reading.png) · [早期中枢](media/p12-three-topics.png) · [KNN 早期实验](media/p12-knn-scale.png) · [美术与仪器图集](media/)
 
 ## 开发版构建与运行
 
@@ -71,7 +73,7 @@ pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 
 ## 验证
 
-模拟器脚本通用格式为 `python3 tools/脚本名 --device 设备ID --out 独立报告目录`。P13 另选用例，P15 另传候选参数。
+模拟器脚本通用格式为 `python3 tools/脚本名 --device 设备ID --out 独立报告目录`。P13 需选择用例，P15、P16 的签名包测试另传候选参数。
 
 | 脚本 | 设备验证内容 |
 | --- | --- |
@@ -79,6 +81,7 @@ pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 | `verify_p07.py`、`verify_p08.py` | 两课全程；另装androidTest APK，`--smoke` 走短程。 |
 | `verify_p13.py` | `--case package` 核两包资源与release权限。`fresh-install`、`flow`、`soak` 在专用模拟器验断网首装、三课往返、连续30分钟。 |
 | `verify_p15.py`、`verify_p15_device.py` | 核 APK 资源、依赖和许可；空白专用模拟器验断网首装、三课、KNN 翻转和续学。可用 `--upgrade-from` 验旧包进度，`--check-instrument-feedback` 验新版读数；签名另用 apksigner 核对。[命令](technology_stack.md#p15-候选构建与核对) |
+| `verify_p16_device.py` | 签名参赛包断网全流程与同进程 30 分钟长测，验 23 步、13 题、正常退出和冷启动续学。[复跑与交接](technology_stack.md#p16-维护交接) |
 | `verify_a00_t08.py` | 三课轨迹、KNN揭示与尺度对照、三种反馈音、减少动态、静音及续学。 |
 | `verify_p12.py` | KNN 全程、邻居与两次翻转、语音、新点预测及重启续学。 |
 | `verify_p09.py` | 默认收齐档案；`--learning-only` 零线索学习，`--visual-only` 核档案画面，`--protected-only` 核保护档退出。 |
