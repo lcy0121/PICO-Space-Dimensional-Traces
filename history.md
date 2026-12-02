@@ -1,6 +1,6 @@
 # 开发历史
 
-七文档压缩前原稿以 `git show 提交:文件名` 逐字恢复。本轮 `7316895cccd94d28d245134011c158fde5b0a0fb`，此前依次为 `b703215`、`c2db537`、`9601241`、`7b782a5`、`2df1c24`、`661b25f`（同期main `580073a`）。设备回执默认相对 `app/build/reports/`。
+七文档原稿可用 `git show 提交:文件名` 逐字恢复。本轮 `a00b103736ce77dc71026c3839e188604e744da8`；历次为 `7316895cccd94d28d245134011c158fde5b0a0fb`、`b703215`、`c2db537`、`9601241`、`7b782a5`、`2df1c24`、`661b25f`（同期main `580073a`）。设备回执相对 `app/build/reports/`。
 
 | 日期 | 结果与原始证据 |
 | --- | --- |
@@ -82,14 +82,7 @@ RC1核129个锁定模块、95个外部制品、66条声明／两份全文、1个
 
 11-27从 `b0c3fa7` 建 P16 固定分支，核11-26 20:14推送、空白确认表、规则PDF、赛程及预约接口。当时RC1仅本地签名，平台与官网回执待取得。[推送](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [官网](https://spaceprogram-cn.picoxr.com/) · [规则](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf)
 
-| 核对事项 | 对本项目的影响 |
-| --- | --- |
-| 赛程图 | 图上12月19日标周五。以规则PDF和官网为准，截止为北京时间2026年12月19日周六09:00。 |
-| 首次投稿 | 每队1–4人，组长报名、代表团队提交。推送列网页与推荐的CLI入口；先交Vibe Lab，描述以 `【PICO Space Program 参赛作品】` 开头，再填官网四项必填：报名手机号、作品名、GitHub链接、平台上传状态。 |
-| 评审版本 | 截止锁版。同一作品更新平台原条目，多作品分别确认；重名或复用GitHub地址覆盖旧提交。安装包须对应Commit ID，私有仓库按指引设Deploy Key，宜限本仓只读。 |
-| 当时交付 | RC1本地签名包、操作说明及四张1920×1080原图已备。图标、双海报、2560×1440详情图、版本差异和可读提交见P16-T01。 |
-| 资格与自评 | 鼓励赛期原创。已有作品可说明赛期重大空间化升级；其他赛事获奖的同一版本不参评，迭代版提供前后差异。推送六项与规则权重一致，开源可加分、仓库可私有。 |
-| 真机渠道 | 京沪穗工区待开放，当日接口 `open=false`。兼容设备、时段、佩戴和输入待P14。[预约接口](https://spaceprogram-cn.picoxr.com/api/booking) |
+推送赛程图误写周五。规则与官网截止时间为北京时间 12 月 19 日（周六）09:00。每队 1–4 人，由组长报名；平台提供网页和推荐的 CLI。先在 Vibe Lab 提交，应用简介用赛事前缀，再到官网填四项。版本、只读 Deploy Key、同作品更新／覆盖条件见[现行步骤](plan.md)。鼓励赛期原创，已有作品须说明空间化升级，其他赛事获奖的同版本不参评。六项评分权重与规则一致，开源可加分，仓库可私有。当时备妥 RC1、操作说明与四张 1920×1080 原图，京沪穗预约未开放。[当时的表单、素材及设备条件](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/a00b103736ce77dc71026c3839e188604e744da8/history.md#L83-L92)
 
 ## A00-T02 线下参赛决定
 
@@ -123,12 +116,9 @@ RC2 第二轮审计以 `b703215` 固定原稿，核251个文件、54个任务及
 
 12月1日按授权在 P16 执行 `git merge --ff-only main`，`21f4d3e` 快进至 `5e700f5`。赛事群答复与官方指南确认，Unity 路线提交本地导出的 Android Gradle 工程，需 Unity 6（6000.x）及以上；6000.0 至少用 6000.0.38f1。本项目适用 Android Spatial（Kotlin）。[技术栈要求](https://developer-cn.picoxr.com/document/distribute/pico-vibelab-requirements/) · [大陆发布指南](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
 
-| RC2 自查 | 证据与结论 |
-| --- | --- |
-| 工程 | 产品提交 `22b0fa6`。根目录是 Gradle 工程，唯一 Application 模块为 `:app`，`:core` 为 Kotlin/JVM 库。两个启动脚本、Wrapper JAR 与配置均受控，源码归档无 local.properties、签名库及 APK。包名 `com.lcy.spatiallearning` 的平台占用情况待提交核实。 |
-| 构建条件 | Gradle 8.13、AGP 8.13.2、compile／target／min SDK 35、字节码 11 符合要求。云端 JDK 和 toolchain 上限为 17，RC2 的 core 固定为 21，RC3 修复。Google、Maven Central、Plugin Portal、PICO Volcengine 均为公开源。无本地 Maven、私有凭据、固定 Java 路径、Node／Spatial Editor 构建步骤、release 签名配置或自编 C/C++。 |
-| 本地复建与验包 | 从 RC2 产品归档用 OpenJDK 21.0.13.1、缓存依赖执行 `./gradlew --offline --no-build-cache assembleRelease`。51个任务执行，仅生成一个 release APK，与 P15 签名前原件逐字节一致。复核签名包 SHA-256、v3 签名、16 KiB 对齐、Manifest、依赖许可、源资产和首装／升级回执，摘要及数量见[RC2 版本记录](#p15-本地发布候选-rc2)。平台拉取仓库地址及完整40位 Commit ID 对应的源码并统一签名，不直接收试用 APK。 |
-| 素材 | 平台通用指南列图标选填、宽幅海报必填、详情截图1–7张。赛事另要求图标和方形海报。仓库24张 PNG 均非2560×1440，无已跟踪的 JPG/JPEG 图标或海报；RC2 中枢、投影、映射、KNN 原图均为1920×1080、每张小于5 MB。[赛事规则](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf) · [P16-T01 清单](plan.md) |
+RC2 产品提交 `22b0fa6` 的根工程只有一个 Android 应用模块 `:app`，`:core` 为 Kotlin/JVM。公开依赖、Wrapper 和启动脚本齐备，无本地路径、签名库或 APK。Gradle 8.13、AGP 8.13.2、SDK 35、字节码 11 符合要求。阻碍云打包的是 core 固定 JDK 21，本地用 OpenJDK 21.0.13.1 在干净归档离线执行 51 项任务，唯一未签名 APK 与 P15 原件完全相同。签名、对齐、权限、许可、首装及升级回执一致。[逐项工程与构建证据](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/a00b103736ce77dc71026c3839e188604e744da8/history.md#L124-L131) · [RC2 摘要](#p15-本地发布候选-rc2)
+
+当时 P16 基线仅有 24 张 PNG，四幅 RC2 原图为 1920×1080、各小于 5 MB，尚缺赛事图标与双海报。现已定稿 Y 系列，锁版与包名占用仍待组长在平台确认。Vibe Lab 拉取完整 40 位提交后构建签名。[素材与平台规格](plan.md)
 
 ## P16-T01 JDK 17 与 RC3
 
@@ -145,41 +135,45 @@ RC2 第二轮审计以 `b703215` 固定原稿，核251个文件、54个任务及
 
 ## 12-01 · RC3 后七文档审计
 
-以 `7316895` 保全原稿，逐件核对251个跟踪文件及七文档引用，保留54个T项及6个待办的步骤和验收。JDK 17 干净构建、两变体依赖、RC1–RC3 签名与安装回执、三课数据、11件模型重导及测试结果已复核。现场执行单改用 RC3。12月1日预约接口仍为 `open=false`。本轮获授权在本地提交后合并到 main，再向私有 origin 推送各分支。
+以 `7316895` 保全原稿，核251个跟踪文件、七文档引用、54个T项及6个待办。复核 JDK 17 干净构建、两变体依赖、RC1–RC3 签名与安装、三课、11模型重导及测试。现场执行单换 RC3，预约仍关闭。审计提交 `7efc563` 已合入 main 并同步私有 origin。
 
 ### P16-T01 六套参赛美术候选
 
-2026-12-01，按用户要求将 A–F 六套候选纳入本地 `phase/p16-submission` 分支。每套含图标、两种海报和一张详情图。入库时逐张解码，与原候选比对字节、SHA-256、JPEG 格式、尺寸和体积，24/24 通过，最大 1,099,091 字节。B、D、E、F 使用 RC1 模拟器截图，D 使用与 RC1 启动矢量一致的图标。原始截图复用 `media/` 文件；P16-T01 的最终选稿与投稿仍待办理。[当时六套总览](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/3263d2e5016b30b3f4ab19221d2cec2cbe466b3a/art/p16/previews/overview.png) · [当时成品清单](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/3263d2e5016b30b3f4ab19221d2cec2cbe466b3a/art/p16/candidates/MANIFEST.txt) · [素材来源](art/p16/source/SOURCES.sha256)
+12-01 在 P16 收录 A–F。每套含图标、双海报、一张详情；24 张 JPEG 逐件核字节、摘要、规格，最大 1,099,091 字节。B、D、E、F 用 RC1 原图，D 用同版启动矢量。 [当时六套总览](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/3263d2e5016b30b3f4ab19221d2cec2cbe466b3a/art/p16/previews/overview.png) · [当时成品清单](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/3263d2e5016b30b3f4ab19221d2cec2cbe466b3a/art/p16/candidates/MANIFEST.txt) · [素材来源](art/p16/source/SOURCES.sha256)
 
-在临时目录从仓库内的脚本、无损图标与四张 RC1 原图重跑六套生成器，24 张输出通过规格校验，清单和三张预览均可生成。本机用思源字体，D–F 的 12 张与入库原件逐字节相同。A–C 保留使用 Noto CJK 排版的原件。
+临时目录用仓库脚本、无损图标与四张 RC1 原图重跑，24 图、清单及三张预览通过。思源字体重生成的 D–F 共 12 张逐字节一致。A–C 保留 Noto CJK 原件。
 
-素材提交为 `3263d2e`。用户在 P16 分支合并远端 RC3 提交 `7efc563`，合并时保留 RC3 安装、验证与许可记录，并注明美术候选截图来源于 RC1。
+美术提交 `3263d2e`；P16 合入远端 RC3 基线 `7efc563`，保留安装、验证、许可及截图版本记录。
 
 ### P16-T01 配色候选 X、Y
 
-2026-12-02，两版沿用 C 的三课海报构图、F 的三近邻图标及 B 的四个主题。两张图标导出后均已核对，加号与最右方块的中心水平对齐。X 改用紫绿配色，Y 的两张海报沿用 C 的原文件。每个主题独立成图，使用同一组 RC2 模拟器截图，完整画面以 1920×1080 原像素展示。两版共 14 张 JPEG，正式选稿待核对参赛版本。[并排对照](art/p16/previews/overview_XY.png)
+12-02 的 X、Y 沿用 C 海报构图、F 图标及 B 的四个主题。图标加号与最右方块中心水平对齐。X 改紫绿，Y 沿用 C 两张海报原件。两版共 14 张 JPEG，每张详情独立保留 1920×1080 RC2 原像素画面。 [并排对照](art/p16/previews/overview_XY.png)
 
 ### P16-T01 Y 系列定稿
 
-2026-12-02 用户选定 Y「黑金观测站」。经本次授权，本地 P16 从 `7efc563` 快进到同伴提交 `fd373eb`。Y 的图标、两张海报及中枢、投影、映射、KNN 四张详情图移入 [selected/Y_station](art/p16/selected/Y_station/)，A–F 与 X 移入 [archive](art/p16/archive/)。分别核对 7、31 张 JPEG 的文件名、字节、尺寸与 SHA-256，38 张与同伴原稿逐一相同。[入选清单](art/p16/selected/MANIFEST.txt) · [归档清单](art/p16/archive/MANIFEST.txt)
+12-02 按用户定稿 Y「黑金观测站」。P16 经授权从 `7efc563` 快进至同伴的 `fd373eb`。入选图标、双海报、中枢及三课详情共 7 张；A–F、X 归档 31 张。38 张文件名、字节、尺寸和 SHA-256 均与同伴原稿一致。定稿提交 `5ba48b5`。[入选清单](art/p16/selected/MANIFEST.txt) · [归档清单](art/p16/archive/MANIFEST.txt)
 
-对照来源清单里的四张 RC2 PNG 与已验签名 RC3 的 `fresh/{hub,projection,mapping,knn}.png`。中枢、映射、KNN 的文件摘要均相同。投影图的 1920×1080 原生画面中，64 个像素的 RGB 值有差异，两版均为八个样本、四个落点。详情图保留原始 RC2 模拟器标注。正式投稿前复核锁定版本及平台字段。[RC3 验证](#p16-t01-jdk-17-与-rc3)
+RC2 四张来源 PNG 对照签名 RC3 的 `fresh/{hub,projection,mapping,knn}.png`，中枢、映射、KNN 摘要相同；投影有 64 个像素 RGB 不同，均显示八个样本、四个落点。详情保留 RC2 标注，锁版后复核。 [RC3 验证](#p16-t01-jdk-17-与-rc3)
 
 ### P16-T01 RC3 全流程与长测
 
-12月2日从 `5ba48b5` 核对 RC3。两台独立的空白 PICO 6.2.1 模拟器使用本地签名包，客体为 PICO OS 6.2.0、Android 16 / API 36、arm64。APK 的 SHA-256 为 `a7c9f1ea3140606c15daacfe9b18c9bce3de779f69a888f41a0992c06f4e6bf7`，v3 证书指纹与 12 月 1 日记录相同，16 KiB 对齐通过。按构建依赖清单复核 95 个外部制品、66 条内嵌声明、一个原生库及 48 份源资产。
+12-02 从 `5ba48b5` 在两台空白 PICO 6.2.1 AVD 验同一签名 RC3（OS 6.2.0，Android 16／API 36，arm64）。APK 摘要、v3 证书、16 KiB 对齐、95 个外部制品、66 条内嵌声明、一个原生库及 48 份源资产均与[RC3 基线](#p16-t01-jdk-17-与-rc3)一致。
 
-全流程首次执行时，三课累计成绩在冷启动后读回正确，脚本在 KNN 回顾第一页查找成绩时失败。原始 ROM 树显示正文有两页。脚本改为按当前窗口的公开分页按钮翻页，重新安装同一 RC3 复验。首次证据保存在 `p16-rc3/flow-first-page/`。
+首次冷启已读回三课成绩；脚本只查 KNN 回顾第一页而失败。ROM 树显示两页，改用当前窗口公开分页动作，重装同一包复跑。初次回执 `p16-rc3/flow-first-page/`。
 
 复跑在空白 AVD `Pico_Emulator_6_2` 完成。使用同一存档依序走完 23 步与 12 道核心题、1 道可选题，保留三张原生回顾图。K＝3、横轴尺度 0.50 时三票投 A。通过中枢退出确认后观察到产品声音停止、启动器恢复前台，再冷启动，设置页读回投影 10 步／5 题、映射 7 步／4 题、KNN 6 步／4 题，并续到 KNN 第 6 步。已恢复网络、移除测试安装。`p16-rc3/flow/verification.json` 的 SHA-256 为 `a5e2dbe5b9047c953272a4d5c601886eff1d15b858ff61701761cb53ee1fb70b`。
 
-独立 AVD `DT_P16_RC3_Flow_Soak_1202` 断网运行 **1,808.392 秒、70 轮**。投影 24 轮、映射 23 轮、KNN 23 轮，每轮从中枢进入、在第 1／2 步间切换、打开对应数据或距离排序窗、关闭并返回。70 次采样的产品 PID 始终为 4874，PSS 为 159,545–171,465 KiB。冷启动后，三课均读回已浏览 2 步、通过 0 题，最近位置恢复到投影第 1 步。两项用例安装的 base.apk 与候选摘要相同，运行前后均无默认网络，结束后网络设置已还原、测试安装已移除。核对 Android 的崩溃／ANR 事件、lastanr 和冷启动前后两段产品进程日志，未发现产品崩溃、ANR 或仪器资源加载失败。
+独立 AVD `DT_P16_RC3_Flow_Soak_1202` 断网 **1,808.392 秒、70 轮**（投影24、映射23、KNN 23）。每轮进课、切换第1／2步、开关数据或距离排序窗、回中枢。PID 始终 4874，PSS 159,545–171,465 KiB。冷启三课各读回 2 步／0 题，续至投影第1步。两用例的 base.apk 均与候选同摘要，执行前后无默认网络，结束后还原网络、移除安装。崩溃／ANR 事件、lastanr、冷启前后产品 PID 日志均未见崩溃、ANR 或仪器资源加载失败。
 
 原始回执在本机 `app/build/reports/p16-rc3/`。`soak/verification.json` 的 SHA-256 为 `4b400840a4ae87f8bcc038c0907591816a208b8148f35657700ba14e364bb564`，逐轮 `soak/samples.jsonl` 为 `68e5e7e5cdddb96b120b1f0351d87b9a559ad10f14f64d5e0ce4f2e3cfba5504`。本轮两台临时 AVD 均已关闭并移除，原有 6.1、6.2 开发 AVD 保留。[复跑方法](technology_stack.md#p16-维护交接)
 
-同一产品源码在 JDK 17 下用 `--offline --rerun-tasks :core:test :app:testDebugUnitTest` 重跑，JUnit XML 统计 core 60 项、app 137 项，零失败、错误、跳过。构建提示 SDK XML 版本差异及已有的 PCA 测试可空类型警告。Python 48 项全过。Y 入选 7 张与归档 31 张均通过素材校验。
+JDK 17 离线强制重跑 core 60、app debug 137 项，JUnit XML 零失败、错误及跳过。SDK XML 版本差异及既有 PCA 测试可空类型警告见日志。Python 48 项及 7＋31 张美术校验通过。[命令与原始记录](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/a00b103736ce77dc71026c3839e188604e744da8/history.md#L168-L182)
 
 团队确认本作在赛期内从零原创，过往无上架、PICO 收录或其他赛事获奖记录。已补齐作品介绍、RC3 版本与操作说明、入选素材和 AI 使用说明。主要模型由组长填写。12 月 2 日复核发布表单，多窗口属于本作可演示的能力，官方必选特性标签另列手柄、追踪等选项。[投稿文案](art/p16/submission_copy_draft.md) · [维护交接](technology_stack.md#p16-维护交接) · [发布表单](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
+
+## 12-02 · Y 定稿与签名 RC3 全仓复核
+
+原稿及测试提交 `a00b103`，逐件核对314个跟踪文件。JDK 17 干净构建、两变体依赖与许可、11件模型重导、RC1–RC3 签名与安装回执、RC3 全流程和70轮样本、美术两份清单与12份来源均已对照。54个T项仍为48已验、6项待办。12月2日官方预约仍关闭，规则 PDF 与前次核验逐字节相同。用户授权本次提交后合入 main、推送私有 origin。
 
 ## 下一步
 

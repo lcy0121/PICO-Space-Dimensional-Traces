@@ -1,10 +1,10 @@
 # Third-Party Notices
 
-2026-12-01。源码[MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方组件依各自许可及声明。
+2026-12-02。源码[MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方依各自许可及声明。
 
 ## 1. 当前范围与原文
 
-Stage 模板 6.1.0，Spatial SDK 6.2.8。每变体含 95 个唯一外部制品；A00-T04 更新 11 个 PICO 组件，沿用其余 84 项坐标与摘要。[核对记录](history.md)
+Stage 模板 6.1.0、Spatial SDK 6.2.8。每变体 95 个唯一外部制品。A00-T04 更新 11 个 PICO 组件，其余 84 项坐标及摘要沿用。 [核对记录](history.md)
 
 [随包清单](app/src/main/assets/legal/dependencies.json)列坐标、变体、SHA-256、POM许可和声明来源。66条内嵌声明复用[两份全文](app/src/main/assets/legal/notices/)，另附[项目MIT](app/src/main/assets/legal/project-license.txt)与[PICO工具许可](app/src/main/assets/legal/pico-spatial-tools-license.txt)。
 
@@ -47,11 +47,11 @@ RC1 至 RC3 的唯一原生库 `libandroidx.graphics.path.so` 与 AndroidX Graph
 | JVM测试 | junit:junit:4.13.2（实际POM EPL-1.0）、传递org.hamcrest:hamcrest-core:1.3（BSD），仅testImplementation，不进产品APK |
 | 独立数学参考 | 本机NumPy2.5.3，License-Expression为BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0，原文／原生组件告知留本机；[eigh文档](https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigh.html)。仅开发生成原创TSV，不复制NumPy源码或打包Python |
 
-开发端 CN APS 0.1.7、Auth 0.1.21、Release 0.1.10、SGS 0.1.13 位于 `~/.pico/bin` 及 CLI 管理目录。版本已验，原包 LICENSE／NOTICE 和 CLI 的 ThirdPartyNoticeText.txt 留本机。setup 报装 Unity CLI 1.0.0，未找到入口。这些工具及 npm 依赖不入 APK。
+开发端 CN APS 0.1.7、Auth 0.1.21、Release 0.1.10、SGS 0.1.13 位于 `~/.pico/bin` 及 CLI 管理目录。已验版本，原包 LICENSE／NOTICE 和 CLI 的 ThirdPartyNoticeText.txt 留本机。setup 报装 Unity CLI 1.0.0，未找到入口。以上工具及 npm 依赖不入 APK。
 
 ## 5. 改编代码与阅读参考
 
-工程改编自[官方Stage 6.1.0模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)，沿用PICO版权及SDK条款。保留SpatialApplication／LaunchActivity／DefaultStage，改包名、名称、版本，替换示例模型、PNG、图标、占位测试。A00-T04升级SDK沿用模板来源。Welcome Space、SpatialUI Samples与Three.js仅供阅读。
+工程改编自[官方 Stage 6.1.0 模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)，沿用 PICO 版权及 SDK 条款。保留 SpatialApplication／LaunchActivity／DefaultStage，改包名、名称和版本，替换示例模型、PNG、图标、占位测试。A00-T04 升级 SDK，保留模板来源。Welcome Space、SpatialUI Samples、Three.js 仅供阅读。
 
 投影、3×3 Jacobi PCA、显式映射、KNN、判题及参考 TSV 均为原创。NumPy 生成测试数据，[Anderson 报告](https://library.eecs.utk.edu/files/ut-cs-00-454.pdf)供数学参考。内容、状态、场景、档案、语义和动作使用公开 API；存档用 Android AtomicFile，无 DataStore。测试包 P07HierarchyProbe 用 UiAutomation，主机 PanelSurfaceProbe 用 JDK ImageIO 读图。
 
@@ -65,7 +65,7 @@ RC1 至 RC3 的唯一原生库 `libandroidx.graphics.path.so` 与 AndroidX Graph
 
 界面用PICO OS系统字体，APK不带字体。
 
-P16 定稿采用 [Y 系列 7 图](art/p16/selected/Y_station/)，A–F 和 X 保存在[落选归档](art/p16/archive/)。A–F 采用项目原创插画、课程数据和 RC1 模拟器截图，D 沿用 P10 启动矢量。X、Y 复用 C 的海报构图和 F 的图标造型，四张详情图分别取自中枢和三课的 RC2 模拟器截图。A–C 用 Noto Sans/Serif CJK，D–F 及 X、Y 的新增排版用思源黑体和思源宋体简中版。上述字体采用 SIL OFL 1.1。Y 的海报沿用 C 原件。仓库收录字形已栅格化的图片，字体仅用于开发端排版。这批素材独立于 APK。[素材与来源](art/p16/README.md) · [Noto CJK](https://github.com/notofonts/noto-cjk) · [思源黑体](https://github.com/adobe-fonts/source-han-sans) · [思源宋体](https://github.com/adobe-fonts/source-han-serif)
+P16 入选 [Y 系列 7 图](art/p16/selected/Y_station/)，[归档 A–F、X 共 31 图](art/p16/archive/)。A–F 使用原创插画、课程数据和 RC1 模拟器截图，D 沿用 P10 启动矢量。X、Y 取 C 的海报构图、F 的图标造型，四幅详情取自 RC2 中枢及三课。A–C 用 Noto Sans/Serif CJK，D–F 及 X、Y 新增排版用简中思源黑体／宋体，均为 SIL OFL 1.1。Y 海报沿用 C 原件。字体只在开发端排版，栅格图独立于 APK。[素材来源](art/p16/README.md) · [Noto CJK](https://github.com/notofonts/noto-cjk) · [思源黑体](https://github.com/adobe-fonts/source-han-sans) · [思源宋体](https://github.com/adobe-fonts/source-han-serif)
 
 环境音 station 由项目合成。23段普通话讲解按步骤ID命名，由 `tools/generate_station_audio.py` 使用 [eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/) 朗读原创课文，FFmpeg编码AAC；引擎适用其GPL，项目文本及输出按MIT分发。[输出权利说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)
 

@@ -1,6 +1,6 @@
 # 技术栈与开发工具
 
-2026-12-01。namespace／applicationId 均为 `com.lcy.spatiallearning`。[设计](design.md) · [计划](plan.md) · [验收](history.md)
+2026-12-02。namespace／applicationId 均为 `com.lcy.spatiallearning`。 [设计](design.md) · [计划](plan.md) · [验收](history.md)
 
 ## 1. 总体路线与边界
 
@@ -28,7 +28,7 @@ A00-T04 于 11月15日核实 SDK 工具，P16 于 12月1日补验 JDK 17。安�
 
 | 组件 | 已验证版本与位置 |
 | --- | --- |
-| 宿主与命令行 | macOS 26.6 (25G72)，arm64 Apple M5、24GiB；单模拟器。Node 26.13.1、npm 11.20.0、Git 2.56.1及PICO CLI public 0.7.0在 `/opt/homebrew/bin`，新登录shell已核。 |
+| 宿主与命令行 | macOS 26.6 (25G72)，arm64 Apple M5、24GiB。Node 26.13.1、npm 11.20.0、Git 2.56.1、PICO CLI public 0.7.0 在 `/opt/homebrew/bin`，已验新登录 shell。常规开发单模拟器，RC3 全流程与长测各用独立 AVD。 |
 | SDK与插件 | BOM 6.2.8，见 `gradle/libs.versions.toml`，制品缓存在 `~/.gradle`。General 0.2.0在用户级 `~/.codex/plugins/cache/pico-xr/`，Spatial 0.7.0在项目 `.agents/skills/`。 |
 | 知识 | agent-vault 6.2.1／knowledge 6.2在 `~/Library/PICO/sdk/6.2/agent-vault/spatial`。pull下载，use固定项目版本；实际MCP激活、查询及恢复成功，5,750节点／105,121边。Graphify 0.6.2在 `~/.local/bin/graphify`，uv环境为 `~/.local/share/uv/tools/graphify-vault`，doctor与stdio通过。 |
 | Editor与Emulator | `~/Library/PICO/sdk/6.2/` 下有 Editor 6.2.7（`editor/Spatial Editor.app`，doctor可引导）和 Emulator 6.2.1（`emulator/`）。开发AVD `~/.pico/avd/Dimensional_Traces_6_2.avd` 曾以 emulator-5554 启动，客体 OS 6.2.0／API 36；每次运行核实际设备 ID。保留旧6.1 AVD。 |
@@ -59,9 +59,9 @@ CLI 0.7长任务为可选编排；Three.js迁移面向已有WebGL源，SGS为在
 | `app/src/main/kotlin/com/lcy/spatiallearning/` | `platform/` 启动，`content/` 载入并校验目录（含旧HomeStage），`state/` 集中归约，`data/` 编解码与原子存储，`spatial/` 管场景、输入、生命周期并保留P03原型。 |
 | 同包 `feature/`、`ui/`、`audio/` | hub／projection／mapping／distance／archive 分别呈现中枢、三课及档案。ui含窗口、主题、设置、退出与旧验证控件，audio管理播放与前后台释放。 |
 | `app/src/main/assets/` | content四份schema 1 JSON，legal许可清单与全文，models十一件GLB，audio共27段M4A（23旁白、1环境、3反馈）。 |
-| `art/p10/`、`media/`、`app/src/main/res/` | 十一份Blender源，24张图（20张模拟器原图、2张原图局部、2张Blender图）。res含启动图标、六个P10操作图标、P12近邻图标、字符串与主题。 |
+| `art/p10/`、`art/p16/`、`media/`、`app/src/main/res/` | 11份 Blender 源；Y 入选与七套归档分开。media 的24图含20张模拟器原图、2张原图局部、2张 Blender 图。res 含启动图标、6个P10操作图标、P12近邻图标、字符串与主题。 |
 | `app/src/test/`、`app/src/androidTest/` | 内容／状态／存储／输入及呈现测试；设备探针P05StorageProbe、P07HierarchyProbe。 |
-| `tools/` | 数学参考、模型与音频生成，P03、P05–P10、P12–P13、窗口布局及A00空间契约／同名控件回归，P15候选包许可核对和断网首装验收。 |
+| `tools/` | 数学参考、模型／音频生成，P03、P05–P10、P12–P13、窗口布局及 A00 空间契约／同名控件回归。P15 核许可、首装及升级，P16 核签名包全程与长测。 |
 
 LaunchActivity是启动壳，SpatialApplication.onCreate调用 `launch(::mainApp)`。IO协程初始化共享学习服务与输入队列，DefaultStage经LearningAccess显示中枢或课程。Full（style=3）保留immersion及上下限100。Stage复用主内容、两标题、结果四个附件。Main声明INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、DISTANCE_DATA、ARCHIVE七窗。
 
@@ -171,13 +171,13 @@ SDK 6.2.8按宿主根x/y线性换算公开边界。正式场景用公开scale3D(
 
 解绑材质复用前以toGlobal持有，owner销毁后close。P07的2→1→8→1高亮曾触发closed UnlitMaterial，修复后复验。P08用InitializationCleanup清理未绑定资源，协议测试与原生内存测量分列。池与静态网格均分批构造。
 
-P14 首选上海。11月26日推送称京沪穗工区开放时间另行公布，12月1日复核预约接口仍为 `open=false`。FAQ另列入围后申请。机型、OS／SDK、安装与日志权限、时段及费用待确认。[推送](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [预约](https://spaceprogram-cn.picoxr.com/api/booking) · [FAQ](https://spaceprogram-cn.picoxr.com/#faq)
+P14 首选上海。11月26日推送称京沪穗工区时段另行公布，12月2日预约接口仍为 `open=false`。FAQ另列入围后申请。机型、OS／SDK、安装与日志权限、时段及费用待确认。[推送](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [预约](https://spaceprogram-cn.picoxr.com/api/booking) · [FAQ](https://spaceprogram-cn.picoxr.com/#faq)
 
 ## 8. 可复现验证与交付
 
 RC3 的 core／app／Python 单测为60／137（每变体）／48，P11为57／133／46。Python覆盖备份失败恢复及原型三组点池取证。P05存储、P07／P08层级探针和产品回归见[入口](README.md)及[证据](history.md)。
 
-P09及后续开发包用例按范围备份、还原存档、Wi-Fi与普通启动，备份失败也须保全原件。P13同一PID长测58轮、1,808.39秒。P15／P16 用空白专用模拟器验候选包断网首装、续学、升级与网络还原。P14验头显和屏幕阅读器。
+开发包自 P09 按用例备份、还原存档、Wi-Fi 与普通启动，备份失败保留原件。P13 长测同 PID 58 轮、1,808.39 秒。P15／P16 在空白 AVD 验签名包首装、续学、带档升级及网络还原；RC3 长测同 PID 70 轮、1,808.392 秒。头显与屏幕阅读器归 P14。
 
 发布须留 APK、Commit ID，复核最终权限、依赖闭包、原生库与素材许可。开发Python不入包。告知与Git授权分别见THIRD_PARTY_NOTICES和AGENTS。
 
@@ -201,12 +201,12 @@ shasum -a 256 "$RC"
 
 ### P16 维护交接
 
-- **接手基线。** RC3 的 APK、完整源码提交、签名与构建回执见上节及 [RC3 版本记录](history.md#p16-t01-jdk-17-与-rc3)。本地签名包供试用，签名材料由持有人单独保管。Vibe Lab 按团队提交的源码另行构建签名。选用 [Y 系列 7 图](art/p16/selected/Y_station/)，作品字段从[投稿文案](art/p16/submission_copy_draft.md)取用。
-- **定位问题。** 课程步骤、样本与选项在 [content](app/src/main/assets/content/)，数学和判题在 [core](core/src/main/kotlin/com/lcy/spatiallearning/core/)，窗口、实验呈现和输入在 [app](app/src/main/kotlin/com/lcy/spatiallearning/)。修订后复验受影响的专题，再核对截图与入选素材。三课均可单独从中枢进入。
-- **存档和覆盖升级。** 本地存档为 schema 4，支持 v1–v3 迁移。同包名同证书可覆盖安装，已有 RC2 到 RC3 的带档升级记录。保存失败时先保留原档并重试，遇到未知版本时按界面提示退出。排查从 [ProgressRepository](app/src/main/kotlin/com/lcy/spatiallearning/data/ProgressRepository.kt) 与 [ProgressCodec](app/src/main/kotlin/com/lcy/spatiallearning/data/ProgressCodec.kt) 开始，核对进度、题目记录、KNN 参数及最近一步。
-- **验收和交付。** 开发版的构建与单测见 README，候选包签名与验包见上节，签名包回归用下方命令。P14 在头显验证坐姿、阅读、手柄／手势、性能并收集第二轮反馈。P16 由组长确认主要模型、表单字段与锁定版本，办理平台读取权限、云打包及官网确认。[开发版测试命令](README.md#开发版构建与运行) · [任务与未决条件](plan.md) · [第三方告知](THIRD_PARTY_NOTICES.md)
+- **版本与投稿。** 试用包及源码提交见[RC3 记录](history.md#p16-t01-jdk-17-与-rc3)。签名材料由持有人保管，Vibe Lab 拉取锁定源码另行签名。[Y 系列 7 图](art/p16/selected/Y_station/) · [投稿文案](art/p16/submission_copy_draft.md)
+- **定位与复验。** [课程数据](app/src/main/assets/content/)存步骤、样本和选项，[core](core/src/main/kotlin/com/lcy/spatiallearning/core/)管数学／判题，[app](app/src/main/kotlin/com/lcy/spatiallearning/)管窗口／渲染／输入。修订后从中枢复验对应课、截图与入选图。
+- **存档。** [ProgressRepository](app/src/main/kotlin/com/lcy/spatiallearning/data/ProgressRepository.kt) 管读写，[ProgressCodec](app/src/main/kotlin/com/lcy/spatiallearning/data/ProgressCodec.kt) 管编码与 v1–v3 到 schema 4 的迁移。保原档重试、未知版退出。RC2→RC3 已验同包名同证书覆盖、题目进度、KNN 参数和最近一步。
+- **交付。** 构建与单测见 [README](README.md#开发版构建与运行)，签名与验包见上节。P14 验佩戴、阅读、输入、性能与二轮反馈；P16 核模型、字段、锁版、源码读取、云打包及官网回执。[计划](plan.md) · [许可](THIRD_PARTY_NOTICES.md)
 
-**复跑签名包全流程和长测。** 在仓库根目录准备签名 APK、对应的 SHA-256 和独立空白的 PICO 模拟器。将下例的设备 ID、AVD 名称和报告路径替换为本轮实际值，各用例使用新报告目录。脚本先核 AVD 和空安装状态，再核安装后 base.apk 的摘要。它经公开界面操作产品，用例结束后还原网络并移除本轮在空白 AVD 上的测试安装。
+**复跑签名包全流程和长测。** 在仓库根目录准备 APK、SHA-256 和空白 PICO 模拟器。替换下例设备 ID、AVD 名与报告路径，每轮用新目录。脚本核 AVD、初始无此应用及安装后 base.apk 摘要，经公开界面操作产品，结束后还原网络、移除测试安装。
 
 ```sh
 RC=app/build/outputs/p15/Dimensional-Traces-0.1.1-rc3.apk

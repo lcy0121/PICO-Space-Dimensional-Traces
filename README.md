@@ -4,7 +4,7 @@
 
 转动平面看投影损失，抬升同心环找分隔平面，改近邻数或尺度看分类翻转。三课并列，面向懂坐标、向量和基本函数的初学者。
 
-维迹空间团队参加 [PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/)。用户与AI开发，同伴交付P10美术首稿。[私有仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces) · [MIT](LICENSE) · [第三方许可](THIRD_PARTY_NOTICES.md)
+维迹空间团队参加 [PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/)。用户与 AI 开发，同伴交付 P10 美术首稿及 P16 参赛素材。[私有仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces) · [MIT](LICENSE) · [第三方许可](THIRD_PARTY_NOTICES.md)
 
 ![RC2 模拟器原生中枢，黑石旁并列显示三个专题入口](media/p15-rc2-hub.png)
 
@@ -14,11 +14,11 @@
 | 显式特征映射 | 6 主线＋1 可选 | 抬升、分隔平面、原空间边界、迁移 | [抬升后，8 个样本全部符合目标](media/p15-rc2-mapping.png) |
 | 距离与 KNN | 6 主线 | 最近信标、多数票、尺度翻转、新查询点预测 | [K＝3、横轴尺度 0.50，三票投 A](media/p15-rc2-knn.png) |
 
-参赛美术已定稿为 Y「黑金观测站」。两张海报等幅展示三课，另有中枢、投影、映射和 KNN 各一张 RC2 模拟器实景详情图。[入选的 7 张图片](art/p16/selected/Y_station/) · [素材与来源](art/p16/README.md)
+参赛采用 Y「黑金观测站」：图标、并列三课的双海报、中枢及三课各一张 RC2 模拟器详情图。 [入选的 7 张图片](art/p16/selected/Y_station/) · [素材与来源](art/p16/README.md)
 
 ## 安装本地试用版 RC3
 
-向团队获取 RC3。包名 `com.lcy.spatiallearning`，versionCode 4，arm64-v8a，最低 API 35。目标 PICO OS 6.2 起，已验模拟器，头显待 P14。
+向团队获取签名 RC3。包名 `com.lcy.spatiallearning`，versionCode 4，arm64-v8a，最低 API 35。目标 PICO OS 6.2 起，头显待 P14。
 
 连接测试设备或启动专用模拟器，替换包路径和设备 ID，核对 SHA-256 `a7c9f1ea3140606c15daacfe9b18c9bce3de779f69a888f41a0992c06f4e6bf7`。
 
@@ -35,7 +35,7 @@ RC1–RC3 同用本地试用证书。已有 RC2 时用 `pico-cli app install "$R
 
 ## 使用
 
-在黑石中枢任选课「开始探索」，重开可从最近步骤或课程卡续学。上下步或目录导航，正文可滚动、翻页。左侧实验、右侧读坐标，观察与实验分别复位。
+在中枢任选课「开始探索」，重开可从最近步骤或课程卡续学。用上下步或目录导航，正文可滚动翻页。左侧实验、右侧读数，观察与实验分别复位。
 
 - **投影**　点选或按编号选样本，对照共享落点、重构与残差。数据窗列均值、中心化坐标与误差。看过PCA参考后回到手动平面再检查，反馈区分精确、近似和零方差。
 - **映射**　用预置、滑块或步进调抬升程度 t 和分隔高度 h。右板方块、球分别标出负、正类，浅框标预测正类。边界题的十字探针固定在 (2,0)。
@@ -44,13 +44,13 @@ RC1–RC3 同用本地试用证书。已有 RC2 时用 `pico-cli app install "$R
 
 「检查」才记录尝试，回顾区分独立作答与使用帮助。离线免账号，重启回中枢续最近步骤和参数。保存失败可重试，损坏原件有备份，未知版本可保留原档退出。重置实验保留档案，清空进度须确认，卸载或清数据可能移除进度。
 
-投影与映射已完成首轮试用。签名 RC3 在断网模拟器上用同一存档走完三课 23 步、通过 13 道自检。正常退出并冷启动后，三课成绩保留，可续到 KNN 回顾页。另一台模拟器连续运行 30 分 8 秒，往返三课 70 轮，未观察到崩溃或应用无响应。[RC3 实测记录](history.md#p16-t01-rc3-全流程与长测)
+投影与映射已完成首轮试用。断网模拟器上，RC3 同档走完 23 步、通过 13 题，正常退出再冷启仍可读回成绩、续至 KNN 回顾。独立模拟器长测 30 分 8 秒、70 轮，未见崩溃或无响应。 [RC3 实测记录](history.md#p16-t01-rc3-全流程与长测)
 
 PCA 分类反例已延期。头显坐姿、手势／手柄、字号与深度、屏幕阅读器和性能待 P14 实测。[正文原像素局部](media/a07-projection-reading.png) · [早期中枢](media/p12-three-topics.png) · [KNN 早期实验](media/p12-knn-scale.png) · [美术与仪器图集](media/)
 
 ## 开发版构建与运行
 
-在仓库根目录构建。RC3 用 JDK 17、Gradle Wrapper 8.13、Android SDK 35／Build Tools 35.0.0 和 Spatial SDK 6.2.8。首次解析依赖需联网。PICO CLI 0.7.0 需 Node≥20；模拟器已验 6.2.1，Editor 6.2.7、Android Studio、PDC 可选。下例单次指定本机 JDK。[工具路径](technology_stack.md) · [RC3 验证](history.md#p16-t01-jdk-17-与-rc3)
+在仓库根目录构建。RC3 使用 JDK 17、Gradle 8.13、Android SDK 35／Build Tools 35.0.0、Spatial SDK 6.2.8。首次解析依赖需联网。PICO CLI 0.7.0 需 Node≥20。模拟器已验 6.2.1；Editor 6.2.7、Android Studio、PDC 可选。下例单次指定本机 JDK。 [工具路径](technology_stack.md) · [RC3 验证](history.md#p16-t01-jdk-17-与-rc3)
 
 ```sh
 JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
@@ -73,7 +73,7 @@ pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 
 ## 验证
 
-模拟器脚本通用格式为 `python3 tools/脚本名 --device 设备ID --out 独立报告目录`。P13 需选择用例，P15、P16 的签名包测试另传候选参数。
+模拟器用例传 `--device 设备ID --out 独立报告目录`。P13 另选用例，P15、P16 另传候选参数。
 
 | 脚本 | 设备验证内容 |
 | --- | --- |

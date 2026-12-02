@@ -1,6 +1,6 @@
 # 维迹 / Dimensional Traces Implementation Plan（开发计划）
 
-> 已验T项保留结论，提交及行号定位原步骤、产出与验收。[5b93144](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md) · [ebb6fbe](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/ebb6fbe64f0a877ac26fad22576c27e5bb725369/plan.md) · [5a2ba3e](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5a2ba3e5fc8d5821db8c3330a021da4dd2384f91/plan.md)。待办保留全文，按编号用 `superpowers:executing-plans` 推进。[分支与授权](AGENTS.md)
+> 已验T项留结论，原步骤、产出及验收按行号查 [5b93144](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/plan.md)、[ebb6fbe](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/ebb6fbe64f0a877ac26fad22576c27e5bb725369/plan.md)、[5a2ba3e](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5a2ba3e5fc8d5821db8c3330a021da4dd2384f91/plan.md)。待办保留全文，按编号用 `superpowers:executing-plans` 推进。[分支与授权](AGENTS.md)
 
 ## [x] 1. 产品内容与开发工具
 
@@ -8,7 +8,7 @@
 
 ### [x] 1.1 状态与维护约定
 
-P01–P16、A00及各T项永久保号，返工复用固定分支。第1、2、20节常驻，按所选范围的验收证据勾选。延期同步入口和README，证据归[历史](history.md)。
+P01–P16、A00及各T项永久保号，返工用原分支。第1、2、20节常驻，按所选范围的验收证据勾选。延期同步入口和README，证据归[历史](history.md)。
 
 ### [x] 1.2 全局约束与优先顺序
 
@@ -22,8 +22,8 @@ P01–P16、A00及各T项永久保号，返工复用固定分支。第1、2、20
 
 | P项／A项 | 固定工作分支 | 前置／允许提前准备 |
 | --- | --- | --- |
-| P01 基线 | `phase/p01-foundation` | 已完成；原分支已收拢P01全部历史 |
-| P02 工具与工程 | `phase/p02-toolchain` | P01；原分支已收拢P02修订成果 |
+| P01 基线 | `phase/p01-foundation` | 已完成，原分支收拢P01历史 |
+| P02 工具与工程 | `phase/p02-toolchain` | P01，原分支收拢P02修订 |
 | P03 原生能力验证 | `phase/p03-native-proof` | P02；视觉和输入高风险先过门 |
 | P04 数学与判定基础 | `phase/p04-math` | 依赖P03；数学规格、手算案例可提前 |
 | P05 内容、状态与存档 | `phase/p05-learning-state` | 依赖P04；原创学习脚本与练习草案可提前 |
@@ -36,13 +36,13 @@ P01–P16、A00及各T项永久保号，返工复用固定分支。第1、2、20
 | P12 距离／KNN 主专题与进阶范围 | `phase/p12-extensions` | P11；核心问题优先修复 |
 | P13 全链路回归 | `phase/p13-hardening` | P12 的实际范围确定 |
 | P14 真机与第二轮试用 | `phase/p14-device-validation` | 核心原生版本＋免费渠道；可从P01找渠道，得设备即测 |
-| P15 发布候选 | `phase/p15-release-candidate` | P13；RC2已在模拟器验收，P14真机结果另记，改包后重签复验 |
+| P15 发布候选 | `phase/p15-release-candidate` | P13；RC2 已验，后续 RC3 见 P16。P14 真机改包后重签复验 |
 | P16 参赛交付与维护基线 | `phase/p16-submission` | P15；外部上传／push 等另获具体授权 |
 | A00 辅助问题 | 每T项独立，见第19节 | 可在发现问题的P分支登记，在该T项固定分支处理 |
 
-P01–P16、A00-T01–T08均有固定分支。新建与同步见AGENTS第3节。
+P01–P16、A00-T01–T08均有固定分支，新建与同步见AGENTS第3节。
 
-体验、反馈、试用与账号操作原排约42小时。[逐周分配](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/6d16a59ce53f540d408d53fb8cc6ce0f93ec7bdc/plan.md#L45)。进度偏离时按第1.2节裁剪，保留稳定性与交付缓冲。
+体验、反馈、试用及账号操作原排约42小时。进度偏离按1.2节裁剪，保留稳定性和交付缓冲。[逐周分配](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/6d16a59ce53f540d408d53fb8cc6ce0f93ec7bdc/plan.md#L45)
 
 ### [x] 1.4 文件边界与验证入口
 
@@ -62,9 +62,9 @@ P01–P16、A00-T01–T08均有固定分支。新建与同步见AGENTS第3节。
 
 ## [ ] 2. 下一批待办
 
-54个T项已验48、待办6。P01–P13、P15及A00已完成。模拟器已验 P13 离线长测、A00-T08 视听反馈、RC1–RC3 首装及相邻候选带档升级。签名 RC3 另已走完三课 23 步、13 题，完成 30 分钟长测。
+54 个 T 项已验 48、待办 6。P01–P13、P15、A00 已完。模拟器已验 P13 离线长测、A00-T08 视听反馈、RC1–RC3 首装及相邻带档升级、RC3 三课 23 步 13 题及 30 分钟长测。
 
-- [ ] **P16-T01** `phase/p16-submission`。JDK 17、签名 RC3 全流程和 Y 系列 7 张入选图已核，投稿文案与维护交接已备。待组长核实主要模型、特性标签，锁定版本并确认平台可读取对应源码。
+- [ ] **P16-T01** `phase/p16-submission`。JDK 17、签名 RC3、Y 系列 7 图、文案与交接已备。待组长核模型和特性标签、锁版、确认源码可读，再办 T02 投稿及 T03 最终交接。
 - [ ] **P14-T01** `phase/p14-device-validation`。首选上海，待预约开放与兼容设备时段。取得设备做T02，T03试用人选待定。
 
 ## [x] 3. P01 — 文档和本地版本基线
@@ -197,7 +197,7 @@ Git、七文档、赛程与设备渠道可追溯。借机由 P14 跟进，线下
 
 ## [x] 11. P09 — 叙事、线索与自由学习
 
-档案可逐步揭示，两门课始终自由进入。
+P09 验收时两课均可自由进入，档案逐步揭示。
 
 ### [x] P09-T01 — 最小叙事脚本与档案
 
@@ -279,7 +279,7 @@ P11 基线及 P12 三项原步骤见 `git show d73d61b:plan.md`。
 
 `phase/p14-device-validation` 等待免费真机渠道。取得设备即可验关键风险，可早于 P13。
 
-京沪穗工区调试时间待公告，12月1日复核预约接口仍为 `open=false`。FAQ另列入围后申请。本队免费时段、机型和 OS／SDK 待定。[11月26日推送](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [预约](https://spaceprogram-cn.picoxr.com/api/booking) · [FAQ](https://spaceprogram-cn.picoxr.com/#faq)
+京沪穗工区时段待公告，12月2日预约接口仍为 `open=false`。FAQ另列入围后申请。本队免费时段、机型和 OS／SDK 待定。 [11月26日推送](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [预约](https://spaceprogram-cn.picoxr.com/api/booking) · [FAQ](https://spaceprogram-cn.picoxr.com/#faq)
 
 ### [ ] P14-T01 — 兼容设备与测试准备
 
@@ -315,7 +315,7 @@ P11 基线及 P12 三项原步骤见 `git show d73d61b:plan.md`。
 
 ## [x] 17. P15 — 发布候选与用户文档
 
-P15 固定分支分别从 `d63bb1e`、`22b0fa6` 干净构建 RC1、RC2，同一本地证书签名并验首装、带档升级。P14 负责真机与二轮，改包后重签复验。[RC1](history.md#p15-本地发布候选-rc1) · [RC2](history.md#p15-本地发布候选-rc2) · [原步骤与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/96012419623c97d6bffa776939f92cc10e9dc1a3/plan.md#L320-L348)
+P15 从 `d63bb1e`、`22b0fa6` 干净构建 RC1、RC2，同证书签名并验首装、带档升级。P14 验头显与二轮，改包后重签复验。 [RC1](history.md#p15-本地发布候选-rc1) · [RC2](history.md#p15-本地发布候选-rc2) · [原步骤与验收](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/96012419623c97d6bffa776939f92cc10e9dc1a3/plan.md#L320-L348)
 
 ### [x] P15-T01 — 发布依赖与资源告知
 
@@ -339,7 +339,7 @@ P15 固定分支分别从 `d63bb1e`、`22b0fa6` 干净构建 RC1、RC2，同一�
 
 分支：`phase/p16-submission`。前置：P15 产物；对外动作均按具体授权执行。
 
-用户已确认，若入围，将亲自赴北京参加线下决赛，决赛差旅费不设预算上限。产品开发与资源采购沿用零新增预算。[A00-T02 决定记录](history.md#a00-t02-线下参赛决定)
+若入围，用户赴北京线下决赛，差旅不限预算；产品开发与资源采购仍零新增预算。 [A00-T02 决定记录](history.md#a00-t02-线下参赛决定)
 
 ### [ ] P16-T01 — 私有仓库与提交清单
 
