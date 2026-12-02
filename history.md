@@ -149,7 +149,7 @@ RC2 第二轮审计以 `b703215` 固定原稿，核251个文件、54个任务及
 
 ### P16-T01 六套参赛美术候选
 
-2026-12-01，按用户要求将 A–F 六套候选纳入本地 `phase/p16-submission` 分支。每套含图标、两种海报和一张详情图。入库时逐张解码，与原候选比对字节、SHA-256、JPEG 格式、尺寸和体积，24/24 通过，最大 1,099,091 字节。B、D、E、F 使用 RC1 模拟器截图，D 使用与 RC1 启动矢量一致的图标。原始截图复用 `media/` 文件；P16-T01 的最终选稿与投稿仍待办理。[六套总览](art/p16/previews/overview.png) · [成品清单](art/p16/candidates/MANIFEST.txt) · [素材来源](art/p16/source/SOURCES.sha256)
+2026-12-01，按用户要求将 A–F 六套候选纳入本地 `phase/p16-submission` 分支。每套含图标、两种海报和一张详情图。入库时逐张解码，与原候选比对字节、SHA-256、JPEG 格式、尺寸和体积，24/24 通过，最大 1,099,091 字节。B、D、E、F 使用 RC1 模拟器截图，D 使用与 RC1 启动矢量一致的图标。原始截图复用 `media/` 文件；P16-T01 的最终选稿与投稿仍待办理。[当时六套总览](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/3263d2e5016b30b3f4ab19221d2cec2cbe466b3a/art/p16/previews/overview.png) · [当时成品清单](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/3263d2e5016b30b3f4ab19221d2cec2cbe466b3a/art/p16/candidates/MANIFEST.txt) · [素材来源](art/p16/source/SOURCES.sha256)
 
 在临时目录从仓库内的脚本、无损图标与四张 RC1 原图重跑六套生成器，24 张输出通过规格校验，清单和三张预览均可生成。本机用思源字体，D–F 的 12 张与入库原件逐字节相同。A–C 保留使用 Noto CJK 排版的原件。
 
@@ -159,6 +159,12 @@ RC2 第二轮审计以 `b703215` 固定原稿，核251个文件、54个任务及
 
 2026-12-02，两版沿用 C 的三课海报构图、F 的三近邻图标及 B 的四个主题。两张图标导出后均已核对，加号与最右方块的中心水平对齐。X 改用紫绿配色，Y 的两张海报沿用 C 的原文件。每个主题独立成图，使用同一组 RC2 模拟器截图，完整画面以 1920×1080 原像素展示。两版共 14 张 JPEG，正式选稿待核对参赛版本。[并排对照](art/p16/previews/overview_XY.png)
 
+### P16-T01 Y 系列定稿
+
+2026-12-02 用户选定 Y「黑金观测站」。经本次授权，本地 P16 从 `7efc563` 快进到同伴提交 `fd373eb`。Y 的图标、两张海报及中枢、投影、映射、KNN 四张详情图移入 [selected/Y_station](art/p16/selected/Y_station/)，A–F 与 X 移入 [archive](art/p16/archive/)。分别核对 7、31 张 JPEG 的文件名、字节、尺寸与 SHA-256，38 张与同伴原稿逐一相同。[入选清单](art/p16/selected/MANIFEST.txt) · [归档清单](art/p16/archive/MANIFEST.txt)
+
+对照来源清单里的四张 RC2 PNG 与已验签名 RC3 的 `fresh/{hub,projection,mapping,knn}.png`。中枢、映射、KNN 的文件摘要均相同。投影图的 1920×1080 原生画面中，64 个像素的 RGB 值有差异，两版均为八个样本、四个落点。详情图保留原始 RC2 模拟器标注。正式投稿前复核锁定版本及平台字段。[RC3 验证](#p16-t01-jdk-17-与-rc3)
+
 ## 下一步
 
-上海调试时段落实后带 RC3 验佩戴、输入、可读性及帧时间，再按已确认人选安排第二轮三课试用。提交素材由同伴准备。若真机修订影响产品，须按新源码重签复验并同步候选版本记录。
+上海调试时段落实后带 RC3 验佩戴、输入、可读性及帧时间，再按已确认人选安排第二轮三课试用。Y 系列已定稿，投稿文案与最终 Commit ID 待确认。若真机修订影响产品，须按新源码重签复验并同步候选版本记录。

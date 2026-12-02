@@ -6,9 +6,10 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MEDIA = Path(ROOT).parents[1] / 'media'
-OUT = os.path.join(ROOT, 'candidates')
+from assets import ROOT, SPEC, NAMES, series_dir
+
+MEDIA = ROOT.parents[1] / 'media'
+
 def cjk_faces():
     configured = os.environ.get('DT_CJK_FONT_DIR')
     folders = [Path(configured)] if configured else [
@@ -24,11 +25,6 @@ def cjk_faces():
 
 
 SERIF_B, SERIF_R, SANS_B, SANS_R = cjk_faces()
-# P16-T01 platform spec: kind -> (width, height, max bytes). Limits use decimal MB, stricter than MiB.
-SPEC = {'icon': (1024, 1024, 4_000_000), 'wide': (2560, 1440, 5_000_000),
-        'square': (1024, 1024, 5_000_000), 'detail': (2560, 1440, 5_000_000)}
-NAMES = {'icon': 'icon_1024.jpg', 'wide': 'poster_wide_2560x1440.jpg',
-         'square': 'poster_square_1024.jpg', 'detail': 'detail_01_2560x1440.jpg'}
 # colours copied from P10 palette.json so the art matches the accepted black-gold scene
 C = dict(backdrop=(4, 6, 11), stone=(36, 45, 60), plinth=(19, 24, 33), warm=(255, 168, 74),
          sample=(76, 212, 242), selected=(255, 255, 212), pale=(255, 245, 184), frame=(97, 145, 184),
@@ -87,7 +83,7 @@ def export(img, cand, kind, name=None):
     '''Check the size against SPEC, then save a JPEG that fits the byte limit. Returns (path, bytes, quality).'''
     w, h, limit = SPEC[kind]
     assert img.size == (w, h), (kind, img.size)
-    d = os.path.join(OUT, cand)
+    d = series_dir(cand)
     os.makedirs(d, exist_ok=True)
     p = os.path.join(d, name or NAMES[kind])
     for q in (95, 92, 88, 84, 80, 74):

@@ -65,7 +65,7 @@ RC1 至 RC3 的唯一原生库 `libandroidx.graphics.path.so` 与 AndroidX Graph
 
 界面用PICO OS系统字体，APK不带字体。
 
-P16 参赛美术候选单独保存在 `art/p16/`。A–F 采用项目原创插画、课程数据和 RC1 模拟器截图，D 沿用 P10 启动矢量。X、Y 复用 C 的海报构图和 F 的图标造型，四张详情图分别取自中枢和三课的 RC2 模拟器截图。A–C 用 Noto Sans/Serif CJK，D–F 及 X、Y 的新增排版用思源黑体和思源宋体简中版。上述字体采用 SIL OFL 1.1。Y 的海报沿用 C 原件。仓库收录字形已栅格化的图片，字体仅用于开发端排版。这批素材独立于 APK。[素材与来源](art/p16/README.md) · [Noto CJK](https://github.com/notofonts/noto-cjk) · [思源黑体](https://github.com/adobe-fonts/source-han-sans) · [思源宋体](https://github.com/adobe-fonts/source-han-serif)
+P16 定稿采用 [Y 系列 7 图](art/p16/selected/Y_station/)，A–F 和 X 保存在[落选归档](art/p16/archive/)。A–F 采用项目原创插画、课程数据和 RC1 模拟器截图，D 沿用 P10 启动矢量。X、Y 复用 C 的海报构图和 F 的图标造型，四张详情图分别取自中枢和三课的 RC2 模拟器截图。A–C 用 Noto Sans/Serif CJK，D–F 及 X、Y 的新增排版用思源黑体和思源宋体简中版。上述字体采用 SIL OFL 1.1。Y 的海报沿用 C 原件。仓库收录字形已栅格化的图片，字体仅用于开发端排版。这批素材独立于 APK。[素材与来源](art/p16/README.md) · [Noto CJK](https://github.com/notofonts/noto-cjk) · [思源黑体](https://github.com/adobe-fonts/source-han-sans) · [思源宋体](https://github.com/adobe-fonts/source-han-serif)
 
 环境音 station 由项目合成。23段普通话讲解按步骤ID命名，由 `tools/generate_station_audio.py` 使用 [eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/) 朗读原创课文，FFmpeg编码AAC；引擎适用其GPL，项目文本及输出按MIT分发。[输出权利说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)
 

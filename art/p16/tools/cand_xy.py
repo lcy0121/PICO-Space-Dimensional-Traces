@@ -1,6 +1,5 @@
 """X and Y share C's poster compositions, F's icon and four native RC2 frames."""
 import os
-from pathlib import Path
 from shutil import copyfile
 import sys
 from typing import NamedTuple
@@ -10,7 +9,8 @@ from PIL import Image, ImageColor, ImageDraw
 
 from cand_c import POSTER, c_square, c_wide
 from cand_f import f_icon
-from common import MEDIA, NAMES, OUT, SANS_B, SANS_R, SERIF_B, export
+from assets import NAMES, series_dir
+from common import MEDIA, SANS_B, SANS_R, SERIF_B, export
 from press import rule, title
 
 
@@ -92,7 +92,7 @@ def render(name, palette):
     for kind, draw in [('square', c_square), ('wide', c_wide)]:
         if name == 'Y_station':
             # C already uses the project palette. Keep its original typography and JPEG bytes.
-            copyfile(Path(OUT) / 'C_geometry' / NAMES[kind], Path(OUT) / name / NAMES[kind])
+            copyfile(series_dir('C_geometry') / NAMES[kind], series_dir(name) / NAMES[kind])
         else:
             print(export(draw(palette), name, kind))
     for index, case in enumerate(CASES, start=1):

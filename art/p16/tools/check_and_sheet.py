@@ -1,49 +1,63 @@
-'''Check P16 image formats, dimensions and file sizes, then write the manifest and previews.'''
+'''Validate the selected and archived artwork. By default also refresh manifests and previews.'''
+import argparse
 import hashlib
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw
-from common import ROOT, OUT, SPEC, NAMES, C, font, SANS_B, text
+from assets import ARCHIVED, SELECTED, ROOT, SPEC, NAMES, series_dir
 
-CANDS = sorted(d for d in os.listdir(OUT) if os.path.isdir(os.path.join(OUT, d)))
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--check', action='store_true', help='verify the two saved manifests without writing files')
+args = parser.parse_args()
 pair = {'X_neon': 'X   电光紫与荧光青柠', 'Y_station': 'Y   黑金观测站'}
-required = {'A_monolith', 'B_observatory', 'C_geometry', 'D_orbital', 'E_projection', 'F_signal'} | pair.keys()
-missing = required.difference(CANDS)
-if missing:
-    sys.exit('Missing candidate directories: ' + ', '.join(sorted(missing)))
-PRE = os.path.join(ROOT, 'previews')
-os.makedirs(PRE, exist_ok=True)
+CANDS = [*ARCHIVED, SELECTED]
 
 
-def path(c, kind):
-    return os.path.join(OUT, c, NAMES[kind])
+def path(series, kind):
+    return series_dir(series) / NAMES[kind]
 
 
-ok, manifest = True, []
-for c in CANDS:
+def rows_for(series):
+    folder = series_dir(series)
     files = list(NAMES.items())
-    if c in pair:
+    if series in pair:
         files.extend(('detail', f'detail_{i:02d}_2560x1440.jpg') for i in range(2, 5))
+    if {p.name for p in folder.iterdir()} != {name for _, name in files}:
+        sys.exit(f'Unexpected or missing artwork in {folder}')
     for kind, filename in files:
-        p = os.path.join(OUT, c, filename)
-        if not os.path.exists(p):
-            print('MISSING', c, kind)
-            ok = False
-            continue
-        w, h, lim = SPEC[kind]
-        size = os.path.getsize(p)
-        with Image.open(p) as im:
-            im.load()
-            good = im.format == 'JPEG' and im.size == (w, h) and size <= lim
-            ok = ok and good
-            print('%-14s %-28s %s %dx%d %9d B (limit %d) %s' % (c, filename, im.format, im.width, im.height, size, lim, 'OK' if good else 'FAIL'))
-        with open(p, 'rb') as source:
-            digest = hashlib.sha256(source.read()).hexdigest()
-        manifest.append('%s  %s/%s  %dx%d  %d' % (digest, c, filename, w, h, size))
-if not ok:
-    sys.exit(1)
-open(os.path.join(OUT, 'MANIFEST.txt'), 'w').write('\n'.join(manifest) + '\n')
+        asset = folder / filename
+        w, h, limit = SPEC[kind]
+        size = asset.stat().st_size
+        with Image.open(asset) as image:
+            image.load()
+            if image.format != 'JPEG' or image.size != (w, h) or size > limit:
+                sys.exit(f'Invalid JPEG dimensions, format or size: {asset}')
+        digest = hashlib.sha256(asset.read_bytes()).hexdigest()
+        yield f'{digest}  {series}/{filename}  {w}x{h}  {size}'
+
+
+manifests = {}
+for group, series_names in [('selected', (SELECTED,)), ('archive', ARCHIVED)]:
+    folder = ROOT / group
+    if {p.name for p in folder.iterdir() if p.name != 'MANIFEST.txt'} != set(series_names):
+        sys.exit(f'Unexpected or missing series in {folder}')
+    rows = [row for series in series_names for row in rows_for(series)]
+    manifests[folder / 'MANIFEST.txt'] = '\n'.join(rows) + '\n'
+    print(f'{group}: {len(rows)} JPEGs')
+
+if args.check:
+    for manifest, contents in manifests.items():
+        if not manifest.is_file() or manifest.read_text() != contents:
+            sys.exit(f'Manifest mismatch: {manifest}')
+    sys.exit(0)
+
+from common import C, font, SANS_B, text
+
+for manifest, contents in manifests.items():
+    manifest.write_text(contents)
+PRE = ROOT / 'previews'
+PRE.mkdir(exist_ok=True)
 
 # sheet 1: every asset side by side, one row per candidate
 cell = {'icon': (360, 360), 'square': (360, 360), 'wide': (640, 360), 'detail': (640, 360)}
@@ -95,7 +109,7 @@ for col, (candidate, label) in enumerate(pair.items()):
         groups.append((f'detail_{i+1:02d}_2560x1440.jpg', topic,
                        (i % 2) * 432, 432 + (i // 2) * 278, (416, 234)))
     for filename, caption, left, top, size in groups:
-        with Image.open(os.path.join(OUT, candidate, filename)) as source:
+        with Image.open(series_dir(candidate) / filename) as source:
             comparison.paste(source.resize(size, Image.Resampling.LANCZOS), (x + left, top))
         text(comparison, (x + left, top + size[1] + 8), caption, font(SANS_B, 21), '#dddde5')
 comparison.save(os.path.join(PRE, 'overview_XY.png'))
