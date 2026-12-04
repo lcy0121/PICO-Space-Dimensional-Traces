@@ -175,6 +175,10 @@ JDK 17 离线强制重跑 core 60、app debug 137 项，JUnit XML 零失败、�
 
 原稿及测试提交 `a00b103`，逐件核对314个跟踪文件。JDK 17 干净构建、两变体依赖与许可、11件模型重导、RC1–RC3 签名与安装回执、RC3 全流程和70轮样本、美术两份清单与12份来源均已对照。54个T项仍为48已验、6项待办。12月2日官方预约仍关闭，规则 PDF 与前次核验逐字节相同。用户授权本次提交后合入 main、推送私有 origin。
 
+## 12-04 · P16-T01 源码仓库公开
+
+用户授权将 [GitHub 仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)由私有改为公开。已用管理员账号执行 `gh repo edit lcy0121/PICO-Space-Dimensional-Traces --visibility public --accept-visibility-change-consequences`，读回 PUBLIC。匿名读取 main 当时提交 `f270feb` 的 LICENSE 及 RC3 产品提交 `cecf52a` 的 app 构建配置，均与本地 Git 对象逐字节一致。Vibe Lab 投稿按公开仓库填写。
+
 ## 下一步
 
 上海调试时段落实后带 RC3 验佩戴、输入、可读性及帧时间，第二轮三课试用人选待定。Y 系列和投稿文案已备。组长还需核实主要模型及特性标签、锁定参赛源码与版本，办理 Vibe Lab 云打包及官网确认。若真机修订影响产品，按新源码重签复验并同步候选版本记录。

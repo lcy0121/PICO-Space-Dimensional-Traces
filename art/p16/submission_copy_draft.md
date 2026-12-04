@@ -12,7 +12,7 @@
 | AI IDE / 创作工具 | Codex。使用 CLI 的贡献对应表单的「Codex CLI」，仅使用桌面端时可用「其他」填写 Codex。主要 AI 模型由组长向贡献者核实后填写。 |
 | 版本名称、版本码 | 0.1.1-rc3，4 |
 | 包名、运行条件 | `com.lcy.spatiallearning`，arm64-v8a，最低 Android API 35，核心体验离线免账号 |
-| 代码及版本 | 私有仓库 `https://github.com/lcy0121/PICO-Space-Dimensional-Traces`。当前 RC3 构建提交 `cecf52a9dc4ed25af7d5e9437f8ae5c4c984ebec`。若锁定此包，填写此完整提交。 |
+| 代码及版本 | 公开仓库 `https://github.com/lcy0121/PICO-Space-Dimensional-Traces`。当前 RC3 构建提交 `cecf52a9dc4ed25af7d5e9437f8ae5c4c984ebec`。若锁定此包，填写此完整提交。 |
 | 入选素材 | [Y「黑金观测站」7 张 JPEG](selected/Y_station/)，包括图标、方形与宽幅海报、中枢与三课详情各一张。四幅实景来源为 RC2 模拟器，与 RC3 首装画面已核对。 |
 
 团队确认《维迹》在本届赛期从零原创。此前无平台上架、PICO 收录或其他赛事获奖记录。RC1、RC2、RC3 是本届开发期间的内部候选版本。[素材清单](selected/MANIFEST.txt) · [平台字段说明](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
@@ -49,4 +49,4 @@
 
 团队使用 Codex 辅助软件开发与验证，同伴交付观测站美术首稿及参赛素材。入选 Y 系列用三近邻信标作图标，两张海报并列展示三课。四张详情图分别保留中枢与三课的完整模拟器画面及同帧局部。[素材来源](source/SOURCES.sha256)
 
-组长在投稿时填写报名联系人与核实后的主要模型，确认所用 Codex 入口、必选特性标签、锁定版本和图片来源。Vibe Lab 通过仅限本仓库的只读 Deploy Key 拉取指定源码，并在云端构建和签名。平台上传成功后，由组长在赛事官网按报名手机号、作品名、仓库地址及实际 Vibe Lab 状态完成确认，分别留存回执。[项目交付计划](../../plan.md) · [发布指南](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
+组长在投稿时填写报名联系人与核实后的主要模型，确认所用 Codex 入口、必选特性标签、锁定版本和图片来源。在 Vibe Lab 表单选择「公开仓库」，填入仓库地址与完整构建提交，由平台拉取、云端构建和签名。平台上传成功后，由组长在赛事官网按报名手机号、作品名、仓库地址及实际 Vibe Lab 状态完成确认，分别留存回执。[项目交付计划](../../plan.md) · [发布指南](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
