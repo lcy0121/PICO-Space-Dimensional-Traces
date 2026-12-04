@@ -64,7 +64,7 @@ P01–P16、A00-T01–T08 均有固定分支，建分支与同步见 AGENTS 第3
 
 54个T项已验48、待办6。P01–P13、P15、A00完成。模拟器已验 P13 离线长测、A00-T08 视听反馈、RC1–RC3 首装与相邻升级保档，以及 RC3 三课23步13题及30分钟长测。
 
-- [ ] **P16-T01** `phase/p16-submission`。本轮锁定 RC3、模型、标签和 Y 系列素材。T02 云草稿已保存，待参赛账号确认协议后送审，再由组长办官网确认；T03 最终交接。
+- [ ] **P16-T01** `phase/p16-submission`。本轮锁定 RC3、模型、标签和 Y 系列素材。T02 已于 12 月 4 日送审，待取平台审核结果、由组长办官网确认；T03 最终交接。
 - [ ] **P14-T01** `phase/p14-device-validation`。上海预约获批，待核设备与现场条件。到场做 T02，T03 人选待定。
 
 ## [x] 3. P01 — 文档和本地版本基线
@@ -363,7 +363,8 @@ P15 从 `d63bb1e`、`22b0fa6` 干净构建 RC1、RC2，同证书签名并验首�
 
 - [ ] 每次 push、merge 或等价操作先列明一条具体命令及目标，获得本次授权后只执行这一条；失败不自动重试。
 - [x] 用户已授权中国区 PICO CLI 投稿 RC3，已完成账号登录、建立云草稿和保存作品资料。[草稿记录](history.md#12-04--p16-t02-公开历史路径清理与-rc3-投稿准备)
-- [ ] 参赛账号确认草稿协议后用 CLI 送审，保存提交回执，跟踪云端构建、统一签名及人工审核结果。[创作者平台](https://developer-cn.picoxr.com/vibelab/myapp) · [打包要求](https://developer-cn.picoxr.com/document/distribute/pico-vibelab-requirements/)
+- [x] 参赛账号确认协议，补上队友署名并读回核对。12 月 4 日 15:58（北京时间），中国区 PICO CLI 将 RC3 提交审核，已留存送审回执。[送审记录](history.md#12-04--p16-t02-公开历史路径清理与-rc3-投稿准备)
+- [ ] 跟踪云端构建、统一签名及人工审核结果。送审后首次读回为云端打包校验中。[创作者平台](https://developer-cn.picoxr.com/vibelab/myapp) · [打包要求](https://developer-cn.picoxr.com/document/distribute/pico-vibelab-requirements/)
 - [ ] 上传成功后，每队仅需组长到[赛事官网](https://spaceprogram-cn.picoxr.com/)点「提交作品」，用报名时的 11 位手机号、作品名称、对应 GitHub 仓库链接填写确认表，并据实选择「是否均已 VibeLab」。保存官网确认结果。
 - [ ] 截止前更新同一作品的 Vibe Lab 原条目，免重复官网确认。仅改展示信息沿用仓库与提交；更新代码须在同仓库填写新的完整 Commit ID 和不同的版本名称，重新打包、审核。多作品分别确认，重名或复用同一 GitHub 链接会覆盖先前提交。对照两处回执、截止时有效安装包、Commit ID 和材料；截止后补正遵循主办方通知。
 
