@@ -1,6 +1,6 @@
 # 技术栈与开发工具
 
-2026-12-02。namespace／applicationId 均为 `com.lcy.spatiallearning`。 [设计](design.md) · [计划](plan.md) · [验收](history.md)
+2026-12-04。namespace／applicationId 均为 `com.lcy.spatiallearning`。 [设计](design.md) · [计划](plan.md) · [验收](history.md)
 
 ## 1. 总体路线与边界
 
@@ -49,7 +49,7 @@ versionCode 4 对应 `0.1.1-dev`／`0.1.1-rc3`；3 对应 A00-T08、`0.1.1-previ
 
 ### 4.2 CLI 0.7 的可选工具
 
-CLI 0.7长任务为可选编排；Three.js迁移面向已有WebGL源，SGS为在线模型制作。当前课程离线，无这三项运行时依赖。
+CLI 0.7 长任务可选；Three.js 迁移需已有 WebGL 源，SGS 用于在线制模。离线课程运行时均不依赖。
 
 ## 5. 当前代码结构与入口
 
@@ -63,7 +63,7 @@ CLI 0.7长任务为可选编排；Three.js迁移面向已有WebGL源，SGS为在
 | `app/src/test/`、`app/src/androidTest/` | 内容／状态／存储／输入及呈现测试；设备探针P05StorageProbe、P07HierarchyProbe。 |
 | `tools/` | 数学参考、模型／音频生成，P03、P05–P10、P12–P13、窗口布局及 A00 空间契约／同名控件回归。P15 核许可、首装及升级，P16 核签名包全程与长测。 |
 
-LaunchActivity是启动壳，SpatialApplication.onCreate调用 `launch(::mainApp)`。IO协程初始化共享学习服务与输入队列，DefaultStage经LearningAccess显示中枢或课程。Full（style=3）保留immersion及上下限100。Stage复用主内容、两标题、结果四个附件。Main声明INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、DISTANCE_DATA、ARCHIVE七窗。
+LaunchActivity 启动，SpatialApplication.onCreate 调用 `launch(::mainApp)`。IO 协程初始化共享学习服务与输入队列，DefaultStage 经 LearningAccess 呈现中枢或课程。Full（style=3）保留 immersion、上下限100。Stage 复用主内容、两标题、结果四附件；Main 声明 INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、DISTANCE_DATA、ARCHIVE 七窗。
 
 SceneArt异步载入11个GLB。站体16图元／4张嵌图，控制台、黑石、底座各1／2，观察腔、坐标仪各2／3，三件中枢标记和两块铭牌各1／2。入课隐藏黑石、底座和中枢标记，站体在实验区后。石体和观察衬板待模型就绪切换；原生实体处理数据及点选。双导轨主网格0.2m、边尺0.05m，CoordinateCursor分批建两条虚线和两个指针跟随所查样本。共用LessonStageLayout锚点，左右铭牌480×108、640×108dp。
 
@@ -101,7 +101,7 @@ FeatureMapping 的 `lift`、`classify`、`boundary` 共用 t(x²+y²)。t∈[0,1
 
 ### 6.4 P05内容、学习状态与存档
 
-ContentRepository加载四份schema 1 JSON，校验ID、引用、维度、参数、题型、数据与答案，失败抛出可定位的ContentException。三课共7组数据、23步、13题，每题两级提示。两条课程线索关联archive.json的两份档案（6.8）。
+ContentRepository 加载四份 schema 1 JSON，校验 ID、引用、维度、参数、题型、数据与答案，失败抛出可定位的 ContentException。三课共7组数据、23步、13题，各两级提示。两条线索关联 archive.json 的两份档案（6.8）。
 
 LearningReducer调用core。仅Check判题。重叠题用零基索引选四对共享落点之一。Retry清选择，保留帮助和成绩。ResetExperiment还原当前步参数、清反馈和临时查看，ClearAll清进度。Observe／ResetObservation只改视图，不增revision。
 
@@ -163,7 +163,7 @@ SDK 6.2.8按宿主根x/y线性换算公开边界。正式场景用公开scale3D(
 
 ### 6.11 A00-T08 选样与反馈
 
-坐标板共用 `CoordinateCursor` 的四个开角。实验实体按当前帧提供静态几何；可选亮点复用一个无碰撞体，取自所查点的投影残差、映射高度或按实际距离排序的K条线段。路径切换、减少动态和销毁会取消进行中的轨迹。声音按三类事件派发，经现有音量、生命周期及旁白优先规则播放；开发期的Earshot工具不进入Gradle依赖。
+坐标板复用 CoordinateCursor 四个开角。实验实体每帧提供静态几何；亮点复用一个无碰撞体，沿当前样本残差、抬升高度或按距离排序的 K 条线段移动。切路径、开启减少动态或销毁时取消轨迹。三类声音沿用音量、生命周期和旁白优先规则。Earshot 仅供开发。
 
 ## 7. 原生能力与验证边界
 
@@ -171,7 +171,7 @@ SDK 6.2.8按宿主根x/y线性换算公开边界。正式场景用公开scale3D(
 
 解绑材质复用前以toGlobal持有，owner销毁后close。P07的2→1→8→1高亮曾触发closed UnlitMaterial，修复后复验。P08用InitializationCleanup清理未绑定资源，协议测试与原生内存测量分列。池与静态网格均分批构造。
 
-P14 首选上海。11月26日推送称京沪穗工区时段另行公布，12月2日预约接口仍为 `open=false`。FAQ另列入围后申请。机型、OS／SDK、安装与日志权限、时段及费用待确认。[推送](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [预约](https://spaceprogram-cn.picoxr.com/api/booking) · [FAQ](https://spaceprogram-cn.picoxr.com/#faq)
+上海真机预约已获批。到场核机型、OS／SDK、安装与日志权限及费用；记录条件后再测。[官方预约说明](https://spaceprogram-cn.picoxr.com/#faq) · [现场执行单](history.md#p14-真机现场执行单)
 
 ## 8. 可复现验证与交付
 
@@ -179,7 +179,7 @@ RC3 的 core／app／Python 单测为60／137（每变体）／48，P11为57／1
 
 开发包自 P09 按用例备份、还原存档、Wi-Fi 与普通启动，备份失败保留原件。P13 长测同 PID 58 轮、1,808.39 秒。P15／P16 在空白 AVD 验签名包首装、续学、带档升级及网络还原；RC3 长测同 PID 70 轮、1,808.392 秒。头显与屏幕阅读器归 P14。
 
-发布须留 APK、Commit ID，复核最终权限、依赖闭包、原生库与素材许可。开发Python不入包。告知与Git授权分别见THIRD_PARTY_NOTICES和AGENTS。
+发布留 APK 与 Commit ID，复核权限、依赖闭包、原生库和素材许可。开发 Python 不入包。告知见 THIRD_PARTY_NOTICES，Git 授权见 AGENTS。
 
 ### P15 候选构建与核对
 
@@ -206,7 +206,7 @@ shasum -a 256 "$RC"
 - **存档。** [ProgressRepository](app/src/main/kotlin/com/lcy/spatiallearning/data/ProgressRepository.kt) 管读写，[ProgressCodec](app/src/main/kotlin/com/lcy/spatiallearning/data/ProgressCodec.kt) 管编码与 v1–v3 到 schema 4 的迁移。保原档重试、未知版退出。RC2→RC3 已验同包名同证书覆盖、题目进度、KNN 参数和最近一步。
 - **交付。** 构建与单测见 [README](README.md#开发版构建与运行)，签名与验包见上节。P14 验佩戴、阅读、输入、性能与二轮反馈；P16 核模型、字段、锁版、源码读取、云打包及官网回执。[计划](plan.md) · [许可](THIRD_PARTY_NOTICES.md)
 
-**复跑签名包全流程和长测。** 在仓库根目录准备 APK、SHA-256 和空白 PICO 模拟器。替换下例设备 ID、AVD 名与报告路径，每轮用新目录。脚本核 AVD、初始无此应用及安装后 base.apk 摘要，经公开界面操作产品，结束后还原网络、移除测试安装。
+**复跑签名包全流程和长测。** 在仓库根目录准备 APK、SHA-256 和空白 PICO 模拟器，替换设备 ID、AVD 名，每轮使用新报告目录。脚本核 AVD、初始无应用及所装 base.apk 摘要，经公开界面操作，结束还原网络、移除安装。
 
 ```sh
 RC=app/build/outputs/p15/Dimensional-Traces-0.1.1-rc3.apk

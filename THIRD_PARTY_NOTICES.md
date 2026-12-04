@@ -1,25 +1,25 @@
 # Third-Party Notices
 
-2026-12-02。源码[MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方依各自许可及声明。
+2026-12-04 核对。项目源码 [MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方依各自许可及声明。
 
 ## 1. 当前范围与原文
 
-Stage 模板 6.1.0、Spatial SDK 6.2.8。每变体 95 个唯一外部制品。A00-T04 更新 11 个 PICO 组件，其余 84 项坐标及摘要沿用。 [核对记录](history.md)
+Stage 模板 6.1.0，Spatial SDK 6.2.8。每变体95个外部制品，A00-T04 更新11个 PICO 组件，其余84项坐标及摘要沿用。[核对记录](history.md)
 
 [随包清单](app/src/main/assets/legal/dependencies.json)列坐标、变体、SHA-256、POM许可和声明来源。66条内嵌声明复用[两份全文](app/src/main/assets/legal/notices/)，另附[项目MIT](app/src/main/assets/legal/project-license.txt)与[PICO工具许可](app/src/main/assets/legal/pico-spatial-tools-license.txt)。
 
 ## 2. 随 APK 分发的直接依赖
 
-| 依赖 | 本次实际版本 | 许可／来源与用途 |
+| 依赖 | 实际版本（有差异时列请求值） | 许可／来源与用途 |
 | --- | --- | --- |
 | `com.pico.spatial:bom` | 6.2.8（平台约束，不是二进制） | [PICO SDK条款](https://developer.picoxr.com/document/distribute/sdk-license-terms/)，通过官方Volcengine Maven仓库解析 |
 | `com.pico.spatial.core:core`；`com.pico.spatial.ui:platform`／`foundation`／`design`；`com.pico.spatial.sense:sense`；`com.pico.spatial.tracking:tracking` | 6.2.8 | PICO Immersive Pte. Ltd.及关联方；SDK／SpatialUI／输入运行时，适用SDK条款 |
-| `androidx.core:core-ktx` | 请求1.13.0，实际1.16.0 | Apache-2.0；AndroidX／Google Maven |
-| `androidx.annotation:annotation` | 请求1.7.0，实际JVM组件1.9.1 | Apache-2.0；AndroidX／Google Maven |
+| `androidx.core:core-ktx` | 1.16.0（请求1.13.0） | Apache-2.0，AndroidX／Google Maven |
+| `androidx.annotation:annotation` | JVM 1.9.1（请求1.7.0） | Apache-2.0，AndroidX／Google Maven |
 | `androidx.appcompat:appcompat` | 1.6.1 | Apache-2.0；AndroidX／Google Maven |
 | Compose UI tooling／preview | 1.10.4 Android组件 | Apache-2.0；模板将tooling列为implementation、preview列为debugImplementation。两运行时均含两者 |
-| `org.jetbrains.kotlinx:kotlinx-serialization-json` | 1.7.3（JVM实际组件json-jvm） | Apache-2.0；JetBrains／Maven Central，P05本地JSON解析；POM许可已核对，JAR无额外内嵌notice |
-| `org.jetbrains.kotlinx:kotlinx-coroutines-core` | 1.9.0（复用原有JVM运行时） | Apache-2.0；JetBrains／Maven Central，P05事务与StateFlow |
+| `org.jetbrains.kotlinx:kotlinx-serialization-json` | 1.7.3，JVM 为 json-jvm | JetBrains／Maven Central，P05 本地 JSON；POM 为 Apache-2.0，JAR 无额外声明 |
+| `org.jetbrains.kotlinx:kotlinx-coroutines-core` | 1.9.0，复用既有 JVM 运行时 | Apache-2.0，JetBrains／Maven Central，P05 事务与 StateFlow |
 | Kotlin标准库 | 2.1.20 | Apache-2.0；JetBrains／Maven Central，由Kotlin插件引入 |
 
 ## 3. 随 APK 分发的传递依赖
@@ -30,7 +30,7 @@ AndroidX Activity 1.10.1、Compose 1.10.4、Lifecycle 2.10.0、SavedState 1.4.0�
 
 RC1 至 RC3 的唯一原生库 `libandroidx.graphics.path.so` 与 AndroidX Graphics Path 1.0.1 AAR 的 `jni/arm64-v8a/` 成员逐字节相同。Copyright 2006、2013、2017、2022 The Android Open Source Project，Apache-2.0。清单 `nativeLibraries` 列来源、SHA-256及全文位置。[上游源码](https://android.googlesource.com/platform/frameworks/support/+/8a05a22af450d589ef911d772a001a49dcb05b71/graphics/graphics-path/src/main/cpp/) · [资源署名](app/src/main/assets/legal/resources.txt)
 
-保留工具包旧NDA原文。2026-11-10官方确认本项目所用CLI、Spatial SDK及工具链可正式外发，无需签NDA。独立素材按各自许可。[A00-T03答复](history.md)
+工具包保留旧 NDA 原文。2026-11-10 官方确认本项目的 CLI、Spatial SDK 及工具链可正式外发，免签 NDA。独立素材依各自许可。[A00-T03](history.md)
 
 ## 4. 仅开发／构建工具
 
@@ -39,7 +39,7 @@ RC1 至 RC3 的唯一原生库 `libandroidx.graphics.path.so` 与 AndroidX Graph
 | PICO CLI | 0.7.0，官方npm包；PICO Immersive Pte. Ltd.，LICENSE引用[PICO SDK条款](https://developer.picoxr.com/document/distribute/sdk-license-terms/)，ThirdPartyNoticeText.txt随本机包保留 |
 | Editor／Emulator／知识与模板 | 当前6.2.7／6.2.1／agent-vault6.2.1；工程原模板6.1.0，旧6.1工具保留；官方package.xml保留pico-spatial-tools-license旧NDA原文，采用版本适用第3节澄清 |
 | PICO Agent插件 | 项目Spatial 0.7.0、用户General 0.2.0，来自[PICO-Intelligent-Plugins](https://github.com/Pico-Developer/PICO-Intelligent-Plugins)，按文件许可，工具下载包另计。General的host-assets/codex/hooks/hooks.json注册7条hook，Spatial无独立注册（旧配置5＋1）。权限与行为另验。 |
-| OpenJDK | RC3 用 Homebrew OpenJDK 17.0.21.1，既有开发环境使用 JDK 21。JDK 的 GPLv2 with Classpath Exception 等告知随本机发行包保留 |
+| OpenJDK | RC3 用 Homebrew 17.0.21.1，原开发环境用 21；GPLv2 with Classpath Exception 等告知随本机发行包保留 |
 | Google Android SDK | cmdtools23.0（Android CLI1.1.16717390）、platform-tools37.0.1、API35r2、Sources35r1、BuildTools35.0.0；[官方目录](https://dl.google.com/android/repository/repository2-1.xml)，~/Library/Android/sdk，适用[SDK许可](https://developer.android.com/studio/terms)与各包NOTICE；licenses/android-sdk-license由官方流程保存，不打入APK |
 | Gradle／Kotlin | Wrapper 8.13脚本和JAR由官方发行生成；脚本保留Apache-2.0头，发行LICENSE／NOTICE留本机。Kotlin JVM／Android插件2.1.20，构建工具不等于应用运行时 |
 | Graphify | uv安装0.6.2，实际METADATA为MIT；用户uv tools目录，仅知识查询 |
@@ -47,13 +47,13 @@ RC1 至 RC3 的唯一原生库 `libandroidx.graphics.path.so` 与 AndroidX Graph
 | JVM测试 | junit:junit:4.13.2（实际POM EPL-1.0）、传递org.hamcrest:hamcrest-core:1.3（BSD），仅testImplementation，不进产品APK |
 | 独立数学参考 | 本机NumPy2.5.3，License-Expression为BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0，原文／原生组件告知留本机；[eigh文档](https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigh.html)。仅开发生成原创TSV，不复制NumPy源码或打包Python |
 
-开发端 CN APS 0.1.7、Auth 0.1.21、Release 0.1.10、SGS 0.1.13 位于 `~/.pico/bin` 及 CLI 管理目录。已验版本，原包 LICENSE／NOTICE 和 CLI 的 ThirdPartyNoticeText.txt 留本机。setup 报装 Unity CLI 1.0.0，未找到入口。以上工具及 npm 依赖不入 APK。
+CN APS 0.1.7、Auth 0.1.21、Release 0.1.10、SGS 0.1.13 已验，位于 `~/.pico/bin` 及 CLI 管理目录。原包 LICENSE／NOTICE 和 CLI 的 ThirdPartyNoticeText.txt 留本机。setup 报装 Unity CLI 1.0.0，未找到入口。工具与 npm 依赖均不入 APK。
 
 ## 5. 改编代码与阅读参考
 
 工程改编自[官方 Stage 6.1.0 模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)，沿用 PICO 版权及 SDK 条款。保留 SpatialApplication／LaunchActivity／DefaultStage，改包名、名称和版本，替换示例模型、PNG、图标、占位测试。A00-T04 升级 SDK，保留模板来源。Welcome Space、SpatialUI Samples、Three.js 仅供阅读。
 
-投影、3×3 Jacobi PCA、显式映射、KNN、判题及参考 TSV 均为原创。NumPy 生成测试数据，[Anderson 报告](https://library.eecs.utk.edu/files/ut-cs-00-454.pdf)供数学参考。内容、状态、场景、档案、语义和动作使用公开 API；存档用 Android AtomicFile，无 DataStore。测试包 P07HierarchyProbe 用 UiAutomation，主机 PanelSurfaceProbe 用 JDK ImageIO 读图。
+投影、3×3 Jacobi PCA、显式映射、KNN、判题与参考 TSV 原创。NumPy 生成测试数据，[Anderson 报告](https://library.eecs.utk.edu/files/ut-cs-00-454.pdf)供数学参考。内容、状态、场景、档案、语义与动作均用公开 API。存档用 Android AtomicFile，无 DataStore；测试包 P07HierarchyProbe 用 UiAutomation，主机 PanelSurfaceProbe 用 JDK ImageIO。
 
 ## 6. 资源与候选
 
@@ -77,6 +77,6 @@ Tripo赛事公告与SGS是候选资源通路。2026-11-09转录的“每队5000�
 
 ## 7. 登记与发布核对
 
-按直接／传递依赖、工具、改编代码和资源登记名称、版本／提交／摘要、来源与取得日、版权许可及证据、用途／路径、修改、入包状态、署名／NOTICE／全文位置、核对日及状态。原创数据记种子或枚举；生成资源记工具、输入授权、任务／提示词、原件摘要与修改。
+按直接／传递依赖、工具、改编代码、资源登记名称、版本／提交／摘要、来源与取得日、权利及凭据、用途与路径、修改、入包、署名／NOTICE／全文位置、核对日及状态。原创数据记种子或枚举；生成资源记工具、输入授权、任务／提示词、原件摘要与修改。
 
 变更依赖、素材或发布包时，同步本文件与包内映射，按成品复核。[RC1](history.md#p15-本地发布候选-rc1) · [RC2](history.md#p15-本地发布候选-rc2) · [RC3 验证](history.md#p16-t01-jdk-17-与-rc3)

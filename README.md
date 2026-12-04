@@ -14,13 +14,13 @@
 | 显式特征映射 | 6 主线＋1 可选 | 抬升、分隔平面、原空间边界、迁移 | [抬升后，8 个样本全部符合目标](media/p15-rc2-mapping.png) |
 | 距离与 KNN | 6 主线 | 最近信标、多数票、尺度翻转、新查询点预测 | [K＝3、横轴尺度 0.50，三票投 A](media/p15-rc2-knn.png) |
 
-参赛采用 Y「黑金观测站」：图标、并列三课的双海报、中枢及三课各一张 RC2 模拟器详情图。 [入选的 7 张图片](art/p16/selected/Y_station/) · [素材与来源](art/p16/README.md)
+参赛选用 Y「黑金观测站」图标、并列三课的双海报及中枢、三课的 RC2 模拟器详情图。[7 张入选图](art/p16/selected/Y_station/) · [素材与来源](art/p16/README.md)
 
 ## 安装本地试用版 RC3
 
-向团队获取签名 RC3。包名 `com.lcy.spatiallearning`，versionCode 4，arm64-v8a，最低 API 35。目标 PICO OS 6.2 起，头显待 P14。
+向团队获取签名 RC3。包名 `com.lcy.spatiallearning`，versionCode 4，arm64-v8a，最低 API 35，目标 PICO OS 6.2 起。
 
-连接测试设备或启动专用模拟器，替换包路径和设备 ID，核对 SHA-256 `a7c9f1ea3140606c15daacfe9b18c9bce3de779f69a888f41a0992c06f4e6bf7`。
+连接测试设备或启动专用模拟器，替换包路径与设备 ID。预期 SHA-256 为 `a7c9f1ea3140606c15daacfe9b18c9bce3de779f69a888f41a0992c06f4e6bf7`。
 
 ```sh
 RC=app/build/outputs/p15/Dimensional-Traces-0.1.1-rc3.apk
@@ -35,18 +35,18 @@ RC1–RC3 同用本地试用证书。已有 RC2 时用 `pico-cli app install "$R
 
 ## 使用
 
-在中枢任选课「开始探索」，重开可从最近步骤或课程卡续学。用上下步或目录导航，正文可滚动翻页。左侧实验、右侧读数，观察与实验分别复位。
+中枢选课后点「开始探索」，重开可从最近步骤或课程卡续学。上下步或目录导航，正文可滚动翻页。左侧实验、右侧读数，观察和实验分别复位。
 
 - **投影**　点选或按编号选样本，对照共享落点、重构与残差。数据窗列均值、中心化坐标与误差。看过PCA参考后回到手动平面再检查，反馈区分精确、近似和零方差。
 - **映射**　用预置、滑块或步进调抬升程度 t 和分隔高度 h。右板方块、球分别标出负、正类，浅框标预测正类。边界题的十字探针固定在 (2,0)。
 - **近邻**　先猜类别，点「检查」揭示邻居。到「实验控制 → 参数」改 K 或横轴尺度，在「距离排序」查看五颗信标。左图显示加权坐标，右图的金色等距线经过第 K 近邻。
 - **档案与声音**　两份附注可匹配、循环提示、直接查看或重做，收齐开放结尾。每步都可读、可朗读重播。环境、反馈、旁白分别调音，可保存静音与减少动态设置。
 
-「检查」才记录尝试，回顾区分独立作答与使用帮助。离线免账号，重启回中枢续最近步骤和参数。保存失败可重试，损坏原件有备份，未知版本可保留原档退出。重置实验保留档案，清空进度须确认，卸载或清数据可能移除进度。
+点「检查」记录尝试，回顾区分独立作答与使用帮助。离线免账号，重启可续最近步骤和参数。保存失败可重试，损坏原件有备份，未知版可保档退出。重置实验保留档案；清空进度须确认，卸载或清数据可能移除进度。
 
-投影与映射已完成首轮试用。断网模拟器上，RC3 同档走完 23 步、通过 13 题，正常退出再冷启仍可读回成绩、续至 KNN 回顾。独立模拟器长测 30 分 8 秒、70 轮，未见崩溃或无响应。 [RC3 实测记录](history.md#p16-t01-rc3-全流程与长测)
+投影、映射已完成首轮试用。断网模拟器上，RC3 同档走完 23 步、通过 13 题，正常退出再冷启可读回成绩、续到 KNN 回顾。独立长测 30 分 8 秒、70 轮，未见崩溃或无响应。[RC3 实测](history.md#p16-t01-rc3-全流程与长测)
 
-PCA 分类反例已延期。头显坐姿、手势／手柄、字号与深度、屏幕阅读器和性能待 P14 实测。[正文原像素局部](media/a07-projection-reading.png) · [早期中枢](media/p12-three-topics.png) · [KNN 早期实验](media/p12-knn-scale.png) · [美术与仪器图集](media/)
+PCA 分类反例延期。上海真机预约已获批，头显坐姿、手势／手柄、字号、深度、屏幕阅读器与性能待测。[正文原像素局部](media/a07-projection-reading.png) · [早期中枢](media/p12-three-topics.png) · [早期 KNN](media/p12-knn-scale.png) · [美术与仪器](media/)
 
 ## 开发版构建与运行
 
@@ -69,19 +69,19 @@ pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 
 更新后 stop → launch 清理旧任务，退出用 stop。开发版 `0.1.1-dev`（versionCode 4，API 35 起，arm64-v8a）用本机 debug 签名。core 可单独做 JVM 测试。
 
-从 RC2 起，右板用开角标出所查坐标。投影用残差定位重构点，映射显示抬升高度。KNN 固定查询点、K＝3，横轴尺度 1→0.5 时 A2、A3 替换 B1、B2，预测 B→A。关闭默认开启的「减少动态」可看亮点沿计算路径走一遍。切步、答对、复查各有提示音，静音仍可读结果。[投影](media/a08-projection.png) · [映射](media/a08-mapping.png) · [KNN 尺度 1](media/a08-knn-unit.png) · [尺度 0.5](media/a08-knn-half.png)
+RC2 起，右板开角标出所查坐标，投影显示残差与重构点，映射显示抬升高度。KNN 固定查询点和 K＝3，横轴尺度 1→0.5 时 A2、A3 替换 B1、B2，预测 B→A。关闭默认开启的「减少动态」可看亮点沿计算路径移动一次。切步、答对、复查各有提示音，静音仍可读数。[投影](media/a08-projection.png) · [映射](media/a08-mapping.png) · [KNN 尺度 1](media/a08-knn-unit.png) · [尺度 0.5](media/a08-knn-half.png)
 
 ## 验证
 
-模拟器用例传 `--device 设备ID --out 独立报告目录`。P13 另选用例，P15、P16 另传候选参数。
+以下脚本位于 `tools/`。模拟器用例传 `--device 设备ID --out 独立报告目录`；P13 另选用例，P15／P16 加候选参数。
 
 | 脚本 | 设备验证内容 |
 | --- | --- |
-| `verify_p05.py` | 配合 androidTest APK 验证存储、写入中断及旧档迁移，结束时清理探针数据并恢复 Wi-Fi。 |
-| `verify_p07.py`、`verify_p08.py` | 两课全程；另装androidTest APK，`--smoke` 走短程。 |
-| `verify_p13.py` | `--case package` 核两包资源与release权限。`fresh-install`、`flow`、`soak` 在专用模拟器验断网首装、三课往返、连续30分钟。 |
-| `verify_p15.py`、`verify_p15_device.py` | 核 APK 资源、依赖和许可；空白专用模拟器验断网首装、三课、KNN 翻转和续学。可用 `--upgrade-from` 验旧包进度，`--check-instrument-feedback` 验新版读数；签名另用 apksigner 核对。[命令](technology_stack.md#p15-候选构建与核对) |
-| `verify_p16_device.py` | 签名参赛包断网全流程与同进程 30 分钟长测，验 23 步、13 题、正常退出和冷启动续学。[复跑与交接](technology_stack.md#p16-维护交接) |
+| `verify_p05.py` | 配合 androidTest APK 验存储、中断写入与旧档迁移；清理探针数据、恢复 Wi-Fi。 |
+| `verify_p07.py`、`verify_p08.py` | 另装 androidTest APK，验投影与映射全程；`--smoke` 走短程。 |
+| `verify_p13.py` | `package` 核两包资源与 release 权限；`fresh-install`、`flow`、`soak` 验断网首装、三课往返、连续30分钟。 |
+| `verify_p15.py`、`verify_p15_device.py` | 核包内资源、依赖、许可；空白 AVD 验断网首装、三课、KNN 翻转与续学。`--upgrade-from` 验带档升级，`--check-instrument-feedback` 验新版读数。签名用 apksigner。[命令](technology_stack.md#p15-候选构建与核对) |
+| `verify_p16_device.py` | 签名包断网23步13题、正常退出、冷启动续学及同进程30分钟长测。[复跑与交接](technology_stack.md#p16-维护交接) |
 | `verify_a00_t08.py` | 三课轨迹、KNN揭示与尺度对照、三种反馈音、减少动态、静音及续学。 |
 | `verify_p12.py` | KNN 全程、邻居与两次翻转、语音、新点预测及重启续学。 |
 | `verify_p09.py` | 默认收齐档案；`--learning-only` 零线索学习，`--visual-only` 核档案画面，`--protected-only` 核保护档退出。 |

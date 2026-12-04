@@ -1,6 +1,6 @@
 # 开发历史
 
-七文档原稿可用 `git show 提交:文件名` 逐字恢复。本轮 `a00b103736ce77dc71026c3839e188604e744da8`；历次为 `7316895cccd94d28d245134011c158fde5b0a0fb`、`b703215`、`c2db537`、`9601241`、`7b782a5`、`2df1c24`、`661b25f`（同期main `580073a`）。设备回执相对 `app/build/reports/`。
+七文档原稿可用 `git show 提交:文件名` 逐字恢复。本轮 `158d4303bcfbd375bc166540e21981d2d8577dcf`；历次为 `a00b103736ce77dc71026c3839e188604e744da8`、`7316895cccd94d28d245134011c158fde5b0a0fb`、`b703215`、`c2db537`、`9601241`、`7b782a5`、`2df1c24`、`661b25f`（同期main `580073a`）。设备回执相对 `app/build/reports/`。
 
 | 日期 | 结果与原始证据 |
 | --- | --- |
@@ -9,19 +9,19 @@
 | 11-23 | Blender重建控制台、黑石、底座、站体及课程仪器／入口。站体88,132三角形，后五件32,020三角形；九件模型可重导出，原生游标与样本详情联动。[建模、字体与原生视场](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/e0ba7fba65dc3c8f797204c837ebb0673418be55/history.md#L41-L79) |
 | 11-23 | 审计207个文件、52项任务、包内资源和许可。P10的44项Python测试、main整合后的46项及P09／P10模拟器回归通过。[当日APK、截图与审计](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/661b25f78bdb89538e1ee919d8c85400c7b9e116/history.md#L16-L22) · [main回执](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/580073a3a662565da0dbefbb9600b1d4eee941b8/history.md#L24-L28) |
 | 11-26 · P10铭牌 | 两课共用光圈／双轴牌，分别为2,758／2,036个三角形，各1图元、2张图。光圈文字内边距116dp，坐标牌高于板心1.18m。九视点、选样读数与六窗回归通过。[模型与原生视场](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/661b25f78bdb89538e1ee919d8c85400c7b9e116/history.md#L24-L30) |
-| 11-26 · P10整合 | `0432673` 将七文档从117,880压至105,429字节，当时34项已验收、18项待办。main `ebb6fbe` 同时保留十一模型断言与同名按钮唯一匹配。P09、P10模拟器回归均恢复原存档、Wi-Fi及普通启动。[赛程、审计与合并回执](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/2df1c248a2dc2de55edb86011315cb2a21c06318/history.md#L18-L26) |
+| 11-26 · P10整合 | `0432673` 将七文档从117,880压至105,429字节，当时34项已验、18项待办。main `ebb6fbe` 同时保留十一模型断言与同名按钮唯一匹配。P09、P10模拟器回归均恢复原存档、Wi-Fi及普通启动。[赛程、审计与合并回执](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/2df1c248a2dc2de55edb86011315cb2a21c06318/history.md#L18-L26) |
 
 ## P11 试用结项
 
-11-26用户确认投影／映射首轮完成，无新增意见。通过既有修订解决裁切与遮挡、图例与读数、黑金场景问题；人数、设备、时长、提示次数及前后测均无单独记录。沿用 `ebb6fbe`，独立KNN排入P12。[反馈、修订提交与原图](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/96012419623c97d6bffa776939f92cc10e9dc1a3/history.md#L16-L24)
+11-26 用户确认投影／映射首轮完成，无新增意见。既有修订解决裁切遮挡、图例读数与场景问题。无单独的人数、设备、时长、提示次数或前后测记录。沿用 `ebb6fbe`，独立 KNN 排入 P12。[反馈、修订提交与原图](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/96012419623c97d6bffa776939f92cc10e9dc1a3/history.md#L16-L24)
 
 ## 11-26 · P11七文档复核
 
-当时212个文件、52个T项（36已验／16待办）、6组数据、17步9题、两份档案，DISTANCE为占位。核计划原文、探针、11份重导模型、19段音频、APK与许可；core／app／Python 57／133／46通过。[完整环境、包摘要与模拟器回执](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/96012419623c97d6bffa776939f92cc10e9dc1a3/history.md#L28-L30)
+212文件、52个T项（36已验／16待办）。当时仅两课6组数据、17步9题、两份档案，DISTANCE 占位。已核计划、探针、11模型重导、19段音频、APK及许可，单测57／133／46通过。[完整环境、包摘要与模拟器回执](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/96012419623c97d6bffa776939f92cc10e9dc1a3/history.md#L28-L30)
 
 ## P12 近邻观测台
 
-11-26至27，P12从 `d73d61b` 至 `fd094e8`。三课并列，PCA分类反例延期。KNN六步四题、六段旁白、双图投票和独立续学，schema 4延续旧两课存档。首次AVD故障经保档重启恢复。修正排序按钮唯一性和铭牌，在79.536秒走完A→B→A、新查询点B2／A1／A3投A、四题独立通过及强停续学；原档、网络和普通启动恢复。debug SHA-256 `4e032cbd8302955111af6126300359d20be43ff1cd2402121059ebce75d8d744`。见 `p12-knn-final/verification.json`、[三课中枢](media/p12-three-topics.png)、[尺度翻转](media/p12-knn-scale.png)。[构建、测试与首次故障详录](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/96012419623c97d6bffa776939f92cc10e9dc1a3/history.md#L34-L38)
+11-26至27，P12 从 `d73d61b` 至 `fd094e8`。三课并列，PCA分类反例延期。KNN 六步四题、六段旁白、双图投票与独立续学；schema 4 保留前两课进度。保档重启恢复故障 AVD，修正排序按钮唯一性与铭牌。79.536秒验 A→B→A、新点 B2／A1／A3 投 A、四题独立通过及强停续学，还原原档、网络与普通启动。debug SHA-256 `4e032cbd8302955111af6126300359d20be43ff1cd2402121059ebce75d8d744`。见 `p12-knn-final/verification.json`、[三课中枢](media/p12-three-topics.png)、[尺度翻转](media/p12-knn-scale.png)。[构建、测试与首次故障详录](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/96012419623c97d6bffa776939f92cc10e9dc1a3/history.md#L34-L38)
 
 ## P13 离线与稳定性回归
 
@@ -46,7 +46,7 @@ debug SHA-256 `b5e2a68fffd97ab6ffc71c960e3d728a2cd1252fbfc3040e323118dd39077492`
 
 ## 11-27 · 七文档与全仓核对
 
-以 `7b782a5` 保全原文，遍历当时230个文件。53个T项保持43已验／10待办，订正字号、控件页、KNN续学、资源数及图标归属。重跑单测60／136／48、三包、lint和Spatial静态，11个GLB重导相符。每变体45个源资源、95个外部制品、66条声明通过。随后七文档提交 `e39a01b` 成为该轮main及A00-T07分支头。[旧包摘要、范围及授权](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/96012419623c97d6bffa776939f92cc10e9dc1a3/history.md#L59-L63)
+原稿 `7b782a5`，审230文件、53个T项（43已验／10待办），订正字号、控件页、KNN续学、资源数与图标归属。三包、单测、lint、Spatial静态、11模型重导及依赖核对通过。main 与 A00-T07 同步至 `e39a01b`。[旧包摘要、范围及授权](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/96012419623c97d6bffa776939f92cc10e9dc1a3/history.md#L59-L63)
 
 ## P14 真机现场执行单
 
@@ -76,13 +76,13 @@ debug SHA-256 `b5e2a68fffd97ab6ffc71c960e3d728a2cd1252fbfc3040e323118dd39077492`
 | 签名前 APK SHA-256 | `c8a9b722c9fe4128a8f6e9cb9a5a9e74bd8a12e8a8044146993809f71caa9012`。 |
 | 公共签名证书 SHA-256 | `967c4da9eb3ed08cc701ef879b0823535e2eddab810fcd1dea5763029636586a`。RSA 3072、APK Signature Scheme v3 验证通过，APK 通过 `zipalign -c -P 16 4` 检查。 |
 
-RC1核129个锁定模块、95个外部制品、66条声明／两份全文、1个ARM64库和46份源资产＋两份baseline profile。Manifest禁调试／备份，仅内部签名权限；负例注入额外资源、删制品记录均被拒绝。专用OS 6.2.0、Android 16／API 36断网首装，三课可续，KNN验证A→B→A，强停保留尺度与已答题。修正设置翻页后完成，四张原图、安装／签名与工具回执归 `p15-rc1/`。三包、60／136／48项测试通过，lint 0错／13警／1提示，Spatial静态零错警。保留原开发AVD，30分钟长测归P13，头显和二轮归P14。[RC1完整条件、四图及回执](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/c2db5378fa300858783625bde0ccb262cee501bf/history.md#L66-L81)
+RC1 核129个锁定模块、95个制品、66条声明／两份全文、一个 ARM64 库、46份源资产与两份 baseline profile，权限及两项注入负例通过。专用模拟器断网首装，修正设置翻页后验三课续学、KNN A→B→A 与强停保档。三包、单测、lint 及 Spatial 静态通过。四张原图、安装和签名回执归 `p15-rc1/`。[RC1完整条件、四图及回执](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/c2db5378fa300858783625bde0ccb262cee501bf/history.md#L66-L81)
 
 ## P16 作品提交说明核对
 
 11-27从 `b0c3fa7` 建 P16 固定分支，核11-26 20:14推送、空白确认表、规则PDF、赛程及预约接口。当时RC1仅本地签名，平台与官网回执待取得。[推送](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [官网](https://spaceprogram-cn.picoxr.com/) · [规则](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf)
 
-推送赛程图误写周五。规则与官网截止时间为北京时间 12 月 19 日（周六）09:00。每队 1–4 人，由组长报名；平台提供网页和推荐的 CLI。先在 Vibe Lab 提交，应用简介用赛事前缀，再到官网填四项。版本、只读 Deploy Key、同作品更新／覆盖条件见[现行步骤](plan.md)。鼓励赛期原创，已有作品须说明空间化升级，其他赛事获奖的同版本不参评。六项评分权重与规则一致，开源可加分，仓库可私有。当时备妥 RC1、操作说明与四张 1920×1080 原图，京沪穗预约未开放。[当时的表单、素材及设备条件](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/a00b103736ce77dc71026c3839e188604e744da8/history.md#L83-L92)
+11-26推送赛程图误写周五，规则与官网均为北京时间12月19日（周六）09:00截止。每队1–4人，组长报名，平台有网页与推荐的 CLI。先交 Vibe Lab，简介加赛事前缀，再到官网填四项。鼓励赛期原创，已有作品须说明空间化升级，其他赛事获奖同版本不参评。六项评分与规则相符，开源可加分，允许私有库使用只读 Deploy Key。当时备妥 RC1、操作说明与四张1920×1080原图，三地预约未开放。[现行步骤](plan.md) · [当时的表单、素材及设备条件](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/a00b103736ce77dc71026c3839e188604e744da8/history.md#L83-L92)
 
 ## A00-T02 线下参赛决定
 
@@ -90,7 +90,7 @@ RC1核129个锁定模块、95个外部制品、66条声明／两份全文、1个
 
 ## 11-27 · RC1 后七文档审计
 
-原稿 `9601241`。遍历238个文件，按数据、源码、Gradle和成品核三课、窗口、依赖许可、53个T项及6项待办的步骤和验收。三包构建、core／app／Python 60／136／48项通过；lint 0错13警1提示，Spatial 9项零错警。11件Blender重导匹配GLB，RC1签名包匹配P15安装回执。设备结果沿用分版原报告。按授权本地提交、合入main、推送各分支。
+原稿 `9601241`；核238文件、53个T项及6个待办的步骤与验收。三包、三课、窗口、许可、单测60／136／48、lint（0错13警1提示）、Spatial静态9项零错警、11模型重导均通过。RC1 与 P15 安装回执相符。按授权合入 main、推送各分支。[旧审计条件](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/158d4303bcfbd375bc166540e21981d2d8577dcf/history.md#L91-L93)
 
 ## A00-T08 三课实验的视听反馈
 
@@ -98,17 +98,17 @@ RC1核129个锁定模块、95个外部制品、66条声明／两份全文、1个
 
 开发包 SHA-256 `fde6bda422ed39f7b7f5705c060cf03b0542b92a9fec3e5f250c0be56d9ecddf`，未签名预览 `be67ab8aa850809ec30c39f9039c18cbbababb5f3c699c58ad8fd27d93b73b79`。两包48份源资产、23段旁白，95个外部制品、66条内嵌声明、1个原生库。core／app／Python 60／137／48项通过，lint 0错／13警／1提示，Spatial静态9项零错警。见 `a08-final-package/package.json`。
 
-6.2模拟器三套断网回归均还原原档、Wi-Fi、普通启动且无新增ANR／崩溃。视听回归78.873秒，验证映射 t＝1时高度1.000、8/8符合目标；K＝3时尺度1→0.5，A2、A3替换B1、B2，B占2票变A占3票。日志核三类轨迹与提示音，验静音、减少动态及重启盲测。KNN六步四题独立回归80.328秒；三课同档23步、12主线＋1可选题、重启续KNN回顾207.643秒。报告在 `a08-{instruments,knn-full,offline-three}/verification.json`，轨迹在 `a08-instruments/feedback.log`。[四张原图](README.md#开发版构建与运行) · [完整条件、过程与证据](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/c2db5378fa300858783625bde0ccb262cee501bf/history.md#L104-L114)
+6.2 模拟器断网验视听 78.873秒、KNN 六步四题 80.328秒、三课同档23步13题及重启续 KNN 207.643秒。映射 t＝1 高度1.000、8/8符合；K＝3、尺度1→0.5，A2／A3替换B1／B2，B两票变A三票。三类轨迹及声音、静音、减少动态与盲测均验，三轮还原原档、Wi-Fi、普通启动，无新增 ANR／崩溃。见 `a08-{instruments,knn-full,offline-three}/verification.json`、`a08-instruments/feedback.log`。[四张原图](README.md#开发版构建与运行) · [完整条件、过程与证据](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/c2db5378fa300858783625bde0ccb262cee501bf/history.md#L104-L114)
 
-11-29首轮七文档审计以 `c2db537` 保全原稿，逐件核对247个跟踪文件、54个T项（48已验／6待办）、模拟器回执、两种运行时及候选签名。首轮审计提交 `7733964`。
+11-29以 `c2db537` 固定原稿，核247文件、54个T项（48已验／6待办）、模拟器回执、两变体及签名。审计提交 `7733964`。
 
 ## P15 本地发布候选 RC2
 
-11-29按用户授权在既有P15分支执行 `git merge --ff-only issue/a00-t08`，从 `b0c3fa7` 快进到第一轮审计 `7733964`。从产品提交 `22b0fa6f74355b18a8357ec386a830cd84e13e58` 的 Git 归档离线构建，禁构建缓存，52个任务全部执行。版本 `0.1.1-rc2`，versionCode 3，包名、API、ABI和独立候选证书同RC1。该版纳入A00-T08三课视听改进。
+11-29 经授权在 P15 执行 `git merge --ff-only issue/a00-t08`，`b0c3fa7` 快进至首审 `7733964`。从 `22b0fa6f74355b18a8357ec386a830cd84e13e58` 干净归档离线、禁缓存执行52项任务。RC2 纳入 A00-T08 视听改进，版本 `0.1.1-rc2`、versionCode 3，其包名、API、ABI、候选证书同 RC1。
 
 签名成品 `app/build/outputs/p15/Dimensional-Traces-0.1.1-rc2.apk`，35,469,940字节；SHA-256 `d987f8d2446c3ad23d47ad70512e6590dd837b0b2a0a7ec0a7fcad429902031e`，签名前 `9f4a822265c0d14e6bb73ab2344ec3e49f3a6b9bffa455df5d3bcac700443d2f`。已核v3签名及同一RSA 3072证书、16KiB对齐、禁备份、不可调试与内部签名权限。核95个运行时制品、66条声明／两份全文、唯一ARM64库及48份源资产。[安装及原图](README.md) · [许可](THIRD_PARTY_NOTICES.md)
 
-模拟器6.2.1，客体PICO OS 6.2.0、Android 16／API 36、arm64。两次试验均开飞行模式、无默认网络，核系统 base.apk 与成品摘要，结束还原网络。首装走中枢、投影共享落点、映射高度1.000与8/8、KNN尺度0.5时A2/A3替换B1/B2、强停续学。四张1920×1080原图见README。另从空白安装RC1，三课留下2／2／4步、0／0／1题成绩，覆盖RC2后保留原进度、KNN第4步、K＝3、尺度0.5及票数，新版邻居替换文字可见。保留RC1原包。回执 `p15-rc2/{package.json,signature.txt,manifest.xml,fresh/verification.json,upgrade/verification.json}`。
+模拟器6.2.1、客体 OS 6.2.0／Android 16／API 36、arm64。两轮飞行模式无默认网络，核 base.apk 摘要，结束还原网络。断网首装走中枢、投影共享落点、映射高度1.000与8/8、KNN尺度0.5时A2／A3替换B1／B2、强停续学；四张1920×1080原图见 README。从空白安装RC1再覆盖RC2，三课2／2／4步、0／0／1题，KNN第4步、K＝3、尺度0.5及票数均保留，可见新版邻居替换文字。保留 RC1 原包。回执 `p15-rc2/{package.json,signature.txt,manifest.xml,fresh/verification.json,upgrade/verification.json}`。
 
 RC2 第二轮审计以 `b703215` 固定原稿，核251个文件、54个任务及6个待办全文、两套安装摘要、升级回执与四张原图。审计提交 `5e700f5` 随用户授权合入 main 并原子推送各分支。
 
@@ -116,7 +116,7 @@ RC2 第二轮审计以 `b703215` 固定原稿，核251个文件、54个任务及
 
 12月1日按授权在 P16 执行 `git merge --ff-only main`，`21f4d3e` 快进至 `5e700f5`。赛事群答复与官方指南确认，Unity 路线提交本地导出的 Android Gradle 工程，需 Unity 6（6000.x）及以上；6000.0 至少用 6000.0.38f1。本项目适用 Android Spatial（Kotlin）。[技术栈要求](https://developer-cn.picoxr.com/document/distribute/pico-vibelab-requirements/) · [大陆发布指南](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
 
-RC2 产品提交 `22b0fa6` 的根工程只有一个 Android 应用模块 `:app`，`:core` 为 Kotlin/JVM。公开依赖、Wrapper 和启动脚本齐备，无本地路径、签名库或 APK。Gradle 8.13、AGP 8.13.2、SDK 35、字节码 11 符合要求。阻碍云打包的是 core 固定 JDK 21，本地用 OpenJDK 21.0.13.1 在干净归档离线执行 51 项任务，唯一未签名 APK 与 P15 原件完全相同。签名、对齐、权限、许可、首装及升级回执一致。[逐项工程与构建证据](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/a00b103736ce77dc71026c3839e188604e744da8/history.md#L124-L131) · [RC2 摘要](#p15-本地发布候选-rc2)
+RC2 工程仅一个 Android 应用模块 `:app`，`:core` 是 Kotlin/JVM。工程结构、公开依赖、Wrapper、启动脚本、版本及 APK 核查通过；core 固定 JDK 21 阻断云打包。本机 JDK 21.0.13.1 干净归档离线执行51项，唯一未签名包与 P15 相同。[逐项工程与构建证据](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/a00b103736ce77dc71026c3839e188604e744da8/history.md#L124-L131) · [RC2 摘要](#p15-本地发布候选-rc2)
 
 当时 P16 基线仅有 24 张 PNG，四幅 RC2 原图为 1920×1080、各小于 5 MB，尚缺赛事图标与双海报。现已定稿 Y 系列，锁版与包名占用仍待组长在平台确认。Vibe Lab 拉取完整 40 位提交后构建签名。[素材与平台规格](plan.md)
 
@@ -135,13 +135,13 @@ RC2 产品提交 `22b0fa6` 的根工程只有一个 Android 应用模块 `:app`�
 
 ## 12-01 · RC3 后七文档审计
 
-以 `7316895` 保全原稿，核251个跟踪文件、七文档引用、54个T项及6个待办。复核 JDK 17 干净构建、两变体依赖、RC1–RC3 签名与安装、三课、11模型重导及测试。现场执行单换 RC3，预约仍关闭。审计提交 `7efc563` 已合入 main 并同步私有 origin。
+以 `7316895` 保全原稿，核251文件、七文档引用、54个T项及6个待办。JDK 17 干净构建、两变体依赖、RC1–RC3签名与安装、三课、11模型重导及测试通过。现场单换RC3，当日预约未开放。`7efc563` 已合入 main 并同步当时的私有 origin。
 
 ### P16-T01 六套参赛美术候选
 
-12-01 在 P16 收录 A–F。每套含图标、双海报、一张详情；24 张 JPEG 逐件核字节、摘要、规格，最大 1,099,091 字节。B、D、E、F 用 RC1 原图，D 用同版启动矢量。 [当时六套总览](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/3263d2e5016b30b3f4ab19221d2cec2cbe466b3a/art/p16/previews/overview.png) · [当时成品清单](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/3263d2e5016b30b3f4ab19221d2cec2cbe466b3a/art/p16/candidates/MANIFEST.txt) · [素材来源](art/p16/source/SOURCES.sha256)
+12-01 收录 A–F 各含图标、双海报与一张详情。24张 JPEG 已核字节、摘要、规格，最大1,099,091字节。B／D／E／F 用 RC1 原图，D 用同版启动矢量。[当时六套总览](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/3263d2e5016b30b3f4ab19221d2cec2cbe466b3a/art/p16/previews/overview.png) · [当时成品清单](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/3263d2e5016b30b3f4ab19221d2cec2cbe466b3a/art/p16/candidates/MANIFEST.txt) · [素材来源](art/p16/source/SOURCES.sha256)
 
-临时目录用仓库脚本、无损图标与四张 RC1 原图重跑，24 图、清单及三张预览通过。思源字体重生成的 D–F 共 12 张逐字节一致。A–C 保留 Noto CJK 原件。
+临时目录以仓库脚本、无损图标和四张 RC1 原图复跑，24图、清单、三张预览通过。D–F 的12张思源字体图逐字节复现，A–C 保留 Noto CJK 原件。
 
 美术提交 `3263d2e`；P16 合入远端 RC3 基线 `7efc563`，保留安装、验证、许可及截图版本记录。
 
@@ -151,7 +151,7 @@ RC2 产品提交 `22b0fa6` 的根工程只有一个 Android 应用模块 `:app`�
 
 ### P16-T01 Y 系列定稿
 
-12-02 按用户定稿 Y「黑金观测站」。P16 经授权从 `7efc563` 快进至同伴的 `fd373eb`。入选图标、双海报、中枢及三课详情共 7 张；A–F、X 归档 31 张。38 张文件名、字节、尺寸和 SHA-256 均与同伴原稿一致。定稿提交 `5ba48b5`。[入选清单](art/p16/selected/MANIFEST.txt) · [归档清单](art/p16/archive/MANIFEST.txt)
+12-02 经授权将 P16 从 `7efc563` 快进至同伴 `fd373eb`，按用户决定选 Y「黑金观测站」图标、双海报、中枢与三课详情7图，A–F、X 归档31图。38张文件名、字节、尺寸与 SHA-256 同原稿。定稿 `5ba48b5`。[入选清单](art/p16/selected/MANIFEST.txt) · [归档清单](art/p16/archive/MANIFEST.txt)
 
 RC2 四张来源 PNG 对照签名 RC3 的 `fresh/{hub,projection,mapping,knn}.png`，中枢、映射、KNN 摘要相同；投影有 64 个像素 RGB 不同，均显示八个样本、四个落点。详情保留 RC2 标注，锁版后复核。 [RC3 验证](#p16-t01-jdk-17-与-rc3)
 
@@ -161,7 +161,7 @@ RC2 四张来源 PNG 对照签名 RC3 的 `fresh/{hub,projection,mapping,knn}.pn
 
 首次冷启已读回三课成绩；脚本只查 KNN 回顾第一页而失败。ROM 树显示两页，改用当前窗口公开分页动作，重装同一包复跑。初次回执 `p16-rc3/flow-first-page/`。
 
-复跑在空白 AVD `Pico_Emulator_6_2` 完成。使用同一存档依序走完 23 步与 12 道核心题、1 道可选题，保留三张原生回顾图。K＝3、横轴尺度 0.50 时三票投 A。通过中枢退出确认后观察到产品声音停止、启动器恢复前台，再冷启动，设置页读回投影 10 步／5 题、映射 7 步／4 题、KNN 6 步／4 题，并续到 KNN 第 6 步。已恢复网络、移除测试安装。`p16-rc3/flow/verification.json` 的 SHA-256 为 `a5e2dbe5b9047c953272a4d5c601886eff1d15b858ff61701761cb53ee1fb70b`。
+空白 AVD `Pico_Emulator_6_2` 同档走完23步、12核心题＋1可选题，留三张原生回顾图。K＝3、尺度0.50时三票投 A。确认退出后产品停声、启动器在前台；冷启读回投影10步5题、映射7步4题、KNN 6步4题，续至 KNN 第6步。回执 `p16-rc3/flow/verification.json` SHA-256 `a5e2dbe5b9047c953272a4d5c601886eff1d15b858ff61701761cb53ee1fb70b`。
 
 独立 AVD `DT_P16_RC3_Flow_Soak_1202` 断网 **1,808.392 秒、70 轮**（投影24、映射23、KNN 23）。每轮进课、切换第1／2步、开关数据或距离排序窗、回中枢。PID 始终 4874，PSS 159,545–171,465 KiB。冷启三课各读回 2 步／0 题，续至投影第1步。两用例的 base.apk 均与候选同摘要，执行前后无默认网络，结束后还原网络、移除安装。崩溃／ANR 事件、lastanr、冷启前后产品 PID 日志均未见崩溃、ANR 或仪器资源加载失败。
 
@@ -169,16 +169,22 @@ RC2 四张来源 PNG 对照签名 RC3 的 `fresh/{hub,projection,mapping,knn}.pn
 
 JDK 17 离线强制重跑 core 60、app debug 137 项，JUnit XML 零失败、错误及跳过。SDK XML 版本差异及既有 PCA 测试可空类型警告见日志。Python 48 项及 7＋31 张美术校验通过。[命令与原始记录](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/a00b103736ce77dc71026c3839e188604e744da8/history.md#L168-L182)
 
-团队确认本作在赛期内从零原创，过往无上架、PICO 收录或其他赛事获奖记录。已补齐作品介绍、RC3 版本与操作说明、入选素材和 AI 使用说明。主要模型由组长填写。12 月 2 日复核发布表单，多窗口属于本作可演示的能力，官方必选特性标签另列手柄、追踪等选项。[投稿文案](art/p16/submission_copy_draft.md) · [维护交接](technology_stack.md#p16-维护交接) · [发布表单](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
+团队确认赛期从零原创，无上架、PICO 收录及其他赛事获奖记录。[投稿文案](art/p16/submission_copy_draft.md)含介绍、RC3 版本、操作、素材及 AI 说明。组长填主要模型。12-02 核实多窗口可演示，必选特性另列手柄、追踪等。[维护交接](technology_stack.md#p16-维护交接) · [发布表单](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
 
 ## 12-02 · Y 定稿与签名 RC3 全仓复核
 
-原稿及测试提交 `a00b103`，逐件核对314个跟踪文件。JDK 17 干净构建、两变体依赖与许可、11件模型重导、RC1–RC3 签名与安装回执、RC3 全流程和70轮样本、美术两份清单与12份来源均已对照。54个T项仍为48已验、6项待办。12月2日官方预约仍关闭，规则 PDF 与前次核验逐字节相同。用户授权本次提交后合入 main、推送私有 origin。
+原稿 `a00b103`。已核314文件、两变体、11模型、RC1–RC3签名与安装回执、RC3全程与70轮样本、美术双清单及12份来源。54个T项48已验、6待办。当次预约接口返回 `open=false`，规则PDF与上次相同。按授权将审计提交 `f270feb` 合入 main 并推送当时的私有 origin。
 
 ## 12-04 · P16-T01 源码仓库公开
 
-用户授权将 [GitHub 仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)由私有改为公开。已用管理员账号执行 `gh repo edit lcy0121/PICO-Space-Dimensional-Traces --visibility public --accept-visibility-change-consequences`，读回 PUBLIC。匿名读取 main 当时提交 `f270feb` 的 LICENSE 及 RC3 产品提交 `cecf52a` 的 app 构建配置，均与本地 Git 对象逐字节一致。Vibe Lab 投稿按公开仓库填写。
+用户授权执行 `gh repo edit lcy0121/PICO-Space-Dimensional-Traces --visibility public --accept-visibility-change-consequences`。[仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)读回 PUBLIC，匿名取 main `f270feb` 的 LICENSE、RC3 `cecf52a` 的 app 构建配置均与 Git 对象一致。投稿选公开仓库，见 `158d430`。
+
+## 12-04 · 全仓复核与上海预约
+
+逐件核314个跟踪文件与七文档。JDK 17 干净离线构建执行140项任务；core 60、app 两变体各137、Python 48项通过。复验许可、三包签名与11个模型重导；核原始模拟器回执、70轮样本及入选／归档图。产品源码仍对应 RC3。
+
+官网已开放京沪穗真机预约，团队收到上海批准通知。群内对调试顺序的答复为先提交、再预约；现有回执仅证实预约。时段与签到信息由团队保存。[赛事 FAQ](https://spaceprogram-cn.picoxr.com/#faq)
 
 ## 下一步
 
-上海调试时段落实后带 RC3 验佩戴、输入、可读性及帧时间，第二轮三课试用人选待定。Y 系列和投稿文案已备。组长还需核实主要模型及特性标签、锁定参赛源码与版本，办理 Vibe Lab 云打包及官网确认。若真机修订影响产品，按新源码重签复验并同步候选版本记录。
+组长用已备 Y 图与文案核模型、特性标签和版本，现场前办理 Vibe Lab 投稿，留云打包、审核与官网确认回执。按预约带 RC3 测佩戴、输入、阅读与帧时间，二轮人选待定。若改产品，按新源码重签复验并同步版本记录。
