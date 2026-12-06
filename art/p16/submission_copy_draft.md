@@ -15,7 +15,7 @@
 | 代码及版本 | 公开仓库 `https://github.com/lcy0121/PICO-Space-Dimensional-Traces`。本次 RC3 投稿锁定构建提交 `cecf52a9dc4ed25af7d5e9437f8ae5c4c984ebec`。 |
 | 入选素材 | [Y「黑金观测站」7 张 JPEG](selected/Y_station/)，包括图标、方形与宽幅海报、中枢与三课详情各一张。四幅实景来源为 RC2 模拟器，与 RC3 首装画面已核对。 |
 
-团队确认《维迹》在本届赛期从零原创。此前无平台上架、PICO 收录或其他赛事获奖记录。RC1、RC2、RC3 是本届开发期间的内部候选版本。[素材清单](selected/MANIFEST.txt) · [平台字段说明](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
+团队确认《维迹》在本届赛期从零原创，首次投稿前无平台上架、PICO 收录或其他赛事获奖记录。团队依次验证了 RC1、RC2、RC3，并以 RC3 首次上架。下列简介和版本说明保留此次送审原文。[素材清单](selected/MANIFEST.txt) · [平台字段说明](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
 
 ## 一句话简介
 
@@ -49,4 +49,4 @@
 
 团队使用 Codex 辅助软件开发与验证，同伴交付观测站美术首稿及参赛素材。入选 Y 系列用三近邻信标作图标，两张海报并列展示三课。四张详情图分别保留中枢与三课的完整模拟器画面及同帧局部。[素材来源](source/SOURCES.sha256)
 
-中国区 PICO CLI 的图片字段使用 Y 系列图标、宽幅海报和四张详情图，方形海报留作赛事交付，本次跳过选填视频。平台按上表公开仓库和完整提交拉取源码、云端构建并签名。参赛账号须在草稿预览页亲自确认平台协议，再由 CLI 送审。Vibe Lab 提交成功后，组长在赛事官网用报名手机号、作品名、仓库地址及实际 Vibe Lab 状态完成确认，两处回执分别留存。[项目交付计划](../../plan.md) · [发布指南](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
+中国区 PICO CLI 投稿使用 Y 系列图标、宽幅海报和四张详情图，方形海报留作赛事交付，本次跳过选填视频。参赛账号在预览页确认协议，CLI 于 12 月 4 日送审。12 月 6 日核实 RC3 已获批并在架，组长也确认已看到赛事官网提交成功提示。锁版时核对最终安装包、构建提交和展示素材。[上架与参赛记录](../../history.md#12-06--rc3-上架与赛事官网确认) · [项目交付计划](../../plan.md)

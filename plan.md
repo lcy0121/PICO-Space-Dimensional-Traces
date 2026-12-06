@@ -64,8 +64,8 @@ P01–P16、A00-T01–T08 均有固定分支，建分支与同步见 AGENTS 第3
 
 54个T项已验48、待办6。P01–P13、P15、A00完成。模拟器已验 P13 离线长测、A00-T08 视听反馈、RC1–RC3 首装与相邻升级保档，以及 RC3 三课23步13题及30分钟长测。
 
-- [ ] **P16-T01** `phase/p16-submission`。本轮锁定 RC3、模型、标签和 Y 系列素材。T02 已于 12 月 4 日送审，待取平台审核结果、由组长办官网确认；T03 最终交接。
 - [ ] **P14-T01** `phase/p14-device-validation`。上海预约获批，待核设备与现场条件。到场做 T02，T03 人选待定。
+- [ ] **P16-T01／T02／T03** `phase/p16-submission`。RC3 在 Vibe Lab 已上架，组长已确认赛事官网提交成功。待结合 P14 结果核对锁版材料、最后有效提交及交接。
 
 ## [x] 3. P01 — 文档和本地版本基线
 
@@ -348,7 +348,7 @@ P15 从 `d63bb1e`、`22b0fa6` 干净构建 RC1、RC2，同证书签名并验首�
 - [x] 11月27日对照推送、官网空白确认表和规则 PDF，核对赛程、必填字段、私有仓库读取方式与平台素材规格。[核对记录](history.md#p16-作品提交说明核对)
 - [x] 12月1日按 Android Spatial（Kotlin）要求核查 RC2 工程、成品及素材。RC2 在本机 JDK 21 重建出相同的未签名 APK，Unity 编辑器要求仅适用于 Unity 路线。[自查证据](history.md#p16-t01-云打包自查)
 - [x] 解决 `:core` 的工具链冲突。从产品提交 `cecf52a` 的两份干净归档在仅提供 JDK 17 的条件下运行 `assembleRelease`，生成相同的唯一 release APK。已更新签名 RC3、摘要及测试记录。P14 若改包，重签复验。[RC3 验证](history.md#p16-t01-jdk-17-与-rc3)
-- [x] [投稿文案](art/p16/submission_copy_draft.md)已备 RC3 安装条件、操作说明、报名团队、仓库及完整 40 位构建提交。团队确认赛期从零原创，本作此前无上架、PICO 收录及其他赛事获奖记录。作品名、版本名（各 ≤50 字符）、一句话简介（≤80）、应用简介（按赛事前缀，≤1000）与版本说明（≤1000）已核长度。内容标签选「教育学习」，AI 工具列 Codex。
+- [x] [投稿文案](art/p16/submission_copy_draft.md)已备 RC3 安装条件、操作说明、报名团队、仓库及完整 40 位构建提交。团队确认赛期从零原创，本届首次投稿前无上架、PICO 收录及其他赛事获奖记录。作品名、版本名（各 ≤50 字符）、一句话简介（≤80）、应用简介（按赛事前缀，≤1000）与版本说明（≤1000）已核长度。内容标签选「教育学习」，AI 工具列 Codex。
 - [x] 本轮版本 0.1.1-rc3，类别「Android Spatial／应用」，内容标签「教育学习」（平台最多 10 个）。用户确认创作工具 Codex、主要模型 GPT-6.2 Astra，特性选「不支持上述特性」。多窗口已写入简介。报名联系人由组长在赛事表单填写。[发布表单指南](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
 - [x] 已选定 [Y · 黑金观测站](art/p16/selected/Y_station/) 7 张 JPEG。图标（1024×1024，≤4 MB）、宽幅与方形海报（2560×1440、1024×1024，各 ≤5 MB）、中枢及三课的四张详情图（2560×1440，各 ≤5 MB）已逐张解码、核摘要。详情由 RC2 的 1920×1080 原图排版，已与当前 RC3 首装帧对照。A–F、X 共 31 张另存归档。[定稿记录](history.md#p16-t01-y-系列定稿)
 - [ ] 锁定最终参赛包后，确认入选图和版本说明仍与提交内容一致。平台通用表将图标列为选填、海报列宽幅一款，赛事另要求图标及方形海报。详情图允许 JPG/JPEG/PNG 共 1–7 张，视频选填。[赛事规则](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf) · [平台规格](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
@@ -364,8 +364,8 @@ P15 从 `d63bb1e`、`22b0fa6` 干净构建 RC1、RC2，同证书签名并验首�
 - [ ] 每次 push、merge 或等价操作先列明一条具体命令及目标，获得本次授权后只执行这一条；失败不自动重试。
 - [x] 用户已授权中国区 PICO CLI 投稿 RC3，已完成账号登录、建立云草稿和保存作品资料。[草稿记录](history.md#12-04--p16-t02-公开历史路径清理与-rc3-投稿准备)
 - [x] 参赛账号确认协议，补上队友署名并读回核对。12 月 4 日 15:58（北京时间），中国区 PICO CLI 将 RC3 提交审核，已留存送审回执。[送审记录](history.md#12-04--p16-t02-公开历史路径清理与-rc3-投稿准备)
-- [ ] 跟踪云端构建、统一签名及人工审核结果。送审后首次读回为云端打包校验中。[创作者平台](https://developer-cn.picoxr.com/vibelab/myapp) · [打包要求](https://developer-cn.picoxr.com/document/distribute/pico-vibelab-requirements/)
-- [ ] 上传成功后，每队仅需组长到[赛事官网](https://spaceprogram-cn.picoxr.com/)点「提交作品」，用报名时的 11 位手机号、作品名称、对应 GitHub 仓库链接填写确认表，并据实选择「是否均已 VibeLab」。保存官网确认结果。
+- [x] 12 月 6 日核实 RC3 已通过 Vibe Lab 审核并在架，线上版本 ID 与送审回执一致。[核验记录](history.md#12-06--rc3-上架与赛事官网确认) · [打包要求](https://developer-cn.picoxr.com/document/distribute/pico-vibelab-requirements/)
+- [x] 组长确认已在[赛事官网](https://spaceprogram-cn.picoxr.com/)看到作品提交成功提示。每队由组长填写报名手机号、作品名、GitHub 仓库链接及 Vibe Lab 提交状态。[确认记录](history.md#12-06--rc3-上架与赛事官网确认)
 - [ ] 截止前更新同一作品的 Vibe Lab 原条目，免重复官网确认。仅改展示信息沿用仓库与提交；更新代码须在同仓库填写新的完整 Commit ID 和不同的版本名称，重新打包、审核。多作品分别确认，重名或复用同一 GitHub 链接会覆盖先前提交。对照两处回执、截止时有效安装包、Commit ID 和材料；截止后补正遵循主办方通知。
 
 验收：只有观察到实际成功结果才能记“已上传／已提交”；每项授权和命令对应，不借脚本串多次操作。

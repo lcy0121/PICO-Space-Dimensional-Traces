@@ -1,6 +1,6 @@
 # 技术栈与开发工具
 
-2026-12-04。namespace／applicationId 均为 `com.lcy.spatiallearning`。 [设计](design.md) · [计划](plan.md) · [验收](history.md)
+2026-12-06。namespace／applicationId 均为 `com.lcy.spatiallearning`。 [设计](design.md) · [计划](plan.md) · [验收](history.md)
 
 ## 1. 总体路线与边界
 
@@ -201,10 +201,10 @@ shasum -a 256 "$RC"
 
 ### P16 维护交接
 
-- **版本与投稿。** 试用包及源码提交见[RC3 记录](history.md#p16-t01-jdk-17-与-rc3)。签名材料由持有人保管，Vibe Lab 拉取锁定源码另行签名。[Y 系列 7 图](art/p16/selected/Y_station/) · [投稿文案](art/p16/submission_copy_draft.md)
+- **版本与投稿。** 中国区 Vibe Lab 线上版本为 `0.1.1-rc3`，构建提交见上节。平台从锁定源码构建并签名，本地试用包由团队另行签名。[上架核验](history.md#12-06--rc3-上架与赛事官网确认) · [本地 RC3 验证](history.md#p16-t01-jdk-17-与-rc3) · [Y 系列 7 图](art/p16/selected/Y_station/) · [投稿文案](art/p16/submission_copy_draft.md)
 - **定位与复验。** [课程数据](app/src/main/assets/content/)存步骤、样本和选项，[core](core/src/main/kotlin/com/lcy/spatiallearning/core/)管数学／判题，[app](app/src/main/kotlin/com/lcy/spatiallearning/)管窗口／渲染／输入。修订后从中枢复验对应课、截图与入选图。
 - **存档。** [ProgressRepository](app/src/main/kotlin/com/lcy/spatiallearning/data/ProgressRepository.kt) 管读写，[ProgressCodec](app/src/main/kotlin/com/lcy/spatiallearning/data/ProgressCodec.kt) 管编码与 v1–v3 到 schema 4 的迁移。保原档重试、未知版退出。RC2→RC3 已验同包名同证书覆盖、题目进度、KNN 参数和最近一步。
-- **交付。** 构建与单测见 [README](README.md#开发版构建与运行)，签名与验包见上节。P14 验佩戴、阅读、输入、性能与二轮反馈；P16 核模型、字段、锁版、源码读取、云打包及官网回执。[计划](plan.md) · [许可](THIRD_PARTY_NOTICES.md)
+- **交付。** 构建与单测见 [README](README.md#开发版构建与运行)，签名与验包见上节。P14 待验佩戴、阅读、输入、性能与二轮反馈。P16 锁版时核对最终包、构建提交、展示素材及两处提交记录。[计划](plan.md) · [许可](THIRD_PARTY_NOTICES.md)
 
 **复跑签名包全流程和长测。** 在仓库根目录准备 APK、SHA-256 和空白 PICO 模拟器，替换设备 ID、AVD 名，每轮使用新报告目录。脚本核 AVD、初始无应用及所装 base.apk 摘要，经公开界面操作，结束还原网络、移除安装。
 

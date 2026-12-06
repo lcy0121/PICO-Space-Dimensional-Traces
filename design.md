@@ -1,6 +1,6 @@
 # 维迹 / Dimensional Traces：产品设计
 
-2026-12-04。**机器学习的几何之旅**，报名名“维迹空间团队”，曾用名“看见分类／维度之外”。黑金观测站连接三门并列课程。 [产品](README.md) · [计划](plan.md) · [技术](technology_stack.md) · [历史](history.md)
+2026-12-06。**机器学习的几何之旅**，报名名“维迹空间团队”，曾用名“看见分类／维度之外”。黑金观测站连接三门并列课程。 [产品](README.md) · [计划](plan.md) · [技术](technology_stack.md) · [历史](history.md)
 
 ## 1. 产品目的与用户
 
@@ -151,7 +151,7 @@ schema 4在本机按课保存步骤、参数、浏览、作答、选择及帮助
 
 ## 10. 发布与权限
 
-参赛选 Android Spatial（Kotlin）。RC2 提供三课视听反馈及原图，RC3 沿用内容与试用签名，改用 JDK 17。已定稿 Y 系列。组长向 Vibe Lab 提交作品、公开仓库及完整构建提交，平台拉取、构建并签名，随后在赛事官网确认。 [安装](README.md) · [计划](plan.md) · [权限](AGENTS.md) · [许可](THIRD_PARTY_NOTICES.md)
+参赛选 Android Spatial（Kotlin）。RC2 提供三课视听反馈及原图，RC3 沿用课程内容，本地试用包沿用试用签名，构建改用 JDK 17。RC3 携 Y 系列素材在中国区 Vibe Lab 上架，组长已确认赛事官网提交成功。[上架与参赛记录](history.md#12-06--rc3-上架与赛事官网确认) · [安装](README.md) · [计划](plan.md) · [权限](AGENTS.md) · [许可](THIRD_PARTY_NOTICES.md)
 
 交稿自评：创新25、功能25看学习者能否解释投影损失、映射分隔和KNN翻转；视觉15、交互15看图例、字号、多窗口及输入是否清晰自然，真机手柄／手势留P14。完成度10看选课、自检、回顾、续学和退出，开源及二次开发可加分；路演10在入围后准备。[交稿说明](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [评分表](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf)
 

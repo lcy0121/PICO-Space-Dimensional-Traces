@@ -118,7 +118,7 @@ RC2 第二轮审计以 `b703215` 固定原稿，核251个文件、54个任务及
 
 RC2 工程仅一个 Android 应用模块 `:app`，`:core` 是 Kotlin/JVM。工程结构、公开依赖、Wrapper、启动脚本、版本及 APK 核查通过；core 固定 JDK 21 阻断云打包。本机 JDK 21.0.13.1 干净归档离线执行51项，唯一未签名包与 P15 相同。[逐项工程与构建证据](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/a00b103736ce77dc71026c3839e188604e744da8/history.md#L124-L131) · [RC2 摘要](#p15-本地发布候选-rc2)
 
-当时 P16 基线仅有 24 张 PNG，四幅 RC2 原图为 1920×1080、各小于 5 MB，尚缺赛事图标与双海报。现已定稿 Y 系列，锁版与包名占用仍待组长在平台确认。Vibe Lab 拉取完整 40 位提交后构建签名。[素材与平台规格](plan.md)
+当时 P16 基线仅有 24 张 PNG，四幅 RC2 原图为 1920×1080、各小于 5 MB，赛事图标与双海报尚缺，包名占用待平台确认。后续定稿 Y 系列并以 RC3 上架。[素材与平台规格](plan.md) · [上架记录](#12-06--rc3-上架与赛事官网确认)
 
 ## P16-T01 JDK 17 与 RC3
 
@@ -197,6 +197,12 @@ JDK 17 离线强制重跑 core 60、app debug 137 项，JUnit XML 零失败、�
 
 参赛账号在预览页确认协议并保存。按用户指定补入一位队友，重新拉取云草稿，核对署名与其余投稿字段。12 月 4 日 15:58（北京时间），按用户授权执行 `pico-release-cli-cn --json push`，平台受理。回执与草稿的作品、版本 ID 一致；随后 `state` 读回同一 RC3 的版本状态从 1（草稿）变为 5（云端打包校验中）。本机同目录留存 `teammate-receipt.json` 与 `submission-receipt.json`。
 
+## 12-06 · RC3 上架与赛事官网确认
+
+12 月 6 日 14:38（北京时间），用中国区 PICO Release CLI 的 `state` 查询《维迹 / Dimensional Traces》。作品状态 `data.detail.app.status` 为 4（Online），线上版本 `0.1.1-rc3` 的 `data.detail.online_version.status` 为 4（Approved）。作品 ID 与线上版本 ID 均与 12 月 4 日送审回执一致，对应当次提交的源码 `cecf52a9dc4ed25af7d5e9437f8ae5c4c984ebec`。本机核验回执为 `app/build/reports/p16-vibelab-rc3/online-receipt.json`。
+
+同日，组长确认亲眼看到赛事官网的作品提交成功提示。上海真机调试已获预约批准，头显操作、阅读、舒适度、帧时间与第二轮试用仍待 P14 实测。
+
 ## 下一步
 
-跟踪 Vibe Lab 云构建与人工审核，组长在赛事官网完成作品确认并留存回执。按预约带 RC3 测佩戴、输入、阅读与帧时间，二轮人选待定。若改产品，按新源码重签复验并同步版本记录。
+按上海预约带 RC3 测佩戴、输入、阅读与帧时间，再安排第二轮试用。若需修改程序，在同一作品条目送审新版本。截止前核对最后有效版本的安装包、完整构建提交和展示素材，再完成交接。

@@ -6,6 +6,8 @@
 
 维迹空间团队参加 [PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/)。用户与 AI 开发，同伴交付 P10 美术首稿及 P16 参赛素材。[公开源码](https://github.com/lcy0121/PICO-Space-Dimensional-Traces) · [MIT](LICENSE) · [第三方许可](THIRD_PARTY_NOTICES.md)
 
+**中国区 Vibe Lab 已上架《维迹 / Dimensional Traces》，线上版本为 `0.1.1-rc3`。** [上架记录](history.md#12-06--rc3-上架与赛事官网确认)
+
 ![RC2 模拟器原生中枢，黑石旁并列显示三个专题入口](media/p15-rc2-hub.png)
 
 | 专题 | 步骤 | 自检 | RC2 实际画面（PICO OS 6.2 模拟器原图） |
