@@ -1,26 +1,23 @@
 # Third-Party Notices
 
-2026-12-04 核对。项目源码 [MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方依各自许可及声明。
+2026-12-06 按两变体及本地签名 RC3 复核。源码 [MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方各依其许可。
 
 ## 1. 当前范围与原文
 
-Stage 模板 6.1.0，Spatial SDK 6.2.8。每变体95个外部制品，A00-T04 更新11个 PICO 组件，其余84项坐标及摘要沿用。[核对记录](history.md)
+Stage 模板 6.1.0，Spatial SDK 6.2.8。debug、release 各95个外部制品；A00-T04 更新11项 PICO 制品，其余84项坐标及摘要沿用。[核对记录](history.md)
 
-[随包清单](app/src/main/assets/legal/dependencies.json)列坐标、变体、SHA-256、POM许可和声明来源。66条内嵌声明复用[两份全文](app/src/main/assets/legal/notices/)，另附[项目MIT](app/src/main/assets/legal/project-license.txt)与[PICO工具许可](app/src/main/assets/legal/pico-spatial-tools-license.txt)。
+[随包清单](app/src/main/assets/legal/dependencies.json)列坐标、变体、摘要、POM许可与声明来源。66条内嵌声明共用[两份全文](app/src/main/assets/legal/notices/)，另附[项目MIT](app/src/main/assets/legal/project-license.txt)与[PICO工具许可](app/src/main/assets/legal/pico-spatial-tools-license.txt)。
 
 ## 2. 随 APK 分发的直接依赖
 
-| 依赖 | 实际版本（有差异时列请求值） | 许可／来源与用途 |
+| 依赖 | 解析版本（括号内为不同的请求值） | 来源、用途及许可 |
 | --- | --- | --- |
-| `com.pico.spatial:bom` | 6.2.8（平台约束，不是二进制） | [PICO SDK条款](https://developer.picoxr.com/document/distribute/sdk-license-terms/)，通过官方Volcengine Maven仓库解析 |
-| `com.pico.spatial.core:core`；`com.pico.spatial.ui:platform`／`foundation`／`design`；`com.pico.spatial.sense:sense`；`com.pico.spatial.tracking:tracking` | 6.2.8 | PICO Immersive Pte. Ltd.及关联方；SDK／SpatialUI／输入运行时，适用SDK条款 |
-| `androidx.core:core-ktx` | 1.16.0（请求1.13.0） | Apache-2.0，AndroidX／Google Maven |
-| `androidx.annotation:annotation` | JVM 1.9.1（请求1.7.0） | Apache-2.0，AndroidX／Google Maven |
-| `androidx.appcompat:appcompat` | 1.6.1 | Apache-2.0；AndroidX／Google Maven |
-| Compose UI tooling／preview | 1.10.4 Android组件 | Apache-2.0；模板将tooling列为implementation、preview列为debugImplementation。两运行时均含两者 |
-| `org.jetbrains.kotlinx:kotlinx-serialization-json` | 1.7.3，JVM 为 json-jvm | JetBrains／Maven Central，P05 本地 JSON；POM 为 Apache-2.0，JAR 无额外声明 |
-| `org.jetbrains.kotlinx:kotlinx-coroutines-core` | 1.9.0，复用既有 JVM 运行时 | Apache-2.0，JetBrains／Maven Central，P05 事务与 StateFlow |
-| Kotlin标准库 | 2.1.20 | Apache-2.0；JetBrains／Maven Central，由Kotlin插件引入 |
+| `com.pico.spatial:bom` | 6.2.8，平台约束 | 官方 Volcengine Maven，[PICO SDK条款](https://developer.picoxr.com/document/distribute/sdk-license-terms/) |
+| `com.pico.spatial.core:core`、`com.pico.spatial.ui:platform`／`foundation`／`design`、`com.pico.spatial.sense:sense`、`com.pico.spatial.tracking:tracking` | 6.2.8 | PICO Immersive Pte. Ltd.及关联方，SDK、SpatialUI、输入运行时，适用SDK条款 |
+| `androidx.core:core-ktx`、`androidx.annotation:annotation`、`androidx.appcompat:appcompat` | 1.16.0（1.13.0）、JVM 1.9.1（1.7.0）、1.6.1 | AndroidX／Google Maven，Apache-2.0 |
+| Compose UI tooling／preview | 1.10.4 Android | Apache-2.0。模板分别列 implementation／debugImplementation，两运行时均含两者 |
+| `org.jetbrains.kotlinx:kotlinx-serialization-json` | 1.7.3，JVM 为 json-jvm | JetBrains／Maven Central，P05 本地 JSON，POM 列 Apache-2.0，JAR 无额外声明 |
+| `org.jetbrains.kotlinx:kotlinx-coroutines-core`、Kotlin标准库 | 1.9.0、2.1.20 | JetBrains／Maven Central，Apache-2.0。P05 事务与 StateFlow 复用 JVM 协程，标准库由 Kotlin 插件引入 |
 
 ## 3. 随 APK 分发的传递依赖
 
@@ -47,13 +44,13 @@ RC1 至 RC3 的唯一原生库 `libandroidx.graphics.path.so` 与 AndroidX Graph
 | JVM测试 | junit:junit:4.13.2（实际POM EPL-1.0）、传递org.hamcrest:hamcrest-core:1.3（BSD），仅testImplementation，不进产品APK |
 | 独立数学参考 | 本机NumPy2.5.3，License-Expression为BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0，原文／原生组件告知留本机；[eigh文档](https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigh.html)。仅开发生成原创TSV，不复制NumPy源码或打包Python |
 
-CN APS 0.1.7、Auth 0.1.21、Release 0.1.10、SGS 0.1.13 已验，位于 `~/.pico/bin` 及 CLI 管理目录。原包 LICENSE／NOTICE 和 CLI 的 ThirdPartyNoticeText.txt 留本机。setup 报装 Unity CLI 1.0.0，未找到入口。工具与 npm 依赖均不入 APK。
+CN APS 0.1.7、Auth 0.1.21、Release 0.1.10、SGS 0.1.13 已验，位于 `~/.pico/bin` 及 CLI 管理目录。原包 LICENSE／NOTICE、CLI ThirdPartyNoticeText.txt 留本机。setup 报装 Unity CLI 1.0.0，入口未找到。工具及 npm 依赖均不入 APK。
 
 ## 5. 改编代码与阅读参考
 
-工程改编自[官方 Stage 6.1.0 模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)，沿用 PICO 版权及 SDK 条款。保留 SpatialApplication／LaunchActivity／DefaultStage，改包名、名称和版本，替换示例模型、PNG、图标、占位测试。A00-T04 升级 SDK，保留模板来源。Welcome Space、SpatialUI Samples、Three.js 仅供阅读。
+工程改编自[官方 Stage 6.1.0 模板](https://lf-devtools.picoxr.com/obj/spatial-toolbox/online/templates/6.1/templates-6.1.0.zip)，沿用 PICO 版权及 SDK 条款。保留 SpatialApplication／LaunchActivity／DefaultStage，改包名、名称与版本，替换模型、PNG、图标和占位测试。A00-T04 升级 SDK。Welcome Space、SpatialUI Samples、Three.js 仅供阅读。
 
-投影、3×3 Jacobi PCA、显式映射、KNN、判题与参考 TSV 原创。NumPy 生成测试数据，[Anderson 报告](https://library.eecs.utk.edu/files/ut-cs-00-454.pdf)供数学参考。内容、状态、场景、档案、语义与动作均用公开 API。存档用 Android AtomicFile，无 DataStore；测试包 P07HierarchyProbe 用 UiAutomation，主机 PanelSurfaceProbe 用 JDK ImageIO。
+投影、3×3 Jacobi PCA、显式映射、KNN、判题及参考 TSV 原创。NumPy 生成测试数据，[Anderson 报告](https://library.eecs.utk.edu/files/ut-cs-00-454.pdf)供数学参考。内容、状态、场景、档案、语义与动作用公开 API。存档用 AtomicFile，无 DataStore。P07HierarchyProbe 用 UiAutomation，主机 PanelSurfaceProbe 用 JDK ImageIO。
 
 ## 6. 资源与候选
 
@@ -65,7 +62,7 @@ CN APS 0.1.7、Auth 0.1.21、Release 0.1.10、SGS 0.1.13 已验，位于 `~/.pic
 
 界面用PICO OS系统字体，APK不带字体。
 
-P16 入选 [Y 系列 7 图](art/p16/selected/Y_station/)，[归档 A–F、X 共 31 图](art/p16/archive/)。A–F 使用原创插画、课程数据和 RC1 模拟器截图，D 沿用 P10 启动矢量。X、Y 取 C 的海报构图、F 的图标造型，四幅详情取自 RC2 中枢及三课。A–C 用 Noto Sans/Serif CJK，D–F 及 X、Y 新增排版用简中思源黑体／宋体，均为 SIL OFL 1.1。Y 海报沿用 C 原件。字体只在开发端排版，栅格图独立于 APK。[素材来源](art/p16/README.md) · [Noto CJK](https://github.com/notofonts/noto-cjk) · [思源黑体](https://github.com/adobe-fonts/source-han-sans) · [思源宋体](https://github.com/adobe-fonts/source-han-serif)
+[Y 系列入选7图](art/p16/selected/Y_station/)，[A–F、X 归档31图](art/p16/archive/)。A–F 使用原创插画、课程数据与 RC1 原图，D 沿用 P10 启动矢量。X、Y 取 C 的海报构图、F 的图标，四幅详情取自 RC2 中枢及三课；Y 海报沿用 C 原件。A–C 用 Noto Sans/Serif CJK，D–F、X、Y 新排文字用简中思源黑体／宋体，均为 SIL OFL 1.1。字体仅用于开发排版，栅格图独立于 APK。[来源](art/p16/README.md) · [Noto CJK](https://github.com/notofonts/noto-cjk) · [思源黑体](https://github.com/adobe-fonts/source-han-sans) · [思源宋体](https://github.com/adobe-fonts/source-han-serif)
 
 环境音 station 由项目合成。23段普通话讲解按步骤ID命名，由 `tools/generate_station_audio.py` 使用 [eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/) 朗读原创课文，FFmpeg编码AAC；引擎适用其GPL，项目文本及输出按MIT分发。[输出权利说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)
 

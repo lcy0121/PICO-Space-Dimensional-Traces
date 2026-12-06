@@ -4,7 +4,7 @@
 
 ## 1. 总体路线与边界
 
-目标PICO OS 6.2起。CLI编排，Gradle构建。JVM core用Double计算与判题，Kotlin／Compose及Spatial SDK实现原生app、课程状态与AtomicFile存档。三课、档案、模型和旁白离线，无账号、后端、在线推理或任意导入。Manifest禁备份，无INTERNET，仅申请内部signature权限 `com.lcy.spatiallearning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`。
+目标 PICO OS 6.2 起。CLI 编排、Gradle 构建。JVM core 用 Double 计算与判题，原生 app 用 Kotlin／Compose、Spatial SDK 和 AtomicFile。三课、档案、模型与旁白离线，免账号，无后端、在线推理或任意导入。成品禁备份、无 INTERNET，只申请内部 signature 权限 `com.lcy.spatiallearning.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`。
 
 ## 2. 安装与验证入口
 
@@ -63,11 +63,11 @@ CLI 0.7 长任务可选；Three.js 迁移需已有 WebGL 源，SGS 用于在线�
 | `app/src/test/`、`app/src/androidTest/` | 内容／状态／存储／输入及呈现测试；设备探针P05StorageProbe、P07HierarchyProbe。 |
 | `tools/` | 数学参考、模型／音频生成，P03、P05–P10、P12–P13、窗口布局及 A00 空间契约／同名控件回归。P15 核许可、首装及升级，P16 核签名包全程与长测。 |
 
-LaunchActivity 启动，SpatialApplication.onCreate 调用 `launch(::mainApp)`。IO 协程初始化共享学习服务与输入队列，DefaultStage 经 LearningAccess 呈现中枢或课程。Full（style=3）保留 immersion、上下限100。Stage 复用主内容、两标题、结果四附件；Main 声明 INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、DISTANCE_DATA、ARCHIVE 七窗。
+LaunchActivity 启动，SpatialApplication.onCreate 调用 `launch(::mainApp)`。IO 协程初始化共享服务与输入队列，DefaultStage 经 LearningAccess 呈现中枢或课程。Full（style=3）保留 immersion、上下限100。Stage 复用主内容、两标题和结果四个附件。Main 的七窗为 INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、DISTANCE_DATA、ARCHIVE。
 
-SceneArt异步载入11个GLB。站体16图元／4张嵌图，控制台、黑石、底座各1／2，观察腔、坐标仪各2／3，三件中枢标记和两块铭牌各1／2。入课隐藏黑石、底座和中枢标记，站体在实验区后。石体和观察衬板待模型就绪切换；原生实体处理数据及点选。双导轨主网格0.2m、边尺0.05m，CoordinateCursor分批建两条虚线和两个指针跟随所查样本。共用LessonStageLayout锚点，左右铭牌480×108、640×108dp。
+SceneArt 异步加载11个GLB。站体16图元／4张嵌图，控制台、黑石、底座各1／2，观察腔与坐标仪各2／3，三件中枢标记及两块铭牌各1／2。入课隐藏黑石、底座和中枢标记，站体在实验区后。石体及观察衬板待模型就绪切换，数据和点选用原生实体。双导轨主格0.2m、边尺0.05m。CoordinateCursor 分批建两条虚线和两个指针跟随样本。LessonStageLayout 统一锚点，左右铭牌480×108、640×108dp。
 
-AudioController按步骤ID索引23段旁白，另管环境、反馈。切步、静音、前后台及退出更新／释放播放器，支持重播。[生成方式与许可](THIRD_PARTY_NOTICES.md)
+AudioController 按步骤 ID 播放23段旁白，支持重播。切步、静音、前后台及退出时更新或释放旁白、环境与反馈播放器。[生成及许可](THIRD_PARTY_NOTICES.md)
 
 ## 6. 数学与状态约定
 
@@ -81,9 +81,9 @@ AudioController按步骤ID索引23段旁白，另管环境、反馈。切步、�
 
 ### 6.2 P04-T02：三维PCA与等价解
 
-`fitPca` 返回均值、总体协方差、降序谱、单位特征向量、主平面及退化标记。原创3×3对称Jacobi按最大绝对项缩放，最大非对角元≤1e−14或迭代64次退出；未收敛报NO_CONVERGENCE。归一化负特征值只在1e−12舍入范围归零。相对谱隙≤1e−8时标记轴／主平面非唯一；常量或单样本返回零谱和空主平面。范围溢出或有效分量下溢报NUMERICAL_RANGE。比较平面可用法向夹角的正弦；课程按目标值评分。
+`fitPca` 返回均值、总体协方差、降序谱、单位特征向量、主平面与退化标记。3×3 对称 Jacobi 按最大绝对项缩放，最大非对角元≤1e−14或满64轮退出，未收敛报 NO_CONVERGENCE。仅将1e−12舍入范围内的归一化负特征值归零；相对谱隙≤1e−8标记轴／主平面非唯一。单样本或常量返回零谱、空主平面。溢出或有效分量下溢报 NUMERICAL_RANGE。法向夹角正弦可比较子空间，课程按目标值评分。
 
-独立参考由 `tools/generate_math_reference.py` 用NumPy 2.5.3、PCG64种子20261110和 `eigh` 生成36组数据，覆盖三种尺度、旋转和平移。Kotlin测试核协方差、降序谱、残差、正交性、子空间和目标值。手算退化案例、算法出处与数值边界见[实现记录](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/e0ba7fba65dc3c8f797204c837ebb0673418be55/technology_stack.md#L119-L129)。
+`tools/generate_math_reference.py` 用 NumPy 2.5.3、PCG64 种子20261110及 `eigh` 生成36组独立参考，涵盖三种尺度、旋转和平移。Kotlin 核协方差、谱、残差、正交性、子空间及目标。[退化手算、出处与边界](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/e0ba7fba65dc3c8f797204c837ebb0673418be55/technology_stack.md#L119-L129)
 
 ### 6.3 P04-T03：特征映射、边界与判定
 
@@ -101,33 +101,29 @@ FeatureMapping 的 `lift`、`classify`、`boundary` 共用 t(x²+y²)。t∈[0,1
 
 ### 6.4 P05内容、学习状态与存档
 
-ContentRepository 加载四份 schema 1 JSON，校验 ID、引用、维度、参数、题型、数据与答案，失败抛出可定位的 ContentException。三课共7组数据、23步、13题，各两级提示。两条线索关联 archive.json 的两份档案（6.8）。
+ContentRepository 校验四份 schema 1 JSON 的 ID、引用、维度、参数、题型、数据和答案，失败抛 ContentException。三课7组数据、23步、13题，各两级提示；两条可选线索对应 archive.json（6.8）。
 
-LearningReducer调用core。仅Check判题。重叠题用零基索引选四对共享落点之一。Retry清选择，保留帮助和成绩。ResetExperiment还原当前步参数、清反馈和临时查看，ClearAll清进度。Observe／ResetObservation只改视图，不增revision。
+LearningReducer 调用 core，仅 Check 判题，重叠题按零基索引选四对中的一对。Retry 清选择并保留帮助与成绩。ResetExperiment 还原本步参数、清反馈与临时查看，ClearAll 清进度。Observe／ResetObservation 仅改视图，revision 不变。
 
-SpatialApplication在IO协程只加载一次目录、LearningService和ProgressRepository。Mutex串行动作，确认写盘才向StateFlow发布，中间推迟取消。失败保留旧状态并报saveError。LearningAccess统一处理加载、恢复和保护提示，P03角度单独管理。
+SpatialApplication 在 IO 协程一次加载目录、LearningService、ProgressRepository。Mutex 串行处理动作，写入期间推迟取消，确认落盘才发布 StateFlow，失败保旧状态并报 saveError。LearningAccess 统一加载、恢复和保护提示，P03 角度单管。
 
-`filesDir/progress.json` 用schema 4、AtomicFile与回读确认，每路径一个加锁仓库。每课保存最近一步、参数（含K与横轴尺度）、浏览、答题与帮助；另存线索和设置。路由、观察、临时反馈留内存。启动回中枢，Continue恢复最近参数和默认视角，Enter采用目标步初值。v1迁移平铺设置，v2补三轨音量，v3保留两课进度并初始化第三课。写前重读，拒绝未知版本、过期或冲突revision。损坏／可恢复越界先留最新 `progress.json.recovery`，提示恢复，首次读不覆盖原件。健康迁移保留异常备份。超1MiB或I/O失败时保全原件并阻止操作。
+`filesDir/progress.json` 使用 schema 4、AtomicFile 和回读确认，每路径单仓加锁。按课存最近步骤、参数（含 K 与尺度）、浏览、作答和帮助，另存线索与设置。路由、观察和临时反馈留内存。重启回中枢，Continue 恢复最近参数与默认视角，Enter 取目标步初值。v1 迁移平铺设置，v2 补三轨音量，v3 保两课进度并初始化第三课。写前重读，拒绝未知版及过期／冲突 revision。损坏或可恢复越界时存最新 `progress.json.recovery` 并提示，首次读保原件，健康迁移保异常备份。超1MiB或I/O失败则保原件并阻止操作。
 
-P05 Runner只操作 `filesDir/p05-storage-probe`，配测试APK与verify_p05.py；结束核清理及Wi-Fi，清理失败即失败。
+P05 Runner 仅操作 `filesDir/p05-storage-probe`，搭配测试APK及 verify_p05.py。结束核清理与 Wi-Fi，清理失败即判失败。
 
 ### 6.5 P06中枢、输入队列与原生工作区
 
-三课原生实体与Compose附件共用 `LessonStageLayout`。开辅助窗时双图让位，窗口按公开id/tag复用，关闭复位。九视点测试计入壳厚，宿主缩放见6.9。
+三课共用 `LessonStageLayout`。辅助窗以公开 id/tag 复用，开窗双图让位，关闭归位。九视点计入壳厚，宿主缩放见6.9。观察 yaw±60°／pitch±35°，实验平面 yaw±180°／pitch±90°，t∈[0,1]，h∈[−1,12]。P03 独立原型见4.1。
 
-观察yaw±60°／pitch±35°，实验平面yaw±180°／pitch±90°，t∈[0,1]，h∈[−1,12]。P03原型另见4.1。
+`InputAdapter` 是唯一串行输入队列。Set 按控件与上下文合并，Drag 累计，检查／重置／导航保序。以课、步、generation 淘汰过期动作，Nudge 读最新参数。保存失败保旧状态并可重试。`ExperimentPresenter` 在实验坐标计算，渲染转 Float、适配世界方向，观察旋转仅作用于三维组。
 
-`InputAdapter`是应用唯一的串行输入队列。Set按控件与上下文合并，Drag累计，检查／重置／导航为顺序屏障。上下文含lesson、step、generation；过期动作丢弃，Nudge读最新参数。存储失败时保留旧状态和可重试错误。
+`NativeLearningScene` 单 owner，最多8点，共享网格、材质与碰撞体并分批建池。`ScenePublication` 就绪前保最新快照，销毁后拒绝发布。Tap／Drag 与编号、预置、滑块、步进走同一队列。
 
-`ExperimentPresenter` 在实验坐标计算，渲染转Float并适配世界方向。观察旋转只作用于三维实验，二维板、控件与答案独立。
+HubScene 承载中枢与摘要，PanelPages 据实测行高分页，滚动停稳吸附页首。控制分观察、参数、自检、对照，Mode 选拖动对象，界面选项不入档。SpatialNavigator 以稳定 id 和 single 标签复用，切上下文关旧窗。石墨表面关闭系统底材，使用 PicoTheme、Button／Slider／Switch。退出区分已保存、失败与保护，pending 归零可离开。
 
-`NativeLearningScene`持有一个owner、最多8点的池及共享网格、材质和碰撞体。分批创建；`ScenePublication`在池就绪前保留最新快照，销毁后拒绝发布。Tap／Drag、编号、预置、滑块和步进共用输入队列。P03原型独立于正式入口。
+[StationType](app/src/main/kotlin/com/lcy/spatiallearning/ui/theme/StationType.kt) 用 ROM Noto Serif／Sans CJK、等宽读数，ChartLegend 派生铭牌样式。[字号与排布](design.md#7-空间交互与舒适度)
 
-[StationType](app/src/main/kotlin/com/lcy/spatiallearning/ui/theme/StationType.kt)用ROM Noto Serif／Sans CJK，读数启用等宽数字。ChartLegend派生铭牌样式。[字号与空间排布](design.md#7-空间交互与舒适度)
-
-HubScene承载中枢及摘要。PanelPages按实测行高分页，溢出时翻页，滚动停稳吸附页首。实验控制含观察、参数、自检、对照，界面选项不入档，Mode选择拖动对象。SpatialNavigator以稳定id和single标签复用窗口，切上下文关旧窗。石墨表面关闭系统底材，使用PicoTheme、Button／Slider／Switch。退出按保存、失败、保护状态提示，pending归零可离开。
-
-`verify_p06.py` 可选 `--protected-exit-only` 或 `--layout-only`。磁盘修改前保存含摘要的原件／不存在清单并fsync，验证备份后逐字节恢复。窗口无layer-id时按真实根尺寸唯一匹配可见窗口，重取XML后再操作。
+`verify_p06.py` 支持 `--protected-exit-only`、`--layout-only`。写前保存带摘要原件或不存在清单并 fsync，验备份后逐字节恢复。缺 layer-id 时以真实根尺寸唯一匹配可见窗口，重取 XML 再操作。
 
 ### 6.6 P07投影、PCA参考与自检
 
@@ -145,17 +141,17 @@ HubScene承载中枢及摘要。PanelPages按实测行高分页，溢出时翻�
 
 ### 6.8 P09原生档案与可选关系匹配
 
-`archive.json` 将两份档案与各自可选课程步骤、clueId、匹配行及唯一答案关联。`ArchiveRules` 判不完整、错配、匹配或非法选择，结尾以两个指定ID齐备为条件。`ArchiveInspection` 管当前片段、匹配、提示与重做，离开上下文清理。首次匹配记 `clues[id]=false`；“直接查看”或“查看对应说明”置true，后续匹配或重读保留该标记。重复执行同一收集动作幂等，写入确认后发布。成绩与档案独立。
+`archive.json` 将两份档案关联到可选步骤、clueId、匹配行和唯一答案。`ArchiveRules` 区分不完整、错配、匹配和非法选择，集齐指定两 ID 开放结尾。`ArchiveInspection` 管当前片段、匹配、提示与重做，离开上下文清理。首次匹配写 `clues[id]=false`，直接查看或查看对应说明置 true，后续重做、重读保标记。重复收集幂等，确认落盘才发布，成绩独立。
 
-`ArchivePanel` 用固定 `learning-archive`／`single` 窗口，未收集时两列匹配，收集后阅读或重做。讲解、提示、目录与关闭均使用原生控件。`verify_p09.py` 从ROM快照定位唯一公开节点，按node／action执行一次，核UI、磁盘与图片。保存原件、Wi-Fi、普通启动及ANR／crash有各自断言。PNG探针以最大连通底面定位档案标题。历史P09的配色、空间契约和工具结果见[原记录](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/e0ba7fba65dc3c8f797204c837ebb0673418be55/technology_stack.md#L212-L220)。
+`ArchivePanel` 复用 `learning-archive`／`single` 原生窗，收集前两列匹配，之后可阅读或重做。`verify_p09.py` 以 ROM 唯一公开节点执行一次动作，核 UI、磁盘、原图、原件恢复、Wi-Fi、普通启动及 ANR／crash。PNG 探针按最大连通底面定位标题。[配色、契约与实测](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/e0ba7fba65dc3c8f797204c837ebb0673418be55/technology_stack.md#L212-L220)
 
 ### 6.9 A00-T05 Spatial语义、可见性与动态实例
 
-正式场景6个声明（4个附件owner、样本池、平面），保留的P03场景3个。真实实体发布当前label、value和可用动作，禁用槽位消失。`learning.sample.1..8` 与 `prototype.sample.1..128` 是本组槽位。`InputAdapter.offer` 只确认入队，仍须观察业务状态与落盘。过期上下文、保护档或关闭队列拒绝输入。
+正式场景6个声明（4个附件 owner、样本池、平面），P03 原型3个。真实实体发布 label、value、可用动作，禁用槽位消失。样本槽 `learning.sample.1..8`、`prototype.sample.1..128`。`InputAdapter.offer` 确认入队，另核状态与落盘；过期上下文、保护档及关闭队列拒绝输入。
 
-SDK 6.2.8按宿主根x/y线性换算公开边界。正式场景用公开scale3D(20)与0.05逆变换，世界坐标、内容尺寸和相机保持原值。A00-T05早期10×0.1的原图对比、CLI解析器限制与修正见[原始证据](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/e0ba7fba65dc3c8f797204c837ebb0673418be55/technology_stack.md#L224-L232)。
+SDK 6.2.8 按宿主根 x/y 线性换算边界。正式场景用公开 scale3D(20)×0.05，保持世界坐标、内容尺寸和相机。[早期10×0.1原图、CLI 限制与修正](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/e0ba7fba65dc3c8f797204c837ebb0673418be55/technology_stack.md#L224-L232)
 
-`tools/spatial_contract.py` 由官方inventory／contract init刷新契约，再补两个计算ID家族。静态9项（7直接＋2契约），0排除。`verify_a00_t05.py` 另核投影8→4→8、映射8、KNN五个信标及原型32→128→32实例的公开属性与实际动作；query最多100项，大池取有界公开snapshot。P03用临时原型入口，再恢复正式包。P13为原型 32→128→32 各存一份原始 ROM 树、一份规范化树及实查数，头显与屏幕阅读器列P14。
+`tools/spatial_contract.py` 用官方 inventory、contract init 刷新并补两个计算 ID 家族。静态9项（7直接＋2契约）、0排除。`verify_a00_t05.py` 逐实例验投影8→4→8、映射8、KNN五信标和临时原型32→128→32的公开属性与动作。query 上限100，大池用有界公开 snapshot。P13 各档保留原始 ROM 树、规范化树与实查数，结束恢复正式包。头显与屏幕阅读器归 P14。
 
 ### 6.10 P12 距离与 KNN
 
@@ -175,15 +171,15 @@ SDK 6.2.8按宿主根x/y线性换算公开边界。正式场景用公开scale3D(
 
 ## 8. 可复现验证与交付
 
-RC3 的 core／app／Python 单测为60／137（每变体）／48，P11为57／133／46。Python覆盖备份失败恢复及原型三组点池取证。P05存储、P07／P08层级探针和产品回归见[入口](README.md)及[证据](history.md)。
+RC3 的 core 60 项、app 两变体各137项、Python 48项。P11 当时为57／133／46。Python 覆盖备份失败恢复与原型三组点池。P05 存储、P07／P08 层级探针和产品回归见[验证入口](README.md)及[历史](history.md)。
 
-开发包自 P09 按用例备份、还原存档、Wi-Fi 与普通启动，备份失败保留原件。P13 长测同 PID 58 轮、1,808.39 秒。P15／P16 在空白 AVD 验签名包首装、续学、带档升级及网络还原；RC3 长测同 PID 70 轮、1,808.392 秒。头显与屏幕阅读器归 P14。
+自 P09 起，开发包回归按用例备份、还原存档、Wi-Fi 与普通启动，备份失败保原件。P13 同 PID 长测58轮／1,808.39秒。P15／P16 在空白 AVD 验签名包首装、续学、升级保档与网络还原，RC3 同 PID 长测70轮／1,808.392秒。头显与屏幕阅读器归 P14。
 
-发布留 APK 与 Commit ID，复核权限、依赖闭包、原生库和素材许可。开发 Python 不入包。告知见 THIRD_PARTY_NOTICES，Git 授权见 AGENTS。
+发布留 APK 与 Commit ID，核权限、依赖、原生库及素材许可。开发 Python 仅留仓库。告知见 THIRD_PARTY_NOTICES，Git 授权见 AGENTS。
 
 ### P15 候选构建与核对
 
-RC3 产品提交 `cecf52a9dc4ed25af7d5e9437f8ae5c4c984ebec`，RC2 为 `22b0fa6f74355b18a8357ec386a830cd84e13e58`，RC1 为 `d63bb1e`。从相应提交的干净副本构建，release 默认未签名。以下变量指向仓库外的候选签名库和仅持有人可读的密码文件；同包名、同证书可覆盖升级。
+RC3 产品提交 `cecf52a9dc4ed25af7d5e9437f8ae5c4c984ebec`，RC2 为 `22b0fa6f74355b18a8357ec386a830cd84e13e58`，RC1 为 `d63bb1e`。以下命令用于 RC3 的干净副本。RC1、RC2 的 core 固定 JDK 21。release 默认未签名；签名库与限持有人读取的密码文件均在仓库外。同包名、同证书可覆盖升级。
 
 ```sh
 JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ./gradlew --offline --no-build-cache assembleRelease :app:releaseNoticeInputs

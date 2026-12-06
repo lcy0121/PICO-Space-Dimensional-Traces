@@ -2,11 +2,11 @@
 
 **机器学习的几何之旅**
 
-转动平面看投影损失，抬升同心环找分隔平面，改近邻数或尺度看分类翻转。三课并列，面向懂坐标、向量和基本函数的初学者。
+面向懂坐标、向量和基本函数的初学者。转平面看投影损失，抬升同心环找分隔平面，改近邻数或尺度看分类翻转，三课可任选。
 
-维迹空间团队参加 [PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/)。用户与 AI 开发，同伴交付 P10 美术首稿及 P16 参赛素材。[公开源码](https://github.com/lcy0121/PICO-Space-Dimensional-Traces) · [MIT](LICENSE) · [第三方许可](THIRD_PARTY_NOTICES.md)
+维迹空间团队参加 [PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/)。用户与 AI 开发，同伴交付 P10 美术首稿和 P16 素材。[公开源码](https://github.com/lcy0121/PICO-Space-Dimensional-Traces) · [MIT](LICENSE) · [第三方许可](THIRD_PARTY_NOTICES.md)
 
-**中国区 Vibe Lab 已上架《维迹 / Dimensional Traces》，线上版本为 `0.1.1-rc3`。** [上架记录](history.md#12-06--rc3-上架与赛事官网确认)
+**中国区 Vibe Lab 已上架《维迹 / Dimensional Traces》`0.1.1-rc3`。** [上架记录](history.md#12-06--rc3-上架与赛事官网确认)
 
 ![RC2 模拟器原生中枢，黑石旁并列显示三个专题入口](media/p15-rc2-hub.png)
 
@@ -16,13 +16,11 @@
 | 显式特征映射 | 6 主线＋1 可选 | 抬升、分隔平面、原空间边界、迁移 | [抬升后，8 个样本全部符合目标](media/p15-rc2-mapping.png) |
 | 距离与 KNN | 6 主线 | 最近信标、多数票、尺度翻转、新查询点预测 | [K＝3、横轴尺度 0.50，三票投 A](media/p15-rc2-knn.png) |
 
-参赛选用 Y「黑金观测站」图标、并列三课的双海报及中枢、三课的 RC2 模拟器详情图。[7 张入选图](art/p16/selected/Y_station/) · [素材与来源](art/p16/README.md)
+入选 Y「黑金观测站」共 7 图。Vibe Lab 使用图标、宽幅海报和中枢及三课详情，赛事另备方形海报。详情取自 RC2 模拟器。[入选图](art/p16/selected/Y_station/) · [来源](art/p16/README.md)
 
 ## 安装本地试用版 RC3
 
-向团队获取签名 RC3。包名 `com.lcy.spatiallearning`，versionCode 4，arm64-v8a，最低 API 35，目标 PICO OS 6.2 起。
-
-连接测试设备或启动专用模拟器，替换包路径与设备 ID。预期 SHA-256 为 `a7c9f1ea3140606c15daacfe9b18c9bce3de779f69a888f41a0992c06f4e6bf7`。
+向团队获取签名包，连接设备或启动专用模拟器后替换包路径、设备 ID。包名 `com.lcy.spatiallearning`，versionCode 4，arm64-v8a，最低 API 35，目标 PICO OS 6.2 起。SHA-256 为 `a7c9f1ea3140606c15daacfe9b18c9bce3de779f69a888f41a0992c06f4e6bf7`。
 
 ```sh
 RC=app/build/outputs/p15/Dimensional-Traces-0.1.1-rc3.apk
@@ -37,22 +35,22 @@ RC1–RC3 同用本地试用证书。已有 RC2 时用 `pico-cli app install "$R
 
 ## 使用
 
-中枢选课后点「开始探索」，重开可从最近步骤或课程卡续学。上下步或目录导航，正文可滚动翻页。左侧实验、右侧读数，观察和实验分别复位。
+从中枢选课、点「开始探索」，重开可从最近步骤或课程卡续学。上下步或目录导航，正文可滚动翻页。左侧实验、右侧读数，观察和实验可分别复位。
 
-- **投影**　点选或按编号选样本，对照共享落点、重构与残差。数据窗列均值、中心化坐标与误差。看过PCA参考后回到手动平面再检查，反馈区分精确、近似和零方差。
-- **映射**　用预置、滑块或步进调抬升程度 t 和分隔高度 h。右板方块、球分别标出负、正类，浅框标预测正类。边界题的十字探针固定在 (2,0)。
-- **近邻**　先猜类别，点「检查」揭示邻居。到「实验控制 → 参数」改 K 或横轴尺度，在「距离排序」查看五颗信标。左图显示加权坐标，右图的金色等距线经过第 K 近邻。
-- **档案与声音**　两份附注可匹配、循环提示、直接查看或重做，收齐开放结尾。每步都可读、可朗读重播。环境、反馈、旁白分别调音，可保存静音与减少动态设置。
+- **投影**　点选或按编号比较共享落点、重构和残差。数据窗列均值、中心化坐标及误差。查看 PCA 参考后回手动平面检查，反馈区分精确、近似与零方差。
+- **映射**　用预置、滑块或步进调抬升 t 与分隔高度 h。右板以方块、球标负、正类，浅框标预测正类。边界题的十字探针固定在 (2,0)。
+- **近邻**　先猜类别，点「检查」揭示邻居。在「实验控制 → 参数」改 K 或横轴尺度，到「距离排序」查五颗信标。左图显示加权坐标，右图金色等距线经过第 K 近邻。
+- **档案与声音**　两份附注可匹配、循环提示、直接查看或重做，收齐开放结尾。各步可朗读重播，环境、反馈、旁白分轨调音，静音和减少动态可保存。
 
-点「检查」记录尝试，回顾区分独立作答与使用帮助。离线免账号，重启可续最近步骤和参数。保存失败可重试，损坏原件有备份，未知版可保档退出。重置实验保留档案；清空进度须确认，卸载或清数据可能移除进度。
+点「检查」才记尝试，回顾区分独立作答与帮助。离线免账号，重启保留步骤与参数。保存失败可重试，损坏有备份，未知版可保档退出。重置实验保留档案，清空进度须确认。卸载或清数据可能移除进度。
 
-投影、映射已完成首轮试用。断网模拟器上，RC3 同档走完 23 步、通过 13 题，正常退出再冷启可读回成绩、续到 KNN 回顾。独立长测 30 分 8 秒、70 轮，未见崩溃或无响应。[RC3 实测](history.md#p16-t01-rc3-全流程与长测)
+投影、映射已完成首轮试用。RC3 在断网模拟器同档走完 23 步、通过 13 题，正常退出再冷启可读回成绩、续到 KNN 回顾。独立长测 30 分 8 秒、70 轮，未见崩溃或无响应。[实测](history.md#p16-t01-rc3-全流程与长测)
 
 PCA 分类反例延期。上海真机预约已获批，头显坐姿、手势／手柄、字号、深度、屏幕阅读器与性能待测。[正文原像素局部](media/a07-projection-reading.png) · [早期中枢](media/p12-three-topics.png) · [早期 KNN](media/p12-knn-scale.png) · [美术与仪器](media/)
 
 ## 开发版构建与运行
 
-在仓库根目录构建。RC3 使用 JDK 17、Gradle 8.13、Android SDK 35／Build Tools 35.0.0、Spatial SDK 6.2.8。首次解析依赖需联网。PICO CLI 0.7.0 需 Node≥20。模拟器已验 6.2.1；Editor 6.2.7、Android Studio、PDC 可选。下例单次指定本机 JDK。 [工具路径](technology_stack.md) · [RC3 验证](history.md#p16-t01-jdk-17-与-rc3)
+在仓库根目录用 JDK 17、Gradle 8.13、Android SDK 35／Build Tools 35.0.0、Spatial SDK 6.2.8 构建 RC3，首次解析需联网。PICO CLI 0.7.0 需 Node≥20。已验模拟器 6.2.1，Editor 6.2.7、Android Studio、PDC 可选。下例单次指定 JDK。[工具路径](technology_stack.md) · [RC3 验证](history.md#p16-t01-jdk-17-与-rc3)
 
 ```sh
 JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
@@ -71,7 +69,7 @@ pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 
 更新后 stop → launch 清理旧任务，退出用 stop。开发版 `0.1.1-dev`（versionCode 4，API 35 起，arm64-v8a）用本机 debug 签名。core 可单独做 JVM 测试。
 
-RC2 起，右板开角标出所查坐标，投影显示残差与重构点，映射显示抬升高度。KNN 固定查询点和 K＝3，横轴尺度 1→0.5 时 A2、A3 替换 B1、B2，预测 B→A。关闭默认开启的「减少动态」可看亮点沿计算路径移动一次。切步、答对、复查各有提示音，静音仍可读数。[投影](media/a08-projection.png) · [映射](media/a08-mapping.png) · [KNN 尺度 1](media/a08-knn-unit.png) · [尺度 0.5](media/a08-knn-half.png)
+RC2 起，右板开角定位所查坐标，投影标残差与重构点，映射标抬升高度。固定查询点与 K＝3，横轴尺度 1→0.5 时 A2、A3 替换 B1、B2，预测 B→A。关闭默认的「减少动态」可看亮点走一次计算路径。切步、答对、复查各有提示音，静音可读数。[投影](media/a08-projection.png) · [映射](media/a08-mapping.png) · [KNN 尺度 1](media/a08-knn-unit.png) · [尺度 0.5](media/a08-knn-half.png)
 
 ## 验证
 

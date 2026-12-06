@@ -1,6 +1,6 @@
 # Dimensional Traces · P16 参赛美术定稿
 
-2026-12-02 确认采用 **Y · 黑金观测站**。[入选的 7 张 JPEG](selected/Y_station/) · [入选清单与摘要](selected/MANIFEST.txt) · [投稿文案与组长待填字段](submission_copy_draft.md)
+2026-12-02 确认采用 **Y · 黑金观测站**。[入选的 7 张 JPEG](selected/Y_station/) · [入选清单与摘要](selected/MANIFEST.txt) · [投稿文案与已确认字段](submission_copy_draft.md)
 
 ## 入选素材
 
