@@ -165,6 +165,9 @@ private class LearningSceneObjects(private val capacity: Int, private val scope:
     private val frameMaterial=unlit(0.38f,0.57f,0.72f)
     private val sphere=MeshResource.createSphere(0.030f)
     private var applied: ExperimentFrame?=null
+    private var published: AccessibilitySnapshot? = null
+    private var publishedInput: InputAdapter? = null
+    private var publishedContent: SpatialViewContent? = null
     private var destroyed=false
     private val projection: ProjectionObjects
     private var distance: DistanceObjects?=null
@@ -384,44 +387,56 @@ private class LearningSceneObjects(private val capacity: Int, private val scope:
         Log.i("P06","frame lesson=${frame.lesson} step=${frame.stepId} samples=${frame.samples.size} view=${pose.yaw},${pose.pitch} plane=${frame.plane} mse=${frame.mse} owner=1 capacity=$capacity")
     }
     fun publishAccessibility(content: SpatialViewContent,view: LearningView) {
-        val key=view.context
-        val step=view.service.reducer.step(view.state)
-        val data=step?.let { view.service.reducer.catalog.datasets.getValue(it.datasetId) }
-        val topic=key?.let { view.service.reducer.catalog.lessons.getValue(it.lesson).title }.orEmpty()
-        val parameters=key?.let { view.state.lessons.getValue(it.lesson).parameters }
-        val viewDescription="观察水平${number(view.state.observation.yaw)}度，俯仰${number(view.state.observation.pitch)}度"
-        val planeDescription=if(parameters==null) "无当前实验" else if(key.lesson==LessonId.PROJECTION) {
-            val angles=ExperimentPresenter.angles(parameters.basis)
-            "手动平面水平${number(angles.first)}度，俯仰${number(angles.second)}度；${if(view.state.projection.previewPca) "正在显示PCA参考；调整将返回手动平面" else "显示手动平面"}"
-        } else if(key.lesson==LessonId.DISTANCE) "近邻数 ${parameters.knn.k}，横轴尺度 ${number(parameters.knn.xScale)}" else "分隔高度h=${number(parameters.height)}，特征程度t=${number(parameters.amount)}"
-        plane.components.set(AccessibilityComponent(label="学习平面",value="$topic；$planeDescription；$viewDescription")
-            .apply { isAccessibilityElement=key!=null })
-        content.setAccessibilityActions(plane,"learning.plane") {
-            if(key!=null && view.enabled) {
-                customActions=listOf(
-                    CustomAccessibilityAction("观察向右5度") { view.input.offer(InputIntent.Nudge(Control.VIEW_YAW,5.0,key)) },
-                    CustomAccessibilityAction("重置观察") { view.input.offer(InputIntent.Act(com.lcy.spatiallearning.state.LearningAction.ResetObservation,key)) }
-                ) + if(step?.adjustable==true) {
-                    val control=if(key.lesson==LessonId.PROJECTION) Control.PLANE_YAW else if(key.lesson==LessonId.DISTANCE) Control.X_SCALE else Control.HEIGHT
-                    val delta=if(key.lesson==LessonId.PROJECTION) 5.0 else 0.25
-                    listOf(
-                        CustomAccessibilityAction("增加平面参数") { view.input.offer(InputIntent.Nudge(control,delta,key)) },
-                        CustomAccessibilityAction("减少平面参数") { view.input.offer(InputIntent.Nudge(control,-delta,key)) }
-                    )
-                } else emptyList()
-            }
-        }
-        points.forEachIndexed { index,point ->
-            val sample=applied?.samples?.getOrNull(index)
-            point.components.set(AccessibilityComponent(label="学习样本${index+1}",value=
-                "${applied?.distance?.beacons?.getOrNull(index)?.id.orEmpty()} $topic · ${step?.id?.let(::stepTitle).orEmpty()}；${if(sample?.selected==true) "已查看或选中" else "未选中"}；原始坐标${data?.points?.getOrNull(index)?.joinToString { number(it) }}")
-                .apply { isAccessibilityElement=sample!=null && key!=null })
-            content.setAccessibilityActions(point,"learning.sample.${index+1}") {
-                if(sample!=null && key!=null && view.enabled) onClick(label="查看或选择样本") {
-                    view.input.offer(InputIntent.ToggleSample(index,key))
+        val frame = applied ?: return
+        val input = view.input
+        val key = view.context
+        val reducer = view.service.reducer
+        val step = reducer.step(view.state)
+        val parameters = key?.let { view.state.lessons.getValue(it.lesson).parameters }
+        val next = AccessibilitySnapshot(key, step, view.enabled, view.state.observation, parameters,
+            view.state.projection.previewPca, frame)
+        val previous = published?.takeIf { input === publishedInput && content === publishedContent }
+        val topic = key?.let { reducer.catalog.lessons.getValue(it.lesson).title }.orEmpty()
+        if (next.planeChanged(previous)) {
+            val viewDescription="观察水平${number(view.state.observation.yaw)}度，俯仰${number(view.state.observation.pitch)}度"
+            val planeDescription=if(parameters==null) "无当前实验" else if(key.lesson==LessonId.PROJECTION) {
+                val angles=ExperimentPresenter.angles(parameters.basis)
+                "手动平面水平${number(angles.first)}度，俯仰${number(angles.second)}度；${if(view.state.projection.previewPca) "正在显示PCA参考；调整将返回手动平面" else "显示手动平面"}"
+            } else if(key.lesson==LessonId.DISTANCE) "近邻数 ${parameters.knn.k}，横轴尺度 ${number(parameters.knn.xScale)}" else "分隔高度h=${number(parameters.height)}，特征程度t=${number(parameters.amount)}"
+            plane.components.set(AccessibilityComponent(label="学习平面",value="$topic；$planeDescription；$viewDescription")
+                .apply { isAccessibilityElement=key!=null })
+            content.setAccessibilityActions(plane,"learning.plane") {
+                if(key!=null && next.enabled) {
+                    customActions=listOf(
+                        CustomAccessibilityAction("观察向右5度") { input.offer(InputIntent.Nudge(Control.VIEW_YAW,5.0,key)) },
+                        CustomAccessibilityAction("重置观察") { input.offer(InputIntent.Act(com.lcy.spatiallearning.state.LearningAction.ResetObservation,key)) }
+                    ) + if(step?.adjustable==true) {
+                        val control=if(key.lesson==LessonId.PROJECTION) Control.PLANE_YAW else if(key.lesson==LessonId.DISTANCE) Control.X_SCALE else Control.HEIGHT
+                        val delta=if(key.lesson==LessonId.PROJECTION) 5.0 else 0.25
+                        listOf(
+                            CustomAccessibilityAction("增加平面参数") { input.offer(InputIntent.Nudge(control,delta,key)) },
+                            CustomAccessibilityAction("减少平面参数") { input.offer(InputIntent.Nudge(control,-delta,key)) }
+                        )
+                    } else emptyList()
                 }
             }
         }
+        points.forEachIndexed { index,point ->
+            if (!next.sampleChanged(previous, index)) return@forEachIndexed
+            val data = step?.let { reducer.catalog.datasets.getValue(it.datasetId) }
+            val sample = frame.samples.getOrNull(index)
+            point.components.set(AccessibilityComponent(label="学习样本${index+1}",value=
+                "${frame.distance?.beacons?.getOrNull(index)?.id.orEmpty()} $topic · ${step?.id?.let(::stepTitle).orEmpty()}；${if(sample?.selected==true) "已查看或选中" else "未选中"}；原始坐标${data?.points?.getOrNull(index)?.joinToString { number(it) }}")
+                .apply { isAccessibilityElement=sample!=null && key!=null })
+            content.setAccessibilityActions(point,"learning.sample.${index+1}") {
+                if(sample!=null && key!=null && next.enabled) onClick(label="查看或选择样本") {
+                    input.offer(InputIntent.ToggleSample(index,key))
+                }
+            }
+        }
+        published = next
+        publishedInput = input
+        publishedContent = content
     }
     fun destroy() {
         if(destroyed) return;
