@@ -6,6 +6,10 @@ data class MappingSample(val index: Int,val original: Vec2,val lifted: Vec3,val 
 data class MappingFrame(val amount: Double,val height: Double,val samples: List<MappingSample>,val boundary: Boundary2D,val circleVisible: Boolean,val focus: Int,val probe: MappingSample?,val truePositive: Int,val trueNegative: Int,val falsePositive: Int,val falseNegative: Int) {
     val correct get()=truePositive+trueNegative
 }
+/** Zero draws the centre cross. Hidden and clipped loci have no board geometry. */
+internal val MappingFrame.drawnRadius: Double?
+    get() = (boundary as? Boundary2D.Circle)?.radius?.takeIf { circleVisible }
+
 object MappingPresenter {
     fun present(points: List<Vec2>,labels: List<Boolean>,amount: Double,height: Double,focus: Int=0,probe: Vec2?=null): MappingFrame {
         require(points.isNotEmpty() && labels.size==points.size)

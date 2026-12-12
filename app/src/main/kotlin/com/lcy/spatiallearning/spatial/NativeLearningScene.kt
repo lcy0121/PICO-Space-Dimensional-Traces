@@ -354,18 +354,20 @@ private class LearningSceneObjects(private val capacity: Int, private val scope:
             showTrace(frame, reduced)
         }
         if (!changed) return
-        observation.enabled=frame.lesson!=null
+        if (applied?.lesson != frame.lesson) observation.enabled = frame.lesson != null
         frame.plane?.let { p->
-            plane.transform().setPosition(Vector3(p.position.x.toFloat(),p.position.y.toFloat(),p.position.z.toFloat()))
-            plane.transform().setEulerAngles(EulerAngles(p.pitch.toFloat(),p.yaw.toFloat(),0f))
+            if (p.position != applied?.plane?.position) plane.transform().setPosition(Vector3(p.position.x.toFloat(),p.position.y.toFloat(),p.position.z.toFloat()))
+            if (p.pitch != applied?.plane?.pitch || p.yaw != applied?.plane?.yaw) plane.transform().setEulerAngles(EulerAngles(p.pitch.toFloat(),p.yaw.toFloat(),0f))
         }
         points.forEachIndexed { i,entity->
-            val sample=frame.samples.getOrNull(i);entity.enabled=sample!=null
+            val sample = frame.samples.getOrNull(i)
+            val previous = applied?.samples?.getOrNull(i)
+            if (sample == previous) return@forEachIndexed
+            if (sample == null || previous == null) entity.enabled = sample != null
             if(sample!=null) {
-                entity.transform().setPosition(Vector3(sample.position.x.toFloat(),sample.position.y.toFloat(),sample.position.z.toFloat()))
+                if (previous?.position != sample.position) entity.transform().setPosition(Vector3(sample.position.x.toFloat(),sample.position.y.toFloat(),sample.position.z.toFloat()))
                 // Swap this point's material slot; all point geometry and materials are shared.
                 val color=if(sample.selected) selected else if(sample.positive) amber else cyan
-                val previous=applied?.samples?.getOrNull(i)
                 if(previous==null || previous.selected!=sample.selected || previous.positive!=sample.positive) {
                     entity.components[ModelComponent::class.java]?.materials?.set(0,color)
                 }
@@ -374,10 +376,10 @@ private class LearningSceneObjects(private val capacity: Int, private val scope:
         val selectedRecord=frame.projection?.inspected?.recordPosition
             ?: frame.mapping?.let { it.samples[it.focus].record }
         frame.distance?.let { f -> f.boardPoint(f.inspected.position).let { cursor.place(it.x.toFloat(),it.y.toFloat()) } }
-        distance?.apply(frame.distance)
+        distance?.apply(frame.distance, applied?.distance)
         selectedRecord?.let { cursor.place(it.x.toFloat(),it.y.toFloat()) }
-        projection.apply(frame.projection)
-        mapping?.apply(frame.mapping)
+        projection.apply(frame.projection, applied?.projection)
+        mapping?.apply(frame.mapping, applied?.mapping)
         applied=frame
         Log.i("P06","frame lesson=${frame.lesson} step=${frame.stepId} samples=${frame.samples.size} view=${pose.yaw},${pose.pitch} plane=${frame.plane} mse=${frame.mse} owner=1 capacity=$capacity")
     }

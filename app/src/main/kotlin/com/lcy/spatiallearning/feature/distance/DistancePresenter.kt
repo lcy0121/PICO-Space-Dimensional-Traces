@@ -24,6 +24,10 @@ data class DistanceFrame(val beacons: List<Beacon>, val query: Vec2, val setting
     fun boardPoint(p: Vec2) = Vec2(p.x * .30, p.y * .30)
 }
 
+internal data class Contour(val center: Vec2, val radius: Double, val xScale: Double)
+internal val DistanceFrame.contour: Contour?
+    get() = if (revealed && result.radius > 0) Contour(query, result.radius, settings.xScale) else null
+
 fun distanceFrame(data: Dataset, step: Step, parameters: Parameters, inspection: DistanceInspection,
                   blindPrediction: Boolean): DistanceFrame {
     val beacons = data.beacons()
