@@ -1,4 +1,4 @@
-"""P12 independent native KNN lesson, blind transfers, votes, narration and saved parameters."""
+"""P12 independent native KNN lesson, blind transfers, votes, text explanations and saved parameters."""
 import argparse
 import json
 from pathlib import Path
@@ -61,8 +61,9 @@ def walkthrough(d):
     d.expect('1 / 6 · 开始观察')
     d.expect('先到「实验控制')
     d.click('讲解与目录')
-    d.click_after_transition('朗读／重播本步讲解')
-    expect_players(d,d.shell('pidof',PACKAGE).stdout.strip(),2)
+    d.expect('关闭讲解')
+    assert not any('朗读' in n for n in d.names())
+    expect_players(d,d.shell('pidof',PACKAGE).stdout.strip(),1)
     d.click('关闭讲解')
     d.click_after_transition('实验控制')
     choose(d,'A1，预测 A 类')

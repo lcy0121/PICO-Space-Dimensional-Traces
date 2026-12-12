@@ -20,7 +20,7 @@ fun mainApp(scope: SpatialAppScope) = with(scope) {
     WindowContainer(LearningWindows.CONTROLS,form=Form.Planar,defaultSize=WindowContainerSize(800.dp,760.dp),enableMaterialBackground=false) {
         LearningWindows.Content(LearningWindows.CONTROLS) { PicoTheme { LearningAccess { ExperimentControls(it) } } }
     }
-    WindowContainer(LearningWindows.SETTINGS,form=Form.Planar,defaultSize=WindowContainerSize(720.dp,660.dp),enableMaterialBackground=false) {
+    WindowContainer(LearningWindows.SETTINGS,form=Form.Planar,defaultSize=WindowContainerSize(760.dp,780.dp),enableMaterialBackground=false) {
         LearningWindows.Content(LearningWindows.SETTINGS) { PicoTheme { LearningAccess { SettingsPanel(it) } } }
     }
     WindowContainer(LearningWindows.PROJECTION_DATA,form=Form.Planar,defaultSize=WindowContainerSize(820.dp,780.dp),enableMaterialBackground=false) {

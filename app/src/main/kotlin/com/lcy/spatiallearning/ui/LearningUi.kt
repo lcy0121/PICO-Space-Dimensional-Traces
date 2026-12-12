@@ -1,7 +1,11 @@
 package com.lcy.spatiallearning.ui
 
 import com.lcy.spatiallearning.ui.theme.LearningPalette
+import com.lcy.spatiallearning.content.LessonId
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
@@ -34,7 +38,7 @@ import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 
 /** Immutable frame of the application-owned state, never a second answer/parameter store. */
 data class LearningView(val service: LearningService,val input: InputAdapter,val state: LearningState,
-    val storage: LearningStatus,val context: InputContext?,val mode: ManipulationMode,val inputStatus: InputStatus) {
+    val storage: LearningStatus,val context: InputContext?,val mode: ManipulationMode,val inputStatus: InputStatus, val frame: ExperimentFrame) {
     val enabled get()=storage is LearningStatus.Ready
     fun send(intent: InputIntent) { input.submit(intent) }
     fun act(action: LearningAction) { send(InputIntent.Act(action,context)) }
@@ -55,7 +59,7 @@ fun LearningAccess(content: @Composable (LearningView)->Unit) {
             val context by ready.input.context.collectAsState()
             val mode by ready.input.mode.collectAsState()
             val status by ready.input.status.collectAsState()
-            content(LearningView(ready.service,ready.input,state,storage,context,mode,status))
+            content(LearningView(ready.service,ready.input,state,storage,context,mode,status,ready.frames.forState(state)))
         }
     }
 }
@@ -95,7 +99,8 @@ fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnSc
           footer: @Composable ColumnScope.()->Unit={},content: @Composable ColumnScope.()->Unit) {
     // design-style: opaque-root — Stage attachment has no glass; independent windows disable system glass.
     Column(modifier.clip(RoundedCornerShape(24.dp))
-        .background(LearningPalette.panel)
+        .background(Brush.verticalGradient(listOf(LearningPalette.panelTop, LearningPalette.panel,
+            LearningPalette.panelBase)))
         .faceplate()
         .padding(22.dp),verticalArrangement=Arrangement.spacedBy(10.dp)) {
         header()
@@ -108,14 +113,44 @@ fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnSc
 @Composable fun Caption(text: String) { Text(text, style=StationType.caption, color=LearningPalette.caption) }
 @Composable fun Reading(text: String) { Text(text, style=StationType.reading, color=PicoTheme.colorScheme.labelPrimaryLight) }
 
+/** Decorative scales mirror the adjacent numeric reading. No extra spatial targets. */
+@Composable internal fun ScaleMarks(count: Int, value: Int, enabled: Boolean=true,
+                                   lesson: LessonId?=null) {
+    val lit = if (enabled) LearningPalette.accent(lesson) else LearningPalette.steel
+    Spacer(Modifier.fillMaxWidth().height(6.dp).drawWithCache {
+        val gap=5.dp.toPx()
+        val width=((size.width-gap*(count-1))/count).coerceAtLeast(0f)
+        onDrawBehind {
+            repeat(count) { i ->
+                drawRoundRect(if (i < value) lit else LearningPalette.track,
+                    Offset((width+gap)*i,0f),Size(width,size.height),CornerRadius(2.dp.toPx()))
+            }
+        }
+    })
+}
+
 @Composable internal fun HubMasthead() {
     Row(Modifier.fillMaxWidth(), verticalAlignment=Alignment.CenterVertically,
         horizontalArrangement=Arrangement.spacedBy(26.dp)) {
         Text("维迹", style=StationType.wordmark, color=LearningPalette.heading)
-        Column {
+        Column(Modifier.weight(1f)) {
             Text("环轨观测站 · 从这里开始", style=StationType.control, color=LearningPalette.heading)
             Text("机器学习的几何之旅", style=StationType.body, color=PicoTheme.colorScheme.labelPrimaryLight)
         }
+        // An engraved orbital sight, sharing the dial motif of the stone.
+        Spacer(Modifier.size(112.dp,72.dp).drawWithCache {
+            val line = Stroke(1.6.dp.toPx())
+            onDrawBehind {
+                val r=size.height*.38f
+                drawCircle(LearningPalette.trim,r,style=line)
+                drawCircle(LearningPalette.heading,r*.22f)
+                rotate(-22f) {
+                    drawOval(LearningPalette.heading,Offset(0f,size.height*.32f),
+                        Size(size.width,size.height*.36f),style=line)
+                    drawCircle(LearningPalette.heading,4.dp.toPx(),Offset(size.width*.86f,size.height*.38f))
+                }
+            }
+        })
     }
 }
 /** [icon] is a decorative P10 line icon; the button text stays the accessible name. */
@@ -127,41 +162,51 @@ fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnSc
 }
 /** A wide, two-line instrument key. The full face remains one SDK button. */
 @Composable
-fun CourseKey(title: String, action: String, question: String, @DrawableRes icon: Int, enabled: Boolean, onClick: () -> Unit) {
-    val corner=12.dp
-    Button(onClick=onClick, enabled=enabled,
-        modifier=Modifier.fillMaxWidth().heightIn(min=96.dp).keycap(corner).semantics { stateDescription=question },
+fun CourseKey(lesson: LessonId, visited: Int, steps: Int, title: String, action: String, question: String, @DrawableRes icon: Int, enabled: Boolean, onClick: () -> Unit) {
+    val corner=14.dp
+    val accent=LearningPalette.accent(lesson)
+    val interactions=remember { MutableInteractionSource() }
+    val hovered by interactions.collectIsHoveredAsState()
+    Button(onClick=onClick, enabled=enabled,interactionSource=interactions,
+        modifier=Modifier.fillMaxWidth().heightIn(min=114.dp).keycap(corner).semantics {
+            stateDescription="$question 已浏览 $visited / $steps 步"
+        },
         shape=RoundedCornerShape(corner), contentPadding=PaddingValues(horizontal=16.dp,vertical=8.dp),
-        colors=ButtonDefaults.buttonColors(LearningPalette.key,LearningPalette.keyLabel)) {
+        colors=ButtonDefaults.buttonColors(if (hovered) LearningPalette.recess else LearningPalette.course,LearningPalette.keyLabel)) {
         Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,
             horizontalArrangement=Arrangement.spacedBy(18.dp)) {
-            Box(Modifier.size(64.dp).clip(RoundedCornerShape(8.dp))
-                .background(Brush.linearGradient(listOf(LearningPalette.routeKey,LearningPalette.recess))),
+            Box(Modifier.size(76.dp).clip(RoundedCornerShape(13.dp))
+                .background(Brush.linearGradient(listOf(accent.copy(alpha=.21f),LearningPalette.recess))),
                 contentAlignment=Alignment.Center) {
-                Icon(painterResource(icon),contentDescription=null,modifier=Modifier.size(40.dp),
-                    tint=LearningPalette.heading)
+                Icon(painterResource(icon),contentDescription=null,modifier=Modifier.size(48.dp),
+                    tint=accent)
             }
             Column(Modifier.weight(1f),verticalArrangement=Arrangement.spacedBy(2.dp)) {
                 Row(Modifier.fillMaxWidth().clearAndSetSemantics {
                     text = AnnotatedString("$title  ·  $action")
                 }, verticalAlignment=Alignment.CenterVertically,
                     horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                    Text(title, Modifier.weight(1f), style=StationType.title, color=LearningPalette.keyLabel)
-                    Text(action, style=StationType.control, color=LearningPalette.heading)
+                    Text(title, Modifier.weight(1f), style=StationType.title)
+                    Text(action, style=StationType.control, color=accent)
                 }
                 Text(question,Modifier.clearAndSetSemantics {},style=StationType.caption,color=LearningPalette.caption)
+                Spacer(Modifier.height(2.dp))
+                ScaleMarks(steps,visited,lesson=lesson)
             }
         }
     }
 }
-@Composable fun StorageNotice(view: LearningView) {
+@Composable fun StorageNotice(view: LearningView, showPending: Boolean=true) {
     val message=when(val s=view.storage) {
         LearningStatus.Loading -> "正在恢复进度…"
         is LearningStatus.Blocked -> s.detail
-        is LearningStatus.Ready -> s.saveError ?: view.inputStatus.error ?: if(s.notices.isNotEmpty() && s.notices.all { it.startsWith("MIGRATED_") }) "已迁移旧版学习进度。" else if(s.notices.isNotEmpty()) "存档已恢复，异常原件已保留；部分记录或参数已调整。" else null
+        is LearningStatus.Ready -> s.saveError ?: view.inputStatus.error ?:
+            if (s.notices.any { !it.startsWith("MIGRATED_") })
+                "存档已恢复，异常原件已保留；部分记录或参数已调整。"
+            else null
     }
     if(message!=null) Text(message,style=StationType.control,color=PicoTheme.colorScheme.alert)
-    if (view.inputStatus.pending > 0) Caption("正在保存…")
+    if (showPending && view.inputStatus.pending > 0) Caption("正在保存…")
 }
 object LearningWindows {
     const val ARCHIVE="learning-archive"

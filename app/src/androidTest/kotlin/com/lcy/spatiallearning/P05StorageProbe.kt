@@ -75,7 +75,9 @@ class P05StorageProbe : Instrumentation() {
                 try {
                     val root=Json.parseToJsonElement(original.decodeToString()).jsonObject
                     val oldLessons=JsonObject(root.getValue("lessons").jsonObject - "DISTANCE")
-                    val old=JsonObject(root + mapOf("schemaVersion" to JsonPrimitive(3), "lessons" to oldLessons))
+                    val old=JsonObject(root + mapOf("schemaVersion" to JsonPrimitive(3),
+                        "settings" to JsonObject(root.getValue("settings").jsonObject - "musicEnabled" +
+                            ("levels" to JsonArray(listOf(1,2,3).map(::JsonPrimitive)))), "lessons" to oldLessons))
                     val legacy=old.toString().encodeToByteArray()
                     storage().write(legacy)
                     val migrated=repository().load() as LoadResult.Recovered

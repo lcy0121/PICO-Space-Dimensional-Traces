@@ -15,8 +15,8 @@ android {
         minSdk = 35
         targetSdk = 35
         testInstrumentationRunner = "com.lcy.spatiallearning.P05StorageProbe"
-        versionCode = 4
-        versionName = "0.1.1"
+        versionCode = 5
+        versionName = "0.1.2"
 
         ndk { abiFilters.add("arm64-v8a") }
     }
@@ -24,7 +24,7 @@ android {
     buildTypes {
         debug { versionNameSuffix = "-dev" }
         release {
-            versionNameSuffix = "-rc3"
+            versionNameSuffix = "-p14"
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

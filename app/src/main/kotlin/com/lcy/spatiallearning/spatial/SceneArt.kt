@@ -29,7 +29,7 @@ internal data class SceneArt(val id: String,val role: ArtRole,val position: Vect
             // P10 emulator: y 0.95 hid the 0.26 m tall markers behind the panel bottom (~y 1.10); 0.75 keeps their top below it.
             SceneArt("marker_projection",ArtRole.HUB_MARKER,Vector3(-0.30f,0.75f,-2.45f)),
             SceneArt("marker_mapping",ArtRole.HUB_MARKER,Vector3(0f,0.75f,-2.45f)),
-            SceneArt("marker_archive",ArtRole.HUB_MARKER,Vector3(0.30f,0.75f,-2.45f)),
+            SceneArt("marker_distance",ArtRole.HUB_MARKER,Vector3(0.30f,0.75f,-2.45f)),
         )
     }
 }

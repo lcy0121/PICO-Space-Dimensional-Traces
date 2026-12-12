@@ -78,19 +78,42 @@ def offline_course(d):
     d.expect('1 / 10 · 开始观察')
     d.picture('projection')
     d.click('讲解与目录')
-    d.click_after_transition('朗读／重播本步讲解')
-    expect_players(d,pid,2)
-    d.click_after_transition('朗读／重播本步讲解')
-    expect_players(d,pid,2)
+    d.expect('关闭讲解')
+    assert not any('朗读' in n for n in d.names())
+    expect_players(d,pid,1)
     d.click_after_transition('2. 同一个落点')
     d.expect('2 / 10 · 同一个落点')
     expect_players(d,pid,1)
     d.click('设置')
     assert d.saved()['settings']['reducedMotion']
-    d.click('调低环境音')
+    d.expect('背景音乐开关')
+    d.picture('music-settings')
+    assert d.saved()['settings']['musicEnabled'] is True
+    d.click('调高音乐')
+    assert d.saved()['settings']['levels']==[2,2]
+    d.click('背景音乐开关',role=None)
+    expect_players(d,pid,0)
+    assert d.saved()['settings']['musicEnabled'] is False
+    assert d.saved()['settings']['levels']==[2,2]
+    d.click('调低反馈音')
+    assert d.saved()['settings']['levels']==[2,1]
+    d.stop()
+    d.launch()
+    pid=d.shell('pidof',PACKAGE).stdout.strip()
+    expect_players(d,pid,0)
+    d.click_after_transition('继续上次探索')
+    d.expect('2 / 10 · 同一个落点')
+    d.click('设置')
+    d.expect('音乐  50%')
+    d.expect('反馈音  25%')
+    expect_players(d,pid,0)
+    d.click('背景音乐开关',role=None)
+    expect_players(d,pid,1)
+    d.click('调低音乐')
+    d.click('调低音乐')
     expect_players(d,pid,0)
     assert d.saved()['settings']['levels'][0]==0
-    d.click('调高环境音')
+    d.click('调高音乐')
     expect_players(d,pid,1)
     d.click('声音开关',role=None)
     assert d.saved()['settings']['audioEnabled'] is False

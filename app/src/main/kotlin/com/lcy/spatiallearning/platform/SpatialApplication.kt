@@ -1,6 +1,7 @@
 package com.lcy.spatiallearning.platform
 
 import android.app.Application
+import com.lcy.spatiallearning.spatial.ExperimentFrames
 import com.pico.spatial.ui.foundation.dsl.launch
 import com.lcy.spatiallearning.mainApp
 import com.lcy.spatiallearning.content.ContentRepository
@@ -12,7 +13,9 @@ import java.io.File
 
 sealed interface LearningStartup {
     data object Loading: LearningStartup
-    data class Ready(val service: LearningService,val input: com.lcy.spatiallearning.spatial.InputAdapter): LearningStartup
+    data class Ready(val service: LearningService,val input: com.lcy.spatiallearning.spatial.InputAdapter): LearningStartup {
+        val frames = ExperimentFrames(service.reducer.catalog)
+    }
     data class Failed(val detail: String): LearningStartup
 }
 

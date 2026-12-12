@@ -13,6 +13,32 @@ def load(name):
     return json.loads(data[20:20 + meta_length]), memoryview(data)[28 + meta_length:]
 
 
+class MaterialBindingTest(unittest.TestCase):
+    def test_texture_coordinates_have_matching_uv_sets(self):
+        # Blender can emit texCoord=-1 if the joined active mesh lacks
+        # a render UV layer. Spatial SDK then rejects the entire GLB.
+        for asset in MODELS.glob('*.glb'):
+            with self.subTest(model=asset.stem):
+                scene, _ = load(asset.stem)
+                for mesh in scene['meshes']:
+                    for primitive in mesh['primitives']:
+                        if 'material' not in primitive:
+                            continue
+                        material = scene['materials'][primitive['material']]
+                        attributes = primitive['attributes']
+                        count = scene['accessors'][attributes['POSITION']]['count']
+                        for layer in (material, material.get('pbrMetallicRoughness', {})):
+                            for key, slot in layer.items():
+                                if not key.endswith('Texture'):
+                                    continue
+                                coord = slot.get('texCoord', 0)
+                                self.assertIs(type(coord), int)
+                                self.assertGreaterEqual(coord, 0, material['name'])
+                                self.assertIn(f'TEXCOORD_{coord}', attributes)
+                                uv = scene['accessors'][attributes[f'TEXCOORD_{coord}']]
+                                self.assertEqual(('VEC2', count), (uv['type'], uv['count']))
+
+
 class EnvironmentTest(unittest.TestCase):
     def test_offline_textures_and_local_indices(self):
         gltf, binary = load('observatory')
@@ -44,7 +70,7 @@ class ChartInstrumentTest(unittest.TestCase):
             'legend_register': ((-.79, -.123, -.055), (.79, .123, -.005)),
             'coordinate_comparator': ((-.980, -.94, -.17), (.980, .94, .022)),
             **{name: ((-.102, 0, -.102), (.102, .26, .102)) for name in
-               ('marker_projection', 'marker_mapping', 'marker_archive')},
+               ('marker_projection', 'marker_mapping', 'marker_distance')},
         }
         for name, (lower, upper) in limits.items():
             with self.subTest(name=name):

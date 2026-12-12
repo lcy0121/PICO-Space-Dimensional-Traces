@@ -11,7 +11,7 @@ SOURCE = ROOT / "art/p10"
 MODELS = ROOT / "app/src/main/assets/models"
 ASSETS = ("console_chassis", "monolith", "plinth", "observatory", "optical_chamber",
           "coordinate_comparator", "legend_optics", "legend_register",
-          "marker_projection", "marker_mapping", "marker_archive")
+          "marker_projection", "marker_mapping", "marker_distance")
 
 
 def export(name, destination):

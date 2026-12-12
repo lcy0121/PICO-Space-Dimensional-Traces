@@ -48,8 +48,11 @@ def inspect_package(out):
             lessons=json.loads(bundle.read('assets/content/lessons.json'))['lessons']
             assert {l['id'] for l in lessons if l['available']}==set(TOPICS)
             steps=[s['id'] for lesson in lessons for s in lesson['steps']]
-            assert all('audio/'+s+'.m4a' in source for s in steps)
-        evidence[apk.name]={'sha256':hashlib.sha256(apk.read_bytes()).hexdigest(),'sourceAssets':len(source),'narratedSteps':len(steps)}
+            audio={n for n in bundle.namelist() if n.startswith('assets/audio/')}
+            assert audio=={'assets/audio/'+name+'.m4a' for name in
+                           ['station','signal','signal_confirm','signal_review']},audio
+            assert all(bundle.getinfo(n).compress_type==0 for n in audio)
+        evidence[apk.name]={'sha256':hashlib.sha256(apk.read_bytes()).hexdigest(),'sourceAssets':len(source),'lessonSteps':len(steps),'audio':sorted(audio)}
     (out/'package.json').write_text(json.dumps({'passed':True,'permissions':permissions,'allowBackup':False,
                                                'artifacts':evidence},indent=2)+'\n')
 
@@ -198,8 +201,9 @@ def functional(d):
     d.click('声音开关',role=None)
     d.click('关闭设置')
     d.click('讲解与目录')
-    d.click('朗读／重播本步讲解')
-    expect_players(d,d.shell('pidof',PACKAGE).stdout.strip(),2)
+    d.expect('关闭讲解')
+    assert not any('朗读' in n for n in d.names())
+    expect_players(d,d.shell('pidof',PACKAGE).stdout.strip(),1)
     d.click('关闭讲解')
     for entry,answer,preset in [
             ('1. 开始观察','A1，预测 A 类',None),
@@ -229,7 +233,7 @@ def functional(d):
     assert d.saved()['lessons']==finished['lessons']
     d.picture('flow-review-distance')
     d.records.append({'coreChecksInOneSave':12,'optionalChecks':1,'visitedSteps':23,
-                      'restartedAtKnnReview':True,'offlineKnnVoice':True})
+                      'restartedAtKnnReview':True,'offlineKnnTextWithMusic':True})
     d.records.append({'freshMappingFirst':True,'threeTopics':True,'resumed':True,'observationInvariant':True})
 
 

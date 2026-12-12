@@ -8,6 +8,25 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class InputAdapterTest {
+    @Test fun queuedVolumeNudgesUseCommittedMixAndSwitchesPreserveLevels()=runBlocking { fixture { s,a,d->
+        assertEquals(1,s.state.value.settings.audibleMusic)
+        val changes=List(6) { a.submit(InputIntent.Configure(musicDelta=1)) }
+        changes.forEach { it.await() }
+        assertEquals(4,s.state.value.settings.musicLevel)
+        assertEquals(3L,s.state.value.revision)
+        a.submit(InputIntent.Configure(music=false)).await()
+        assertEquals(0,s.state.value.settings.audibleMusic)
+        assertEquals(2,s.state.value.settings.audibleCue)
+        val restored=ProgressCodec(s.reducer).decode(d.read()!!) as DecodedProgress.Ready
+        assertEquals(s.state.value.settings,restored.progress.state.settings)
+        a.submit(InputIntent.Configure(audio=false)).await()
+        a.submit(InputIntent.Configure(music=true)).await()
+        assertEquals(0,s.state.value.settings.audibleMusic)
+        assertEquals(0,s.state.value.settings.audibleCue)
+        a.submit(InputIntent.Configure(audio=true)).await()
+        assertEquals(4,s.state.value.settings.audibleMusic)
+    } }
+
     @Test fun nonQuestionPointTapInspectsWithoutSavingAndPreviewRejectsOldDragContext()=runBlocking { fixture { s,a,d->
         a.submit(InputIntent.Open(LessonId.PROJECTION)).await()
         val old=s.state.value;val bytes=d.read()

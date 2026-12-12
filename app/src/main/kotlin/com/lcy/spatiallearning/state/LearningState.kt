@@ -10,8 +10,10 @@ data class MappingInspection(val sample: Int=0)
 data class DistanceInspection(val sample: Int=0, val revealed: Boolean=false)
 data class ArchiveInspection(val clueId: String?=null,val matches: Map<String,String> = emptyMap(),val hintsUsed: Int=0,val result: ArchiveMatchResult?=null,val showEnding: Boolean=false,val review: Boolean=false)
 data class Settings(val audioEnabled: Boolean=true,val reducedMotion: Boolean=true,
-    val ambientLevel: Int=1, val cueLevel: Int=2, val voiceLevel: Int=3) {
-    init { require(ambientLevel in 0..4 && cueLevel in 0..4 && voiceLevel in 0..4) }
+    val musicLevel: Int=1, val cueLevel: Int=2, val musicEnabled: Boolean=true) {
+    init { require(musicLevel in 0..4 && cueLevel in 0..4) }
+    val audibleMusic get() = if (audioEnabled && musicEnabled) musicLevel else 0
+    val audibleCue get() = if (audioEnabled) cueLevel else 0
 }
 data class ExerciseProgress(val attempts: Int=0,val hintsUsed: Int=0,val explanationViewed: Boolean=false,val solved: Boolean=false,val independentCorrect: Boolean=false,val afterExplanationCorrect: Boolean=false,val answer: String?=null,val selectedSamples: List<Int> = emptyList())
 data class LessonProgress(val stepId: String,val parameters: Parameters,val visited: Set<String> = emptySet(),val exercises: Map<String,ExerciseProgress> = emptyMap())

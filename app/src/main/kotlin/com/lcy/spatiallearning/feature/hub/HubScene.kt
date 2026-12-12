@@ -74,10 +74,12 @@ private fun HubPanel(view: LearningView) {
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             Action("设置与进度") { LearningWindows.open(nav,LearningWindows.SETTINGS) }
             Action("退出应用") { confirmExit=true }
+            // Saving must not push the third course to another page.
+            if (view.inputStatus.pending > 0) Caption("正在保存…")
         }
     }) {
         HubMasthead()
-        StorageNotice(view)
+        StorageNotice(view,showPending=false)
         for(id in LessonId.entries) {
             val lesson=view.service.reducer.catalog.lessons.getValue(id)
             val progress=view.state.lessons.getValue(id)
@@ -87,6 +89,7 @@ private fun HubPanel(view: LearningView) {
                 LessonId.DISTANCE -> "同一个信标，为什么会得到两种预测？" to R.drawable.ic_distance
             }
             CourseKey(
+                lesson=id, visited=progress.visited.size, steps=lesson.steps.size,
                 title=lesson.title, action=if (progress.visited.isEmpty()) "开始探索" else "继续探索",
                 question=question, icon=icon,
                 enabled=view.enabled

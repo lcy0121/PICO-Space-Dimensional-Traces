@@ -15,7 +15,8 @@ sealed interface InputIntent {
     data class Set(val control: Control,val value: Double,val context: InputContext): InputIntent
     data class Nudge(val control: Control,val delta: Double,val context: InputContext): InputIntent
     data class Act(val action: LearningAction,val context: InputContext?=null): InputIntent
-    data class Configure(val audio: Boolean?=null,val reducedMotion: Boolean?=null, val ambient: Int?=null, val cue: Int?=null, val voice: Int?=null): InputIntent
+    data class Configure(val audio: Boolean?=null,val reducedMotion: Boolean?=null, val music: Boolean?=null,
+                         val musicDelta: Int=0, val cueDelta: Int=0): InputIntent
     data class ToggleSample(val index: Int,val context: InputContext): InputIntent
     data class Mode(val mode: ManipulationMode,val context: InputContext): InputIntent
     data class Drag(val dx: Double,val dy: Double,val mode: ManipulationMode,val context: InputContext): InputIntent
@@ -110,8 +111,15 @@ class InputAdapter(private val service: LearningService, scope: CoroutineScope) 
         if(expected!=null && expected!=mutableContext.value) return false
         val before=currentContext()
         val action=when(intent) {
-            is InputIntent.Configure -> service.state.value.settings.let { LearningAction.Configure(it.copy(audioEnabled=intent.audio ?: it.audioEnabled,reducedMotion=intent.reducedMotion ?: it.reducedMotion,
-                ambientLevel=intent.ambient ?: it.ambientLevel, cueLevel=intent.cue ?: it.cueLevel, voiceLevel=intent.voice ?: it.voiceLevel)) }
+            is InputIntent.Configure -> service.state.value.settings.let { mix ->
+                // Apply each press against the last acknowledged state, even during a slow disk write.
+                LearningAction.Configure(mix.copy(
+                    audioEnabled=intent.audio ?: mix.audioEnabled,
+                    reducedMotion=intent.reducedMotion ?: mix.reducedMotion,
+                    musicEnabled=intent.music ?: mix.musicEnabled,
+                    musicLevel=(mix.musicLevel + intent.musicDelta.coerceIn(-1,1)).coerceIn(0,4),
+                    cueLevel=(mix.cueLevel + intent.cueDelta.coerceIn(-1,1)).coerceIn(0,4)))
+            }
             is InputIntent.Open -> if(service.state.value.lessons[intent.lesson]?.visited?.isNotEmpty()==true) LearningAction.Continue(intent.lesson) else LearningAction.Enter(intent.lesson)
             InputIntent.Resume -> LearningAction.Continue()
             is InputIntent.Step -> LearningAction.Enter(intent.context.lesson,intent.id)

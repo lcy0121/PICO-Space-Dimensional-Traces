@@ -12,7 +12,7 @@ import com.lcy.spatiallearning.platform.LearningStartup
 import com.lcy.spatiallearning.platform.SpatialApplication
 import com.lcy.spatiallearning.state.LearningStatus
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import com.lcy.spatiallearning.ui.theme.LearningPalette
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lcy.spatiallearning.spatial.PrototypeController
@@ -23,16 +23,16 @@ import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 fun PrototypeControls(controller: PrototypeController, standalone: Boolean = false) {
     val state = controller.state
     val navigator = LocalSpatialNavigator.current
-    Column(Modifier.width(760.dp).height(650.dp).background(Color(0xFF142235))
+    Column(Modifier.width(760.dp).height(650.dp).background(LearningPalette.panelTop)
         .verticalScroll(rememberScrollState()).padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("维迹 · 空间实验台", color = Color(0xFFFFCC87), fontSize = 30.sp)
+        Text("维迹 · 空间实验台", color = LearningPalette.heading, fontSize = 30.sp)
         LearningReadiness()
-        Text("样本与平面", color = Color(0xFFBCCDDD), fontSize = 20.sp)
-        Text("${state.pointCount} 个样本 · 平面 ${state.planeYaw.toInt()}° / ${state.planePitch.toInt()}°", color = Color.White, fontSize = 24.sp)
+        Text("样本与平面", color = LearningPalette.caption, fontSize = 20.sp)
+        Text("${state.pointCount} 个样本 · 平面 ${state.planeYaw.toInt()}° / ${state.planePitch.toInt()}°", color = PicoTheme.colorScheme.labelPrimaryLight, fontSize = 24.sp)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             for (count in listOf(32, 64, 128)) Action("${count}点") { controller.change(state.withCount(count)) }
         }
-        Text("调整平面方向（改变实验参数）", color = Color.White, fontSize = 24.sp)
+        Text("调整平面方向（改变实验参数）", color = PicoTheme.colorScheme.labelPrimaryLight, fontSize = 24.sp)
         Slider(value = state.planeYaw.toFloat(), valueRange = -90f..90f,
             onValueChange = { controller.change(controller.state.adjustPlane(it - controller.state.planeYaw, 0.0)) })
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -44,14 +44,14 @@ fun PrototypeControls(controller: PrototypeController, standalone: Boolean = fal
         Row {
             Action("重置平面") { controller.change(controller.state.resetPlane()) }
         }
-        Text("观察模型（样本与平面一起转）", color = Color.White, fontSize = 24.sp)
+        Text("观察模型（样本与平面一起转）", color = PicoTheme.colorScheme.labelPrimaryLight, fontSize = 24.sp)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Action("向左看") { controller.change(controller.state.observe(-15.0, 0.0)) }
             Action("向右看") { controller.change(controller.state.observe(15.0, 0.0)) }
             Action("俯视") { controller.change(controller.state.observe(0.0, -10.0)) }
             Action("重置观察") { controller.change(controller.state.resetView()) }
         }
-        Text(controller.selection, color = Color(0xFF9FE5F5), fontSize = 20.sp)
+        Text(controller.selection, color = LearningPalette.signalCyan, fontSize = 20.sp)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Action(if (state.reducedMotion) "减少动态：开" else "减少动态：关") {
                 controller.change(controller.state.copy(reducedMotion = !controller.state.reducedMotion))
@@ -60,19 +60,19 @@ fun PrototypeControls(controller: PrototypeController, standalone: Boolean = fal
             if (standalone) Action("关闭本窗") { navigator.closeWindowContainer() }
             else Action("控制窗口") { navigator.openWindowContainer("p03-controls", "single") }
         }
-        Text("关闭窗口会保留当前参数，重新启动实验台会恢复初始值。", color = Color(0xFFBCCDDD), fontSize = 19.sp)
+        Text("关闭窗口会保留当前参数，重新启动实验台会恢复初始值。", color = LearningPalette.caption, fontSize = 19.sp)
     }
 }
 
 @Composable
 fun PrototypeExplanation(controller: PrototypeController) {
     val navigator = LocalSpatialNavigator.current
-    Column(Modifier.width(700.dp).height(520.dp).background(Color(0xFF142235))
+    Column(Modifier.width(700.dp).height(520.dp).background(LearningPalette.panelTop)
         .verticalScroll(rememberScrollState()).padding(32.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-        Text("看见方向，区分观察", color = Color(0xFFFFCC87), fontSize = 30.sp)
-        Text("蓝色球体是三维样本，半透明矩形表示一个平面。平面两侧的点可用于检查遮挡与深度。", color = Color.White, fontSize = 24.sp)
-        Text("拖动平面可以调整它的方向。\n切换到观察模式，可以一起转动平面和样本。", color = Color.White, fontSize = 24.sp)
-        Text("当前平面 ${controller.state.planeYaw.toInt()}° / ${controller.state.planePitch.toInt()}°；${controller.state.pointCount}个样本", color = Color(0xFF9FE5F5), fontSize = 22.sp)
+        Text("看见方向，区分观察", color = LearningPalette.heading, fontSize = 30.sp)
+        Text("蓝色球体是三维样本，半透明矩形表示一个平面。平面两侧的点可用于检查遮挡与深度。", color = PicoTheme.colorScheme.labelPrimaryLight, fontSize = 24.sp)
+        Text("拖动平面可以调整它的方向。\n切换到观察模式，可以一起转动平面和样本。", color = PicoTheme.colorScheme.labelPrimaryLight, fontSize = 24.sp)
+        Text("当前平面 ${controller.state.planeYaw.toInt()}° / ${controller.state.planePitch.toInt()}°；${controller.state.pointCount}个样本", color = LearningPalette.signalCyan, fontSize = 22.sp)
         Action("关闭说明") { navigator.closeWindowContainer() }
     }
 }
@@ -100,5 +100,5 @@ private fun LearningReadiness() {
             }
         }
     }
-    Text(text, color = Color(0xFF9FE5F5), fontSize = 19.sp)
+    Text(text, color = LearningPalette.signalCyan, fontSize = 19.sp)
 }

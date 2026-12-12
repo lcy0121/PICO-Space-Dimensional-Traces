@@ -48,6 +48,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
     }) {
         Column(verticalArrangement=Arrangement.spacedBy(4.dp)) {
             Heading(lesson.title)
+            ScaleMarks(lesson.steps.size,index+1,lesson=id)
             Reading("${index+1} / ${lesson.steps.size} · ${stepTitle(step.id)}")
         }
         Body(step.text)
@@ -62,15 +63,12 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
 
 @Composable fun ExplanationPanel(view: LearningView) {
     val archiveNavigator=LocalSpatialNavigator.current
-    Panel(bodyLabel="讲解正文",header={ Heading("讲解与目录");CloseWindow("关闭讲解",LearningWindows.INFO) }) {
+    Panel(bodyLabel="讲解正文",bodyKey=view.context,header={ Heading("讲解与目录");CloseWindow("关闭讲解",LearningWindows.INFO) }) {
         val id=view.state.currentLesson
         if(id==null) Body("已返回中枢，请先进入一个专题。") else {
             val lesson=view.service.reducer.catalog.lessons.getValue(id);val p=view.state.lessons.getValue(id)
             val step=lesson.steps.first { it.id==p.stepId }
             Body(stepTitle(step.id));Body(step.text)
-            val app=androidx.compose.ui.platform.LocalContext.current.applicationContext as com.lcy.spatiallearning.platform.SpatialApplication
-            DisposableEffect(step.id) { onDispose { app.audio.stopVoice() } }
-            Action("朗读／重播本步讲解",view.enabled && view.state.settings.audioEnabled && view.state.settings.voiceLevel>0) { app.audio.narrate(step.id) }
             val archive=view.service.reducer.catalog.archive.fragments.values.singleOrNull { it.lesson==id }
             if(archive!=null && (step.id.endsWith(".entry") || step.id.endsWith(".debrief"))) {
                 Caption("虚构档案 · 可选")
@@ -104,7 +102,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
 }
 
 @Composable fun ExperimentControls(view: LearningView) {
-    val frame=remember(view.state) { ExperimentPresenter.present(view.service.reducer.catalog,view.state) }
+    val frame=view.frame
     val projection=frame.projection;val mapping=frame.mapping
     val id=view.state.currentLesson
     val key=view.context

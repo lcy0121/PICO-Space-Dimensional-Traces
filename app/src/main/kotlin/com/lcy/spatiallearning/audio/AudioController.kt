@@ -1,5 +1,6 @@
 package com.lcy.spatiallearning.audio
 
+import android.animation.ValueAnimator
 import android.app.Activity
 import android.app.Application
 import android.media.MediaPlayer
@@ -7,22 +8,22 @@ import android.os.Bundle
 import android.util.Log
 import com.lcy.spatiallearning.state.Settings
 
-/** Shared by the Stage and its windows. All calls, activity callbacks and player events run on main. */
+/** One mix for the Stage and its windows. All callbacks run on the main thread. */
 class AudioController(private val app: Application) : Application.ActivityLifecycleCallbacks {
     private val resumed = mutableSetOf<Activity>()
     private var stageOpen = false
     private var settings = Settings()
     private var stepId: String? = null
-    private var ambient: MediaPlayer? = null
-    private var cue: MediaPlayer? = null
-    private var voice: MediaPlayer? = null
-    private val audible get() = stageOpen && resumed.isNotEmpty() && settings.audioEnabled
+    private val foreground get() = stageOpen && resumed.isNotEmpty()
+    private val music = Track(loop = true)
+    private val cue = Track(loop = false)
 
     init { app.registerActivityLifecycleCallbacks(this) }
 
     fun update(mix: Settings, step: String?) {
+        if (stageOpen && stepId == step && settings == mix) return
         val moved = stageOpen && stepId != step
-        if (moved) stopForegroundSounds()
+        if (moved) cue.stop()
         stageOpen = true
         stepId = step
         settings = mix
@@ -36,77 +37,97 @@ class AudioController(private val app: Application) : Application.ActivityLifecy
         refresh()
     }
 
-    private fun MediaPlayer.gain(level: Int) {
-        val volume = level / 4f
-        setVolume(volume, volume)
-    }
-
-    private fun play(name: String, level: Int, loop: Boolean = false): MediaPlayer? {
-        val player = MediaPlayer()
-        return try {
-            app.assets.openFd("audio/$name.m4a").use { fd ->
-                player.setDataSource(fd.fileDescriptor,fd.startOffset,fd.length)
-            }
-            player.isLooping = loop
-            player.gain(level)
-            player.setOnErrorListener { broken,_,_ -> finished(broken); true }
-            if (!loop) player.setOnCompletionListener { finished(it) }
-            player.prepare()
-            player.start()
-            Log.i("P10Audio","playing $name level=$level")
-            player
-        } catch (e: Exception) {
-            player.release()
-            Log.w("P10Audio","Cannot play $name",e)
-            null
-        }
-    }
-
-    private fun finished(player: MediaPlayer) {
-        when (player) {
-            ambient -> ambient = null
-            cue -> cue = null
-            voice -> voice = null
-            else -> return
-        }
-        player.release()
-    }
-
-    fun stopVoice() { voice?.release(); voice = null }
-
-    private fun stopForegroundSounds() {
-        stopVoice()
-        cue?.release()
-        cue = null
-    }
-
     fun assessment(successful: Boolean) = playCue(if (successful) "signal_confirm" else "signal_review")
 
     private fun playCue(name: String) {
-        if (!audible || settings.cueLevel == 0 || voice != null) return
-        cue?.release()
-        cue = play(name,settings.cueLevel)
-    }
-
-    fun narrate(step: String) {
-        if (!audible || step != stepId || settings.voiceLevel == 0) return
-        stopForegroundSounds()
-        voice = play(step,settings.voiceLevel)
+        if (foreground && settings.audibleCue > 0) cue.play(name, settings.audibleCue)
     }
 
     private fun refresh() {
-        if (!audible) {
-            if (ambient != null || voice != null || cue != null) Log.i("P10Audio","silenced")
-            ambient?.release()
-            ambient = null
-            stopForegroundSounds()
+        if (!foreground || !settings.audioEnabled) {
+            if (music.active || cue.active) Log.i("P10Audio", "silenced")
+            music.stop()
+            cue.stop()
             return
         }
-        if (settings.ambientLevel == 0) { ambient?.release(); ambient = null }
-        else if (ambient == null) ambient = play("station",settings.ambientLevel,true)
-        else ambient?.gain(settings.ambientLevel)
-        if (settings.voiceLevel == 0) stopVoice() else voice?.gain(settings.voiceLevel)
-        if (settings.cueLevel == 0) { cue?.release(); cue = null } else cue?.gain(settings.cueLevel)
+        val level = settings.audibleMusic
+        if (level > 0 && !music.active) music.play("station", level) else music.adjust(level)
+        cue.adjust(settings.audibleCue)
+    }
+
+    /** Prepare off the UI path. A paused Stage or newer sound invalidates late callbacks. */
+    private inner class Track(private val loop: Boolean) {
+        private var player: MediaPlayer? = null
+        private var ready = false
+        private var level = 0
+        private var volume = 0f
+        private var ramp: ValueAnimator? = null
+        val active get() = player != null
+
+        fun play(name: String, initialLevel: Int) {
+            stop()
+            level = initialLevel
+            try {
+                val next = MediaPlayer()
+                player = next
+                app.assets.openFd("audio/$name.m4a").use { fd ->
+                    next.setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
+                }
+                next.setOnErrorListener { broken, what, extra ->
+                    if (player === broken) {
+                        Log.w("P10Audio", "Cannot play $name ($what, $extra)")
+                        stop()
+                    }
+                    true
+                }
+                if (!loop) next.setOnCompletionListener { if (player === it) stop() }
+                next.setOnPreparedListener { prepared ->
+                    if (player !== prepared) return@setOnPreparedListener
+                    ready = true
+                    prepared.isLooping = loop
+                    setGain(if (loop) 0f else level / 4f)
+                    prepared.start()
+                    if (loop) fadeTo(level / 4f, 850)
+                    Log.i("P10Audio", "playing $name level=$level")
+                }
+                next.prepareAsync()
+            } catch (e: Exception) {
+                stop()
+                Log.w("P10Audio", "Cannot open $name", e)
+            }
+        }
+
+        fun adjust(newLevel: Int) {
+            if (!active || newLevel == level) return
+            if (newLevel == 0) return stop()
+            level = newLevel
+            if (ready) {
+                if (loop) fadeTo(level / 4f, 160) else setGain(level / 4f)
+            }
+        }
+
+        private fun setGain(value: Float) {
+            volume = value
+            player?.setVolume(value, value)
+        }
+
+        private fun fadeTo(target: Float, millis: Long) {
+            ramp?.cancel()
+            ramp = ValueAnimator.ofFloat(volume, target).apply {
+                duration = millis
+                addUpdateListener { setGain(it.animatedValue as Float) }
+                start()
+            }
+        }
+
+        fun stop() {
+            ramp?.cancel()
+            ramp = null
+            ready = false
+            val old = player
+            player = null
+            old?.release()
+        }
     }
 
     override fun onActivityResumed(activity: Activity) { resumed.add(activity); refresh() }

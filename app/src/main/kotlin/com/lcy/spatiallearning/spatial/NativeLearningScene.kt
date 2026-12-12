@@ -39,7 +39,7 @@ fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
     val context=LocalContext.current
     val artScope=rememberCoroutineScope()
     val holder=remember { LearningSceneHolder() }
-    val frame=remember(view.state) { ExperimentPresenter.present(view.service.reducer.catalog,view.state) }
+    val frame=view.frame
     val layout = LessonStageLayout.forView(frame.lesson, LearningWindows.hasWindow)
     holder.view=view
     holder.layout=layout
