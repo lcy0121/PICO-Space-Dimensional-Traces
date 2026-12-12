@@ -1,5 +1,6 @@
 package com.lcy.spatiallearning.feature.projection
 
+import com.lcy.spatiallearning.BuildConfig
 import com.lcy.spatiallearning.spatial.ExperimentPresenter
 import com.lcy.spatiallearning.spatial.transform
 import com.pico.spatial.core.ecs.*
@@ -96,7 +97,9 @@ class ProjectionObjects(private val capacity: Int,private val observation: Entit
                 entity.transform().setEulerAngles(EulerAngles(line.pitch.toFloat(),line.yaw.toFloat(),0f))
             }
         }
-        android.util.Log.i("P07","projection points=${frame.points.size} landings=${frame.landings.size} scale=${frame.scale} preview=${frame.isPcaPreview} keep=${frame.displayed.retainedVariance} mse=${frame.displayed.reconstructionMse} residuals=${frame.residuals.count { it.length>1e-10 }} capacity=$capacity")
+        if (BuildConfig.DEBUG) {
+            android.util.Log.i("P07","projection points=${frame.points.size} landings=${frame.landings.size} scale=${frame.scale} preview=${frame.isPcaPreview} keep=${frame.displayed.retainedVariance} mse=${frame.displayed.reconstructionMse} residuals=${frame.residuals.count { it.length>1e-10 }} capacity=$capacity")
+        }
     }
     private fun hollowSquare(size: Float,material: Material)=Entity().apply {
         for(sign in listOf(-1f,1f)) {

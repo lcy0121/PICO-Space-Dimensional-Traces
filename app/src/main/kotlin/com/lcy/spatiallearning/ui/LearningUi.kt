@@ -1,5 +1,6 @@
 package com.lcy.spatiallearning.ui
 
+import com.lcy.spatiallearning.BuildConfig
 import com.lcy.spatiallearning.ui.theme.LearningPalette
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -128,7 +129,10 @@ fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnSc
 /** [icon] is a decorative P10 line icon; the button text stays the accessible name. */
 @Composable fun Action(text: String,enabled: Boolean=true,modifier: Modifier=Modifier,@DrawableRes icon: Int?=null,onClick: ()->Unit) {
     val leading: (@Composable ()->Unit)?=if(icon==null) null else {{ Icon(painterResource(icon),contentDescription=null,modifier=Modifier.size(22.dp)) }}
-    Button(onClick={android.util.Log.i("P06","ui-action=$text");onClick()},enabled=enabled,modifier=modifier.heightIn(min=54.dp).keycap(),
+    Button(onClick={
+        if (BuildConfig.DEBUG) android.util.Log.i("P06","ui-action=$text")
+        onClick()
+    },enabled=enabled,modifier=modifier.heightIn(min=54.dp).keycap(),
         colors=ButtonDefaults.buttonColors(LearningPalette.key,LearningPalette.keyLabel),
         leadingIcon=leading) { Text(text,style=StationType.control) }
 }

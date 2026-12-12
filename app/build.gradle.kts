@@ -42,6 +42,7 @@ android {
     testOptions { unitTests.all { it.systemProperty("content.dir", file("src/main/assets/content").absolutePath) } }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

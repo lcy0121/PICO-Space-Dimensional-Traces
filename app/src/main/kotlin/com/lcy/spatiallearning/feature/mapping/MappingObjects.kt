@@ -1,5 +1,6 @@
 package com.lcy.spatiallearning.feature.mapping
 
+import com.lcy.spatiallearning.BuildConfig
 import android.util.Log
 import com.lcy.spatiallearning.spatial.liftTrace
 import com.lcy.spatiallearning.spatial.transform
@@ -115,7 +116,9 @@ class MappingObjects(private val capacity: Int,observation: Entity,owner: Entity
             probe.enabled=f.probe!=null;probe3d.enabled=f.probe!=null
             f.probe?.let { p->probe.transform().setPosition(Vector3(p.record.x.toFloat(),p.record.y.toFloat(),.018f));probe3d.transform().setPosition(Vector3(p.world.x.toFloat(),p.world.y.toFloat(),p.world.z.toFloat())) }
         }
-        Log.i("P08","mapping points=${f.samples.size} t=${f.amount} h=${f.height} correct=${f.correct} boundary=${f.boundary} circleVisible=${f.circleVisible} focus=${f.focus} capacity=$capacity")
+        if (BuildConfig.DEBUG) {
+            Log.i("P08","mapping points=${f.samples.size} t=${f.amount} h=${f.height} correct=${f.correct} boundary=${f.boundary} circleVisible=${f.circleVisible} focus=${f.focus} capacity=$capacity")
+        }
     }
     private fun square(size: Float,material: Material)=Entity().apply {
         for(sign in listOf(-1f,1f)) {

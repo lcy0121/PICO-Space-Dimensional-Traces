@@ -1,5 +1,6 @@
 package com.lcy.spatiallearning.spatial
 
+import com.lcy.spatiallearning.BuildConfig
 import android.os.SystemClock
 import android.util.Log
 import androidx.compose.foundation.layout.fillMaxSize
@@ -331,7 +332,8 @@ private class LearningSceneObjects(private val capacity: Int, private val scope:
         tracer.enabled = false
         if (legs.isEmpty()) return
         traceJob = scope.launch {
-            Log.d("A08Trace","start ${frame.stepId} legs=${legs.size}")
+            val logTrace = Log.isLoggable("A08Trace", Log.DEBUG)
+            if (logTrace) Log.d("A08Trace","start ${frame.stepId} legs=${legs.size}")
             for (leg in legs) {
                 for (tick in 0..8) {
                     val p = leg.from + (leg.to - leg.from) * (tick / 8.0)
@@ -341,7 +343,7 @@ private class LearningSceneObjects(private val capacity: Int, private val scope:
                 }
             }
             tracer.enabled = false
-            Log.d("A08Trace","settled ${frame.stepId}")
+            if (logTrace) Log.d("A08Trace","settled ${frame.stepId}")
         }
     }
 
@@ -383,8 +385,10 @@ private class LearningSceneObjects(private val capacity: Int, private val scope:
         selectedRecord?.let { cursor.place(it.x.toFloat(),it.y.toFloat()) }
         projection.apply(frame.projection, applied?.projection)
         mapping?.apply(frame.mapping, applied?.mapping)
+        if (BuildConfig.DEBUG && (applied?.stepId != frame.stepId || applied?.samples?.size != frame.samples.size)) {
+            Log.i("P06","frame lesson=${frame.lesson} step=${frame.stepId} samples=${frame.samples.size} owner=1 capacity=$capacity")
+        }
         applied=frame
-        Log.i("P06","frame lesson=${frame.lesson} step=${frame.stepId} samples=${frame.samples.size} view=${pose.yaw},${pose.pitch} plane=${frame.plane} mse=${frame.mse} owner=1 capacity=$capacity")
     }
     fun publishAccessibility(content: SpatialViewContent,view: LearningView) {
         val frame = applied ?: return
