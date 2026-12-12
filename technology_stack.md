@@ -65,7 +65,7 @@ CLI 0.7 长任务可选；Three.js 迁移需已有 WebGL 源，SGS 用于在线�
 
 LaunchActivity 启动，SpatialApplication.onCreate 调用 `launch(::mainApp)`。IO 协程初始化共享服务与输入队列，DefaultStage 经 LearningAccess 呈现中枢或课程。Full（style=3）保留 immersion、上下限100。Stage 复用主内容、两标题和结果四个附件。Main 的七窗为 INFO、CONTROLS、SETTINGS、PROJECTION_DATA、MAPPING_DATA、DISTANCE_DATA、ARCHIVE。
 
-SceneArt 异步加载11个GLB。站体16图元／4张嵌图，控制台、底座各1／2，黑石3／2，观察腔与坐标仪各2／3，三件中枢标记及两块铭牌各1／2。入课隐藏黑石、底座和中枢标记，站体在实验区后。石体及观察衬板待模型就绪切换，数据和点选用原生实体。双导轨主格0.2m、边尺0.05m。CoordinateCursor 分批建两条虚线和两个指针跟随样本。LessonStageLayout 统一锚点，左右铭牌480×108、640×108dp。
+SceneArt 异步加载11个GLB。站体16图元／4张嵌图，控制台、底座和黑石各1／2，观察腔与坐标仪各2／3，三件中枢标记及两块铭牌各1／2。入课隐藏黑石、底座和中枢标记，站体在实验区后。石体及观察衬板待模型就绪切换，数据和点选用原生实体。双导轨主格0.2m、边尺0.05m。CoordinateCursor 分批建两条虚线和两个指针跟随样本。LessonStageLayout 统一锚点，左右铭牌480×108、640×108dp。
 
 AudioController 共享两条 MediaPlayer 音轨。异步准备，释放后忽略过期回调，音乐淡入且调音不重启。切步可换提示音，音乐独立开关不动反馈音。总静音、无前台 Activity 或关闭 Stage 时释放播放器。用 NumPy 和 FFmpeg 运行 `python3 tools/generate_station_audio.py` 可重制 48 kHz 双声道《静轨》，不会改写反馈音。[生成及许可](THIRD_PARTY_NOTICES.md)
 

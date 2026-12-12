@@ -213,7 +213,7 @@ RC3 干净源码离线复现未签名包。首次空缓存解析 Kotlin 编译�
 
 JDK 17 从暂存源码干净导出，198 个工程与工具文件逐字节核对。离线关闭构建缓存，139 个 Gradle 任务全部执行成功。core 60、app debug／release 各 141、Python 51 项通过。lint 0 错、13 警告、1 提示，Spatial 静态 9 项零错警，样式检查通过并有 8 条 `collectAsState` 提醒。保留 SDK XML 版本提示和 PCA 测试的可空类型警告。
 
-| 工作区产物 | SHA-256 |
+| `896e330` 当时的工作区产物（黑石修订前） | SHA-256 |
 | --- | --- |
 | `app/build/outputs/p14/Dimensional-Traces-0.1.2-dev.apk`，模拟器实测 debug | `46355218ab585851e5bde5bb0cf6ae82b896eb77d59f3dc7ca40cd3a38577f8a` |
 | `app/build/outputs/apk/release/app-release-unsigned.apk`，未签名 0.1.2-p14，包内 Git 指向 `896e330` | `b05b544fb9202cd9700b219298304265bd3611f6bfc22bdec6df2c7ed110afa4` |
@@ -225,6 +225,19 @@ PICO Emulator 6.2.1，断网验证后恢复网络，清理本轮两台临时 AVD
 1. 中间包 `493d19fb…` 通过 A00-T08 选样、预测揭示和声音回归，P13 同档走完三课 23 步、13 题，重启续到 KNN 回顾。随后发现健康旧档迁移提示挤走第三课入口，移到设置内的学习记录处。读写错误仍在原处提示。
 2. 最终开发包通过 P05 存储 16 条记录、P10 音频与场景 72 条记录。核音乐关后重启、恢复 50%、调到 0%、总静音、后台停止、返回恢复、退出停音和原始存档还原。见[投影](media/p14-projection.png)、[映射](media/p14-mapping.png)。
 3. 另用 `cecf52a` 干净源码构建同调试签名旧版，实际操作生成 schema 4 三课旧档，经中间版只读后在原档上复测最终包。[三课入口](media/p14-upgrade.png)均在首屏，[KNN 第 4 步](media/p14-knn.png)保留 K=3、横轴 0.50、A 类 3 票和已通过的自检。逐项比对 lessons、clues 相同，版本升至 5，音量从 [2,1,3] 迁到 [2,1]。69 秒内 8 次采样跨过循环点，同一进程始终只有同一个播放器处于播放态。实际听感仍待头显复听。
+
+## P14 黑石修订
+
+12-12 按用户反馈在 P14 提交 `14a227f`。用 Blender 5.3.0 从星盘改版前的黑石重做[源模型](art/p10/monolith.blend)。去掉金属星盘、边框与正面交叉反光，保留 2.26 米高度、朝向及位置。侧面窄倒角带少量冷色反光，石底内收。单一闭合网格、284 个三角形、1 个图元和 2 张内嵌贴图，GLB 从 547,836 降至 68,728 字节。独立重导逐字节相同，4 项模型测试通过。
+
+PICO Emulator 6.2.1 断网载入 11 个模型，从[首次进入](media/p14-hub.png)和[旧档续学](media/p14-upgrade.png)检查三课并列、开关设置与 KNN 续到第 4 步。首屏原图相对上一版的像素差异仅在黑石区域。使用前轮实际生成的 schema 4 存档复测，三课记录不变。临时模拟器已清理。头显暗部可辨性待复核。
+
+沿用 versionCode 5。新旧开发包逐项解包，仅 `assets/models/monolith.glb` 变化。已核开发签名、对齐、两变体资源、权限和许可。黑石修订后本机产物如下。
+
+| 产物 | SHA-256 |
+| --- | --- |
+| `app/build/outputs/p14/Dimensional-Traces-0.1.2-dev-obsidian.apk`，模拟器实测 | `a60801c0a0b3ccffb26d1c6e840936d30ff939a9c66c8cf6c6ddeb8fb5c795db` |
+| `app/build/outputs/apk/release/app-release-unsigned.apk`，未签名，包内 Git 指向 `14a227f` | `d2067cd274c426694abf75b314ddd06419ec265d4967fc49b047cad1fe6992b2` |
 
 ## 下一步
 
