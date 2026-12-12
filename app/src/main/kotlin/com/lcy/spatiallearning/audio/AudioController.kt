@@ -21,12 +21,19 @@ class AudioController(private val app: Application) : Application.ActivityLifecy
     init { app.registerActivityLifecycleCallbacks(this) }
 
     fun update(mix: Settings, step: String?) {
+        val previous = settings
+        val sameMix = previous.audioEnabled == mix.audioEnabled && previous.ambientLevel == mix.ambientLevel &&
+            previous.cueLevel == mix.cueLevel && previous.voiceLevel == mix.voiceLevel
+        // A failed or interrupted ambient player must still be retried on the next stage update.
+        val missingAmbient = audible && mix.ambientLevel > 0 && ambient == null
+        if (stageOpen && stepId == step && sameMix && !missingAmbient) return
+
         val moved = stageOpen && stepId != step
         if (moved) stopForegroundSounds()
         stageOpen = true
         stepId = step
         settings = mix
-        refresh()
+        refresh(previous)
         if (moved) playCue("signal")
     }
 
@@ -94,7 +101,7 @@ class AudioController(private val app: Application) : Application.ActivityLifecy
         voice = play(step,settings.voiceLevel)
     }
 
-    private fun refresh() {
+    private fun refresh(previous: Settings? = null) {
         if (!audible) {
             if (ambient != null || voice != null || cue != null) Log.i("P10Audio","silenced")
             ambient?.release()
@@ -104,9 +111,11 @@ class AudioController(private val app: Application) : Application.ActivityLifecy
         }
         if (settings.ambientLevel == 0) { ambient?.release(); ambient = null }
         else if (ambient == null) ambient = play("station",settings.ambientLevel,true)
-        else ambient?.gain(settings.ambientLevel)
-        if (settings.voiceLevel == 0) stopVoice() else voice?.gain(settings.voiceLevel)
-        if (settings.cueLevel == 0) { cue?.release(); cue = null } else cue?.gain(settings.cueLevel)
+        else if (previous?.ambientLevel != settings.ambientLevel) ambient?.gain(settings.ambientLevel)
+        if (settings.voiceLevel == 0) stopVoice()
+        else if (previous?.voiceLevel != settings.voiceLevel) voice?.gain(settings.voiceLevel)
+        if (settings.cueLevel == 0) { cue?.release(); cue = null }
+        else if (previous?.cueLevel != settings.cueLevel) cue?.gain(settings.cueLevel)
     }
 
     override fun onActivityResumed(activity: Activity) { resumed.add(activity); refresh() }
