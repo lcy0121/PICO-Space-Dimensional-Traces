@@ -8,13 +8,15 @@
 
 **中国区 Vibe Lab 已上架《维迹 / Dimensional Traces》`0.1.1-rc3`。** [上架记录](history.md#12-06--rc3-上架与赛事官网确认)
 
-![RC2 模拟器原生中枢，黑石旁并列显示三个专题入口](media/p15-rc2-hub.png)
+**P14 开发版**已根据 PICO Space Pro 试用反馈调整声音和仪器。以下画面和用法对应本分支的 `0.1.2-dev`。线上 RC3 仍有合成朗读和原环境音。[试听新版配乐《静轨》](app/src/main/assets/audio/station.m4a) · [声音设置](media/p14-settings.png)
 
-| 专题 | 步骤 | 自检 | RC2 实际画面（PICO OS 6.2 模拟器原图） |
+![P14 原生中枢，黑石星盘旁并列显示三课及各自的浏览进度](media/p14-hub.png)
+
+| 专题 | 步骤 | 自检 | P14 实际画面（PICO OS 6.2 模拟器原图） |
 | --- | --- | --- | --- |
-| 投影与 PCA | 8 主线＋2 可选 | 重叠、重构、保留方差、迁移，另有可选零方差题 | [8 个样本投到 4 个位置](media/p15-rc2-projection.png) |
-| 显式特征映射 | 6 主线＋1 可选 | 抬升、分隔平面、原空间边界、迁移 | [抬升后，8 个样本全部符合目标](media/p15-rc2-mapping.png) |
-| 距离与 KNN | 6 主线 | 最近信标、多数票、尺度翻转、新查询点预测 | [K＝3、横轴尺度 0.50，三票投 A](media/p15-rc2-knn.png) |
+| 投影与 PCA | 8 主线＋2 可选 | 重叠、重构、保留方差、迁移，另有可选零方差题 | [8 个样本投到 4 个位置](media/p14-projection.png) |
+| 显式特征映射 | 6 主线＋1 可选 | 抬升、分隔平面、原空间边界、迁移 | [抬升后，8 个样本全部符合目标](media/p14-mapping.png) |
+| 距离与 KNN | 6 主线 | 最近信标、多数票、尺度翻转、新查询点预测 | [K＝3、横轴尺度 0.50，三票投 A](media/p14-knn.png) |
 
 入选 Y「黑金观测站」共 7 图。Vibe Lab 使用图标、宽幅海报和中枢及三课详情，赛事另备方形海报。详情取自 RC2 模拟器。[入选图](art/p16/selected/Y_station/) · [来源](art/p16/README.md)
 
@@ -35,22 +37,23 @@ RC1–RC3 同用本地试用证书。已有 RC2 时用 `pico-cli app install "$R
 
 ## 使用
 
-从中枢选课、点「开始探索」，重开可从最近步骤或课程卡续学。上下步或目录导航，正文可滚动翻页。左侧实验、右侧读数，观察和实验可分别复位。
+从中枢选课、点「开始探索」，重开可从最近步骤或课程卡续学。[旧档升级后的三课进度](media/p14-upgrade.png)会在首屏并列显示。上下步或目录导航，正文可滚动翻页。左侧实验、右侧读数，观察和实验可分别复位。
 
 - **投影**　点选或按编号比较共享落点、重构和残差。数据窗列均值、中心化坐标及误差。查看 PCA 参考后回手动平面检查，反馈区分精确、近似与零方差。
 - **映射**　用预置、滑块或步进调抬升 t 与分隔高度 h。右板以方块、球标负、正类，浅框标预测正类。边界题的十字探针固定在 (2,0)。
 - **近邻**　先猜类别，点「检查」揭示邻居。在「实验控制 → 参数」改 K 或横轴尺度，到「距离排序」查五颗信标。左图显示加权坐标，右图金色等距线经过第 K 近邻。
-- **档案与声音**　两份附注可匹配、循环提示、直接查看或重做，收齐开放结尾。各步可朗读重播，环境、反馈、旁白分轨调音，静音和减少动态可保存。
+- **档案与讲解**　两份附注可匹配、循环提示、直接查看或重做，收齐开放结尾。三课均保留「讲解与目录」和文字解释，P14 移除合成朗读。
+- **声音**　中枢点「设置与进度」，课内点「设置」。背景音乐默认开启，音量 25%。关掉「背景音乐」仍可听到切步与自检提示，重新开启沿用上次音量。两轨分别以 25% 步进调节，0% 静音。「声音」控制全部音频。
 
 点「检查」才记尝试，回顾区分独立作答与帮助。离线免账号，重启保留步骤与参数。保存失败可重试，损坏有备份，未知版可保档退出。重置实验保留档案，清空进度须确认。卸载或清数据可能移除进度。
 
 投影、映射已完成首轮试用。RC3 在断网模拟器同档走完 23 步、通过 13 题，正常退出再冷启可读回成绩、续到 KNN 回顾。独立长测 30 分 8 秒、70 轮，未见崩溃或无响应。[实测](history.md#p16-t01-rc3-全流程与长测)
 
-PCA 分类反例延期。上海真机预约已获批，头显坐姿、手势／手柄、字号、深度、屏幕阅读器与性能待测。[正文原像素局部](media/a07-projection-reading.png) · [早期中枢](media/p12-three-topics.png) · [早期 KNN](media/p12-knn-scale.png) · [美术与仪器](media/)
+PCA 分类反例延期。团队已在 PICO Space Pro 体验原版，反馈核心逻辑正常。新版的听感、视距、操作舒适度、屏幕阅读器和帧时间仍需真机复核。[正文原像素局部](media/a07-projection-reading.png) · [早期中枢](media/p12-three-topics.png) · [早期 KNN](media/p12-knn-scale.png) · [美术与仪器](media/)
 
 ## 开发版构建与运行
 
-在仓库根目录用 JDK 17、Gradle 8.13、Android SDK 35／Build Tools 35.0.0、Spatial SDK 6.2.8 构建 RC3，首次解析需联网。PICO CLI 0.7.0 需 Node≥20。已验模拟器 6.2.1，Editor 6.2.7、Android Studio、PDC 可选。下例单次指定 JDK。[工具路径](technology_stack.md) · [RC3 验证](history.md#p16-t01-jdk-17-与-rc3)
+在仓库根目录用 JDK 17、Gradle 8.13、Android SDK 35／Build Tools 35.0.0、Spatial SDK 6.2.8 构建当前分支，首次解析需联网。PICO CLI 0.7.0 需 Node≥20。已验模拟器 6.2.1，Editor 6.2.7、Android Studio、PDC 可选。下例单次指定 JDK。[工具路径](technology_stack.md) · [RC3 验证](history.md#p16-t01-jdk-17-与-rc3)
 
 ```sh
 JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
@@ -67,7 +70,7 @@ pico-cli app stop com.lcy.spatiallearning --device emulator-5554
 pico-cli app launch com.lcy.spatiallearning --device emulator-5554
 ```
 
-更新后 stop → launch 清理旧任务，退出用 stop。开发版 `0.1.1-dev`（versionCode 4，API 35 起，arm64-v8a）用本机 debug 签名。core 可单独做 JVM 测试。
+更新后 stop → launch 清理旧任务，退出用 stop。开发版 `0.1.2-dev`（versionCode 5，API 35 起，arm64-v8a）用本机 debug 签名。P14 首次保存会将旧档升级到 schema 5，旧版无法读取新版存档。core 可单独做 JVM 测试。
 
 RC2 起，右板开角定位所查坐标，投影标残差与重构点，映射标抬升高度。固定查询点与 K＝3，横轴尺度 1→0.5 时 A2、A3 替换 B1、B2，预测 B→A。关闭默认的「减少动态」可看亮点走一次计算路径。切步、答对、复查各有提示音，静音可读数。[投影](media/a08-projection.png) · [映射](media/a08-mapping.png) · [KNN 尺度 1](media/a08-knn-unit.png) · [尺度 0.5](media/a08-knn-half.png)
 
@@ -83,10 +86,10 @@ RC2 起，右板开角定位所查坐标，投影标残差与重构点，映射�
 | `verify_p15.py`、`verify_p15_device.py` | 核包内资源、依赖、许可；空白 AVD 验断网首装、三课、KNN 翻转与续学。`--upgrade-from` 验带档升级，`--check-instrument-feedback` 验新版读数。签名用 apksigner。[命令](technology_stack.md#p15-候选构建与核对) |
 | `verify_p16_device.py` | 签名包断网23步13题、正常退出、冷启动续学及同进程30分钟长测。[复跑与交接](technology_stack.md#p16-维护交接) |
 | `verify_a00_t08.py` | 三课轨迹、KNN揭示与尺度对照、三种反馈音、减少动态、静音及续学。 |
-| `verify_p12.py` | KNN 全程、邻居与两次翻转、语音、新点预测及重启续学。 |
+| `verify_p12.py` | KNN 全程、邻居与两次翻转、文字讲解、音乐、新点预测及重启续学。 |
 | `verify_p09.py` | 默认收齐档案；`--learning-only` 零线索学习，`--visual-only` 核档案画面，`--protected-only` 核保护档退出。 |
 | `verify_panel_layout.py` | 三课摘要、七个辅助窗、正文翻页、样本清单、自检反馈及切窗。 |
-| `verify_p10.py` | 模型、原生视场、离线声音、静音与退出。 |
+| `verify_p10.py` | 模型、原生视场、背景音乐独立开关、音量记忆、静音与退出。 |
 | `verify_a00_t05.py` | 公开空间节点、全体启用样本、点选与调参。 |
 
 P13 `package` 先运行 `./gradlew --offline :app:assembleDebug :app:assembleRelease`，验证时只需 `--case package --out 输出目录`。`fresh-install` 需未装过本应用的AVD。刷新契约用 `python3 tools/spatial_contract.py`，静态核查用 `pico-cli accessibility project-audit --project . --format json`。[APK摘要与验收](history.md)

@@ -81,6 +81,7 @@
 - 切窗有界等候精确角色和名称唯一，以新快照node及公开action执行一次。持续歧义即失败，performed不重放，不猜FOV坐标。分记静态解析、编译、2D控件及3D契约结果。
 - 按设备留合成图或空间FOV原件，核像素与控件。长测清旧快照，按产品PID分段记日志；分验UI、几何、磁盘与恢复，核系统离开确认后再验后台音频。
 - Spatial runtime-audit另核visibleToUser、真实边界、公开动作及业务变化。CLI 0.7只查动态声明代表，池需逐实例核对；query上限100，大池用有界ROM公开snapshot，保留正常可见性和全部必查项。SDK 6.2.8 Full Stage按宿主根x/y线性换算边界；公开scale3D及内容逆变换须核乘积恒等、原图与实际动作，禁止私有根和空几何代理。
+- Blender 合并贴图件与纯色件前统一活动渲染 UV 层。导出后按图元核对所有引用的纹理坐标集，编号不得为负，再核产品进程加载日志与原生视场。
 - 大型顶点色GLB为各图元分配独立属性访问器及局部16位索引，用目标SDK、本轮产品PID日志及原生视场验收。
 
 用户级General入口 `~/.codex/plugins/cache/pico-xr/pico-general-agentic-tools/0.2.0/AGENTS.md`；项目Spatial 0.7.0技能在 `.agents/skills/`。迁移读 `spatial-sdk-update/SKILL.md`，API读 `spatial-sdk-guideline/SKILL.md` 与 `~/Library/PICO/sdk/6.2/agent-vault/spatial/`（SDK 6.2.8）。按knowledge-query协议独验活跃MCP，查询后恢复。configure后按第2节整合根指南，升级同步technology_stack。

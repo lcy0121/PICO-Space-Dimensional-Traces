@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-2026-12-06 按两变体及本地签名 RC3 复核。源码 [MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方各依其许可。
+2026-12-12 按 P14 开发包与未签名 release 复核。已上架的 RC3 仍对应 12 月 6 日版本。源码 [MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方各依其许可。
 
 ## 1. 当前范围与原文
 
@@ -25,7 +25,7 @@ AndroidX Activity 1.10.1、Compose 1.10.4、Lifecycle 2.10.0、SavedState 1.4.0�
 
 已核缓存 POM、AAR／JAR 原文。Guava 继承父 POM `guava-parent:26.0-android` 的 Apache-2.0。PICO 的 `com.pico.spatial.ui.foundation:foundation-android` 与 `com.pico.spatial.ui:{ui-android,ui-graphics-android,ui-text-android}` 均为 2.1.2，保留 POM 所列 Apache-2.0 和 AAR 内 PICO 专有声明。其余 7 个 6.2.8 组件按 PICO SDK 条款登记。
 
-RC1 至 RC3 的唯一原生库 `libandroidx.graphics.path.so` 与 AndroidX Graphics Path 1.0.1 AAR 的 `jni/arm64-v8a/` 成员逐字节相同。Copyright 2006、2013、2017、2022 The Android Open Source Project，Apache-2.0。清单 `nativeLibraries` 列来源、SHA-256及全文位置。[上游源码](https://android.googlesource.com/platform/frameworks/support/+/8a05a22af450d589ef911d772a001a49dcb05b71/graphics/graphics-path/src/main/cpp/) · [资源署名](app/src/main/assets/legal/resources.txt)
+RC1 至 RC3 及 P14 的唯一原生库 `libandroidx.graphics.path.so` 与 AndroidX Graphics Path 1.0.1 AAR 的 `jni/arm64-v8a/` 成员逐字节相同。Copyright 2006、2013、2017、2022 The Android Open Source Project，Apache-2.0。清单 `nativeLibraries` 列来源、SHA-256及全文位置。[上游源码](https://android.googlesource.com/platform/frameworks/support/+/8a05a22af450d589ef911d772a001a49dcb05b71/graphics/graphics-path/src/main/cpp/) · [资源署名](app/src/main/assets/legal/resources.txt)
 
 工具包保留旧 NDA 原文。2026-11-10 官方确认本项目的 CLI、Spatial SDK 及工具链可正式外发，免签 NDA。独立素材依各自许可。[A00-T03](history.md)
 
@@ -42,7 +42,7 @@ RC1 至 RC3 的唯一原生库 `libandroidx.graphics.path.so` 与 AndroidX Graph
 | Graphify | uv安装0.6.2，实际METADATA为MIT；用户uv tools目录，仅知识查询 |
 | 飞书CLI／技能 | [@larksuite/cli1.0.99](https://www.npmjs.com/package/@larksuite/cli/v/1.0.99)，[larksuite/cli](https://github.com/larksuite/cli)，MIT，Copyright (c) 2026 Lark Technologies Pte. Ltd.；全文/opt/homebrew/lib/node_modules/@larksuite/cli/LICENSE。lark-shared1.1.0／lark-im1.0.0固定提交8d8357d39dd15ac5e9aa815d4ab2639d56bd3239，各补同提交MIT；2026-11-10安装并只读验证指定话题，未引入聊天／媒体为产品资源 |
 | JVM测试 | junit:junit:4.13.2（实际POM EPL-1.0）、传递org.hamcrest:hamcrest-core:1.3（BSD），仅testImplementation，不进产品APK |
-| 独立数学参考 | 本机NumPy2.5.3，License-Expression为BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0，原文／原生组件告知留本机；[eigh文档](https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigh.html)。仅开发生成原创TSV，不复制NumPy源码或打包Python |
+| 独立数学参考与配乐 | 本机NumPy2.5.3，License-Expression为BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0，原文／原生组件告知留本机；[eigh文档](https://numpy.org/doc/stable/reference/generated/numpy.linalg.eigh.html)。仅开发生成原创 TSV 和配乐，不复制NumPy源码或打包Python |
 
 CN APS 0.1.7、Auth 0.1.21、Release 0.1.10、SGS 0.1.13 已验，位于 `~/.pico/bin` 及 CLI 管理目录。原包 LICENSE／NOTICE、CLI ThirdPartyNoticeText.txt 留本机。setup 报装 Unity CLI 1.0.0，入口未找到。工具及 npm 依赖均不入 APK。
 
@@ -58,13 +58,15 @@ CN APS 0.1.7、Auth 0.1.21、Release 0.1.10、SGS 0.1.13 已验，位于 `~/.pic
 
 同伴用Python、NumPy、Pillow、CairoSVG制作 `Dimensional-Traces-P10-Art` 首稿。保留矢量启动图标、六个SVG转制操作图标；P12另绘近邻图标 `ic_distance.xml`。[来源包、首稿摘要及虚线转换](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/THIRD_PARTY_NOTICES.md#L64-L70)
 
-[十一份Blender源](art/p10/)对应[十一件GLB](app/src/main/assets/models/)：站体、黑石、底座、控制台、观察腔、坐标仪、三件中枢标记、光圈短牌、双轴读数牌。站体替换首稿megastructure。原创几何、星野、刻尺与内嵌底色／金属粗糙度贴图按MIT分发。Blender 5.3.0及glTF导出器的版权许可在应用包 `Contents/Resources/text/`。[导出脚本](tools/export_p10_blender.py)
+[十一份Blender源](art/p10/)对应[十一件GLB](app/src/main/assets/models/)：站体、黑石、底座、控制台、观察腔、坐标仪、三件中枢标记、光圈短牌、双轴读数牌。P14 用 Blender 修饰黑石星盘、控制台、观察腔、坐标仪，将原档案摆件改作近邻仪。站体替换首稿megastructure。原创几何、星野、刻尺与内嵌底色／金属粗糙度贴图按MIT分发。Blender 5.3.0及glTF导出器的版权许可在应用包 `Contents/Resources/text/`。[导出脚本](tools/export_p10_blender.py)
 
 界面用PICO OS系统字体，APK不带字体。
 
 [Y 系列入选7图](art/p16/selected/Y_station/)，[A–F、X 归档31图](art/p16/archive/)。A–F 使用原创插画、课程数据与 RC1 原图，D 沿用 P10 启动矢量。X、Y 取 C 的海报构图、F 的图标，四幅详情取自 RC2 中枢及三课；Y 海报沿用 C 原件。A–C 用 Noto Sans/Serif CJK，D–F、X、Y 新排文字用简中思源黑体／宋体，均为 SIL OFL 1.1。字体仅用于开发排版，栅格图独立于 APK。[来源](art/p16/README.md) · [Noto CJK](https://github.com/notofonts/noto-cjk) · [思源黑体](https://github.com/adobe-fonts/source-han-sans) · [思源宋体](https://github.com/adobe-fonts/source-han-serif)
 
-环境音 station 由项目合成。23段普通话讲解按步骤ID命名，由 `tools/generate_station_audio.py` 使用 [eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/) 朗读原创课文，FFmpeg编码AAC；引擎适用其GPL，项目文本及输出按MIT分发。[输出权利说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)
+原创器乐曲《静轨》由[项目脚本](tools/generate_station_audio.py)逐样本合成，不使用外部录音或采样，按 MIT 分发。NumPy 2.5.3 和 FFmpeg 9.1 仅用于开发机渲染和编码。APK 携带 `station.m4a`，无语音引擎或旁白文件。
+
+RC3 及更早版本的环境音 station 由项目合成。23段普通话讲解按步骤ID命名，由旧版脚本使用 [eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/) 朗读原创课文，FFmpeg编码AAC；引擎适用其GPL，项目文本及输出按MIT分发。[输出权利说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)
 
 A00-T08 用 Leon Lin 的 Earshot 1.0.0（2026-11-29取用）在开发机渲染三段反馈音。[脚本](tools/generate_feedback_audio.py)保留配方、种子、响度和编码。代码 MIT，成品可商用、免署名。APK 只含 AAC，资源表记来源。RC1 的单一反馈音由项目合成。[固定源码与条款](https://github.com/Leonxlnx/earshot/tree/7a7f7c5c70d4a763a1eca4b3666af7c77e313f97#licence)
 
