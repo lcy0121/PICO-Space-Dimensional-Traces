@@ -46,7 +46,8 @@ data class LearningView(val service: LearningService,val input: InputAdapter,val
 internal fun LearningView.rememberExperiment(): ExperimentFrame {
     val catalog = service.reducer.catalog
     val inputs = state.experimentInputs(catalog)
-    return remember(catalog, inputs) { ExperimentPresenter.present(catalog, inputs) }
+    val math = remember(catalog) { ExperimentMath() }
+    return remember(catalog, inputs) { ExperimentPresenter.present(catalog, inputs, math) }
 }
 
 @Composable

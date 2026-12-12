@@ -26,23 +26,39 @@ internal fun LearningState.experimentInputs(catalog: ContentCatalog): Experiment
     return ExperimentInputs(lesson, step, progress.parameters, selected, projection, mapping, distance)
 }
 
+/** One entry per calculation per view. Slider positions are never accumulated. */
+internal class ExperimentMath {
+    private var projection: Pair<Dataset, ProjectionReference>? = null
+    private var distance: DistanceRanking? = null
+
+    fun reference(data: Dataset): ProjectionReference {
+        projection?.let { if (it.first == data) return it.second }
+        return ProjectionReference(data.points3()).also { projection = data to it }
+    }
+
+    fun ranking(data: Dataset, query: Vec2, settings: KnnSettings): DistanceRanking {
+        distance?.let { if (it.data == data && it.query == query && it.settings == settings) return it }
+        return DistanceRanking(data, query, settings).also { distance = it }
+    }
+}
+
 object ExperimentPresenter {
     fun present(catalog: ContentCatalog, state: LearningState) = present(catalog, state.experimentInputs(catalog))
 
-    internal fun present(catalog: ContentCatalog, input: ExperimentInputs?): ExperimentFrame {
+    internal fun present(catalog: ContentCatalog, input: ExperimentInputs?, math: ExperimentMath = ExperimentMath()): ExperimentFrame {
         if (input == null) return ExperimentFrame(null, null, emptyList(), null)
         val (id, step, p, selected) = input
         val data = catalog.datasets.getValue(step.datasetId)
         return if(id==LessonId.PROJECTION) {
             val focus=if(selected.isNotEmpty() && input.projection.sample in selected) selected
                 else if(step.id=="projection.reconstruction" && input.projection.sample==0) listOf(0,1) else listOf(input.projection.sample)
-            val f=ProjectionPresenter.present(data.points3(),p.basis,focus,input.projection.previewPca,input.projection.sample)
+            val f=ProjectionPresenter.present(math.reference(data),p.basis,focus,input.projection.previewPca,input.projection.sample)
             val a=angles(f.displayed.basis)
             ExperimentFrame(id,step.id,f.points.map { SceneSample(it.index,it.worldOriginal,false,it.index in f.focusedSamples) },
                 PlanePose(Vec3.ZERO,a.first,a.second),f.manual.retainedRatio,f.manual.reconstructionMse,f)
         } else if(id==LessonId.DISTANCE) {
             val blind = catalog.exercises[step.exerciseId]?.kind == ExerciseKind.KNN_PREDICTION
-            val f = distanceFrame(data,step,p,input.distance,blind)
+            val f = math.ranking(data, requireNotNull(step.query), p.knn).frame(input.distance, blind)
             val samples = f.beacons.mapIndexed { i, beacon ->
                 val point = f.metricPoint(beacon.position)
                 SceneSample(i,Vec3(point.x,point.y,.04),beacon.classB,i==f.focus)

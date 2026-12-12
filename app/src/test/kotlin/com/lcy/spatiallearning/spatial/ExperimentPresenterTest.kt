@@ -47,6 +47,45 @@ class ExperimentPresenterTest {
         assertNotEquals(blind.experimentInputs(c), r.reduce(blind, LearningAction.Explain).experimentInputs(c))
     }
 
+    @Test fun pcaReferenceSurvivesInspectionAndPlaneChangesButTracksTheDataset() {
+        val math = ExperimentMath()
+        val initial = r.reduce(r.initial(), LearningAction.Enter(LessonId.PROJECTION,"projection.orientation")).experimentInputs(c)!!
+        fun frame(input: ExperimentInputs) = ExperimentPresenter.present(c, input, math).projection!!
+        val base = frame(initial)
+        val next = frame(initial.copy(parameters = Parameters(basis("YZ")),
+            projection = initial.projection.copy(sample = 1, previewPca = true)))
+        assertSame(base.pca, next.pca)
+        assertSame(base.pcaProjection, next.displayed)
+        assertNotEquals(base.manual, next.manual)
+        assertEquals(1, next.inspected.index)
+        val other = c.lessons.getValue(initial.lesson).steps.first { it.datasetId != initial.step.datasetId }
+        val changed = frame(initial.copy(step = other))
+        assertNotSame(base.pca, changed.pca)
+        assertEquals(fitPca(c.datasets.getValue(other.datasetId).points3()), changed.pca)
+    }
+
+    @Test fun distanceRankingTracksDataQueryAndSettingsIndependentlyOfFocusOrReveal() {
+        val math = ExperimentMath()
+        val start = r.reduce(r.initial(), LearningAction.Enter(LessonId.DISTANCE)).experimentInputs(c)!!
+        fun frame(input: ExperimentInputs) = ExperimentPresenter.present(c, input, math).distance!!
+        val a = frame(start)
+        val b = frame(start.copy(distance = start.distance.copy(sample = 1, revealed = true)))
+        assertSame(a.result, b.result)
+        assertTrue(b.revealed)
+        assertEquals(1, b.focus)
+        val data = c.datasets.getValue(start.step.datasetId)
+        val other = data.copy(labels = data.labels.map { !it })
+        val query = Vec2(a.query.x + .1, a.query.y + .2)
+        val settings = KnnSettings(3, .75)
+        for ((dataset, q, params) in listOf(Triple(data, query, a.settings), Triple(data, query, settings),
+                Triple(other, query, settings), Triple(other, query, settings.copy(k = 5)),
+                Triple(other, query, KnnSettings(5, 1.5)))) {
+            val ranking = math.ranking(dataset, q, params)
+            assertEquals(classifyNeighbors(dataset.beacons(), q, params), ranking.result)
+            assertSame(ranking, math.ranking(dataset, q, params))
+        }
+    }
+
     @Test fun mappingHeightIsActuallyLinkedToTheFeature() {
         var s=r.reduce(r.initial(),LearningAction.Enter(LessonId.MAPPING,"mapping.separate"))
         val lifted=ExperimentPresenter.present(c,s)
