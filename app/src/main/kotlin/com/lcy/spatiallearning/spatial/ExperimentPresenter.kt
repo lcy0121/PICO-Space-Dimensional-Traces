@@ -10,37 +10,49 @@ import com.lcy.spatiallearning.feature.mapping.*
 
 data class SceneSample(val index: Int, val position: Vec3, val positive: Boolean, val selected: Boolean)
 data class PlanePose(val position: Vec3, val yaw: Double, val pitch: Double)
-data class ExperimentFrame(val lesson: LessonId?,val stepId: String?,val samples: List<SceneSample>,val plane: PlanePose?,val observation: ObservationState,val retainedRatio: Double?=null,val mse: Double?=null,val projection: ProjectionFrame?=null,val mapping: MappingFrame?=null,val distance: DistanceFrame?=null)
+data class ExperimentFrame(val lesson: LessonId?,val stepId: String?,val samples: List<SceneSample>,val plane: PlanePose?,val retainedRatio: Double?=null,val mse: Double?=null,val projection: ProjectionFrame?=null,val mapping: MappingFrame?=null,val distance: DistanceFrame?=null)
 
-/** Explicit experiment→world adaptation. Observation is a parent transform, never applied to math. */
+/** Only these inputs can change local geometry. The view transform lives on its parent. */
+internal data class ExperimentInputs(
+    val lesson: LessonId, val step: Step, val parameters: Parameters, val selected: List<Int>,
+    val projection: ProjectionInspection, val mapping: MappingInspection, val distance: DistanceInspection
+)
+
+internal fun LearningState.experimentInputs(catalog: ContentCatalog): ExperimentInputs? {
+    val lesson = currentLesson ?: return null
+    val progress = lessons.getValue(lesson)
+    val step = catalog.lessons.getValue(lesson).steps.first { it.id == progress.stepId }
+    val selected = progress.exercises[step.exerciseId]?.selectedSamples.orEmpty()
+    return ExperimentInputs(lesson, step, progress.parameters, selected, projection, mapping, distance)
+}
+
 object ExperimentPresenter {
-    fun present(catalog: ContentCatalog,state: LearningState): ExperimentFrame {
-        val id=state.currentLesson ?: return ExperimentFrame(null,null,emptyList(),null,state.observation)
-        val progress=state.lessons.getValue(id)
-        val step=catalog.lessons.getValue(id).steps.first { it.id==progress.stepId }
-        val data=catalog.datasets.getValue(step.datasetId)
-        val selected=step.exerciseId?.let { progress.exercises[it]?.selectedSamples }.orEmpty()
-        val p=progress.parameters
+    fun present(catalog: ContentCatalog, state: LearningState) = present(catalog, state.experimentInputs(catalog))
+
+    internal fun present(catalog: ContentCatalog, input: ExperimentInputs?): ExperimentFrame {
+        if (input == null) return ExperimentFrame(null, null, emptyList(), null)
+        val (id, step, p, selected) = input
+        val data = catalog.datasets.getValue(step.datasetId)
         return if(id==LessonId.PROJECTION) {
-            val focus=if(selected.isNotEmpty() && state.projection.sample in selected) selected
-                else if(step.id=="projection.reconstruction" && state.projection.sample==0) listOf(0,1) else listOf(state.projection.sample)
-            val f=ProjectionPresenter.present(data.points3(),p.basis,focus,state.projection.previewPca,state.projection.sample)
+            val focus=if(selected.isNotEmpty() && input.projection.sample in selected) selected
+                else if(step.id=="projection.reconstruction" && input.projection.sample==0) listOf(0,1) else listOf(input.projection.sample)
+            val f=ProjectionPresenter.present(data.points3(),p.basis,focus,input.projection.previewPca,input.projection.sample)
             val a=angles(f.displayed.basis)
             ExperimentFrame(id,step.id,f.points.map { SceneSample(it.index,it.worldOriginal,false,it.index in f.focusedSamples) },
-                PlanePose(Vec3.ZERO,a.first,a.second),state.observation,f.manual.retainedRatio,f.manual.reconstructionMse,f)
+                PlanePose(Vec3.ZERO,a.first,a.second),f.manual.retainedRatio,f.manual.reconstructionMse,f)
         } else if(id==LessonId.DISTANCE) {
             val blind = catalog.exercises[step.exerciseId]?.kind == ExerciseKind.KNN_PREDICTION
-            val f = distanceFrame(data,step,p,state.distance,blind)
+            val f = distanceFrame(data,step,p,input.distance,blind)
             val samples = f.beacons.mapIndexed { i, beacon ->
                 val point = f.metricPoint(beacon.position)
                 SceneSample(i,Vec3(point.x,point.y,.04),beacon.classB,i==f.focus)
             }
-            ExperimentFrame(id,step.id,samples,PlanePose(Vec3.ZERO,0.0,0.0),state.observation,distance=f)
+            ExperimentFrame(id,step.id,samples,PlanePose(Vec3.ZERO,0.0,0.0),distance=f)
         } else {
             val exercise=step.exerciseId?.let { catalog.exercises.getValue(it) }
-            val f=MappingPresenter.present(data.points2(),data.labels,p.amount,p.height,state.mapping.sample,exercise?.probe)
+            val f=MappingPresenter.present(data.points2(),data.labels,p.amount,p.height,input.mapping.sample,exercise?.probe)
             ExperimentFrame(id,step.id,f.samples.map { SceneSample(it.index,it.world,it.expected,it.index==f.focus) },
-                PlanePose(Vec3(0.0,p.height*.13-.65,0.0),0.0,-90.0),state.observation,mapping=f)
+                PlanePose(Vec3(0.0,p.height*.13-.65,0.0),0.0,-90.0),mapping=f)
         }
     }
     /** SDK extrinsic ZXY with roll=0: normal=(sin(yaw)cos(pitch),-sin(pitch),cos(yaw)cos(pitch)). */

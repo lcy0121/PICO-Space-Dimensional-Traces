@@ -21,8 +21,32 @@ class ExperimentPresenterTest {
     @Test fun observingChangesOnlyTheDisplayRoot() {
         val s=r.reduce(r.initial(),LearningAction.Enter(LessonId.PROJECTION,"projection.orientation"))
         val a=ExperimentPresenter.present(c,s);val b=ExperimentPresenter.present(c,r.reduce(s,LearningAction.Observe(30.0,20.0)))
-        assertEquals(a.samples,b.samples);assertEquals(a.plane,b.plane);assertEquals(a.mse,b.mse);assertNotEquals(a.observation,b.observation)
+        assertEquals(a.samples,b.samples);assertEquals(a.plane,b.plane);assertEquals(a.mse,b.mse);assertEquals(a,b)
     }
+    @Test fun allStepsKeepTheirGeometryInputsWhenOnlyTheViewTurns() {
+        for ((id, lesson) in c.lessons) for (step in lesson.steps) {
+            val start = r.reduce(r.initial(), LearningAction.Enter(id, step.id))
+            val input = start.experimentInputs(c)
+            assertEquals(step, input?.step)
+            val frame = ExperimentPresenter.present(c, start)
+            for ((yaw, pitch) in listOf(15.0 to 0.0, -60.0 to -35.0, 60.0 to 35.0)) {
+                val turned = r.reduce(start, LearningAction.Observe(yaw, pitch))
+                assertNotEquals(start.observation, turned.observation)
+                assertEquals(input, turned.experimentInputs(c))
+                assertEquals(frame.traceLegs(), ExperimentPresenter.present(c, turned).traceLegs())
+            }
+        }
+    }
+
+    @Test fun geometryInputsTrackSelectionReferenceAndBlindReveals() {
+        val projection = r.reduce(r.initial(), LearningAction.Enter(LessonId.PROJECTION,"projection.orientation"))
+        val p = projection.experimentInputs(c)
+        assertNotEquals(p, r.reduce(projection, LearningAction.InspectSample(1)).experimentInputs(c))
+        assertNotEquals(p, r.reduce(projection, LearningAction.PreviewPca(true)).experimentInputs(c))
+        val blind = r.reduce(r.initial(), LearningAction.Enter(LessonId.DISTANCE))
+        assertNotEquals(blind.experimentInputs(c), r.reduce(blind, LearningAction.Explain).experimentInputs(c))
+    }
+
     @Test fun mappingHeightIsActuallyLinkedToTheFeature() {
         var s=r.reduce(r.initial(),LearningAction.Enter(LessonId.MAPPING,"mapping.separate"))
         val lifted=ExperimentPresenter.present(c,s)

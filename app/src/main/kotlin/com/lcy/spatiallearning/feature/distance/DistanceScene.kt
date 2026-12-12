@@ -35,7 +35,7 @@ import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 }
 
 @Composable internal fun DistanceDataPanel(view: LearningView) {
-    val f=remember(view.state) { ExperimentPresenter.present(view.service.reducer.catalog,view.state).distance }
+    val f=view.rememberExperiment().distance
     Panel(bodyLabel="距离排序正文",header={ Heading("距离排序");CloseWindow("关闭距离排序",LearningWindows.DISTANCE_DATA) }) {
         if(f==null) { Body("请先进入距离与 KNN。"); return@Panel }
         val p=f.inspected

@@ -43,6 +43,13 @@ data class LearningView(val service: LearningService,val input: InputAdapter,val
 }
 
 @Composable
+internal fun LearningView.rememberExperiment(): ExperimentFrame {
+    val catalog = service.reducer.catalog
+    val inputs = state.experimentInputs(catalog)
+    return remember(catalog, inputs) { ExperimentPresenter.present(catalog, inputs) }
+}
+
+@Composable
 fun LearningAccess(content: @Composable (LearningView)->Unit) {
     val app=LocalContext.current.applicationContext as SpatialApplication
     val startup by app.learning.collectAsState()

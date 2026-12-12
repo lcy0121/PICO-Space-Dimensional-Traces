@@ -9,6 +9,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import com.lcy.spatiallearning.ui.LearningWindows
 import com.lcy.spatiallearning.ui.LearningView
+import com.lcy.spatiallearning.ui.rememberExperiment
+import com.lcy.spatiallearning.state.ObservationState
 import com.lcy.spatiallearning.ui.number
 import com.lcy.spatiallearning.ui.stepTitle
 import com.lcy.spatiallearning.feature.projection.*
@@ -34,12 +36,15 @@ import kotlin.coroutines.cancellation.CancellationException
 // Root and content transforms cancel in world space (20 * 0.05 = 1).
 private const val CONTENT_FRAME_SCALE=20f
 
+private data class SceneSnapshot(val frame: ExperimentFrame, val observation: ObservationState, val reducedMotion: Boolean)
+
 @Composable
 fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
     val context=LocalContext.current
     val artScope=rememberCoroutineScope()
     val holder=remember { LearningSceneHolder() }
-    val frame=remember(view.state) { ExperimentPresenter.present(view.service.reducer.catalog,view.state) }
+    val frame=view.rememberExperiment()
+    val snapshot = SceneSnapshot(frame, view.state.observation, view.state.settings.reducedMotion)
     val layout = LessonStageLayout.forView(frame.lesson, LearningWindows.hasWindow)
     holder.view=view
     holder.layout=layout
@@ -67,7 +72,7 @@ fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
         },
         initial={ content,attachments->
             if(!holder.publication.disposed) {
-                holder.publication.seed(frame)
+                holder.publication.seed(snapshot)
                 val objects=LearningSceneObjects(view.service.reducer.catalog.datasets.values.maxOf { it.points.size }, artScope)
                 holder.objects=objects
                 objects.root.transform().scaleBy(1f/CONTENT_FRAME_SCALE)
@@ -100,8 +105,8 @@ fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
                 objects.populate { !holder.publication.disposed }
                 val latest=holder.publication.ready()
                 if(latest!=null) {
-                    objects.apply(latest, holder.view!!.state.settings.reducedMotion)
-                    holder.place(latest.lesson)
+                    objects.apply(latest)
+                    holder.place(latest.frame.lesson)
                     objects.publishAccessibility(content,holder.view!!)
                     Log.i("P06","scene-created owner=1 capacity=${objects.points.size} bounds=${objects.root.getVisualBounds(objects.root)}")
                 }
@@ -110,16 +115,16 @@ fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
             }
         },
         update={ content,_->
-            holder.publication.offer(frame)?.let {
-                holder.objects?.apply(it, view.state.settings.reducedMotion)
-                holder.place(it.lesson, layout)
+            holder.publication.offer(snapshot)?.let {
+                holder.objects?.apply(it)
+                holder.place(it.frame.lesson, layout)
                 holder.objects?.publishAccessibility(content,view)
             }
         }
     )
 }
 private class LearningSceneHolder {
-    val publication: ScenePublication<ExperimentFrame> = ScenePublication()
+    val publication: ScenePublication<SceneSnapshot> = ScenePublication()
     var view: LearningView?=null
     var objects: LearningSceneObjects?=null
     var panel: Entity?=null
@@ -186,6 +191,7 @@ private class LearningSceneObjects(private val capacity: Int, private val scope:
     private var traceJob: Job? = null
     private var traceLegs = emptyList<TraceLeg>()
     private var reducedMotion = true
+    private var lastObservation: ObservationState? = null
     private val hubArt = Entity()
     private var backdrop: Entity? = null
     init {
@@ -336,12 +342,19 @@ private class LearningSceneObjects(private val capacity: Int, private val scope:
         }
     }
 
-    fun apply(frame: ExperimentFrame, reduced: Boolean) {
-        if (frame == applied && reduced == reducedMotion) return
-        reducedMotion = reduced
-        showTrace(frame, reduced)
+    fun apply(snapshot: SceneSnapshot) {
+        val (frame, pose, reduced) = snapshot
+        if (pose != lastObservation) {
+            observation.transform().setEulerAngles(EulerAngles(pose.pitch.toFloat(), pose.yaw.toFloat(), 0f))
+            lastObservation = pose
+        }
+        val changed = frame != applied
+        if (changed || reduced != reducedMotion) {
+            reducedMotion = reduced
+            showTrace(frame, reduced)
+        }
+        if (!changed) return
         observation.enabled=frame.lesson!=null
-        observation.transform().setEulerAngles(EulerAngles(frame.observation.pitch.toFloat(),frame.observation.yaw.toFloat(),0f))
         frame.plane?.let { p->
             plane.transform().setPosition(Vector3(p.position.x.toFloat(),p.position.y.toFloat(),p.position.z.toFloat()))
             plane.transform().setEulerAngles(EulerAngles(p.pitch.toFloat(),p.yaw.toFloat(),0f))
@@ -366,7 +379,7 @@ private class LearningSceneObjects(private val capacity: Int, private val scope:
         projection.apply(frame.projection)
         mapping?.apply(frame.mapping)
         applied=frame
-        Log.i("P06","frame lesson=${frame.lesson} step=${frame.stepId} samples=${frame.samples.size} view=${frame.observation.yaw},${frame.observation.pitch} plane=${frame.plane} mse=${frame.mse} owner=1 capacity=$capacity")
+        Log.i("P06","frame lesson=${frame.lesson} step=${frame.stepId} samples=${frame.samples.size} view=${pose.yaw},${pose.pitch} plane=${frame.plane} mse=${frame.mse} owner=1 capacity=$capacity")
     }
     fun publishAccessibility(content: SpatialViewContent,view: LearningView) {
         val key=view.context

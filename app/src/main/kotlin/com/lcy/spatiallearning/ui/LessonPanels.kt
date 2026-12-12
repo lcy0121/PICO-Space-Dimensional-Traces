@@ -104,7 +104,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
 }
 
 @Composable fun ExperimentControls(view: LearningView) {
-    val frame=remember(view.state) { ExperimentPresenter.present(view.service.reducer.catalog,view.state) }
+    val frame=view.rememberExperiment()
     val projection=frame.projection;val mapping=frame.mapping
     val id=view.state.currentLesson
     val key=view.context

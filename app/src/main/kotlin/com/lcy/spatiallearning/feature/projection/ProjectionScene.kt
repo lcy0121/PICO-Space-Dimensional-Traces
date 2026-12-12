@@ -7,7 +7,6 @@ import androidx.compose.ui.unit.dp
 import com.lcy.spatiallearning.content.*
 import com.lcy.spatiallearning.core.lesson.*
 import com.lcy.spatiallearning.core.math.*
-import com.lcy.spatiallearning.spatial.ExperimentPresenter
 import com.lcy.spatiallearning.state.*
 import com.lcy.spatiallearning.ui.*
 import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
@@ -66,7 +65,7 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
 }
 
 @Composable fun ProjectionDataPanel(view: LearningView) {
-    val f=remember(view.state) { ExperimentPresenter.present(view.service.reducer.catalog,view.state).projection }
+    val f=view.rememberExperiment().projection
     var expanded by remember(view.state.currentLesson,view.service.reducer.step(view.state)?.id) { mutableStateOf(false) }
     Panel(bodyLabel="投影数据正文",bodyKey=expanded,footer={
         if(f!=null) Action(if(expanded) "收起全部样本" else "展开全部样本") { expanded=!expanded }
