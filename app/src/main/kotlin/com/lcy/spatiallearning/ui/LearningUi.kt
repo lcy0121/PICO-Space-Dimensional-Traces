@@ -34,7 +34,7 @@ import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 
 /** Immutable frame of the application-owned state, never a second answer/parameter store. */
 data class LearningView(val service: LearningService,val input: InputAdapter,val state: LearningState,
-    val storage: LearningStatus,val context: InputContext?,val mode: ManipulationMode,val inputStatus: InputStatus) {
+    val storage: LearningStatus,val context: InputContext?,val mode: ManipulationMode) {
     val enabled get()=storage is LearningStatus.Ready
     fun send(intent: InputIntent) { input.submit(intent) }
     fun act(action: LearningAction) { send(InputIntent.Act(action,context)) }
@@ -62,8 +62,7 @@ fun LearningAccess(content: @Composable (LearningView)->Unit) {
             val storage by ready.service.status.collectAsState()
             val context by ready.input.context.collectAsState()
             val mode by ready.input.mode.collectAsState()
-            val status by ready.input.status.collectAsState()
-            content(LearningView(ready.service,ready.input,state,storage,context,mode,status))
+            content(LearningView(ready.service,ready.input,state,storage,context,mode))
         }
     }
 }
@@ -162,14 +161,25 @@ fun CourseKey(title: String, action: String, question: String, @DrawableRes icon
         }
     }
 }
-@Composable fun StorageNotice(view: LearningView) {
+/** Only the notice and exit confirmation observe the mailbox, never the native scene. */
+@Composable
+internal fun LearningView.rememberSaveNotice(): SaveNotice {
+    val status = input.status.collectAsState()
+    val notice by remember(status) {
+        derivedStateOf(structuralEqualityPolicy()) { status.value.toSaveNotice() }
+    }
+    return notice
+}
+
+@Composable
+internal fun StorageNotice(view: LearningView, notice: SaveNotice = view.rememberSaveNotice()) {
     val message=when(val s=view.storage) {
         LearningStatus.Loading -> "正在恢复进度…"
         is LearningStatus.Blocked -> s.detail
-        is LearningStatus.Ready -> s.saveError ?: view.inputStatus.error ?: if(s.notices.isNotEmpty() && s.notices.all { it.startsWith("MIGRATED_") }) "已迁移旧版学习进度。" else if(s.notices.isNotEmpty()) "存档已恢复，异常原件已保留；部分记录或参数已调整。" else null
+        is LearningStatus.Ready -> s.saveError ?: notice.error ?: if(s.notices.isNotEmpty() && s.notices.all { it.startsWith("MIGRATED_") }) "已迁移旧版学习进度。" else if(s.notices.isNotEmpty()) "存档已恢复，异常原件已保留；部分记录或参数已调整。" else null
     }
     if(message!=null) Text(message,style=StationType.control,color=PicoTheme.colorScheme.alert)
-    if (view.inputStatus.pending > 0) Caption("正在保存…")
+    if (notice.saving) Caption("正在保存…")
 }
 object LearningWindows {
     const val ARCHIVE="learning-archive"

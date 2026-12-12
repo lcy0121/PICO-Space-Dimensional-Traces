@@ -44,15 +44,18 @@ private fun HubPanel(view: LearningView) {
     val nav=LocalSpatialNavigator.current
     val scope=rememberCoroutineScope()
     var confirmExit by remember { mutableStateOf(false) }
-    val prompt=exitPrompt(view.storage,view.inputStatus.pending)
     if(confirmExit) {
+        val notice = view.rememberSaveNotice()
+        val prompt = exitPrompt(view.storage, notice.saving)
         Panel(Modifier.width(700.dp).height(600.dp)) {
             Heading("离开学习空间？")
             Body(prompt.message)
-            StorageNotice(view)
+            StorageNotice(view, notice)
             Action("继续留在这里") { confirmExit=false }
             Action("离开学习空间",prompt.enabled) {
                 scope.launch {
+                    // A newly queued write may precede the next Compose update.
+                    if (view.input.status.value.pending != 0) return@launch
                     nav.closeWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG)
                     nav.closeWindowContainer(LearningWindows.SETTINGS,LearningWindows.TAG)
                     nav.closeStage()
