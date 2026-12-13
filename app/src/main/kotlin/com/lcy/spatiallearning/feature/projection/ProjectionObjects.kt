@@ -1,5 +1,6 @@
 package com.lcy.spatiallearning.feature.projection
 
+import com.lcy.spatiallearning.BuildConfig
 import com.lcy.spatiallearning.spatial.ExperimentPresenter
 import com.lcy.spatiallearning.spatial.transform
 import com.pico.spatial.core.ecs.*
@@ -52,33 +53,43 @@ class ProjectionObjects(private val capacity: Int,private val observation: Entit
             reconstructionRoot.addChild(residual);lines.add(residual)
         }
     }
-    fun apply(frame: ProjectionFrame?) {
-        reconstructionRoot.enabled=frame!=null;recordRoot.enabled=frame!=null
+    fun apply(frame: ProjectionFrame?, previous: ProjectionFrame?) {
+        if (frame == previous) return
+        if (frame == null || previous == null) {
+            reconstructionRoot.enabled=frame!=null;recordRoot.enabled=frame!=null
+        }
         if(frame==null) return
         val angles=ExperimentPresenter.angles(frame.displayed.basis)
         // Draw one hollow reconstruction marker per distinct landing, avoiding coincident z-fighting.
-        val representatives=frame.landings.map { it.indices.first() }.toSet()
+        fun ProjectionFrame.representative(i: Int) = landings.any { it.indices.first() == i }
+        val previousGroup = previous?.landings?.first { previous.inspected.index in it.indices }?.indices?.first()
         val inspectedGroup=frame.landings.first { frame.inspected.index in it.indices }.indices.first()
         recon.forEachIndexed { i,entity ->
-            entity.enabled=i in representatives
+            if (previous == null || previous.representative(i) != frame.representative(i)) entity.enabled = frame.representative(i)
             val size=if(i==inspectedGroup) 1.6f else 1f
-            entity.transform().setScaleVector(Vector3(size,size,size))
+            if (previous == null || (i == inspectedGroup) != (i == previousGroup)) entity.transform().setScaleVector(Vector3(size,size,size))
+            val old = previous?.points?.getOrNull(i)
             frame.points.getOrNull(i)?.let { p->
-                entity.transform().setPosition(p.worldReconstructed.native())
-                entity.transform().setEulerAngles(EulerAngles(angles.second.toFloat(),angles.first.toFloat(),0f))
+                if (old?.worldReconstructed != p.worldReconstructed) entity.transform().setPosition(p.worldReconstructed.native())
+                if (old == null || previous.displayed.basis != frame.displayed.basis) entity.transform().setEulerAngles(EulerAngles(angles.second.toFloat(),angles.first.toFloat(),0f))
             }
         }
         records.forEachIndexed { i,entity ->
-            val landing=frame.landings.getOrNull(i);entity.enabled=landing!=null
+            val landing=frame.landings.getOrNull(i)
+            val old=previous?.landings?.getOrNull(i)
+            if (previous == null || (old == null) != (landing == null)) entity.enabled = landing != null
             if(landing!=null) {
-                entity.transform().setPosition(landing.position.native())
+                if (old?.position != landing.position) entity.transform().setPosition(landing.position.native())
                 val focus=landing.indices.any { it in frame.focusedSamples }
                 val size=if(focus) 1.6f else 1f
-                entity.transform().setScaleVector(Vector3(size,size,size))
+                if (old == null || focus != old.indices.any { it in previous.focusedSamples }) entity.transform().setScaleVector(Vector3(size,size,size))
             }
         }
         lines.forEachIndexed { i,entity ->
-            val line=frame.residuals.getOrNull(i);entity.enabled=line!=null && line.length>1e-10
+            val line=frame.residuals.getOrNull(i)
+            val old=previous?.residuals?.getOrNull(i)
+            if (previous != null && old == line && previous.inspected.index == frame.inspected.index) return@forEachIndexed
+            entity.enabled=line!=null && line.length>1e-10
             if(line!=null && line.length>1e-10) {
                 entity.transform().setPosition(line.midpoint.native())
                 val width=if(line.sample==frame.inspected.index) .016f else .008f
@@ -86,7 +97,9 @@ class ProjectionObjects(private val capacity: Int,private val observation: Entit
                 entity.transform().setEulerAngles(EulerAngles(line.pitch.toFloat(),line.yaw.toFloat(),0f))
             }
         }
-        android.util.Log.i("P07","projection points=${frame.points.size} landings=${frame.landings.size} scale=${frame.scale} preview=${frame.isPcaPreview} keep=${frame.displayed.retainedVariance} mse=${frame.displayed.reconstructionMse} residuals=${frame.residuals.count { it.length>1e-10 }} capacity=$capacity")
+        if (BuildConfig.DEBUG) {
+            android.util.Log.i("P07","projection points=${frame.points.size} landings=${frame.landings.size} scale=${frame.scale} preview=${frame.isPcaPreview} keep=${frame.displayed.retainedVariance} mse=${frame.displayed.reconstructionMse} residuals=${frame.residuals.count { it.length>1e-10 }} capacity=$capacity")
+        }
     }
     private fun hollowSquare(size: Float,material: Material)=Entity().apply {
         for(sign in listOf(-1f,1f)) {

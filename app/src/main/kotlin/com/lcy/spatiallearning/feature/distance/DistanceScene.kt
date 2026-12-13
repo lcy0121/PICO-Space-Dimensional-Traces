@@ -27,7 +27,9 @@ import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
             "横轴尺度",number(f.settings.xScale))
         if(f.revealed) {
             Reading("A 类 ${f.result.votesA} 票 · B 类 ${f.result.votesB} 票 · 预测 ${f.result.prediction}")
-            val change = if (view.context?.stepId == "distance.scale") f.scaleComparison() else null
+            val change = if (view.context?.stepId == "distance.scale") {
+                remember(f.beacons, f.query, f.settings) { f.scaleComparison() }
+            } else null
             Caption(change ?: ("入选信标  "+f.result.neighbors.joinToString("、") { it.beacon.id }))
         } else Reading("先到「实验控制 → 自检」提交预测，再看邻居与票数。")
         Caption("查询点 (${number(f.query.x)}, ${number(f.query.y)}) · 当前查看 ${f.inspected.id}")
@@ -68,10 +70,11 @@ import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 @Composable internal fun DistanceReview(view: LearningView) {
     val lesson=view.service.reducer.catalog.lessons.getValue(LessonId.DISTANCE)
     val results=view.state.lessons.getValue(lesson.id).exercises
-    lesson.steps.filter { it.exerciseId!=null }.forEach { step ->
-        val p=results[step.exerciseId]
-        val label=when { p?.independentCorrect==true -> "曾独立正确"; p?.afterExplanationCorrect==true -> "参考解释后正确"
-            p?.solved==true -> "提示后正确"; else -> "尚未通过" }
-        Caption("${stepTitle(step.id)} · $label")
+    val checks = lesson.steps.filter { !it.optional && it.exerciseId != null }
+    val completed = checks.isNotEmpty() && checks.all { results[it.exerciseId]?.solved == true }
+    Body(if (completed) "本专题自检完成" else "本专题自检记录")
+    checks.forEach { step ->
+        val progress = results[step.exerciseId] ?: ExerciseProgress()
+        Caption("${step.title} · ${progress.reviewStatus()}")
     }
 }

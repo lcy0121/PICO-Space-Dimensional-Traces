@@ -20,9 +20,20 @@ class LearningReducerTest {
             assertEquals(AssessmentResult.Correct,s.feedback)
         }
     }
+    @Test fun separationNeedsALiftAndResetRestoresTheFlatStart() {
+        val flat=enter(LessonId.MAPPING,"mapping.separate")
+        val checked=apply(flat,LearningAction.SelectAnswer("feature"),LearningAction.Check)
+        assertTrue(checked.feedback is AssessmentResult.TryAgain)
+        val lifted=apply(checked,LearningAction.SetParameters(Parameters(amount=1.0,height=4.0)),LearningAction.Check)
+        assertEquals(AssessmentResult.Correct,lifted.feedback)
+        val reset=apply(lifted,LearningAction.ResetExperiment,LearningAction.Check)
+        assertTrue(reset.feedback is AssessmentResult.TryAgain)
+        assertTrue(reset.lessons.getValue(LessonId.MAPPING).exercises.getValue("mapping.separate").solved)
+    }
     @Test fun migrationUsesNewRadiiRatherThanCopyingTheOldHeight() {
         var s=enter(LessonId.MAPPING,"mapping.transfer")
-        s=apply(s,LearningAction.SelectAnswer("feature"),LearningAction.SetParameters(Parameters(amount=1.0,height=4.0)),LearningAction.Check)
+        assertEquals(Parameters(amount=1.0,height=4.0),s.lessons.getValue(LessonId.MAPPING).parameters)
+        s=apply(s,LearningAction.SelectAnswer("feature"),LearningAction.Check)
         assertTrue(s.feedback is AssessmentResult.TryAgain)
         s=apply(s,LearningAction.SetParameters(Parameters(amount=1.0,height=1.0)),LearningAction.Check)
         assertEquals(AssessmentResult.Correct,s.feedback)
@@ -74,7 +85,7 @@ class LearningReducerTest {
     }
     @Test fun mappingUsesSameClassifierAndClearAllDiffersFromReset() {
         var s=enter(LessonId.MAPPING,"mapping.separate")
-        s=apply(s,LearningAction.SelectAnswer("feature"),LearningAction.Check);assertEquals(AssessmentResult.Correct,s.feedback)
+        s=apply(s,LearningAction.SetParameters(Parameters(amount=1.0)),LearningAction.SelectAnswer("feature"),LearningAction.Check);assertEquals(AssessmentResult.Correct,s.feedback)
         s=reducer.reduce(s,LearningAction.ClearAll);assertNull(s.lastLesson);assertTrue(s.clues.isEmpty());assertTrue(s.lessons.values.all { it.exercises.isEmpty() })
     }
 }

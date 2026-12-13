@@ -29,8 +29,10 @@ import com.pico.spatial.ui.design.Switch
         Option("背景音乐",mix.musicEnabled,active) { view.send(InputIntent.Configure(music=it)) }
         VolumeRow("音乐",mix.musicLevel,active && mix.musicEnabled) { view.send(InputIntent.Configure(musicDelta=it)) }
         VolumeRow("反馈音",mix.cueLevel,active) { view.send(InputIntent.Configure(cueDelta=it)) }
+        VolumeRow("讲解",mix.voiceLevel,active) { view.send(InputIntent.Configure(voiceDelta=it)) }
+        Option("自动讲解",mix.autoNarrate,active && mix.voiceLevel>0) { view.send(InputIntent.Configure(autoNarrate=it)) }
         Option("减少动态",mix.reducedMotion,view.enabled) { view.send(InputIntent.Configure(reducedMotion=it)) }
-        Caption("音乐《静轨》循环播放。关闭背景音乐会保留音量，反馈音仍可独立调节。")
+        Caption("开启自动讲解后，进入新步骤时播放男声旁白。讲解时《静轨》会自动降低音量。")
         Body("本机学习记录")
         val notices=(view.storage as? LearningStatus.Ready)?.notices.orEmpty()
         if (notices.isNotEmpty() && notices.all { it.startsWith("MIGRATED_") }) {

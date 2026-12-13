@@ -15,8 +15,8 @@ android {
         minSdk = 35
         targetSdk = 35
         testInstrumentationRunner = "com.lcy.spatiallearning.P05StorageProbe"
-        versionCode = 5
-        versionName = "0.1.2"
+        versionCode = 6
+        versionName = "0.1.3"
 
         ndk { abiFilters.add("arm64-v8a") }
     }
@@ -42,6 +42,7 @@ android {
     testOptions { unitTests.all { it.systemProperty("content.dir", file("src/main/assets/content").absolutePath) } }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

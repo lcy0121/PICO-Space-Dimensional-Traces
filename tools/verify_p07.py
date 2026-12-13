@@ -20,7 +20,7 @@ def wait_panel_absent(d, text, timeout=15):
     while time.monotonic()<deadline:
         visible=[n for n in d.nodes() if n.get('layer-id')]
         labels={n.get('text') for n in visible}
-        if text not in labels and labels.intersection({'返回中枢','从这里开始'}):
+        if text not in labels and labels.intersection({'返回中枢','交班笔记'}):
             d.records.append({'nativeWindowClosed':True,'control':text})
             return
         time.sleep(.3)
@@ -51,7 +51,7 @@ def run_course(d, smoke=False):
     def control(tab):
         d.choose('实验控制',primary());layer=d.wait_find('关闭控制')[0].get('layer-id')
         # A selected native tab has no redundant accessibility click action.
-        if not (tab=='自检' and d.find('检查',layer)):
+        if not (tab=='自检' and d.find('核对判断',layer)):
             d.choose(tab,layer)
         return layer
     def close(layer): close_panel(d,'关闭控制',layer)
@@ -59,13 +59,13 @@ def run_course(d, smoke=False):
         d.choose('下一步',primary());d.expect(title);mark(title)
     def progress(key): return d.saved()['lessons']['PROJECTION']['exercises'].get(key,{})
     def parameters(): return d.saved()['lessons']['PROJECTION']['parameters']
-    d.expect('从这里开始')
+    d.expect('交班笔记')
     if not smoke:
         d.click('设置与进度');settings=d.wait_find('关闭设置')[0].get('layer-id')
         audio=[n for n in d.nodes() if n.get('content-desc')=='声音开关' and n.get('layer-id')==settings]
         assert len(audio)==1;d.tap_node(audio[0]);assert not d.saved()['settings']['audioEnabled']
         d.choose('关闭设置',settings)
-    d.click('投影与PCA  ·  开始探索');d.expect('1 / 10 · 开始观察')
+    d.click('投影与 PCA  ·  接班核对');d.expect('1 / 10 · 清点来访的样本')
     d.expect('8个原始样本 / 4个不同投影位置');d.expect('2个样本同一落点')
     mark('entry');picture('entry-native-comparison')
     if smoke:
@@ -79,46 +79,46 @@ def run_course(d, smoke=False):
         picture('data-native-window')
         close_panel(d,'关闭投影数据',layer)
         d.choose('讲解与目录',primary());info=d.wait_find('关闭讲解')[0].get('layer-id')
-        d.choose('6. 寻找方向',info);d.expect('6 / 10 · 寻找方向')
+        d.choose('6. 上一班选了哪一面',info);d.expect('6 / 10 · 上一班选了哪一面')
         wait_panel_absent(d,'关闭讲解')
         d.expect('保留 71.43% · 重构 MSE 4.000')
-        layer=control('对照');d.choose('查看PCA结果',layer);close(layer)
-        d.expect('PCA 参考 · 8个原始样本');d.expect('返回手动结果后再检查');picture('pca-reference-unoccluded')
+        layer=control('对照');d.choose('查看 PCA 结果',layer);close(layer)
+        d.expect('PCA 参考 · 8个原始样本');d.expect('返回手动结果后再核对');picture('pca-reference-unoccluded')
         layer=control('对照');d.choose('返回手动结果',layer);close(layer)
-        d.choose('返回中枢',primary());d.expect('从这里开始')
+        d.choose('返回中枢',primary());d.expect('交班笔记')
         for name in ['关闭控制','关闭投影数据','关闭讲解']: wait_panel_absent(d,name)
         return
-    next_step('2 / 10 · 同一个落点')
+    next_step('2 / 10 · 一处，两份记录')
     layer=control('自检')
-    d.choose('样本1',layer);d.choose('样本3',layer);d.choose('法向分量没有保留',layer)
+    d.choose('样本1',layer);d.choose('样本3',layer);d.choose('它们只在垂直于平面的方向上不同，投影后这项差别消失了',layer)
     assert progress('projection.overlap_pair')['attempts']==0
-    d.choose('检查',layer);d.expect('二维位置还不相同')
+    d.choose('核对判断',layer);d.expect('二维位置还不相同')
     assert not progress('projection.overlap_pair')['solved']
-    d.choose('重试',layer);d.choose('提示',layer)
-    d.choose('样本1',layer);d.choose('样本2',layer);d.choose('法向分量没有保留',layer)
-    d.choose('检查',layer);d.expect('本次检查正确')
+    d.choose('重新选择',layer);d.choose('提示',layer)
+    d.choose('样本1',layer);d.choose('样本2',layer);d.choose('它们只在垂直于平面的方向上不同，投影后这项差别消失了',layer)
+    d.choose('核对判断',layer);d.expect('清点表补齐了。以后记得把样本数和落点数分两栏写。')
     e=progress('projection.overlap_pair');assert e['solved'] and e['hintsUsed']==1 and not e['independentCorrect']
     close(layer)
-    next_step('3 / 10 · 中心与平面')
+    next_step('3 / 10 · 先对准原点')
     d.expect('中心 μ = (2.000, -1.000, 3.000)');d.expect('MSE 0.000')
     d.click('投影数据');data=d.wait_find('关闭投影数据')[0].get('layer-id')
     d.expect('原坐标 x = (4.000, -1.000, 3.000)');d.expect('中心化 q = x − μ = (2.000, 0.000, 0.000)')
     snapshot=d.saved();d.choose('查看2',data);d.expect('原坐标 x = (0.000, -1.000, 3.000)')
     assert d.saved()==snapshot,'Inspecting a sample must not save a new mathematical state'
     picture('mean-plane-data');close_panel(d,'关闭投影数据',data)
-    next_step('4 / 10 · 记录与重构')
+    next_step('4 / 10 · 能补回那一格吗')
     d.expect('重构 (-1.000, -3.000, 3.000)');picture('reconstruction-native')
-    layer=control('自检');d.choose('唯一确定原始样本',layer);d.choose('检查',layer)
-    d.expect('平面两侧的样本可以投到同一个重构点');d.choose('查看解释',layer)
-    d.choose('平面上的重构点',layer);d.choose('检查',layer);d.expect('本次检查正确')
+    layer=control('自检');d.choose('原样本的位置一定是 (−1, −3, 3)',layer);d.choose('核对判断',layer)
+    d.expect('把样本 1 和 2 都放回表里。它们能共用一个原坐标吗？');d.choose('查看依据',layer)
+    d.choose('平面上的重构点是 (−1, −3, 3)',layer);d.choose('核对判断',layer);d.expect('这一栏可以补。平面之外的差别还得查原始记录。')
     e=progress('projection.reconstruction');assert e['solved'] and e['afterExplanationCorrect'] and not e['independentCorrect']
     close(layer)
-    next_step('5 / 10 · 保留与丢失')
+    next_step('5 / 10 · 差的一格要入账')
     d.expect('保留 92.86% · 重构 MSE 1.000');d.expect('总方差 14.000');picture('metrics-native')
-    next_step('6 / 10 · 寻找方向')
+    next_step('6 / 10 · 上一班选了哪一面')
     d.expect('保留 71.43% · 重构 MSE 4.000')
-    manual=parameters();layer=control('对照');d.choose('查看PCA结果',layer)
-    d.expect('PCA 参考 · 8个原始样本');d.expect('返回手动结果后再检查')
+    manual=parameters();layer=control('对照');d.choose('查看 PCA 结果',layer)
+    d.expect('PCA 参考 · 8个原始样本');d.expect('返回手动结果后再核对')
     assert parameters()==manual,'PCA preview overwrote the manual plane'
     assert progress('projection.retain_variance')['explanationViewed']
     close(layer);picture('pca-reference-native')
@@ -128,37 +128,37 @@ def run_course(d, smoke=False):
     d.choose('对照',layer);d.choose('斜向对照',layer)
     d.expect('保留 85.14% · 重构 MSE 2.080')
     evidence.capture('tilt-comparison')
-    d.choose('自检',layer);d.choose('保留相对中心的分散程度',layer);d.choose('检查',layer)
+    d.choose('自检',layer);d.choose('让投影后的点尽可能保留原来的分散程度',layer);d.choose('核对判断',layer)
     d.expect('目标至少 92.00%');assert not progress('projection.retain_variance')['solved']
     d.choose('参数',layer);d.choose('XY平面',layer);d.choose('平面偏航 +',layer)
-    d.choose('自检',layer);d.choose('检查',layer);d.expect('近似解已达到本题目标')
+    d.choose('自检',layer);d.choose('核对判断',layer);d.expect('近似解已达到本题目标')
     e=progress('projection.retain_variance');assert e['solved'] and e['afterExplanationCorrect'] and not e['independentCorrect']
     close(layer)
-    next_step('7 / 10 · 换一组数据')
+    next_step('7 / 10 · 沿用昨天的星号')
     d.expect('4个原始样本 / 3个不同投影位置');d.expect('保留 80.00% · 重构 MSE 0.500')
-    layer=control('自检');d.choose('本组y固定为2，保留x与z',layer);d.choose('检查',layer)
+    layer=control('自检');d.choose('这批样本的 y 都是 2，保留 x 和 z 就够了',layer);d.choose('核对判断',layer)
     d.expect('目标不超过 1.00%');assert not progress('projection.transfer_plane')['solved']
     d.choose('参数',layer);d.choose('XZ平面',layer)
     d.expect('保留 100.00% · 重构 MSE 0.000')
     before=d.saved();d.choose('观察',layer);d.choose('向右看',layer);d.expect('观察角度 15.00° / 0.00°')
     assert d.saved()==before,'Observation changed saved results or answers'
-    d.choose('重置观察',layer);d.choose('自检',layer);d.choose('检查',layer);d.expect('本次检查正确')
+    d.choose('重置观察',layer);d.choose('自检',layer);d.choose('核对判断',layer);d.expect('新数据通过了误差检查。星号有了适用条件。')
     e=progress('projection.transfer_plane');assert e['solved'] and e['independentCorrect']
     close(layer);picture('transfer-native')
-    next_step('8 / 10 · 回顾与自由探索')
+    next_step('8 / 10 · 给星号补个条件')
     d.reveal('本专题自检完成',primary());d.expect('本专题自检完成');picture('completion-native')
     assert all(progress(key)['solved'] for key in ['projection.overlap_pair','projection.reconstruction','projection.retain_variance','projection.transfer_plane'])
     assert not d.saved()['clues'],'Core flow must not require optional archive/puzzle'
-    snapshot=d.saved();d.stop_app();d.launch_app();d.click('继续上次探索');d.expect('8 / 10 · 回顾与自由探索')
+    snapshot=d.saved();d.stop_app();d.launch_app();d.click('回到上次记录');d.expect('8 / 10 · 给星号补个条件')
     assert d.saved()['lessons']==snapshot['lessons']
     d.choose('讲解与目录',primary());info=d.wait_find('关闭讲解')[0].get('layer-id')
-    d.choose('9. 没有变化的样本（可选）',info);d.expect('9 / 10 · 没有变化的样本')
+    d.choose('9. 空白还是满分（可选）',info);d.expect('9 / 10 · 空白还是满分')
     d.expect('保留 不适用 · 重构 MSE 0.000');d.expect('所有经过样本点的平面都能精确重构')
     picture('zero-variance-native')
-    layer=control('自检');d.choose('不适用',layer);d.choose('检查',layer);d.expect('本次检查正确');close(layer)
-    d.choose('返回中枢',primary());d.click('显式非线性特征映射  ·  开始探索');d.expect('1 / 7 · 开始观察')
+    layer=control('自检');d.choose('填「不适用」，这次的分母为零',layer);d.choose('核对判断',layer);d.expect('零误差照填，比例也注明了无法计算的原因。');close(layer)
+    d.choose('返回中枢',primary());d.click('特征映射  ·  接班核对');d.expect('1 / 7 · 一把直尺的极限')
     picture('mapping-regression-no-projection-board');d.choose('返回中枢',primary())
-    d.click('投影与PCA  ·  继续探索');d.expect('9 / 10 · 没有变化的样本')
+    d.click('投影与 PCA  ·  继续核对');d.expect('9 / 10 · 空白还是满分')
     assert not d.saved()['settings']['audioEnabled']
     log=evidence.capture('course-end')
     for expected in ['points=8 landings=4','points=8 landings=8','preview=true','points=4 landings=3','points=4 landings=1']:

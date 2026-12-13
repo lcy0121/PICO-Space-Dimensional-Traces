@@ -30,7 +30,7 @@ class ExperimentFramesTest {
             assertSame(first, frames.forState(state.copy(settings=Settings(musicEnabled=false))))
             val moved = reducer.reduce(state, LearningAction.Observe(25.0, -10.0))
             val observed = frames.forState(moved)
-            assertSame(first.samples, observed.samples)
+            assertSame(first, observed)
             compareWithFreshCalculation(moved)
             val next = reducer.reduce(moved, LearningAction.InspectSample(1))
             compareWithFreshCalculation(next)

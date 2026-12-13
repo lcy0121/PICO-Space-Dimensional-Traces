@@ -5,7 +5,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.lcy.spatiallearning.content.*
-import com.lcy.spatiallearning.core.lesson.*
 import com.lcy.spatiallearning.core.math.*
 import com.lcy.spatiallearning.state.*
 import com.lcy.spatiallearning.ui.*
@@ -39,7 +38,7 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
     Panel(Modifier.width(980.dp).height(330.dp),bodyKey=view.context?.stepId,footer={
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
             Action("投影数据") { LearningWindows.open(nav,LearningWindows.PROJECTION_DATA) }
-            if(step.adjustable) Action(if(f.isPcaPreview) "返回手动结果" else "查看PCA结果",view.enabled && f.pcaProjection!=null) {
+            if(step.adjustable) Action(if(f.isPcaPreview) "返回手动结果" else "查看 PCA 结果",view.enabled && f.pcaProjection!=null) {
                 view.act(LearningAction.PreviewPca(!f.isPcaPreview))
             }
         }
@@ -47,7 +46,7 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
         val source = if (f.isPcaPreview) "PCA 参考" else "手动结果"
         InstrumentReadings("$source · ${f.points.size}个原始样本 / ${f.landings.size}个不同投影位置",
             "原始样本", f.points.size.toString(), "不同投影位置", f.landings.size.toString(), source)
-        if(f.isPcaPreview) Caption("返回手动结果后再检查")
+        if(f.isPcaPreview) Caption("返回手动结果后再核对")
         if(showMetrics) {
             Reading("保留 ${percentage(p.retainedRatio)} · 重构 MSE ${metric(p.reconstructionMse)}")
             Caption("保留方差 ${metric(p.retainedVariance)} + MSE ${metric(p.reconstructionMse)} = 总方差 ${metric(p.totalVariance)}（数据单位²）")
@@ -60,7 +59,7 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
         Caption(if(landing.indices.size>1) "${landing.indices.size}个样本同一落点：${landing.indices.joinToString("、") { (it+1).toString() }}。" else "当前查看样本${focus+1} · 二维 ${f.points[focus].coordinates.label()}")
         if(p.zeroVariance) Caption("总方差为0，保留比例不适用。所有经过样本点的平面都能精确重构。")
 
-        if(step.adjustable && !f.isPcaPreview) Caption("查看PCA参考后答对，会记为“参考解释后正确”。")
+        if(step.adjustable && !f.isPcaPreview) Caption("看过 PCA 参考再答对，会记为「查看解析后答对」。")
     }
 }
 
@@ -106,59 +105,24 @@ private fun Vec2.label()="(${metric(x)}, ${metric(y)})"
     }
 }
 
-@Composable fun ProjectionResultFeedback(view: LearningView,frame: ProjectionFrame) {
-    val result=view.state.feedback ?: return
-    val step=view.service.reducer.step(view.state)
-    val exercise=step?.exerciseId?.let { view.service.reducer.catalog.exercises.getValue(it) }
-    val progress=exercise?.let { view.state.lessons.getValue(LessonId.PROJECTION).exercises[it.id] }
-    val text=when(result) {
-        AssessmentResult.Correct -> "本次检查正确。当前平面或判断符合题设。"
-        is AssessmentResult.AcceptedApproximation -> "近似解已达到本题目标。"
-        is AssessmentResult.TryAgain -> if(result.feedback==com.lcy.spatiallearning.core.lesson.Feedback.VARIANCE_LOSS) {
-            if(exercise?.kind==ExerciseKind.RECONSTRUCTION_RATIO)
-                "当前 MSE / 总方差 = ${percentage(frame.manual.reconstructionMse/frame.manual.totalVariance)}，目标不超过 ${percentage(exercise.threshold)}。请按新数据继续调节。"
-            else "当前保留 ${percentage(frame.manual.retainedRatio)}，目标至少 ${percentage(exercise?.threshold)}；还差 ${percentage(result.normalizedGap)}（比例差）。"
-        } else when(exercise?.id) {
-            "projection.overlap_pair" -> if(progress?.answer!=exercise.correctChoice) "这两个坐标记录了平面内的位置。再比较原始样本沿法向的坐标。" else "所选两点的二维位置还不相同。可查看坐标，再选择一对。"
-            "projection.reconstruction" -> "平面两侧的样本可以投到同一个重构点。"
-            "projection.retain_variance" -> "看看哪个选项描述了投影后保留下来的方差。"
-            "projection.transfer_plane" -> "这一组的y坐标恒定。哪个平面能保留x和z的变化？"
-            "projection.zero_variance" -> "总方差为0，保留比例是0/0，没有定义。"
-            else -> "当前选择尚未对应题意，请重试或查看提示。"
-        }
-        is AssessmentResult.InvalidInput -> if(view.state.projection.previewPca) "请返回手动结果后检查自己的平面。" else "请先完成本题所需的点对或选项，再检查。"
-        AssessmentResult.NotApplicable -> "总方差为0，保留比例没有定义。"
-    }
-    Body(text)
-}
-
 @Composable fun ProjectionCompletionPanel(view: LearningView) {
     val summary=projectionCompletion(view.service.reducer.catalog,view.state)
     Body(if(summary.completed) "本专题自检完成" else "本专题自检记录")
-    val names=listOf("信息损失","重构与恢复","保留方差","新数据迁移")
-    summary.checks.forEachIndexed { index,item ->
-        val p=item.progress
-        val status=when {
-            p.independentCorrect -> "曾独立正确"
-            p.afterExplanationCorrect -> "参考解释后正确"
-            p.solved && p.hintsUsed>0 -> "提示后正确"
-            p.solved -> "已答对"
-            p.explanationViewed -> "已查看解释，尚未正确作答"
-            p.attempts>0 -> "尝试未达标"
-            else -> "尚未尝试"
-        }
-        Caption("${names[index]}：$status · 检查${p.attempts}次 / 提示${p.hintsUsed}次${if(p.explanationViewed) " / 已看解释" else ""}")
+    val steps = view.service.reducer.catalog.lessons.getValue(LessonId.PROJECTION).steps
+    summary.checks.forEach { check ->
+        val p = check.progress
+        val step = steps.single { it.exerciseId == check.id }
+        Caption("${step.title} · ${p.reviewStatus()} · 核对 ${p.attempts} 次 / 提示 ${p.hintsUsed} 次${if(p.explanationViewed) " / 已读解析" else ""}")
     }
-
 }
 
 @Composable fun ProjectionComparisonControls(view: LearningView,f: ProjectionFrame) {
     Body("手动平面与算法参考")
     Reading("手动：保留 ${percentage(f.manual.retainedRatio)} · MSE ${metric(f.manual.reconstructionMse)}")
     Reading("PCA：保留 ${percentage(f.pcaProjection?.retainedRatio)}${f.pcaProjection?.let { " · MSE ${metric(it.reconstructionMse)}" } ?: ""}")
-    Caption("上下两行分别显示你的平面和PCA平面。查看参考后答对，会记为“参考解释后正确”。")
+    Caption("上下两行分别显示你的平面和 PCA 平面。看过参考再答对，会记为「查看解析后答对」。")
     Caption("关闭控制窗口，可看清空间中的样本和平面。")
-    Action(if(f.isPcaPreview) "返回手动结果" else "查看PCA结果",view.enabled && f.pcaProjection!=null) {
+    Action(if(f.isPcaPreview) "返回手动结果" else "查看 PCA 结果",view.enabled && f.pcaProjection!=null) {
         view.act(LearningAction.PreviewPca(!f.isPcaPreview))
     }
     val step=view.service.reducer.step(view.state)

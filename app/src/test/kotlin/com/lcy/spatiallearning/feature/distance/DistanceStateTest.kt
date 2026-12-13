@@ -75,7 +75,7 @@ class DistanceStateTest {
         val s=reducer.reduce(reducer.initial(),LearningAction.Enter(LessonId.MAPPING,"mapping.transfer"))
         val current=Json.parseToJsonElement(codec.encode(SavedProgress.from(s)).decodeToString()).jsonObject
         val old=JsonObject(current + mapOf("schemaVersion" to JsonPrimitive(3),
-            "settings" to JsonObject(current.getValue("settings").jsonObject - "musicEnabled" +
+            "settings" to JsonObject(current.getValue("settings").jsonObject - "musicEnabled" - "autoNarrate" +
                 ("levels" to JsonArray(listOf(1,2,3).map(::JsonPrimitive)))),
             "lessons" to JsonObject(current.getValue("lessons").jsonObject - "DISTANCE")))
         val restored=codec.decode(old.toString().encodeToByteArray()) as DecodedProgress.Ready

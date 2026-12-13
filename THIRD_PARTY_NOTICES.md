@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-2026-12-12 按 P14 开发包与未签名 release 复核。已上架的 RC3 仍对应 12 月 6 日版本。源码 [MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方各依其许可。
+2026-12-13 按 P14 开发包与未签名 release 复核。已上架的 RC3 仍对应 12 月 6 日版本。源码 [MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方各依其许可。
 
 ## 1. 当前范围与原文
 
@@ -64,7 +64,9 @@ CN APS 0.1.7、Auth 0.1.21、Release 0.1.10、SGS 0.1.13 已验，位于 `~/.pic
 
 [Y 系列入选7图](art/p16/selected/Y_station/)，[A–F、X 归档31图](art/p16/archive/)。A–F 使用原创插画、课程数据与 RC1 原图，D 沿用 P10 启动矢量。X、Y 取 C 的海报构图、F 的图标，四幅详情取自 RC2 中枢及三课；Y 海报沿用 C 原件。A–C 用 Noto Sans/Serif CJK，D–F、X、Y 新排文字用简中思源黑体／宋体，均为 SIL OFL 1.1。字体仅用于开发排版，栅格图独立于 APK。[来源](art/p16/README.md) · [Noto CJK](https://github.com/notofonts/noto-cjk) · [思源黑体](https://github.com/adobe-fonts/source-han-sans) · [思源宋体](https://github.com/adobe-fonts/source-han-serif)
 
-原创器乐曲《静轨》由[项目脚本](tools/generate_station_audio.py)逐样本合成，不使用外部录音或采样，按 MIT 分发。NumPy 2.5.3 和 FFmpeg 9.1 仅用于开发机渲染和编码。APK 携带 `station.m4a`，无语音引擎或旁白文件。
+原创器乐曲《静轨》由[项目脚本](tools/generate_station_audio.py)逐样本合成，不使用外部录音或采样，按 MIT 分发。NumPy 2.5.3 和 FFmpeg 9.1 仅用于开发机渲染和编码。APK 携带 `station.m4a` 和三枚短音。
+
+P14 三课 23 段离线讲解由团队原创文字经 [Qwen3-TTS-12Hz-1.7B-CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) 的 Dylan 预设合成，未克隆个人声音。开发机使用 [MLX 社区量化权重](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit/tree/f35faf19b0cc2160865af64ecf0f22f83d335135)（Apache-2.0）、[MLX Audio](https://github.com/Blaizzy/mlx-audio) 0.6.10 和 FFmpeg。见[生成脚本](tools/generate_narration.py)及[文本与成品摘要](tools/narration_manifest.json)。仅按步骤 ID 分发 AAC 成品，不分发模型或合成引擎。
 
 RC3 及更早版本的环境音 station 由项目合成。23段普通话讲解按步骤ID命名，由旧版脚本使用 [eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/) 朗读原创课文，FFmpeg编码AAC；引擎适用其GPL，项目文本及输出按MIT分发。[输出权利说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)
 

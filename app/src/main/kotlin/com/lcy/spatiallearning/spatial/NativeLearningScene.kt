@@ -1,5 +1,6 @@
 package com.lcy.spatiallearning.spatial
 
+import com.lcy.spatiallearning.BuildConfig
 import android.os.SystemClock
 import android.util.Log
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,8 +10,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import com.lcy.spatiallearning.ui.LearningWindows
 import com.lcy.spatiallearning.ui.LearningView
+import com.lcy.spatiallearning.state.ObservationState
 import com.lcy.spatiallearning.ui.number
-import com.lcy.spatiallearning.ui.stepTitle
 import com.lcy.spatiallearning.feature.projection.*
 import com.lcy.spatiallearning.feature.mapping.*
 import com.lcy.spatiallearning.feature.distance.*
@@ -34,12 +35,15 @@ import kotlin.coroutines.cancellation.CancellationException
 // Root and content transforms cancel in world space (20 * 0.05 = 1).
 private const val CONTENT_FRAME_SCALE=20f
 
+private data class SceneSnapshot(val frame: ExperimentFrame, val observation: ObservationState, val reducedMotion: Boolean)
+
 @Composable
 fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
     val context=LocalContext.current
     val artScope=rememberCoroutineScope()
     val holder=remember { LearningSceneHolder() }
     val frame=view.frame
+    val snapshot = SceneSnapshot(frame, view.state.observation, view.state.settings.reducedMotion)
     val layout = LessonStageLayout.forView(frame.lesson, LearningWindows.hasWindow)
     holder.view=view
     holder.layout=layout
@@ -67,7 +71,7 @@ fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
         },
         initial={ content,attachments->
             if(!holder.publication.disposed) {
-                holder.publication.seed(frame)
+                holder.publication.seed(snapshot)
                 val objects=LearningSceneObjects(view.service.reducer.catalog.datasets.values.maxOf { it.points.size }, artScope)
                 holder.objects=objects
                 objects.root.transform().scaleBy(1f/CONTENT_FRAME_SCALE)
@@ -100,8 +104,8 @@ fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
                 objects.populate { !holder.publication.disposed }
                 val latest=holder.publication.ready()
                 if(latest!=null) {
-                    objects.apply(latest, holder.view!!.state.settings.reducedMotion)
-                    holder.place(latest.lesson)
+                    objects.apply(latest)
+                    holder.place(latest.frame.lesson)
                     objects.publishAccessibility(content,holder.view!!)
                     Log.i("P06","scene-created owner=1 capacity=${objects.points.size} bounds=${objects.root.getVisualBounds(objects.root)}")
                 }
@@ -110,16 +114,16 @@ fun NativeLearningScene(view: LearningView,primary: (@Composable () -> Unit)) {
             }
         },
         update={ content,_->
-            holder.publication.offer(frame)?.let {
-                holder.objects?.apply(it, view.state.settings.reducedMotion)
-                holder.place(it.lesson, layout)
+            holder.publication.offer(snapshot)?.let {
+                holder.objects?.apply(it)
+                holder.place(it.frame.lesson, layout)
                 holder.objects?.publishAccessibility(content,view)
             }
         }
     )
 }
 private class LearningSceneHolder {
-    val publication: ScenePublication<ExperimentFrame> = ScenePublication()
+    val publication: ScenePublication<SceneSnapshot> = ScenePublication()
     var view: LearningView?=null
     var objects: LearningSceneObjects?=null
     var panel: Entity?=null
@@ -160,6 +164,9 @@ private class LearningSceneObjects(private val capacity: Int, private val scope:
     private val frameMaterial=unlit(0.38f,0.57f,0.72f)
     private val sphere=MeshResource.createSphere(0.030f)
     private var applied: ExperimentFrame?=null
+    private var published: AccessibilitySnapshot? = null
+    private var publishedInput: InputAdapter? = null
+    private var publishedContent: SpatialViewContent? = null
     private var destroyed=false
     private val projection: ProjectionObjects
     private var distance: DistanceObjects?=null
@@ -186,6 +193,7 @@ private class LearningSceneObjects(private val capacity: Int, private val scope:
     private var traceJob: Job? = null
     private var traceLegs = emptyList<TraceLeg>()
     private var reducedMotion = true
+    private var lastObservation: ObservationState? = null
     private val hubArt = Entity()
     private var backdrop: Entity? = null
     init {
@@ -322,7 +330,8 @@ private class LearningSceneObjects(private val capacity: Int, private val scope:
         tracer.enabled = false
         if (legs.isEmpty()) return
         traceJob = scope.launch {
-            Log.d("A08Trace","start ${frame.stepId} legs=${legs.size}")
+            val logTrace = Log.isLoggable("A08Trace", Log.DEBUG)
+            if (logTrace) Log.d("A08Trace","start ${frame.stepId} legs=${legs.size}")
             for (leg in legs) {
                 for (tick in 0..8) {
                     val p = leg.from + (leg.to - leg.from) * (tick / 8.0)
@@ -332,27 +341,36 @@ private class LearningSceneObjects(private val capacity: Int, private val scope:
                 }
             }
             tracer.enabled = false
-            Log.d("A08Trace","settled ${frame.stepId}")
+            if (logTrace) Log.d("A08Trace","settled ${frame.stepId}")
         }
     }
 
-    fun apply(frame: ExperimentFrame, reduced: Boolean) {
-        if (frame == applied && reduced == reducedMotion) return
-        reducedMotion = reduced
-        showTrace(frame, reduced)
-        observation.enabled=frame.lesson!=null
-        observation.transform().setEulerAngles(EulerAngles(frame.observation.pitch.toFloat(),frame.observation.yaw.toFloat(),0f))
+    fun apply(snapshot: SceneSnapshot) {
+        val (frame, pose, reduced) = snapshot
+        if (pose != lastObservation) {
+            observation.transform().setEulerAngles(EulerAngles(pose.pitch.toFloat(), pose.yaw.toFloat(), 0f))
+            lastObservation = pose
+        }
+        val changed = frame != applied
+        if (changed || reduced != reducedMotion) {
+            reducedMotion = reduced
+            showTrace(frame, reduced)
+        }
+        if (!changed) return
+        if (applied?.lesson != frame.lesson) observation.enabled = frame.lesson != null
         frame.plane?.let { p->
-            plane.transform().setPosition(Vector3(p.position.x.toFloat(),p.position.y.toFloat(),p.position.z.toFloat()))
-            plane.transform().setEulerAngles(EulerAngles(p.pitch.toFloat(),p.yaw.toFloat(),0f))
+            if (p.position != applied?.plane?.position) plane.transform().setPosition(Vector3(p.position.x.toFloat(),p.position.y.toFloat(),p.position.z.toFloat()))
+            if (p.pitch != applied?.plane?.pitch || p.yaw != applied?.plane?.yaw) plane.transform().setEulerAngles(EulerAngles(p.pitch.toFloat(),p.yaw.toFloat(),0f))
         }
         points.forEachIndexed { i,entity->
-            val sample=frame.samples.getOrNull(i);entity.enabled=sample!=null
+            val sample = frame.samples.getOrNull(i)
+            val previous = applied?.samples?.getOrNull(i)
+            if (sample == previous) return@forEachIndexed
+            if (sample == null || previous == null) entity.enabled = sample != null
             if(sample!=null) {
-                entity.transform().setPosition(Vector3(sample.position.x.toFloat(),sample.position.y.toFloat(),sample.position.z.toFloat()))
+                if (previous?.position != sample.position) entity.transform().setPosition(Vector3(sample.position.x.toFloat(),sample.position.y.toFloat(),sample.position.z.toFloat()))
                 // Swap this point's material slot; all point geometry and materials are shared.
                 val color=if(sample.selected) selected else if(sample.positive) amber else cyan
-                val previous=applied?.samples?.getOrNull(i)
                 if(previous==null || previous.selected!=sample.selected || previous.positive!=sample.positive) {
                     entity.components[ModelComponent::class.java]?.materials?.set(0,color)
                 }
@@ -361,52 +379,66 @@ private class LearningSceneObjects(private val capacity: Int, private val scope:
         val selectedRecord=frame.projection?.inspected?.recordPosition
             ?: frame.mapping?.let { it.samples[it.focus].record }
         frame.distance?.let { f -> f.boardPoint(f.inspected.position).let { cursor.place(it.x.toFloat(),it.y.toFloat()) } }
-        distance?.apply(frame.distance)
+        distance?.apply(frame.distance, applied?.distance)
         selectedRecord?.let { cursor.place(it.x.toFloat(),it.y.toFloat()) }
-        projection.apply(frame.projection)
-        mapping?.apply(frame.mapping)
+        projection.apply(frame.projection, applied?.projection)
+        mapping?.apply(frame.mapping, applied?.mapping)
+        if (BuildConfig.DEBUG && (applied?.stepId != frame.stepId || applied?.samples?.size != frame.samples.size)) {
+            Log.i("P06","frame lesson=${frame.lesson} step=${frame.stepId} samples=${frame.samples.size} owner=1 capacity=$capacity")
+        }
         applied=frame
-        Log.i("P06","frame lesson=${frame.lesson} step=${frame.stepId} samples=${frame.samples.size} view=${frame.observation.yaw},${frame.observation.pitch} plane=${frame.plane} mse=${frame.mse} owner=1 capacity=$capacity")
     }
     fun publishAccessibility(content: SpatialViewContent,view: LearningView) {
-        val key=view.context
-        val step=view.service.reducer.step(view.state)
-        val data=step?.let { view.service.reducer.catalog.datasets.getValue(it.datasetId) }
-        val topic=key?.let { view.service.reducer.catalog.lessons.getValue(it.lesson).title }.orEmpty()
-        val parameters=key?.let { view.state.lessons.getValue(it.lesson).parameters }
-        val viewDescription="观察水平${number(view.state.observation.yaw)}度，俯仰${number(view.state.observation.pitch)}度"
-        val planeDescription=if(parameters==null) "无当前实验" else if(key.lesson==LessonId.PROJECTION) {
-            val angles=ExperimentPresenter.angles(parameters.basis)
-            "手动平面水平${number(angles.first)}度，俯仰${number(angles.second)}度；${if(view.state.projection.previewPca) "正在显示PCA参考；调整将返回手动平面" else "显示手动平面"}"
-        } else if(key.lesson==LessonId.DISTANCE) "近邻数 ${parameters.knn.k}，横轴尺度 ${number(parameters.knn.xScale)}" else "分隔高度h=${number(parameters.height)}，特征程度t=${number(parameters.amount)}"
-        plane.components.set(AccessibilityComponent(label="学习平面",value="$topic；$planeDescription；$viewDescription")
-            .apply { isAccessibilityElement=key!=null })
-        content.setAccessibilityActions(plane,"learning.plane") {
-            if(key!=null && view.enabled) {
-                customActions=listOf(
-                    CustomAccessibilityAction("观察向右5度") { view.input.offer(InputIntent.Nudge(Control.VIEW_YAW,5.0,key)) },
-                    CustomAccessibilityAction("重置观察") { view.input.offer(InputIntent.Act(com.lcy.spatiallearning.state.LearningAction.ResetObservation,key)) }
-                ) + if(step?.adjustable==true) {
-                    val control=if(key.lesson==LessonId.PROJECTION) Control.PLANE_YAW else if(key.lesson==LessonId.DISTANCE) Control.X_SCALE else Control.HEIGHT
-                    val delta=if(key.lesson==LessonId.PROJECTION) 5.0 else 0.25
-                    listOf(
-                        CustomAccessibilityAction("增加平面参数") { view.input.offer(InputIntent.Nudge(control,delta,key)) },
-                        CustomAccessibilityAction("减少平面参数") { view.input.offer(InputIntent.Nudge(control,-delta,key)) }
-                    )
-                } else emptyList()
-            }
-        }
-        points.forEachIndexed { index,point ->
-            val sample=applied?.samples?.getOrNull(index)
-            point.components.set(AccessibilityComponent(label="学习样本${index+1}",value=
-                "${applied?.distance?.beacons?.getOrNull(index)?.id.orEmpty()} $topic · ${step?.id?.let(::stepTitle).orEmpty()}；${if(sample?.selected==true) "已查看或选中" else "未选中"}；原始坐标${data?.points?.getOrNull(index)?.joinToString { number(it) }}")
-                .apply { isAccessibilityElement=sample!=null && key!=null })
-            content.setAccessibilityActions(point,"learning.sample.${index+1}") {
-                if(sample!=null && key!=null && view.enabled) onClick(label="查看或选择样本") {
-                    view.input.offer(InputIntent.ToggleSample(index,key))
+        val frame = applied ?: return
+        val input = view.input
+        val key = view.context
+        val reducer = view.service.reducer
+        val step = reducer.step(view.state)
+        val parameters = key?.let { view.state.lessons.getValue(it.lesson).parameters }
+        val next = AccessibilitySnapshot(key, step, view.enabled, view.state.observation, parameters,
+            view.state.projection.previewPca, frame)
+        val previous = published?.takeIf { input === publishedInput && content === publishedContent }
+        val topic = key?.let { reducer.catalog.lessons.getValue(it.lesson).title }.orEmpty()
+        if (next.planeChanged(previous)) {
+            val viewDescription="观察水平${number(view.state.observation.yaw)}度，俯仰${number(view.state.observation.pitch)}度"
+            val planeDescription=if(parameters==null) "无当前实验" else if(key.lesson==LessonId.PROJECTION) {
+                val angles=ExperimentPresenter.angles(parameters.basis)
+                "手动平面水平${number(angles.first)}度，俯仰${number(angles.second)}度；${if(view.state.projection.previewPca) "正在显示PCA参考；调整将返回手动平面" else "显示手动平面"}"
+            } else if(key.lesson==LessonId.DISTANCE) "近邻数 ${parameters.knn.k}，横轴尺度 ${number(parameters.knn.xScale)}" else "分隔高度h=${number(parameters.height)}，特征程度t=${number(parameters.amount)}"
+            plane.components.set(AccessibilityComponent(label="学习平面",value="$topic；$planeDescription；$viewDescription")
+                .apply { isAccessibilityElement=key!=null })
+            content.setAccessibilityActions(plane,"learning.plane") {
+                if(key!=null && next.enabled) {
+                    customActions=listOf(
+                        CustomAccessibilityAction("观察向右5度") { input.offer(InputIntent.Nudge(Control.VIEW_YAW,5.0,key)) },
+                        CustomAccessibilityAction("重置观察") { input.offer(InputIntent.Act(com.lcy.spatiallearning.state.LearningAction.ResetObservation,key)) }
+                    ) + if(step?.adjustable==true) {
+                        val control=if(key.lesson==LessonId.PROJECTION) Control.PLANE_YAW else if(key.lesson==LessonId.DISTANCE) Control.X_SCALE else Control.HEIGHT
+                        val delta=if(key.lesson==LessonId.PROJECTION) 5.0 else 0.25
+                        listOf(
+                            CustomAccessibilityAction("增加平面参数") { input.offer(InputIntent.Nudge(control,delta,key)) },
+                            CustomAccessibilityAction("减少平面参数") { input.offer(InputIntent.Nudge(control,-delta,key)) }
+                        )
+                    } else emptyList()
                 }
             }
         }
+        points.forEachIndexed { index,point ->
+            if (!next.sampleChanged(previous, index)) return@forEachIndexed
+            val data = step?.let { reducer.catalog.datasets.getValue(it.datasetId) }
+            val sample = frame.samples.getOrNull(index)
+            point.components.set(AccessibilityComponent(label="学习样本${index+1}",value=
+                "${frame.distance?.beacons?.getOrNull(index)?.id.orEmpty()} $topic · ${step?.title.orEmpty()}；${if(sample?.selected==true) "已查看或选中" else "未选中"}；原始坐标${data?.points?.getOrNull(index)?.joinToString { number(it) }}")
+                .apply { isAccessibilityElement=sample!=null && key!=null })
+            content.setAccessibilityActions(point,"learning.sample.${index+1}") {
+                if(sample!=null && key!=null && next.enabled) onClick(label="查看或选择样本") {
+                    input.offer(InputIntent.ToggleSample(index,key))
+                }
+            }
+        }
+        published = next
+        publishedInput = input
+        publishedContent = content
     }
     fun destroy() {
         if(destroyed) return;

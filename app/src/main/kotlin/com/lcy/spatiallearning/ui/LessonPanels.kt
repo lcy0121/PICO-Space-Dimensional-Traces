@@ -3,6 +3,7 @@ package com.lcy.spatiallearning.ui
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import com.lcy.spatiallearning.ui.theme.StationType
+import com.lcy.spatiallearning.ui.theme.LearningPalette
 import com.pico.spatial.ui.design.SegmentControl
 import com.pico.spatial.ui.design.SegmentItem
 import com.pico.spatial.ui.design.Text
@@ -10,7 +11,6 @@ import androidx.compose.ui.Modifier
 import com.lcy.spatiallearning.R
 import androidx.compose.ui.unit.dp
 import com.lcy.spatiallearning.content.*
-import com.lcy.spatiallearning.core.lesson.*
 import com.lcy.spatiallearning.state.*
 import com.lcy.spatiallearning.spatial.*
 import com.lcy.spatiallearning.feature.projection.*
@@ -19,13 +19,17 @@ import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 import com.lcy.spatiallearning.feature.distance.*
 import java.util.Locale
 
-fun stepTitle(id: String): String = when(id.substringAfter('.')) {
-    "ranking"->"读懂距离排序";"vote"->"改变邻居数";"scale"->"改变度量尺度"
-    "entry"->"开始观察";"overlap"->"同一个落点";"mean_plane"->"中心与平面";"reconstruction"->"记录与重构"
-    "metrics"->"保留与丢失";"orientation"->"寻找方向";"transfer"->"换一组数据";"debrief"->"回顾与自由探索"
-    "optional_zero"->"没有变化的样本";"optional_annotation"->"可选记录附注";"lift"->"改变特征表示";"separate"->"寻找分隔平面";"boundary"->"边界上的样本";else->id
-}
 fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
+
+internal fun ExerciseProgress.reviewStatus(): String = when {
+    independentCorrect -> "曾独立正确"
+    afterExplanationCorrect -> "查看解析后答对"
+    solved && hintsUsed > 0 -> "提示后正确"
+    solved -> "已答对"
+    explanationViewed -> "已读解析，待重试"
+    attempts > 0 -> "还需再试"
+    else -> "尚未尝试"
+}
 
 @Composable fun LessonSummary(view: LearningView) {
     val nav=LocalSpatialNavigator.current
@@ -47,9 +51,13 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
         }
     }) {
         Column(verticalArrangement=Arrangement.spacedBy(4.dp)) {
-            Heading(lesson.title)
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,
+                verticalAlignment=androidx.compose.ui.Alignment.CenterVertically) {
+                Heading(lesson.title)
+                NarrationControls(view,step.id,compact=true)
+            }
             ScaleMarks(lesson.steps.size,index+1,lesson=id)
-            Reading("${index+1} / ${lesson.steps.size} · ${stepTitle(step.id)}")
+            Reading("${index+1} / ${lesson.steps.size} · ${step.title}")
         }
         Body(step.text)
         StorageNotice(view)
@@ -68,14 +76,15 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
         if(id==null) Body("已返回中枢，请先进入一个专题。") else {
             val lesson=view.service.reducer.catalog.lessons.getValue(id);val p=view.state.lessons.getValue(id)
             val step=lesson.steps.first { it.id==p.stepId }
-            Body(stepTitle(step.id));Body(step.text)
+            NarrationControls(view,step.id)
+            Body(step.title);Body(step.text)
             val archive=view.service.reducer.catalog.archive.fragments.values.singleOrNull { it.lesson==id }
             if(archive!=null && (step.id.endsWith(".entry") || step.id.endsWith(".debrief"))) {
                 Caption("虚构档案 · 可选")
                 Body(if(step.id.endsWith(".entry")) archive.opening else archive.closing)
             }
             step.clueId?.let { key ->
-                Action("打开本题记录附注",view.enabled) {
+                Action("翻看交班附注",view.enabled) {
                     view.act(LearningAction.OpenArchiveClue(key))
                     LearningWindows.open(archiveNavigator,LearningWindows.ARCHIVE)
                 }
@@ -84,13 +93,13 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
                 val e=view.service.reducer.catalog.exercises.getValue(key);val progress=p.exercises[key]
                 Body(e.prompt)
                 if(progress?.explanationViewed==true) Body(e.explanation)
-                else Action("查看本题解释",view.enabled) { view.act(LearningAction.Explain) }
+                else Action("查看本题解析",view.enabled) { view.act(LearningAction.Explain) }
             }
             Caption("可任意跳转；进入该步时加载题设初始参数。")
             lesson.steps.withIndex().chunked(2).forEach { pair ->
                 Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)) {
                     pair.forEach { (i,entry) ->
-                        Action("${i+1}. ${stepTitle(entry.id)}${if(entry.optional) "（可选）" else ""}",view.enabled,Modifier.weight(1f)) {
+                        Action("${i+1}. ${entry.title}${if(entry.optional) "（可选）" else ""}",view.enabled,Modifier.weight(1f)) {
                             view.context?.let { view.send(InputIntent.Step(entry.id,it)) }
                         }
                     }
@@ -111,11 +120,17 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
     Panel(bodyLabel="实验控制正文",bodyKey=Pair(activeStep?.id,section),header={
         Heading("实验控制");CloseWindow("关闭控制",LearningWindows.CONTROLS)
         StorageNotice(view)
-        if(projection!=null) ProjectionResultFeedback(view,projection) else if(mapping!=null) MappingFeedback(view,mapping) else Feedback(view.state.feedback)
+        activeStep?.exerciseId?.let { exerciseId ->
+            val exercise = view.service.reducer.catalog.exercises.getValue(exerciseId)
+            assessmentMessage(exercise, view.state, frame)?.let { Body(it) }
+        }
         if(key!=null) {
             SegmentControl {
                 listOf("观察","参数","自检","对照").forEachIndexed { index,label ->
-                    SegmentItem(selected=section==index,title={Text(label,style=StationType.control)},onClick={
+                    SegmentItem(selected=section==index,title={
+                        Text(label, style=StationType.control,
+                            color=if (section==index) LearningPalette.heading else LearningPalette.caption)
+                    },onClick={
                         section=index
                         if(view.enabled) view.send(InputIntent.Mode(if(index==1 && activeStep?.adjustable==true) ManipulationMode.PARAMETERS else ManipulationMode.OBSERVE,key))
                     })
@@ -125,7 +140,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
     }) {
         if(id==null || key==null || activeStep==null) Body("已返回中枢，请先进入一个专题。") else {
             val p=view.state.lessons.getValue(id);val step=activeStep
-            Body(stepTitle(step.id))
+            Body(step.title)
             if(section!=2) Caption("拖动模式：${if(view.mode==ManipulationMode.OBSERVE) "观察模型" else "调整实验参数"}")
             when(section) {
                 0 -> {
@@ -160,7 +175,7 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
                 }
                 2 -> {
             if(view.state.projection.previewPca && id==LessonId.PROJECTION) {
-                Caption("正在查看算法参考；返回手动结果后再检查自己的题设。")
+                Caption("正在查看算法参考；返回手动结果后再核对自己的判断。")
                 Action("返回手动结果",view.enabled) { view.act(LearningAction.PreviewPca(false)) }
             }
             step.exerciseId?.let { exerciseId ->
@@ -175,14 +190,14 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
                 }
                 e.choices.forEach { choice -> Action((if(progress.answer==choice.id) "✓ " else "")+choice.text,view.enabled,Modifier.fillMaxWidth()) { view.act(LearningAction.SelectAnswer(choice.id)) } }
                 Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                    Action("检查",view.enabled && !(id==LessonId.PROJECTION && view.state.projection.previewPca)) { view.act(LearningAction.Check) }
-                    Action("重试",view.enabled) { view.act(LearningAction.Retry) }
+                    Action("核对判断",view.enabled && !(id==LessonId.PROJECTION && view.state.projection.previewPca)) { view.act(LearningAction.Check) }
+                    Action("重新选择",view.enabled) { view.act(LearningAction.Retry) }
                     Action("提示",view.enabled && progress.hintsUsed<e.hints.size) { view.act(LearningAction.Hint) }
                 }
                 for(hint in e.hints.take(progress.hintsUsed)) Body(hint)
                 if(progress.explanationViewed) Body(e.explanation)
-                else Action("查看解释",view.enabled) { view.act(LearningAction.Explain) }
-                Caption("已检查 ${progress.attempts} 次 · 提示 ${progress.hintsUsed}/${e.hints.size}${if(progress.independentCorrect) " · 曾独立正确" else ""}${if(progress.afterExplanationCorrect) " · 解释后正确" else ""}")
+                else Action("查看依据",view.enabled) { view.act(LearningAction.Explain) }
+                Caption("已核对 ${progress.attempts} 次 · 提示 ${progress.hintsUsed}/${e.hints.size}${if(progress.independentCorrect) " · 曾独立正确" else ""}${if(progress.afterExplanationCorrect) " · 查看解析后答对" else ""}")
             }
                     if(step.exerciseId==null) Caption("本步没有自检，可以继续观察或切换步骤。")
                 }
@@ -202,15 +217,4 @@ fun number(value: Double)=String.format(Locale.ROOT,"%.2f",value)
         Action("$label −",view.enabled) { view.nudge(control,-step) }
         Action("$label +",view.enabled) { view.nudge(control,step) }
     }
-}
-@Composable private fun Feedback(result: AssessmentResult?) {
-    val text=when(result) {
-        AssessmentResult.Correct->"本次检查正确。可以继续探索或查看解释。"
-        is AssessmentResult.AcceptedApproximation->"近似解已达到本题目标。"
-        is AssessmentResult.TryAgain->"尚未达到本题目标，请检查选择与当前参数；可重试或查看提示。"
-        is AssessmentResult.InvalidInput->"请先完成本题选择，再检查。"
-        AssessmentResult.NotApplicable->"当前比例没有定义。"
-        null->null
-    }
-    if(text!=null) Body(text)
 }

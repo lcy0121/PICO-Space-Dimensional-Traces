@@ -1,10 +1,10 @@
 package com.lcy.spatiallearning.feature.mapping
 
+import com.lcy.spatiallearning.BuildConfig
 import android.util.Log
 import com.lcy.spatiallearning.spatial.liftTrace
 import com.lcy.spatiallearning.spatial.transform
 import com.lcy.spatiallearning.spatial.InitializationCleanup
-import com.lcy.spatiallearning.core.math.Boundary2D
 import com.pico.spatial.core.ecs.*
 import com.pico.spatial.core.ecs.resource.*
 import com.pico.spatial.core.math.*
@@ -62,40 +62,63 @@ class MappingObjects(private val capacity: Int,observation: Entity,owner: Entity
             val mark=square(.09f,pale).apply { enabled=false };mapped.addChild(mark);predictions.add(mark)
         }
     }
-    fun apply(f: MappingFrame?) {
-        board.enabled=f!=null;mapped.enabled=f!=null
-        if(f==null) return
-        val lift = f.samples[f.focus].liftTrace()
-        val length = (lift.to.y - lift.from.y).toFloat()
-        liftGuide.enabled = length > .00001f
-        if (liftGuide.enabled) {
-            liftGuide.transform().setPosition(Vector3(lift.from.x.toFloat(), ((lift.from.y + lift.to.y)/2).toFloat(), lift.from.z.toFloat()))
-            liftGuide.transform().setScaleVector(Vector3(.010f,length,.010f))
+    fun apply(f: MappingFrame?, previous: MappingFrame?) {
+        if (f == previous) return
+        if (f == null || previous == null) {
+            board.enabled = f != null
+            mapped.enabled = f != null
         }
-        points.forEachIndexed { i,p->
-            val s=f.samples.getOrNull(i);p.root.enabled=s!=null
-            if(s!=null) {
-                p.root.transform().setPosition(Vector3(s.record.x.toFloat(),s.record.y.toFloat(),.01f))
-                p.negative.enabled=!s.expected;p.positive.enabled=s.expected;p.predicted.enabled=s.positive;p.focus.enabled=i==f.focus
+        if (f == null) return
+        val focused = f.samples[f.focus]
+        if (previous == null || focused.world != previous.samples[previous.focus].world) {
+            val lift = focused.liftTrace()
+            val length = (lift.to.y - lift.from.y).toFloat()
+            liftGuide.enabled = length > .00001f
+            if (length > .00001f) {
+                liftGuide.transform().setPosition(Vector3(lift.from.x.toFloat(), ((lift.from.y + lift.to.y)/2).toFloat(), lift.from.z.toFloat()))
+                liftGuide.transform().setScaleVector(Vector3(.010f,length,.010f))
             }
         }
-        predictions.forEachIndexed { i,e->val s=f.samples.getOrNull(i);e.enabled=s?.positive==true
-            if(s!=null) e.transform().setPosition(Vector3(s.world.x.toFloat(),s.world.y.toFloat(),s.world.z.toFloat())) }
-        val radius=(f.boundary as? Boundary2D.Circle)?.radius
-        center.enabled=radius==0.0
-        curve.forEachIndexed { i,e->
-            e.enabled=f.circleVisible && radius!=null && radius>0
-            if(e.enabled) {
-                val r=radius!!*.18;val a=2*PI*i/72;val b=2*PI*(i+1)/72
+        points.forEachIndexed { i, p ->
+            val sample = f.samples.getOrNull(i)
+            val old = previous?.samples?.getOrNull(i)
+            val mark = predictions[i]
+            if (previous == null || (sample == null) != (old == null)) p.root.enabled = sample != null
+            if (previous == null || sample?.positive != old?.positive) mark.enabled = sample?.positive == true
+            if (sample == null) return@forEachIndexed
+            if (old?.record != sample.record) p.root.transform().setPosition(Vector3(sample.record.x.toFloat(),sample.record.y.toFloat(),.01f))
+            if (old?.world != sample.world) mark.transform().setPosition(Vector3(sample.world.x.toFloat(),sample.world.y.toFloat(),sample.world.z.toFloat()))
+            if (old?.expected != sample.expected) {
+                p.negative.enabled = !sample.expected
+                p.positive.enabled = sample.expected
+            }
+            if (old?.positive != sample.positive) p.predicted.enabled = sample.positive
+            if (old == null || (previous.focus == i) != (f.focus == i)) p.focus.enabled = i == f.focus
+        }
+        if (previous == null || previous.drawnRadius != f.drawnRadius) {
+            val radius = f.drawnRadius
+            center.enabled = radius == 0.0
+            val visible = radius != null && radius > 0
+            val wasVisible = (previous?.drawnRadius ?: 0.0) > 0
+            val r = (radius ?: 0.0) * .18
+            val scale = Vector3((2*r*sin(PI/72)).toFloat(),.007f,.007f)
+            curve.forEachIndexed { i, e ->
+                if (previous == null || visible != wasVisible) e.enabled = visible
+                if (!visible) return@forEachIndexed
+                val a=2*PI*i/72;val b=2*PI*(i+1)/72
                 val x=r*(cos(a)+cos(b))/2;val y=r*(sin(a)+sin(b))/2
                 e.transform().setPosition(Vector3(x.toFloat(),y.toFloat(),.008f))
-                e.transform().setScaleVector(Vector3((2*r*sin(PI/72)).toFloat(),.007f,.007f))
-                e.transform().setEulerAngles(EulerAngles(0f,0f,Math.toDegrees((a+b)/2+PI/2).toFloat()))
+                e.transform().setScaleVector(scale)
+                if (!wasVisible) e.transform().setEulerAngles(EulerAngles(0f,0f,Math.toDegrees((a+b)/2+PI/2).toFloat()))
             }
         }
-        probe.enabled=f.probe!=null;probe3d.enabled=f.probe!=null
-        f.probe?.let { p->probe.transform().setPosition(Vector3(p.record.x.toFloat(),p.record.y.toFloat(),.018f));probe3d.transform().setPosition(Vector3(p.world.x.toFloat(),p.world.y.toFloat(),p.world.z.toFloat())) }
-        Log.i("P08","mapping points=${f.samples.size} t=${f.amount} h=${f.height} correct=${f.correct} boundary=${f.boundary} circleVisible=${f.circleVisible} focus=${f.focus} capacity=$capacity")
+        if (previous == null || previous.probe != f.probe) {
+            probe.enabled=f.probe!=null;probe3d.enabled=f.probe!=null
+            f.probe?.let { p->probe.transform().setPosition(Vector3(p.record.x.toFloat(),p.record.y.toFloat(),.018f));probe3d.transform().setPosition(Vector3(p.world.x.toFloat(),p.world.y.toFloat(),p.world.z.toFloat())) }
+        }
+        if (BuildConfig.DEBUG) {
+            Log.i("P08","mapping points=${f.samples.size} t=${f.amount} h=${f.height} correct=${f.correct} boundary=${f.boundary} circleVisible=${f.circleVisible} focus=${f.focus} capacity=$capacity")
+        }
     }
     private fun square(size: Float,material: Material)=Entity().apply {
         for(sign in listOf(-1f,1f)) {

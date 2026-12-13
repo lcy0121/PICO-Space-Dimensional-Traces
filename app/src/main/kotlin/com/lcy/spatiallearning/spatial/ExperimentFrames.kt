@@ -9,26 +9,17 @@ import com.lcy.spatiallearning.state.*
  * Camera motion only changes the parent transform. Never retain a history of drag frames.
  */
 class ExperimentFrames(private val catalog: ContentCatalog) {
-    private data class Inputs(
-        val lesson: LessonId?, val progress: LessonProgress?,
-        val projection: ProjectionInspection, val mapping: MappingInspection, val distance: DistanceInspection
-    )
-
-    private var inputs: Inputs? = null
+    private val math = ExperimentMath()
+    private var inputs: ExperimentInputs? = null
     private var frame: ExperimentFrame? = null
 
     @Synchronized
     fun forState(state: LearningState): ExperimentFrame {
-        val id = state.currentLesson
-        val next = Inputs(id, state.lessons[id], state.projection, state.mapping, state.distance)
-        val cached = frame
-        val result = when {
-            cached == null || inputs != next -> ExperimentPresenter.present(catalog, state)
-            cached.observation != state.observation -> cached.copy(observation=state.observation)
-            else -> cached
+        val next = state.experimentInputs(catalog)
+        frame?.let { if (inputs == next) return it }
+        return ExperimentPresenter.present(catalog, next, math).also {
+            inputs = next
+            frame = it
         }
-        inputs = next
-        frame = result
-        return result
     }
 }

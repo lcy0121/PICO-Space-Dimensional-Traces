@@ -13,6 +13,10 @@ class KnnResult internal constructor(ranked: List<Neighbor>, val k: Int) {
     val votesA = k - votesB
     val prediction = if (votesB > votesA) "B" else "A"
     val radius = neighbors.last().distance
+
+    override fun equals(other: Any?) = this === other ||
+        (other is KnnResult && k == other.k && ranking == other.ranking)
+    override fun hashCode() = 31 * ranking.hashCode() + k
 }
 
 /** Weighted Euclidean distance in the experiment coordinates. Stable IDs settle equal distances. */

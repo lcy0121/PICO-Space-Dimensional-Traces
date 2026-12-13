@@ -1,0 +1,94 @@
+{
+  "projection.entry": {
+    "script": "5b6a1bfb88ae9a8d2770b6d63eb96c8b4afc20ec1807ce7f3c4a8c8709915264",
+    "audio": "66fc524b021b9b30b1877acbf8068dfef129f1492a77f5a481c9aace33df01e7"
+  },
+  "projection.overlap": {
+    "script": "3e58a499b7cf7ef04629ae809e7bfa3439b2d1adb64651c2f518f1070d510b04",
+    "audio": "212bd3d508358125ab65fc7759cc789e99118b7d5c78125225b180f79fb30677"
+  },
+  "projection.mean_plane": {
+    "script": "5686ba8bf3428dde0d57c83373f36f0468afcc01581d6c676e71f3083f3f0ac6",
+    "audio": "fcab3db36b405c3ebacc3a1fc7621e8e323bc353b96e47d55351a6922e318600"
+  },
+  "projection.reconstruction": {
+    "script": "e1373e7f62f5c6312f870a25cea29e5e952e4b4c04ebc6d910e831b7872bcdf7",
+    "audio": "be44639438280eba1c95e607afbef02037b7656bcbfefc1848fa538ffe6586fa"
+  },
+  "projection.metrics": {
+    "script": "77df5fb1019aafd9a4d2d248c7654fac4e962d65316e53cc9c3d2753d18ca2cb",
+    "audio": "fcf5f7c20f129cb146574473cdb8e932b5ed99fe7826bf4e4fb1306240380a6c"
+  },
+  "projection.orientation": {
+    "script": "547320da16107cfeb934f742a6229b91fb329914ef94321e534dfc6bada2ea74",
+    "audio": "708bc74b353b14025648b2202e87355b32a3e829954449c53d89daff579bc325"
+  },
+  "projection.transfer": {
+    "script": "ba7eda88bbde663508a6305cfb6e674fec4569726365473978cbdd07c0905e0f",
+    "audio": "6305440023f5e3a0f2f50e2e37f4d4e14db15a8411d81e3df05f4aeb127d1e96"
+  },
+  "projection.debrief": {
+    "script": "7fe065cb1e7c3ced4e51b1c838310ef51b6c532f36d24bbadf2ae18d1e34c479",
+    "audio": "e75608499865f9371bea649654ec8080f1b64500de24b16b607ace650a0fe30c"
+  },
+  "projection.optional_zero": {
+    "script": "137e151a773ccdb91322bf5add46cf653586ca6f97737c6f5f088903a4b5cca8",
+    "audio": "5973f5b4f06c67cfdfb49784aa5ecbbde4553ae6df00df3b948cb0a638f99ec2"
+  },
+  "projection.optional_annotation": {
+    "script": "21c820806166c973f6e63e662d4b390be321557854bbe66b5007193181929618",
+    "audio": "2fadb89a717fb4729ddd8d83dfe3efd4b174e43221259eaaa06ca14d56c7b2ff"
+  },
+  "mapping.entry": {
+    "script": "8982f38db9ad5131c714688bbb8ac1d971435350dbbab261fb7af408c45fb5a5",
+    "audio": "a0c61a9d4b0546b22e9f7a8e65c0a86904fca41efd92d98f31bb2c9a908e4bd5"
+  },
+  "mapping.lift": {
+    "script": "2811a158325574d03f1c3a01faf291a8ec0e2afde322abcea797628cfaad4ae4",
+    "audio": "707077d2881f7e9511cfccdb3bdb8602f2ba7f7395a27aab6e52f74a3a993c90"
+  },
+  "mapping.separate": {
+    "script": "c6453e270d76db036747c657f435a09302ac622b5e623785a933a5f782cf2434",
+    "audio": "283c4c239ef79908edfd9c7b1dc1ef6770ca63e82d98228c5159a5b9391a330f"
+  },
+  "mapping.boundary": {
+    "script": "323b9e63541f34f91abebc123f2255220c0518671607d7a4e45f01bda89b0cbf",
+    "audio": "559042fd79f79fcd9082c299f3f41e36eb056a9d3c439a3f097518e07e640eb7"
+  },
+  "mapping.transfer": {
+    "script": "9612655616dde51e6350098d5c108b5f1be799a7501e0b49bfdda52a576a1814",
+    "audio": "1ec23f87147a82d103931743d70f4df1cb0054c6761837adb9fcfcc8e2dbe443"
+  },
+  "mapping.debrief": {
+    "script": "731f1a1ae26a06cfc15b1171fec74e003631f08df8689ae907dc56bac0c9dda0",
+    "audio": "3a53d30c58548561f71e42495ee1f58c764aa3f60020844256933fcfc3bdb55c"
+  },
+  "mapping.optional_annotation": {
+    "script": "759e6571490f0224c8f706b71ad987429cb5133adcf915b5c4b7d4c47c10a08c",
+    "audio": "a543eba44d5639a9246fda794df9b492cc0ecf92c46811d7b8c7962f76bcf5a8"
+  },
+  "distance.entry": {
+    "script": "8c2b2989ddeb8d3105cdcc45d8d318986ca4a6b5d9101d87669d2d559fbf50b2",
+    "audio": "99ea94138ba1627367fb22dc4ccb9f4970d65cce2f2ddea779c63cfbab4b2ca1"
+  },
+  "distance.ranking": {
+    "script": "d406619a207df277ba15946a7ac54b9c2ee16a537fc3fb48fd9c37ebbb661e34",
+    "audio": "5c39d2ab851230bb2c1ca6a629d9ed6b6d038a5fa364692d3139ef0b4e1e47e3"
+  },
+  "distance.vote": {
+    "script": "543e0fbc5a812a251d2260dbfff8b7ffc5519095d164437f048e890296f0b14c",
+    "audio": "1492485ab90358fa513aa05e9d412b4c55404432a0dc9e5a73eb7244069b2b46"
+  },
+  "distance.scale": {
+    "script": "d9de93ee42c04b02c0922aa7b53f2ed6c0fb898c8aef7dd544d854d96341b701",
+    "audio": "a1116e6ab5aaf6d0b0c4204b5ebc0ee6802e1a7c2ab502257113a50dc6f29309"
+  },
+  "distance.transfer": {
+    "script": "c04f6dc580c1d9dbce3f4a40297662e8dbc545caa4dd6866a484407d35e67f6b",
+    "audio": "37fc1b08167f6a915f6df05b16143f218bb27a46f976b7b39c9af338c1ac8ebc"
+  },
+  "distance.debrief": {
+    "script": "42475749b487739d5c5bfc9d9e26b53eb9c5e3c6441c747c007c5ea4864c180f",
+    "audio": "6d2135b2fbf97225b26d9f5f0abd0b7d09682bf778a76c7710712714da421c80"
+  }
+}

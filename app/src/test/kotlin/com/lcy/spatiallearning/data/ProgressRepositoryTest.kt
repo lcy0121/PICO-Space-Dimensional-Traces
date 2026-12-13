@@ -24,8 +24,8 @@ class ProgressRepositoryTest {
         val disk=MemoryStorage()
         val sentinel=byteArrayOf(-1,18,0)
         disk.original=sentinel.clone()
-        disk.bytes=String(codec.encode(next())).replace("\"schemaVersion\":5","\"schemaVersion\":2")
-            .replace(",\"musicEnabled\":true,\"levels\":[1,2]","").toByteArray()
+        disk.bytes=String(codec.encode(next())).replace("\"schemaVersion\":6","\"schemaVersion\":2")
+            .replace(",\"musicEnabled\":true,\"autoNarrate\":false,\"levels\":[1,2,3]","").toByteArray()
         val repo=ProgressRepository(disk,codec)
         val old=repo.load() as LoadResult.Recovered
         assertArrayEquals(sentinel,disk.original)

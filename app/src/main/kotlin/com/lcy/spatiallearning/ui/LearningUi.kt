@@ -1,5 +1,6 @@
 package com.lcy.spatiallearning.ui
 
+import com.lcy.spatiallearning.BuildConfig
 import com.lcy.spatiallearning.ui.theme.LearningPalette
 import com.lcy.spatiallearning.content.LessonId
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -38,7 +39,7 @@ import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 
 /** Immutable frame of the application-owned state, never a second answer/parameter store. */
 data class LearningView(val service: LearningService,val input: InputAdapter,val state: LearningState,
-    val storage: LearningStatus,val context: InputContext?,val mode: ManipulationMode,val inputStatus: InputStatus, val frame: ExperimentFrame) {
+    val storage: LearningStatus,val context: InputContext?,val mode: ManipulationMode,val frame: ExperimentFrame) {
     val enabled get()=storage is LearningStatus.Ready
     fun send(intent: InputIntent) { input.submit(intent) }
     fun act(action: LearningAction) { send(InputIntent.Act(action,context)) }
@@ -58,8 +59,7 @@ fun LearningAccess(content: @Composable (LearningView)->Unit) {
             val storage by ready.service.status.collectAsState()
             val context by ready.input.context.collectAsState()
             val mode by ready.input.mode.collectAsState()
-            val status by ready.input.status.collectAsState()
-            content(LearningView(ready.service,ready.input,state,storage,context,mode,status,ready.frames.forState(state)))
+            content(LearningView(ready.service,ready.input,state,storage,context,mode,ready.frames.forState(state)))
         }
     }
 }
@@ -134,10 +134,10 @@ fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnSc
         horizontalArrangement=Arrangement.spacedBy(26.dp)) {
         Text("维迹", style=StationType.wordmark, color=LearningPalette.heading)
         Column(Modifier.weight(1f)) {
-            Text("环轨观测站 · 从这里开始", style=StationType.control, color=LearningPalette.heading)
-            Text("机器学习的几何之旅", style=StationType.body, color=PicoTheme.colorScheme.labelPrimaryLight)
+            Text("环轨观测站 · 交班笔记", style=StationType.control, color=LearningPalette.heading)
+            Text("下一班观察者", style=StationType.body, color=PicoTheme.colorScheme.labelPrimaryLight)
         }
-        // An engraved orbital sight, sharing the dial motif of the stone.
+        // The engraved orbital sight belongs to the console.
         Spacer(Modifier.size(112.dp,72.dp).drawWithCache {
             val line = Stroke(1.6.dp.toPx())
             onDrawBehind {
@@ -156,7 +156,10 @@ fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnSc
 /** [icon] is a decorative P10 line icon; the button text stays the accessible name. */
 @Composable fun Action(text: String,enabled: Boolean=true,modifier: Modifier=Modifier,@DrawableRes icon: Int?=null,onClick: ()->Unit) {
     val leading: (@Composable ()->Unit)?=if(icon==null) null else {{ Icon(painterResource(icon),contentDescription=null,modifier=Modifier.size(22.dp)) }}
-    Button(onClick={android.util.Log.i("P06","ui-action=$text");onClick()},enabled=enabled,modifier=modifier.heightIn(min=54.dp).keycap(),
+    Button(onClick={
+        if (BuildConfig.DEBUG) android.util.Log.i("P06","ui-action=$text")
+        onClick()
+    },enabled=enabled,modifier=modifier.heightIn(min=54.dp).keycap(),
         colors=ButtonDefaults.buttonColors(LearningPalette.key,LearningPalette.keyLabel),
         leadingIcon=leading) { Text(text,style=StationType.control) }
 }
@@ -196,17 +199,28 @@ fun CourseKey(lesson: LessonId, visited: Int, steps: Int, title: String, action:
         }
     }
 }
-@Composable fun StorageNotice(view: LearningView, showPending: Boolean=true) {
+/** Only the notice and exit confirmation observe the mailbox, never the native scene. */
+@Composable
+internal fun LearningView.rememberSaveNotice(): SaveNotice {
+    val status = input.status.collectAsState()
+    val notice by remember(status) {
+        derivedStateOf(structuralEqualityPolicy()) { status.value.toSaveNotice() }
+    }
+    return notice
+}
+
+@Composable
+internal fun StorageNotice(view: LearningView, notice: SaveNotice = view.rememberSaveNotice(), showPending: Boolean=true) {
     val message=when(val s=view.storage) {
         LearningStatus.Loading -> "正在恢复进度…"
         is LearningStatus.Blocked -> s.detail
-        is LearningStatus.Ready -> s.saveError ?: view.inputStatus.error ?:
+        is LearningStatus.Ready -> s.saveError ?: notice.error ?:
             if (s.notices.any { !it.startsWith("MIGRATED_") })
                 "存档已恢复，异常原件已保留；部分记录或参数已调整。"
             else null
     }
     if(message!=null) Text(message,style=StationType.control,color=PicoTheme.colorScheme.alert)
-    if (showPending && view.inputStatus.pending > 0) Caption("正在保存…")
+    if (showPending && notice.saving) Caption("正在保存…")
 }
 object LearningWindows {
     const val ARCHIVE="learning-archive"

@@ -6,9 +6,15 @@ import android.app.Application
 import android.media.MediaPlayer
 import android.os.Bundle
 import android.util.Log
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.lcy.spatiallearning.BuildConfig
 import com.lcy.spatiallearning.state.Settings
 
-/** One mix for the Stage and its windows. All callbacks run on the main thread. */
+enum class Narration { IDLE, PREPARING, PLAYING, PAUSED, FAILED }
+
+/** A single main-thread mix for the Stage and all windows. Only the voice controls observe transport. */
 class AudioController(private val app: Application) : Application.ActivityLifecycleCallbacks {
     private val resumed = mutableSetOf<Activity>()
     private var stageOpen = false
@@ -16,19 +22,27 @@ class AudioController(private val app: Application) : Application.ActivityLifecy
     private var stepId: String? = null
     private val foreground get() = stageOpen && resumed.isNotEmpty()
     private val music = Track(loop = true)
-    private val cue = Track(loop = false)
+    private val cue = Track()
+    private val voice = Track(speech = true)
+    var narration by mutableStateOf(Narration.IDLE)
+        private set
 
     init { app.registerActivityLifecycleCallbacks(this) }
 
     fun update(mix: Settings, step: String?) {
-        if (stageOpen && stepId == step && settings == mix) return
         val moved = stageOpen && stepId != step
+        val entering = !stageOpen || moved
+        val retryMusic = foreground && mix.audibleMusic > 0 && !music.active
+        if (!entering && !retryMusic && settings == mix) return
+        val cancelAuto = settings.autoNarrate && !mix.autoNarrate
         if (moved) cue.stop()
+        if (entering || cancelAuto || mix.audibleVoice == 0) stopVoice()
         stageOpen = true
         stepId = step
         settings = mix
         refresh()
         if (moved) playCue("signal")
+        if (entering && step != null && mix.autoNarrate) narrate(step)
     }
 
     fun closeStage() {
@@ -40,33 +54,68 @@ class AudioController(private val app: Application) : Application.ActivityLifecy
     fun assessment(successful: Boolean) = playCue(if (successful) "signal_confirm" else "signal_review")
 
     private fun playCue(name: String) {
-        if (foreground && settings.audibleCue > 0) cue.play(name, settings.audibleCue)
+        if (foreground && settings.audibleCue > 0) cue.play(name, settings.audibleCue / 4f)
+    }
+
+    fun narrate(step: String) {
+        if (!foreground || step != stepId || settings.audibleVoice == 0) return
+        narration = Narration.PREPARING
+        mixMusic()
+        voice.play(step, settings.audibleVoice / 4f)
+    }
+
+    fun toggle(step: String) {
+        if (!foreground || step != stepId || settings.audibleVoice == 0) return
+        when (narration) {
+            Narration.PAUSED -> voice.resume()
+            Narration.PLAYING -> voice.pause()
+            Narration.PREPARING -> return
+            else -> narrate(step)
+        }
+    }
+
+    fun stopNarration(step: String) {
+        if (step != stepId) return
+        stopVoice()
+        mixMusic()
+    }
+
+    private fun stopVoice() {
+        voice.stop()
+        narration = Narration.IDLE
+    }
+
+    private fun mixMusic() {
+        val speaking = narration == Narration.PREPARING || narration == Narration.PLAYING
+        val gain = if (foreground) settings.audibleMusic / 4f * (if (speaking) .28f else 1f) else 0f
+        if (gain > 0f && !music.active) music.play("station",gain)
+        else music.adjust(gain)
     }
 
     private fun refresh() {
         if (!foreground || !settings.audioEnabled) {
-            if (music.active || cue.active) Log.i("P10Audio", "silenced")
             music.stop()
             cue.stop()
+            stopVoice()
             return
         }
-        val level = settings.audibleMusic
-        if (level > 0 && !music.active) music.play("station", level) else music.adjust(level)
-        cue.adjust(settings.audibleCue)
+        mixMusic()
+        cue.adjust(settings.audibleCue / 4f)
+        voice.adjust(settings.audibleVoice / 4f)
     }
 
-    /** Prepare off the UI path. A paused Stage or newer sound invalidates late callbacks. */
-    private inner class Track(private val loop: Boolean) {
+    /** Every callback checks the exact player. A late completion must never stop a newer take. */
+    private inner class Track(private val loop: Boolean=false, private val speech: Boolean=false) {
         private var player: MediaPlayer? = null
         private var ready = false
-        private var level = 0
+        private var gain = 0f
         private var volume = 0f
         private var ramp: ValueAnimator? = null
         val active get() = player != null
 
-        fun play(name: String, initialLevel: Int) {
+        fun play(name: String, initialGain: Float) {
             stop()
-            level = initialLevel
+            gain = initialGain
             try {
                 val next = MediaPlayer()
                 player = next
@@ -74,35 +123,54 @@ class AudioController(private val app: Application) : Application.ActivityLifecy
                     next.setDataSource(fd.fileDescriptor, fd.startOffset, fd.length)
                 }
                 next.setOnErrorListener { broken, what, extra ->
-                    if (player === broken) {
-                        Log.w("P10Audio", "Cannot play $name ($what, $extra)")
-                        stop()
-                    }
+                    if (player === broken) finish("Cannot play $name ($what, $extra)")
                     true
                 }
-                if (!loop) next.setOnCompletionListener { if (player === it) stop() }
+                if (!loop) next.setOnCompletionListener { if (player === it) finish() }
                 next.setOnPreparedListener { prepared ->
                     if (player !== prepared) return@setOnPreparedListener
                     ready = true
                     prepared.isLooping = loop
-                    setGain(if (loop) 0f else level / 4f)
+                    setGain(if (loop) 0f else gain)
                     prepared.start()
-                    if (loop) fadeTo(level / 4f, 850)
-                    Log.i("P10Audio", "playing $name level=$level")
+                    if (speech) narration = Narration.PLAYING
+                    if (loop) fadeTo(gain,850)
+                    if (BuildConfig.DEBUG) Log.i("P10Audio","playing $name gain=$gain")
                 }
                 next.prepareAsync()
             } catch (e: Exception) {
-                stop()
-                Log.w("P10Audio", "Cannot open $name", e)
+                finish("Cannot open $name", e)
             }
         }
 
-        fun adjust(newLevel: Int) {
-            if (!active || newLevel == level) return
-            if (newLevel == 0) return stop()
-            level = newLevel
+        private fun finish(error: String?=null, cause: Exception?=null) {
+            if (error != null) Log.w("P10Audio",error,cause)
+            stop()
+            if (speech) {
+                narration = if (error == null) Narration.IDLE else Narration.FAILED
+                mixMusic()
+            }
+        }
+
+        fun pause() {
+            player?.pause() ?: return
+            narration = Narration.PAUSED
+            mixMusic()
+        }
+
+        fun resume() {
+            player?.start() ?: return
+            narration = Narration.PLAYING
+            mixMusic()
+        }
+
+        fun adjust(target: Float) {
+            if (!active || target == gain) return
+            if (target == 0f) return stop()
+            gain = target
+            if (loop && BuildConfig.DEBUG) Log.i("P10Audio", "music target=$gain")
             if (ready) {
-                if (loop) fadeTo(level / 4f, 160) else setGain(level / 4f)
+                if (loop) fadeTo(target, if (target < volume) 160 else 550) else setGain(target)
             }
         }
 

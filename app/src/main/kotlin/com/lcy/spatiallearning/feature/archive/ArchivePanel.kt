@@ -25,8 +25,8 @@ import com.lcy.spatiallearning.ui.*
     Panel(bodyLabel="档案正文",footer={
         if(fragment!=null && !ending && (fragment.clueId !in view.state.clues || view.state.archive.review)) {
             Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                Action("检查对应",view.enabled) { view.act(LearningAction.CheckArchive(fragment.clueId)) }
-                Action("提示关系",view.enabled) { view.act(LearningAction.HintArchive(fragment.clueId)) }
+                Action("核对记录",view.enabled) { view.act(LearningAction.CheckArchive(fragment.clueId)) }
+                Action("配对提示",view.enabled) { view.act(LearningAction.HintArchive(fragment.clueId)) }
                 Action("直接查看",view.enabled) { view.act(LearningAction.DiscoverClue(fragment.clueId,true)) }
             }
         }
@@ -44,7 +44,6 @@ import com.lcy.spatiallearning.ui.*
             ending && complete -> { Heading(content.endingTitle);Body(content.ending);Caption("两份附注已收集，可随时返回任一专题。") }
             fragment==null -> {
                 Body(content.introduction)
-                Caption("选一份附注，试着匹配记录，或直接查看内容。")
                 for(f in content.fragments.values) {
                     Action("阅读附注：${f.title}",view.enabled,Modifier.fillMaxWidth()) { view.act(LearningAction.OpenArchiveClue(f.clueId)) }
                     Caption(if(f.clueId !in view.state.clues) "尚未收集" else if(view.state.clues[f.clueId]==true) "已收集 · 曾直接查看" else "已收集 · 匹配收集")
@@ -60,8 +59,8 @@ import com.lcy.spatiallearning.ui.*
                     if(view.state.clues[fragment.clueId]==true) for(row in fragment.rows)
                         Caption("${row.label} → ${fragment.choices.single { it.id==row.optionId }.text}")
                     Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-                        Action("重做对应",view.enabled) { view.act(LearningAction.ReviewArchive(fragment.clueId)) }
-                        if(view.state.clues[fragment.clueId]!=true) Action("查看对应说明",view.enabled) { view.act(LearningAction.DiscoverClue(fragment.clueId,true)) }
+                        Action("重新配对",view.enabled) { view.act(LearningAction.ReviewArchive(fragment.clueId)) }
+                        if(view.state.clues[fragment.clueId]!=true) Action("查看配对依据",view.enabled) { view.act(LearningAction.DiscoverClue(fragment.clueId,true)) }
                     }
                 }
             }

@@ -74,35 +74,63 @@ internal class DistanceObjects(private val capacity: Int, observation: Entity, c
         e.transform().setScaleVector(Vector3(hypot(dx,dy).toFloat(),width,.005f))
         e.transform().setEulerAngles(EulerAngles(0f,0f,Math.toDegrees(atan2(dy,dx)).toFloat()))
     }
-    fun apply(f: DistanceFrame?) {
-        left.enabled=f!=null; right.enabled=f!=null
-        if(f==null) return
-        val source=f.metricPoint(f.query)
-        position(qLeft,source,.02f); position(qRight,f.boardPoint(f.query),.01f)
-        val included=f.result.neighbors.map { it.beacon.id }
+    fun apply(f: DistanceFrame?, previous: DistanceFrame?) {
+        if (f == null || previous == null) {
+            if (f == previous) return
+            left.enabled = f != null
+            right.enabled = f != null
+        }
+        if (f == null) return
+        val source = f.metricPoint(f.query)
+        val newQuery = previous?.query != f.query
+        val newMetric = previous?.settings?.xScale != f.settings.xScale
+        if (newQuery || newMetric) position(qLeft,source,.02f)
+        if (newQuery) position(qRight,f.boardPoint(f.query),.01f)
         marks.forEachIndexed { i,m ->
-            val beacon=f.beacons.getOrNull(i)
-            m.square.enabled=beacon?.classB==false; m.disc.enabled=beacon?.classB==true
-            m.leftSquare.enabled=m.square.enabled
-            m.ray.enabled=f.revealed && beacon?.id in included
-            m.voteTick.enabled=m.ray.enabled
-            if(beacon!=null) {
-                val record=f.boardPoint(beacon.position); val metric=f.metricPoint(beacon.position)
-                position(m.square,record,.025f); position(m.disc,record,.025f)
-                if(m.voteTick.enabled) position(m.voteTick,Vec2(record.x,record.y-.046),.034f)
-                position(m.leftSquare,metric,.038f)
+            val beacon = f.beacons.getOrNull(i)
+            val old = previous?.beacons?.getOrNull(i)
+            if (previous == null || beacon?.classB != old?.classB) {
+                m.square.enabled = beacon?.classB == false
+                m.disc.enabled = beacon?.classB == true
+                m.leftSquare.enabled = beacon?.classB == false
+            }
+            val included = f.revealed && f.result.neighbors.any { it.beacon == beacon }
+            val wasIncluded = previous?.revealed == true && previous.result.neighbors.any { it.beacon == old }
+            if (previous == null || included != wasIncluded) {
+                m.ray.enabled = included
+                m.voteTick.enabled = included
+            }
+            if (beacon == null) return@forEachIndexed
+            if (beacon.position != old?.position) {
+                val record = f.boardPoint(beacon.position)
+                position(m.square,record,.025f)
+                position(m.disc,record,.025f)
+                position(m.voteTick,Vec2(record.x,record.y-.046),.034f)
                 m.leftSquare.transform().setEulerAngles(EulerAngles(0f,0f,45f))
-                if(m.ray.enabled) segment(m.ray,source,metric,.010f,.025f)
+            }
+            val moved = newMetric || beacon.position != old?.position
+            if (moved) position(m.leftSquare,f.metricPoint(beacon.position),.038f)
+            if (included && (moved || newQuery || !wasIncluded)) {
+                segment(m.ray,source,f.metricPoint(beacon.position),.010f,.025f)
             }
         }
-        fun contour(i: Int): Vec2 {
-            val angle=2*PI*i/arcs.size
-            val r=f.result.radius
-            return f.boardPoint(Vec2(f.query.x+r*cos(angle)/f.settings.xScale,f.query.y+r*sin(angle)))
+        val curve = f.contour
+        val oldCurve = previous?.contour
+        if (previous != null && curve == oldCurve) return
+        if (previous == null || (curve == null) != (oldCurve == null)) {
+            arcs.forEach { it.enabled = curve != null }
         }
-        arcs.forEachIndexed { i,e ->
-            e.enabled=f.revealed && f.result.radius>0
-            if(e.enabled) segment(e,contour(i),contour(i+1),.008f,.016f)
+        if (curve == null) return
+        fun point(i: Int): Vec2 {
+            val angle=2*PI*i/arcs.size
+            return f.boardPoint(Vec2(curve.center.x+curve.radius*cos(angle)/curve.xScale,
+                curve.center.y+curve.radius*sin(angle)))
+        }
+        var start = point(0)
+        arcs.forEachIndexed { i, e ->
+            val end = point(i+1)
+            segment(e,start,end,.008f,.016f)
+            start = end
         }
     }
     fun close() = cleanup.close()

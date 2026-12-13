@@ -11,10 +11,10 @@ class ProgressCodec(val reducer: LearningReducer) {
     fun encode(progress: SavedProgress): ByteArray {
         val s=progress.state
         val json=buildJsonObject {
-            put("schemaVersion",5);put("revision",s.revision);put("lastLesson",s.lastLesson?.let { JsonPrimitive(it.name) } ?: JsonNull)
+            put("schemaVersion",6);put("revision",s.revision);put("lastLesson",s.lastLesson?.let { JsonPrimitive(it.name) } ?: JsonNull)
             putJsonObject("settings") { put("audioEnabled",s.settings.audioEnabled);put("reducedMotion",s.settings.reducedMotion)
-                put("musicEnabled",s.settings.musicEnabled)
-                putJsonArray("levels") { add(s.settings.musicLevel); add(s.settings.cueLevel) }
+                put("musicEnabled",s.settings.musicEnabled);put("autoNarrate",s.settings.autoNarrate)
+                putJsonArray("levels") { add(s.settings.musicLevel); add(s.settings.cueLevel); add(s.settings.voiceLevel) }
             }
             putJsonObject("clues") { s.clues.forEach { (k,v)->put(k,v) } }
             putJsonObject("lessons") { s.lessons.forEach { (id,p)->putJsonObject(id.name) {
@@ -42,7 +42,7 @@ class ProgressCodec(val reducer: LearningReducer) {
         val text=Charsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(bytes)).toString()
         val raw=parse(text,"save") as? JsonObject ?: throw ContentException("save","Expected object")
         val version=(raw["schemaVersion"] as? JsonPrimitive)?.takeUnless { it.isString }?.intOrNull ?: throw ContentException("save","Missing integer version")
-        if(version !in 1..5) DecodedProgress.Unsupported(version) else {
+        if(version !in 1..6) DecodedProgress.Unsupported(version) else {
             val notes=linkedSetOf<String>()
             val root=if(version==1) {
                 fields(raw,"v1","schemaVersion","revision","lastLesson","lessons","clues","soundEnabled","reducedMotion")
@@ -57,19 +57,24 @@ class ProgressCodec(val reducer: LearningReducer) {
                 if (version == 2) notes.add("MIGRATED_V2")
                 fields(f.node("settings"),"settings","audioEnabled","reducedMotion").let { Settings(it.bool("audioEnabled"),it.bool("reducedMotion")) }
             } else {
-                val extra=if (version==5) arrayOf("musicEnabled") else emptyArray()
+                val extra = when (version) {
+                    6 -> arrayOf("musicEnabled", "autoNarrate")
+                    5 -> arrayOf("musicEnabled")
+                    else -> emptyArray()
+                }
                 val sf=fields(f.node("settings"),"settings","audioEnabled","reducedMotion","levels",*extra)
                 val levels=sf.array("levels").map { value ->
                     (value as? JsonPrimitive)?.takeUnless { it.isString }?.intOrNull?.takeIf { it in 0..4 } ?: sf.bad("Invalid audio level")
                 }
-                // V3/V4 contained ambient, feedback and narration. Validate all three,
-                // preserve the first two (including zero) and discard only the retired track.
+                // V5 had no voice track. V3/V4 already carried its preferred volume, including mute.
                 val expected=if (version==5) 2 else 3
                 if (levels.size != expected) sf.bad("Expected $expected audio levels")
                 Settings(sf.bool("audioEnabled"),sf.bool("reducedMotion"),levels[0],levels[1],
-                    musicEnabled=version<5 || sf.bool("musicEnabled"))
+                    musicEnabled=version<5 || sf.bool("musicEnabled"),
+                    voiceLevel=levels.getOrElse(2) { Settings().voiceLevel },
+                    autoNarrate=version>=6 && sf.bool("autoNarrate"))
             }
-            if(version in 3..4) notes.add("MIGRATED_V$version")
+            if(version in 3..5) notes.add("MIGRATED_V$version")
             val initial=reducer.initial()
             val lessonObjects=f.node("lessons") as? JsonObject ?: f.bad("Invalid lessons")
             if(lessonObjects.keys.any { key -> initial.lessons.keys.none { it.name==key } }) f.bad("Unknown lesson in save")

@@ -12,13 +12,23 @@ data class ProjectionFrame(val manual: ProjectionResult,val displayed: Projectio
     val pcaProjection: ProjectionResult?,val scale: Double,val points: List<ProjectionPoint>,val landings: List<RecordLanding>,
     val residuals: List<ResidualSegment>,val focusedSamples: List<Int>,val isPcaPreview: Boolean,val inspected: ProjectionPoint)
 
+internal class ProjectionReference(val points: List<Vec3>) {
+    val pca = fitPca(points)
+    val projected = pca.principalPlane?.let { project(points, it) }
+}
+
 /** Pure math-to-display adapter; neither camera nor SDK types enter projection/PCA. */
 object ProjectionPresenter {
     fun present(points: List<Vec3>,manualBasis: PlaneBasis,focus: List<Int> = listOf(0),previewPca: Boolean=false,
-                inspectedSample: Int?=null): ProjectionFrame {
-        val manual=project(points,manualBasis)
-        val pca=fitPca(points)
-        val pcaProjection=pca.principalPlane?.let { project(points,it) }
+                inspectedSample: Int?=null): ProjectionFrame =
+        present(ProjectionReference(points), manualBasis, focus, previewPca, inspectedSample)
+
+    internal fun present(reference: ProjectionReference, manualBasis: PlaneBasis, focus: List<Int>,
+                         previewPca: Boolean, inspectedSample: Int?): ProjectionFrame {
+        val points = reference.points
+        val manual = project(points, manualBasis)
+        val pca = reference.pca
+        val pcaProjection = reference.projected
         val preview=previewPca && pcaProjection!=null
         val displayed=if(preview) pcaProjection!! else manual
         val scale=.72/maxOf(1.0,points.maxOf { (it-manual.mean).norm() })

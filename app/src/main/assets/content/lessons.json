@@ -1,15 +1,17 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "lessons": [
     {
       "id": "PROJECTION",
-      "title": "投影与PCA",
+      "title": "投影与 PCA",
+      "question": "「按落点清点，今天只来了四个样本。」",
       "available": true,
       "steps": [
         {
           "id": "projection.entry",
+          "title": "清点来访的样本",
           "datasetId": "PROJ_BOX_B",
-          "text": "8个样本落在4个位置上。点一个原始样本，找出和它落在同一处的样本。",
+          "text": "上一班留了张纸条，「平面上只有四个落点，样本肯定也只有四个。」先别签字。选中一个原始样本，找找谁和它落在同一处。",
           "adjustable": false,
           "basis": "XY",
           "amount": 0,
@@ -18,8 +20,9 @@
         },
         {
           "id": "projection.overlap",
+          "title": "一处，两份记录",
           "datasetId": "PROJ_BOX_B",
-          "text": "沿垂直于平面的方向投影。哪些点原本相隔一段距离，却落在了同一处？",
+          "text": "上一班数的是落点。每个样本都沿着垂直于平面的方向投过去。这叫正交投影。到「实验控制」里找两个共用同一处落点的编号，看看它们差在哪个方向。",
           "adjustable": false,
           "basis": "XY",
           "amount": 0,
@@ -29,8 +32,9 @@
         },
         {
           "id": "projection.mean_plane",
+          "title": "先对准原点",
           "datasetId": "PROJ_PLANE_A",
-          "text": "先减均值(2,-1,3)，用平面内两个方向表示；本组点本来就在z=3。",
+          "text": "这页换成了四个高度相同的点。页边写着「向右走两个单位」。从哪儿算起？用样本 1 减去均值 (2, −1, 3)，就得到 (2, 0, 0)。把中心当作新原点，就叫中心化。",
           "adjustable": false,
           "basis": "XY",
           "amount": 0,
@@ -39,8 +43,9 @@
         },
         {
           "id": "projection.reconstruction",
+          "title": "能补回那一格吗",
           "datasetId": "PROJ_BOX_B",
-          "text": "从二维坐标重构一个点，再看原始样本离这个点有多远。",
+          "text": "回到八个样本那页。上一班只给样本 1 留下两个数。按这两个数，从中心沿平面内的两根轴找到一个三维位置。这叫重构。你敢把它抄进原样本那一栏吗？",
           "adjustable": false,
           "basis": "XY",
           "amount": 0,
@@ -50,8 +55,9 @@
         },
         {
           "id": "projection.metrics",
+          "title": "差的一格要入账",
           "datasetId": "PROJ_BOX_B",
-          "text": "总方差是14，投影保留了13，剩下的1是重构均方误差。",
+          "text": "重构点到原样本还有一段距离。把每段距离平方，再取平均，得到重构均方误差 MSE。方差量的是数据有多分散。这页的总方差是 14，保留了 13，差的 1 正好是 MSE。",
           "adjustable": false,
           "basis": "XY",
           "amount": 0,
@@ -60,8 +66,9 @@
         },
         {
           "id": "projection.orientation",
+          "title": "上一班选了哪一面",
           "datasetId": "PROJ_BOX_B",
-          "text": "转动平面，看哪个方向保留的方差最多。这正是PCA要找的平面。",
+          "text": "上一班在 XY 旁画了颗星。这次从 XZ 开始，在「实验控制」里轮流试三个平面。主成分分析（PCA）可以替我们找平面。看看它的选择会不会也落在这颗星上。",
           "adjustable": true,
           "basis": "XZ",
           "amount": 0,
@@ -71,8 +78,9 @@
         },
         {
           "id": "projection.transfer",
+          "title": "沿用昨天的星号",
           "datasetId": "PROJ_TRANSFER_XZ",
-          "text": "换一组数据。先找出恒定的坐标，再选投影平面。",
+          "text": "上一班用顺了 XY 平面，交班时写下「下次照旧」。新样本刚送到，先在投影数据里查清哪个坐标始终不变，再决定这颗星该画在哪个平面旁。",
           "adjustable": true,
           "basis": "XY",
           "amount": 0,
@@ -82,8 +90,9 @@
         },
         {
           "id": "projection.debrief",
+          "title": "给星号补个条件",
           "datasetId": "PROJ_BOX_B",
-          "text": "比较手动平面和PCA平面。哪一个保留了更多方差？",
+          "text": "换回原来的八个样本。交班时，可以这样写，「这批点用 XY 保留的方差最多。下一批先查变化方向，再决定沿用哪一面。」手动选个平面，和 PCA 的结果核对一遍。",
           "adjustable": true,
           "basis": "XY",
           "amount": 0,
@@ -92,8 +101,9 @@
         },
         {
           "id": "projection.optional_zero",
+          "title": "空白还是满分",
           "datasetId": "PROJ_CONSTANT_D",
-          "text": "所有点相同时，没有可保留的分散量。",
+          "text": "四个样本完全重合，重构误差为零。上一班打算给保留比例填上满分。先算一次保留方差除以总方差，再决定这行该怎么写。",
           "adjustable": false,
           "basis": "XY",
           "amount": 0,
@@ -103,8 +113,9 @@
         },
         {
           "id": "projection.optional_annotation",
+          "title": "翻到投影的背面",
           "datasetId": "PROJ_BOX_B",
-          "text": "留下记录的人，也在记录表示的边界。二维坐标保存平面内位置，中心与方向解释重构，原样本用于对照。",
+          "text": "记录背后写着「下次不用留原样本了」。打开附注，把每份记录能做的事配好。少了原样本，哪一项就无从核对？",
           "adjustable": false,
           "basis": "XY",
           "amount": 0,
@@ -116,13 +127,15 @@
     },
     {
       "id": "MAPPING",
-      "title": "显式非线性特征映射",
+      "title": "特征映射",
+      "question": "「直线分不开，多算一项高度也没用。」",
       "available": true,
       "steps": [
         {
           "id": "mapping.entry",
+          "title": "一把直尺的极限",
           "datasetId": "MAP_RINGS",
-          "text": "两圈数据在平面上相互环绕。先比较表示，再尝试分隔。",
+          "text": "上一班在两圈点旁写道，「平面上一条直线分不开，多算一项高度，换个平面也分不开。」先看看两圈怎样相互环绕。我们来试试后半句。",
           "adjustable": false,
           "basis": "XY",
           "amount": 0,
@@ -131,8 +144,9 @@
         },
         {
           "id": "mapping.lift",
+          "title": "第三个数从哪来",
           "datasetId": "MAP_RINGS",
-          "text": "第三个特征为t(x²+y²)，原来的两个坐标保持不变。",
+          "text": "第三列高度由 x 和 y 算出来。给同一个点换一套描述，叫特征映射。去「实验控制」里调大 t，看看谁升得快。上一班只记得，高度等于 t 乘以到圆心的距离平方。",
           "adjustable": true,
           "basis": "XY",
           "amount": 0,
@@ -142,19 +156,21 @@
         },
         {
           "id": "mapping.separate",
+          "title": "让两圈错开",
           "datasetId": "MAP_RINGS",
-          "text": "调节抬升参数t，再改变平面高度h。试着让平面从两圈样本之间穿过。",
+          "text": "把刚才的算法写下来，就是 z = t(x² + y²)。试试把 t 调到 1。平面上和上方的点归正类，下方归负类。现在能让内圈和外圈各在一侧吗？",
           "adjustable": true,
           "basis": "XY",
-          "amount": 1,
+          "amount": 0,
           "height": 4,
           "optional": false,
           "exerciseId": "mapping.separate"
         },
         {
           "id": "mapping.boundary",
+          "title": "压在线上那一点",
           "datasetId": "MAP_RINGS",
-          "text": "在这组参数下，分隔平面对应原空间里的一个圆。落在圆上的点归为正类。",
+          "text": "右图的十字正好压在圆线上。上一班把类别那一格留给了你。先把 (2, 0) 代入高度公式，再看看值班规则里的 ≥，它管到这条线吗？",
           "adjustable": false,
           "basis": "XY",
           "amount": 0.5,
@@ -164,19 +180,21 @@
         },
         {
           "id": "mapping.transfer",
+          "title": "旧刻度失效了",
           "datasetId": "MAP_TRANSFER",
-          "text": "新数据的半径变了；请按当前高度关系作出选择。",
+          "text": "上一班把好用的 t = 1、h = 4 原样留在台上。可这批点的半径变了。先查内外圈现在各有多高，再试着找一个两圈都能分对的高度。",
           "adjustable": true,
           "basis": "XY",
           "amount": 1,
-          "height": 1,
+          "height": 4,
           "optional": false,
           "exerciseId": "mapping.transfer"
         },
         {
           "id": "mapping.debrief",
+          "title": "留下一条选法",
           "datasetId": "MAP_RINGS",
-          "text": "在映射空间，一个平面就能分开内外两圈。回到原空间，分界线是什么形状？",
+          "text": "交班时，除了上次的刻度，还要写下选法。「先算两圈的高度。让平面高过内圈，最多和外圈一样高。」把 t 固定为 1，调一调 h，看看哪些高度都行。",
           "adjustable": true,
           "basis": "XY",
           "amount": 1,
@@ -185,8 +203,9 @@
         },
         {
           "id": "mapping.optional_annotation",
+          "title": "翻到映射的背面",
           "datasetId": "MAP_RINGS",
-          "text": "同一记录，换一种表示，边界也随之改变。",
+          "text": "原坐标是量出来的，高度是算出来的。又是哪一步才决定正类和负类？打开附注，把上一班混在一起的三件事分开。",
           "adjustable": false,
           "basis": "XY",
           "amount": 0,
@@ -199,12 +218,14 @@
     {
       "id": "DISTANCE",
       "title": "距离与 KNN",
+      "question": "「查到最近的一颗，就可以收工了。」",
       "available": true,
       "steps": [
         {
           "id": "distance.entry",
+          "title": "先查最近的一颗",
           "datasetId": "KNN_BEACONS",
-          "text": "近邻观测台收到一个未知信标。青色方块属于 A 类，金色圆点属于 B 类，十字是待分类的位置。先找最近的一颗，再猜未知信标属于哪一类。",
+          "text": "上一班说，给十字定类很省事，只认最近一颗信标就行。青方块是 A 类，金圆点是 B 类。K 表示请几颗邻居投票。先在 K = 1 时猜一次，看看这条办法灵不灵。",
           "adjustable": false,
           "basis": "XY",
           "amount": 0,
@@ -220,8 +241,9 @@
         },
         {
           "id": "distance.ranking",
+          "title": "把近写成数字",
           "datasetId": "KNN_BEACONS",
-          "text": "打开距离排序，点选一个信标，对照两轴坐标。横纵差分别平方、相加再开方，就是两点间的直线距离。试着按列表顺序找出前三颗。",
+          "text": "K 近邻法（KNN）让最近的 K 颗信标各投一票。要排出远近，先把横纵坐标差分别平方，相加再开方。打开距离排序，看看第一名后面还站着谁。",
           "adjustable": false,
           "basis": "XY",
           "amount": 0,
@@ -236,8 +258,9 @@
         },
         {
           "id": "distance.vote",
+          "title": "多了两张票",
           "datasetId": "KNN_BEACONS",
-          "text": "保持信标位置和尺度不动，将 K 从一改为三。逐个读出新加入的邻居，数一数它们各投给哪一类，再解释预测为什么翻转。",
+          "text": "上一班还笃定最近那颗稳赢。位置和尺度都不动，在「实验控制」里把邻居数 K 从 1 改成 3。沿着线逐颗数清三票，看结果怎么变。",
           "adjustable": true,
           "basis": "XY",
           "amount": 0,
@@ -253,8 +276,9 @@
         },
         {
           "id": "distance.scale",
+          "title": "谁换了尺子",
           "datasetId": "KNN_BEACONS",
-          "text": "保持 K 为三。将横轴尺度从一调为零点五，左图的水平距离缩短，右图保留原坐标。观察等距线、距离排序和票数，找出回到邻域的两颗信标。",
+          "text": "同一个十字，同样取三票，另一张记录的结果却不同。角落里有个小记号「横轴 × 0.5」。照着调一次，看看右图上没挪过的信标，在左图里谁靠近了十字。",
           "adjustable": true,
           "basis": "XY",
           "amount": 0,
@@ -270,8 +294,9 @@
         },
         {
           "id": "distance.transfer",
+          "title": "空着的预测栏",
           "datasetId": "KNN_BEACONS",
-          "text": "现在把查询点移到纵坐标负零点八五，尺度恢复为一，取三个邻居。先选出你的预测和投票依据，提交后再核对距离线与票数。",
+          "text": "查询点移到 (0, −0.85)，尺度回到 1，取三个邻居。上一班特意把结论留白。先判断哪三颗投票，提交后再打开距离排序核对。",
           "adjustable": false,
           "basis": "XY",
           "amount": 0,
@@ -287,8 +312,9 @@
         },
         {
           "id": "distance.debrief",
+          "title": "补上那句省略的话",
           "datasetId": "KNN_BEACONS",
-          "text": "同一查询点，改变邻居数或度量尺度，都可能改变类别。试着用最近的具名信标解释一次翻转，再把 K 调到五，看看全体投票的结果。",
+          "text": "交班时给第一张纸条补上「只在 K = 1 时」。取更多邻居，就要按当时的尺度排好队，再数票。把 K 调到 5，换两把尺子，看看还有谁会落选。",
           "adjustable": true,
           "basis": "XY",
           "amount": 0,
@@ -307,11 +333,11 @@
   "clues": [
     {
       "id": "projection.annotation_01",
-      "text": "留下记录的人，也在记录表示的边界。"
+      "text": "上一班说能找回原样。我们只找回了同一个落点。"
     },
     {
       "id": "mapping.annotation_01",
-      "text": "表示改变，边界随之改变。"
+      "text": "高度 4 旁少了两个半径。补上它们，才知道何时能沿用。"
     }
   ]
 }

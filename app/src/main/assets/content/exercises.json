@@ -1,310 +1,336 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "exercises": [
     {
       "id": "projection.overlap_pair",
       "lesson": "PROJECTION",
       "datasetId": "PROJ_BOX_B",
       "kind": "PROJECTION_PAIR",
-      "prompt": "选择两个不同、却投到同一位置的样本，再解释原因。",
+      "prompt": "给清点表补两个落在同一处的编号，并说明为什么会少算。",
       "choices": [
         {
           "id": "same",
-          "text": "原始样本相同"
+          "text": "图上的点太小，放大就能分出两个不同落点"
         },
         {
           "id": "lost",
-          "text": "法向分量没有保留"
+          "text": "它们只在垂直于平面的方向上不同，投影后这项差别消失了"
         }
       ],
       "correctChoice": "lost",
       "hints": [
-        "比较两点的第三坐标。",
-        "xy平面不记录法向的差别。"
+        "选中一个原样本，在另一张图上找它的编号。",
+        "试着读出样本 3 和 4 的坐标。把 z 一栏遮住，还能区分它们吗？"
       ],
-      "explanation": "样本1/2、3/4、5/6、7/8分别共享二维落点；法向坐标不同。样本1/2的二维记录都是(-3,-2)，z分别为2和4。"
+      "explanation": "只按落点清点会漏掉四个样本。1 和 2、3 和 4、5 和 6、7 和 8 分别写下了同一组平面坐标。放大右图也无法把它们拆开。",
+      "success": "清点表补齐了。以后记得把样本数和落点数分两栏写。",
+      "retry": "放大能拉开两个相近的位置。完全相同的坐标呢？"
     },
     {
       "id": "projection.reconstruction",
       "lesson": "PROJECTION",
       "datasetId": "PROJ_BOX_B",
       "kind": "CHOICE",
-      "prompt": "仅凭二维(-3,-2)、均值和xy平面，能确定什么？",
+      "prompt": "交班本上只留了 (−3, −2)、均值和 XY 平面的坐标轴。你能放心补哪一栏？",
       "choices": [
         {
           "id": "original",
-          "text": "唯一确定原始样本"
+          "text": "原样本的位置一定是 (−1, −3, 3)"
         },
         {
           "id": "representative",
-          "text": "平面上的重构点"
+          "text": "平面上的重构点是 (−1, −3, 3)"
         }
       ],
       "correctChoice": "representative",
       "hints": [
-        "两份原始记录对应同一表示。",
-        "加回中心得到z=3的代表。"
+        "先把相对中心的偏移加回均值。",
+        "查查在这个重构点上方和下方各有几个原始样本。"
       ],
-      "explanation": "重构点是(-1,-3,3)。z=2和z=4的两个样本都投到这里。"
+      "explanation": "偏移为 (−3, −2, 0)，加回中心就是 (−1, −3, 3)。原来的高度可以是 2，也可以是 4。要补原样本那一栏，还得翻原始记录。",
+      "success": "这一栏可以补。平面之外的差别还得查原始记录。",
+      "retry": "把样本 1 和 2 都放回表里。它们能共用一个原坐标吗？"
     },
     {
       "id": "projection.retain_variance",
       "lesson": "PROJECTION",
       "datasetId": "PROJ_BOX_B",
       "kind": "PROJECTION_RATIO",
-      "prompt": "让保留比例达到92%，并选择优化目标。",
+      "prompt": "把保留比例调到至少 92%。给前班的星号加一条图例，哪种说法符合 PCA 的目标？",
       "choices": [
         {
           "id": "variance",
-          "text": "保留相对中心的分散程度"
+          "text": "让投影后的点尽可能保留原来的分散程度"
         },
         {
           "id": "accuracy",
-          "text": "分类准确率"
+          "text": "让投影图上不同的落点数尽可能多"
         }
       ],
       "correctChoice": "variance",
       "hints": [
-        "比较三个方向的分散程度。",
-        "保留方差9与4对应的两个方向。"
+        "先看看点散得有多开，再数数它们一共落在几处。",
+        "试试 XY 和斜向对照。落点较多的那张图，保留比例也更高吗？"
       ],
-      "explanation": "xy平面保留了总方差的13/14，约92.86%，达到本题92%的目标。",
-      "threshold": 0.92
+      "explanation": "XY 只有四个落点，却保留了 13/14 的方差，约 92.86%。斜向对照能分出八处，保留方差却降到 11.92。星号要标给保留方差最大的平面。",
+      "threshold": 0.92,
+      "success": "这一页达标了。星号旁记得写明衡量的是方差。",
+      "retry": "试试斜向对照，核对落点数量和保留比例有没有一起增加。"
     },
     {
       "id": "projection.transfer_plane",
       "lesson": "PROJECTION",
       "datasetId": "PROJ_TRANSFER_XZ",
       "kind": "RECONSTRUCTION_RATIO",
-      "prompt": "把重构MSE降至总方差1%以内，并选择依据。",
+      "prompt": "要让 MSE 不超过总方差的 1%，请调好平面，再选一句留给下一班。",
       "choices": [
         {
           "id": "xz",
-          "text": "本组y固定为2，保留x与z"
+          "text": "这批样本的 y 都是 2，保留 x 和 z 就够了"
         },
         {
           "id": "xy",
-          "text": "每次都选择xy"
+          "text": "这批样本大部分沿 x 变化，所有含 x 轴的平面都能达标"
         }
       ],
       "correctChoice": "xz",
       "hints": [
-        "看看哪个坐标始终相同。",
-        "本题y恒为2，试xz平面。"
+        "打开投影数据，逐列找出哪一列只有一个数。",
+        "在保留 x 的两个选项里，分别试试 XY 和 XZ。"
       ],
-      "explanation": "xz平面过均值，保留全部5/2方差；xy只保留4/5。",
-      "threshold": 0.01
+      "explanation": "XY 省去的 z 仍有变化，误差占总方差的 20%。XZ 只省去恒定的 y，过均值时能精确重构。换数据后，星号也得换位置。",
+      "threshold": 0.01,
+      "success": "新数据通过了误差检查。星号有了适用条件。",
+      "retry": "两个平面都含 x 轴，另一个方向又该留给谁？"
     },
     {
       "id": "projection.zero_variance",
       "lesson": "PROJECTION",
       "datasetId": "PROJ_CONSTANT_D",
       "kind": "CHOICE",
-      "prompt": "所有点相同，保留比例应如何解释？",
+      "prompt": "重构误差那一栏已经写了 0，保留比例该填什么？",
       "choices": [
         {
           "id": "all",
-          "text": "100%"
+          "text": "填 100%，因为没有损失"
         },
         {
           "id": "undefined",
-          "text": "不适用"
+          "text": "填「不适用」，这次的分母为零"
         }
       ],
       "correctChoice": "undefined",
       "hints": [
-        "总方差是多少？",
-        "这里的比例是0/0。"
+        "先找保留比例的分子和分母。",
+        "假如总方差和保留方差都是 0，该如何做这次除法？"
       ],
-      "explanation": "所有点都重合，总方差和保留方差都是0。保留比例是0除以0，没有定义。"
+      "explanation": "没有分散量可供比较，比例变成 0/0，无法定义。交班时把误差填为 0，把比例标为不适用，两个记录都准确。",
+      "success": "零误差照填，比例也注明了无法计算的原因。",
+      "retry": "填百分数之前，先看看要除以哪个数。"
     },
     {
       "id": "mapping.representation",
       "lesson": "MAPPING",
       "datasetId": "MAP_RINGS",
       "kind": "CHOICE",
-      "prompt": "抬升后的高度来自什么？",
+      "prompt": "前班想重算第三列。给定 t，该把哪条公式留在桌上？",
       "choices": [
         {
           "id": "feature",
-          "text": "新特征x²+y²"
+          "text": "z = t(x² + y²)"
         },
         {
           "id": "training",
-          "text": "训练完成度"
+          "text": "z = t(x + y)²"
         }
       ],
       "correctChoice": "feature",
       "hints": [
-        "比较圆心距离与高度。",
-        "固定一个点，调大t，看看它升高了多少。"
+        "想想勾股定理。点到圆心的距离平方，该怎样从两个坐标算出？",
+        "第三列需要的是到圆心的距离平方。要把横纵坐标先相加，还是先分别平方？"
       ],
-      "explanation": "保留原来的x和y，再用t(x²+y²)算出高度。"
+      "explanation": "距离平方是 x² + y²。比如额外拿 (1, 1) 验算，t = 1 时高度为 2。若先相加再平方会算出 4。图上的轴上样本碰巧分不出两种算法。",
+      "success": "第三列有了来历。要把 x 和 y 分别平方。",
+      "retry": "在轴上的样本可能碰巧算对。用 (1, 1) 试一试两条公式。"
     },
     {
       "id": "mapping.separate",
       "lesson": "MAPPING",
       "datasetId": "MAP_RINGS",
       "kind": "MAPPING_SEPARATION",
-      "prompt": "调整t与h，让内圈为负、外圈为正，并解释原因。",
+      "prompt": "让内圈判负、外圈判正。上一班的判断漏看了哪件事？",
       "choices": [
         {
           "id": "feature",
-          "text": "不同半径产生不同高度"
+          "text": "两圈半径不同，抬起来后能在高度上分开"
         },
         {
           "id": "move",
-          "text": "移动观察位置改变类别"
+          "text": "抬升把内圈点移向了圆心，让原平面上的直线有了空隙"
         }
       ],
       "correctChoice": "feature",
       "hints": [
-        "观察两圈的平方半径。",
-        "t=1、h=4时内圈高度1，外圈高度9。"
+        "留意右图里原来的两个坐标有没有跟着变。",
+        "设 t = 1、h = 4。算一算半径为 1 和 3 的点各落在平面的哪一侧。"
       ],
-      "explanation": "平面z=4分隔映射后的两圈，对应原空间圆x²+y²=4。"
+      "explanation": "在原图上画直线确实分不开。抬升后两圈分别在高度 1 和 9，平面放在 4 就能分开。上一班把原图的限制带到了新空间。",
+      "success": "前半句成立，后半句被你用这张平面推翻了。",
+      "retry": "看看右图，原来的两个坐标真的移动了吗？"
     },
     {
       "id": "mapping.boundary",
       "lesson": "MAPPING",
       "datasetId": "MAP_RINGS",
       "kind": "MAPPING_PREDICTION",
-      "prompt": "t=0.5、h=2时，点(2,0)属于哪一侧？",
+      "prompt": "当 t = 0.5、h = 2 时，(2, 0) 这张标签怎么补？",
       "choices": [
         {
           "id": "positive",
-          "text": "正类（含边界）"
+          "text": "补正类，边界也算在正类里"
         },
         {
           "id": "negative",
-          "text": "负类"
+          "text": "补负类，刚好相等还不算越过平面"
         }
       ],
       "correctChoice": "positive",
       "hints": [
-        "计算映射高度。",
-        "0.5×(2²+0²)=2，判别包含等号。"
+        "先只算高度，暂时别填类别。",
+        "这点的高度恰好为 2。「达到」和「超过」哪一个包括相等？"
       ],
-      "explanation": "映射高度等于h，按统一>=规则属于正类。",
+      "explanation": "高度为 0.5 × (2² + 0²) = 2。这里的约定是 z ≥ h 就判正，所以圆上的点也归正类。",
       "probe": [
         2,
         0
-      ]
+      ],
+      "success": "这张标签补好了。等号让边界也有明确归属。",
+      "retry": "规则里写的是「达到」，再看一次等号。"
     },
     {
       "id": "mapping.transfer",
       "lesson": "MAPPING",
       "datasetId": "MAP_TRANSFER",
       "kind": "MAPPING_SEPARATION",
-      "prompt": "用新半径样本寻找分隔平面。",
+      "prompt": "把这批新样本全部分对。哪句话能替代「h 永远用 4」？",
       "choices": [
         {
           "id": "feature",
-          "text": "按当前映射高度分隔"
+          "text": "从新数据算出两圈高度，再选高于内圈且不超过外圈的 h"
         },
         {
           "id": "old",
-          "text": "固定照搬上题高度"
+          "text": "只要两圈半径的比值没变，h 就能保持不变"
         }
       ],
       "correctChoice": "feature",
       "hints": [
-        "新的内外圈半径是0.5与1.5。",
-        "t=1时可在0.25（不含）与2.25（含）之间选高度，例如1。"
+        "原来的半径是 1 和 3。现在各缩短一半，平方会变成原来的几分之几？",
+        "把 t 设为 1。原先的 h = 4 也除以 4，试试新高度。"
       ],
-      "explanation": "先看内圈最高的点和外圈最低的点，再选能分开两圈的高度。"
+      "explanation": "两圈半径比仍为 1 比 3，但 t = 1 时高度只有 0.25 和 2.25。此处 h = 1 有效。交班要写清选择条件，不能只抄一个数。",
+      "success": "这条选法经得住换一批数据再试。",
+      "retry": "半径的比值没变，两个半径的平方也没变吗？"
     },
     {
       "id": "distance.nearest",
       "lesson": "DISTANCE",
       "datasetId": "KNN_BEACONS",
       "kind": "KNN_PREDICTION",
-      "prompt": "K=1 时，哪颗信标给查询点投票？",
+      "prompt": "K = 1 时，前班会把哪颗信标写进这张单子？",
       "choices": [
         {
           "id": "A",
-          "text": "A1，预测 A 类"
+          "text": "A1，给 A 类一票"
         },
         {
           "id": "B",
-          "text": "B1，预测 B 类"
+          "text": "B1，给 B 类一票"
         }
       ],
       "correctChoice": "A",
       "hints": [
-        "比较各点到十字的直线长度。",
-        "A1 离原点 0.75，B1 的距离略大于 1。"
+        "分别从十字走到 A1 和 B1，哪段直线短？",
+        "A1 沿横轴走 0.75 就到了。到 B1，单是纵向就要走 1。"
       ],
-      "explanation": "最近的是 A1，距离 0.75，唯一的一票给 A。"
+      "explanation": "原尺度下 A1 最近，距离为 0.75。只取一颗信标时，前班的简便办法确实管用。",
+      "success": "这一回，上一班的办法管用。先记住 K 的值。",
+      "retry": "B1 靠近纵轴，未必靠近原点。"
     },
     {
       "id": "distance.majority",
       "lesson": "DISTANCE",
       "datasetId": "KNN_BEACONS",
       "kind": "KNN_VOTE",
-      "prompt": "调到 K=3、尺度 1。哪两颗新增信标决定了多数？",
+      "prompt": "把 K 调到 3，尺度保持为 1。还要照前班的办法判 A 吗？",
       "choices": [
         {
           "id": "twoB",
-          "text": "B1 和 B2 加入，B 类占两票"
+          "text": "改判 B，B1 和 B2 一起拿了两票"
         },
         {
           "id": "closest",
-          "text": "A1 最近，因此它独自决定结果"
+          "text": "仍判 A，最近的 A1 可以替三颗信标决定类别"
         }
       ],
       "correctChoice": "twoB",
       "hints": [
-        "保留 A1，再看排序第二、第三的类别。",
-        "普通 KNN 每个入选邻居各有一票。"
+        "新增两位邻居的编号以哪个字母开头？",
+        "A1、B1、B2 各有一票。把它们分别记在 A 和 B 两栏。"
       ],
-      "explanation": "A1、B1、B2 入选，A 一票、B 两票；最近的 A1 仍在其中。"
+      "explanation": "A1 没有动，仍是第一名。但 B1 和 B2 一起投给 B，B 类以两票胜出。「只认最近的一颗」漏写了 K = 1 这个条件。",
+      "success": "多出的两票改写了结论。",
+      "retry": "第一名有一票，第二名和第三名各有几票？"
     },
     {
       "id": "distance.rescale",
       "lesson": "DISTANCE",
       "datasetId": "KNN_BEACONS",
       "kind": "KNN_SCALE",
-      "prompt": "调到 K=3、横轴 ×0.5。哪个变化解释了预测？",
+      "prompt": "调到 K = 3、横轴尺度 0.5。这两张记录为何给出不同预测？",
       "choices": [
         {
           "id": "metric",
-          "text": "A2、A3 的加权距离变短，进入前三"
+          "text": "A2 和 A3 按新尺度排进前三，替下了 B1 和 B2"
         },
         {
           "id": "labels",
-          "text": "B1、B2 的训练标签变成了 A"
+          "text": "原来的三颗邻居没有变，只是 A1 的一票变成了两票"
         }
       ],
       "correctChoice": "metric",
       "hints": [
-        "比较左右两图。横坐标乘以尺度后再计算距离。",
-        "查前三名，原先的 B1 和 B2 是否还在其中？"
+        "先核对名单，再怀疑票数。",
+        "看左图的连线，A2 和 A3 现在有没有连向十字？"
       ],
-      "explanation": "A1、A2、A3 成为最近三颗。尺度改变了距离排序，五颗信标的标签始终相同。"
+      "explanation": "横向差乘以 0.5 后，前三名成为 A1、A2、A3。每颗仍然只有一票，变的是投票名单。",
+      "success": "名单换了，计票规矩没换。",
+      "retry": "先看看这次有哪三颗信标投了票。"
     },
     {
       "id": "distance.new_query",
       "lesson": "DISTANCE",
       "datasetId": "KNN_BEACONS",
       "kind": "KNN_PREDICTION",
-      "prompt": "新查询点 (0, −0.85)，K=3。哪组邻居与预测相符？",
+      "prompt": "在新十字 (0, −0.85) 处取 K = 3。你会在空白处留下哪行判断？",
       "choices": [
         {
           "id": "B",
-          "text": "B2 最近，预测 B 类"
+          "text": "B2、A1、B1 入选，B 类两票"
         },
         {
           "id": "A",
-          "text": "B2、A1、A3 入选，预测 A 类"
+          "text": "B2、A1、A3 入选，A 类两票"
         }
       ],
       "correctChoice": "A",
       "hints": [
-        "先找最靠近新十字的信标，再找另外两个。",
-        "第二和第三近的邻居也各有一票。"
+        "查询点已经移到原点下方。别再从原点量距离。",
+        "A3 和 B1 到新十字的纵向差分别为 0.45 和 1.85。再算上横向差。"
       ],
-      "explanation": "B2 最近，但 A1 和 A3 各投一票，A 以二比一获胜。"
+      "explanation": "B2 这次最近。再往下读两行，是 A1 和 A3。A 类拿到两票，所以即便离得最近的是 B 类信标，交班结论仍写 A。",
+      "success": "空白处可以写 A。你核对了全部三张票。",
+      "retry": "B1 在十字上方很远。再查它能否赶在 A3 前面。"
     }
   ]
 }

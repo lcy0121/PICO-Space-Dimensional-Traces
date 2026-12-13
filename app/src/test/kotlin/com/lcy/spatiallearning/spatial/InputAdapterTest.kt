@@ -27,6 +27,22 @@ class InputAdapterTest {
         assertEquals(4,s.state.value.settings.audibleMusic)
     } }
 
+    @Test fun queuedVoiceChangesSurviveMuteAndRestoreWithoutChangingMusic()=runBlocking { fixture { s,a,d->
+        val play=a.submit(InputIntent.Configure(autoNarrate=true))
+        val quieter=List(5) { a.submit(InputIntent.Configure(voiceDelta=-1)) }
+        play.await()
+        quieter.forEach { it.await() }
+        assertEquals(Settings(voiceLevel=0,autoNarrate=true),s.state.value.settings)
+        a.submit(InputIntent.Configure(voiceDelta=1)).await()
+        a.submit(InputIntent.Configure(audio=false)).await()
+        assertEquals(0,s.state.value.settings.audibleVoice)
+        val saved=ProgressCodec(s.reducer).decode(d.read()!!) as DecodedProgress.Ready
+        assertEquals(Settings(audioEnabled=false,voiceLevel=1,autoNarrate=true),saved.progress.state.settings)
+        a.submit(InputIntent.Configure(audio=true)).await()
+        assertEquals(1,s.state.value.settings.audibleVoice)
+        assertEquals(1,s.state.value.settings.audibleMusic)
+    } }
+
     @Test fun nonQuestionPointTapInspectsWithoutSavingAndPreviewRejectsOldDragContext()=runBlocking { fixture { s,a,d->
         a.submit(InputIntent.Open(LessonId.PROJECTION)).await()
         val old=s.state.value;val bytes=d.read()

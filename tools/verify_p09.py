@@ -108,8 +108,8 @@ class ArchiveDriver:
         self.cli('files','push',str(path.resolve()),'/data/local/tmp/dt-p09-restore')
         self.shell('run-as',PACKAGE,'cp','/data/local/tmp/dt-p09-restore','files/'+name)
     def stop(self):self.cli('app','stop',PACKAGE);time.sleep(1)
-    def launch(self):
-        self.cli('app','launch',PACKAGE);self.expect('从这里开始')
+    def launch(self, marker='交班笔记'):
+        self.cli('app','launch',PACKAGE);self.expect(marker)
     def picture(self,name):
         time.sleep(3)
         self.cli('capture','screenshot','--spatial','--size','1920x1080','--out',str((self.out/(name+'.png')).resolve()),'--replace')
@@ -120,58 +120,58 @@ class ArchiveDriver:
             if self.surface is None:self.surface=current
             assert_surface(self.surface,current)
             self.records.append({'spatialSurface':name,**current,'baselinePixels':self.surface['pixels']})
-    def directory(self):self.click('档案目录');self.expect('阅读附注：留下空白')
+    def directory(self):self.click('档案目录');self.expect('阅读附注：原样本能省掉吗')
     def fragment(self,title):self.click('阅读附注：'+title);self.expect(title)
     def match(self,relations):
         for source,target in relations:
             self.click('档案记录：'+source,scroll=True);self.click(target,scroll=True)
-        self.click('检查对应',scroll=True);self.expect('对应成立，附注已收集。')
+        self.click('核对记录',scroll=True);self.expect('对应成立，附注已收集。')
 
-PROJECTION=[('二维坐标','保存平面内位置'),('中心与基','解释平面代表的三维位置'),('原始样本','对照省略的法向差异')]
-MAPPING=[('原坐标(x,y)','保持原空间位置'),('新增特征t(x²+y²)','决定映射高度'),('平面h','对应t(x²+y²)≥h的原空间区域')]
+PROJECTION=[('写下的两个数','记下平面内的落点'),('中心与两根单位轴','把落点放回三维空间'),('原样本','找出重构前后相差的那一段')]
+MAPPING=[('原来的 x 和 y','标出点在原图的位置'),('新添的 t(x² + y²)','记下点被抬到多高'),('选定的 h','划出哪些位置应判正类')]
 
 def course(d):
     # Directly enter mapping, keep all archive and mathematical work optional.
-    d.click('显式非线性特征映射  ·  开始探索');d.expect('1 / 7 · 开始观察')
+    d.click('特征映射  ·  接班核对');d.expect('1 / 7 · 一把直尺的极限')
     d.click('讲解与目录');d.expect('虚构档案 · 可选');d.click('关闭讲解')
     assert d.saved()['clues']=={} and all(not p['exercises'] for p in d.saved()['lessons'].values())
-    d.click('返回中枢',scroll='显式非线性特征映射');d.click('中枢档案');d.expect('已收集 0/2');d.picture('archive-directory')
-    d.fragment('留下空白');before=d.saved()
-    d.click('检查对应',scroll=True);d.expect('请先对应：');assert d.saved()==before
-    d.click('档案记录：二维坐标',scroll=True);d.click('对照省略的法向差异',scroll=True)
+    d.click('返回中枢',scroll='特征映射');d.click('中枢档案');d.expect('已收集 0/2');d.picture('archive-directory')
+    d.fragment('原样本能省掉吗');before=d.saved()
+    d.click('核对记录',scroll=True);d.expect('请先对应：');assert d.saved()==before
+    d.click('档案记录：写下的两个数',scroll=True);d.click('找出重构前后相差的那一段',scroll=True)
     # Complete a wrong answer before checking, so mismatch feedback has the actual row labels.
-    d.click('档案记录：中心与基',scroll=True);d.click('保存平面内位置',scroll=True)
-    d.click('档案记录：原始样本',scroll=True);d.click('解释平面代表的三维位置',scroll=True)
-    d.click('检查对应',scroll=True);d.expect('请重新比较：');assert d.saved()==before
-    d.click('提示关系',scroll=True);assert d.saved()==before
+    d.click('档案记录：中心与两根单位轴',scroll=True);d.click('记下平面内的落点',scroll=True)
+    d.click('档案记录：原样本',scroll=True);d.click('把落点放回三维空间',scroll=True)
+    d.click('核对记录',scroll=True);d.expect('请重新比较：');assert d.saved()==before
+    d.click('配对提示',scroll=True);assert d.saved()==before
     d.match(PROJECTION);first=d.saved();assert first['clues']=={'projection.annotation_01':False}
     assert first['lessons']==before['lessons']
     d.picture('projection-archive-collected')
-    d.click('重做对应');d.click('检查对应',scroll=True);assert d.saved()==first
-    d.directory();d.fragment('换一种写法');d.match(MAPPING)
+    d.click('重新配对');d.click('核对记录',scroll=True);assert d.saved()==first
+    d.directory();d.fragment('平面只调一次吗');d.match(MAPPING)
     assert d.saved()['clues']=={'projection.annotation_01':False,'mapping.annotation_01':False}
-    d.directory();d.click('阅读短结尾',scroll=True);d.expect('为何留下');d.picture('archive-ending')
+    d.directory();d.click('阅读短结尾',scroll=True);d.expect('留给下一班的空行');d.picture('archive-ending')
     d.click('关闭档案');d.absent('关闭档案')
     snapshot=d.saved();d.stop();d.launch();d.click('中枢档案');d.expect('已收集 2/2');assert d.saved()==snapshot
     d.absent('档案目录')
-    d.fragment('留下空白');d.expect('来源：匹配收集');d.click('关闭档案')
-    d.click('投影与PCA  ·  开始探索');d.click_after_transition('讲解与目录');d.click('6. 寻找方向',scroll='讲解正文');d.expect('6 / 10 · 寻找方向')
+    d.fragment('原样本能省掉吗');d.expect('来源：匹配收集');d.click('关闭档案')
+    d.click('投影与 PCA  ·  接班核对');d.click_after_transition('讲解与目录');d.click('6. 上一班选了哪一面',scroll='讲解正文');d.expect('6 / 10 · 上一班选了哪一面')
     d.click('实验控制');d.click('参数',role=None);d.click('重置实验',scroll='实验控制正文')
-    d.click('关闭控制');assert d.saved()['clues']==snapshot['clues'];d.click('返回中枢',scroll='投影与PCA')
+    d.click('关闭控制');assert d.saved()['clues']==snapshot['clues'];d.click('返回中枢',scroll='投影与 PCA')
     # Reverse collection order, using explicit viewing. Course scores remain independent.
-    d.stop();d.clear();d.launch();d.click('中枢档案');d.fragment('换一种写法')
+    d.stop();d.clear();d.launch();d.click('中枢档案');d.fragment('平面只调一次吗')
     d.click('直接查看',scroll=True);d.expect('来源：曾直接查看');assert d.saved()['clues']=={'mapping.annotation_01':True}
-    d.directory();d.fragment('留下空白');d.click('提示关系',scroll=True);d.click('直接查看',scroll=True)
-    d.expect('来源：曾直接查看');d.directory();d.click('阅读短结尾',scroll=True);d.expect('为何留下')
+    d.directory();d.fragment('原样本能省掉吗');d.click('配对提示',scroll=True);d.click('直接查看',scroll=True)
+    d.expect('来源：曾直接查看');d.directory();d.click('阅读短结尾',scroll=True);d.expect('留给下一班的空行')
     viewed=d.saved();assert all(not p['exercises'] for p in viewed['lessons'].values())
     assert viewed['clues']=={'mapping.annotation_01':True,'projection.annotation_01':True}
-    d.click('关闭档案');d.click('显式非线性特征映射  ·  开始探索');d.expect('1 / 7 · 开始观察')
+    d.click('关闭档案');d.click('特征映射  ·  接班核对');d.expect('1 / 7 · 一把直尺的极限')
     assert d.saved()['clues']==viewed['clues'];d.click('中枢档案');d.click('关闭档案');d.absent('关闭档案')
     # Opening a route does not collect and entering a new step closes the archive context.
-    d.click('讲解与目录');d.click('6. 回顾与自由探索',scroll='讲解正文');d.expect('6 / 7 · 回顾与自由探索')
-    d.click('中枢档案',scroll='显式非线性特征映射');d.expect('已收集 2/2');d.click('下一步',scroll='显式非线性特征映射');d.expect('7 / 7 · 可选记录附注');d.absent('关闭档案')
-    d.click('中枢档案',scroll='显式非线性特征映射');d.expect('换一种写法');d.picture('mapping-archive-direct-view')
-    d.click('关闭档案');d.click('返回中枢',scroll='显式非线性特征映射')
+    d.click('讲解与目录');d.click('6. 留下一条选法',scroll='讲解正文');d.expect('6 / 7 · 留下一条选法')
+    d.click('中枢档案',scroll='特征映射');d.expect('已收集 2/2');d.click('下一步',scroll='特征映射');d.expect('7 / 7 · 翻到映射的背面');d.absent('关闭档案')
+    d.click('中枢档案',scroll='特征映射');d.expect('平面只调一次吗');d.picture('mapping-archive-direct-view')
+    d.click('关闭档案');d.click('返回中枢',scroll='特征映射')
     protected_exit(d)
 
 
@@ -179,35 +179,35 @@ def protected_exit(d):
     # Future save remains byte-identical when leaving the app.
     d.stop();d.clear();future=b'{"schemaVersion":99,"sentinel":"p09-exit"}'
     path=d.out/'future-probe.json';path.write_bytes(future);d.install_file('progress.json',path)
-    d.launch();d.expect('存档版本 99 无法读取');d.click('退出应用',scroll='从这里开始');d.expect('已保留原始存档');d.click('离开学习空间',scroll='离开学习空间')
+    d.launch();d.expect('存档版本 99 无法读取');d.click('退出应用',scroll='交班笔记');d.expect('已保留原始存档');d.click('离开学习空间',scroll='离开学习空间')
     assert d.read('progress.json')==future
     d.records.append({'protectedVersionExit':True,'exactBytesUnchanged':True})
 
 def learning_only_course(d):
     for title,steps in [
-        ('显式非线性特征映射',['开始观察','改变特征表示','寻找分隔平面','边界上的样本','换一组数据','回顾与自由探索']),
-        ('投影与PCA',['开始观察','同一个落点','中心与平面','记录与重构','保留与丢失','寻找方向','换一组数据','回顾与自由探索'])]:
-        d.click(title+'  ·  开始探索')
+        ('特征映射',['一把直尺的极限','第三个数从哪来','让两圈错开','压在线上那一点','旧刻度失效了','留下一条选法']),
+        ('投影与 PCA',['清点来访的样本','一处，两份记录','先对准原点','能补回那一格吗','差的一格要入账','上一班选了哪一面','沿用昨天的星号','给星号补个条件'])]:
+        d.click(title+'  ·  接班核对')
         for i,step in enumerate(steps):
-            d.expect(f'{i+1} / '+('7' if title.startswith('显式') else '10')+' · '+step)
+            d.expect(f'{i+1} / '+('7' if title=='特征映射' else '10')+' · '+step)
             if i<len(steps)-1:d.click('下一步')
         d.click('讲解与目录');d.expect('虚构档案 · 可选');d.click('关闭讲解')
         state=d.saved();assert state['clues']=={} and all(not p['exercises'] for p in state['lessons'].values())
-        d.picture('mapping-learning-only' if title.startswith('显式') else 'projection-learning-only')
-        if title.startswith('显式'):
+        d.picture('mapping-learning-only' if title=='特征映射' else 'projection-learning-only')
+        if title=='特征映射':
             d.click('中枢档案',scroll=title);d.expect('已收集 0/2')
-            d.click('下一步',scroll=title);d.expect('7 / 7 · 可选记录附注');d.absent('关闭档案')
-            d.click('中枢档案',scroll=title);d.expect('换一种写法');d.click('关闭档案')
+            d.click('下一步',scroll=title);d.expect('7 / 7 · 翻到映射的背面');d.absent('关闭档案')
+            d.click('中枢档案',scroll=title);d.expect('平面只调一次吗');d.click('关闭档案')
             assert d.saved()['clues']=={}
         d.click('返回中枢',scroll=title)
     d.records.append({'bothTopicsLearningWithoutCluesOrAnswers':True})
 
 def visual_course(d):
     d.click('中枢档案');d.expect('已收集 0/2');d.picture('archive-directory')
-    d.fragment('留下空白');d.picture('archive-matching');d.click('提示关系',scroll=True);d.click('提示关系',scroll=True);d.picture('archive-two-hints')
+    d.fragment('原样本能省掉吗');d.picture('archive-matching');d.click('配对提示',scroll=True);d.click('配对提示',scroll=True);d.picture('archive-two-hints')
     d.click('直接查看',scroll=True);d.expect('来源：曾直接查看');d.picture('archive-fragment')
-    d.directory();d.fragment('换一种写法');d.click('直接查看',scroll=True);d.expect('来源：曾直接查看')
-    d.directory();d.click('阅读短结尾',scroll=True);d.expect('为何留下');d.picture('archive-ending')
+    d.directory();d.fragment('平面只调一次吗');d.click('直接查看',scroll=True);d.expect('来源：曾直接查看')
+    d.directory();d.click('阅读短结尾',scroll=True);d.expect('留给下一班的空行');d.picture('archive-ending')
     assert d.saved()['clues']=={'projection.annotation_01':True,'mapping.annotation_01':True}
     assert all(not p['exercises'] for p in d.saved()['lessons'].values())
     d.click('关闭档案');d.absent('关闭档案')

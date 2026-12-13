@@ -16,7 +16,8 @@ sealed interface InputIntent {
     data class Nudge(val control: Control,val delta: Double,val context: InputContext): InputIntent
     data class Act(val action: LearningAction,val context: InputContext?=null): InputIntent
     data class Configure(val audio: Boolean?=null,val reducedMotion: Boolean?=null, val music: Boolean?=null,
-                         val musicDelta: Int=0, val cueDelta: Int=0): InputIntent
+                         val musicDelta: Int=0, val cueDelta: Int=0, val voiceDelta: Int=0,
+                         val autoNarrate: Boolean?=null): InputIntent
     data class ToggleSample(val index: Int,val context: InputContext): InputIntent
     data class Mode(val mode: ManipulationMode,val context: InputContext): InputIntent
     data class Drag(val dx: Double,val dy: Double,val mode: ManipulationMode,val context: InputContext): InputIntent
@@ -117,6 +118,8 @@ class InputAdapter(private val service: LearningService, scope: CoroutineScope) 
                     audioEnabled=intent.audio ?: mix.audioEnabled,
                     reducedMotion=intent.reducedMotion ?: mix.reducedMotion,
                     musicEnabled=intent.music ?: mix.musicEnabled,
+                    autoNarrate=intent.autoNarrate ?: mix.autoNarrate,
+                    voiceLevel=(mix.voiceLevel + intent.voiceDelta.coerceIn(-1,1)).coerceIn(0,4),
                     musicLevel=(mix.musicLevel + intent.musicDelta.coerceIn(-1,1)).coerceIn(0,4),
                     cueLevel=(mix.cueLevel + intent.cueDelta.coerceIn(-1,1)).coerceIn(0,4)))
             }

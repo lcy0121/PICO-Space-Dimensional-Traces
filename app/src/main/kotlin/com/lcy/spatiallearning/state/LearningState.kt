@@ -10,8 +10,10 @@ data class MappingInspection(val sample: Int=0)
 data class DistanceInspection(val sample: Int=0, val revealed: Boolean=false)
 data class ArchiveInspection(val clueId: String?=null,val matches: Map<String,String> = emptyMap(),val hintsUsed: Int=0,val result: ArchiveMatchResult?=null,val showEnding: Boolean=false,val review: Boolean=false)
 data class Settings(val audioEnabled: Boolean=true,val reducedMotion: Boolean=true,
-    val musicLevel: Int=1, val cueLevel: Int=2, val musicEnabled: Boolean=true) {
-    init { require(musicLevel in 0..4 && cueLevel in 0..4) }
+    val musicLevel: Int=1, val cueLevel: Int=2, val musicEnabled: Boolean=true,
+    val voiceLevel: Int=3, val autoNarrate: Boolean=false) {
+    init { require(musicLevel in 0..4 && cueLevel in 0..4 && voiceLevel in 0..4) }
+    val audibleVoice get() = if (audioEnabled) voiceLevel else 0
     val audibleMusic get() = if (audioEnabled && musicEnabled) musicLevel else 0
     val audibleCue get() = if (audioEnabled) cueLevel else 0
 }

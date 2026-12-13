@@ -74,35 +74,53 @@ def offline_course(d):
     expect_players(d,pid,1)
     verify_art(d, pid)
     d.picture('hub')
-    d.click_after_transition('投影与PCA  ·  开始探索')
-    d.expect('1 / 10 · 开始观察')
+    d.click_after_transition('投影与 PCA  ·  接班核对')
+    d.expect('1 / 10 · 清点来访的样本')
     d.picture('projection')
-    d.click('讲解与目录')
-    d.expect('关闭讲解')
-    assert not any('朗读' in n for n in d.names())
+    d.click('播放讲解')
+    expect_players(d,pid,2)
+    d.expect('暂停讲解')
+    d.click('暂停讲解')
     expect_players(d,pid,1)
-    d.click_after_transition('2. 同一个落点')
-    d.expect('2 / 10 · 同一个落点')
+    log=d.shell('logcat','-d','--pid',pid,'-s','P10Audio:I').stdout
+    (d.out/'mix.txt').write_text(log)
+    targets=re.findall(r'music target=([0-9.]+)',log)
+    assert targets[-2:]==['0.07','0.25'],targets
+    d.click('讲解与目录')
+    d.click_after_transition('继续播放')
+    expect_players(d,pid,2)
+    d.click('从头播放')
+    expect_players(d,pid,2)
+    d.click('停止讲解')
+    expect_players(d,pid,1)
+    d.click('播放本步')
+    expect_players(d,pid,2)
+    d.click('2. 一处，两份记录',scroll='讲解正文')
+    d.expect('2 / 10 · 一处，两份记录')
     expect_players(d,pid,1)
     d.click('设置')
     assert d.saved()['settings']['reducedMotion']
     d.expect('背景音乐开关')
     d.picture('music-settings')
     assert d.saved()['settings']['musicEnabled'] is True
-    d.click('调高音乐')
-    assert d.saved()['settings']['levels']==[2,2]
+    assert not d.saved()['settings']['autoNarrate']
+    d.click('调低讲解',scroll='设置正文')
+    assert d.saved()['settings']['levels']==[1,2,2]
+    d.click('调高讲解',scroll='设置正文')
+    d.click('调高音乐',scroll='设置正文')
+    assert d.saved()['settings']['levels']==[2,2,3]
     d.click('背景音乐开关',role=None)
     expect_players(d,pid,0)
     assert d.saved()['settings']['musicEnabled'] is False
-    assert d.saved()['settings']['levels']==[2,2]
-    d.click('调低反馈音')
-    assert d.saved()['settings']['levels']==[2,1]
+    assert d.saved()['settings']['levels']==[2,2,3]
+    d.click('调低反馈音',scroll='设置正文')
+    assert d.saved()['settings']['levels']==[2,1,3]
     d.stop()
     d.launch()
     pid=d.shell('pidof',PACKAGE).stdout.strip()
     expect_players(d,pid,0)
-    d.click_after_transition('继续上次探索')
-    d.expect('2 / 10 · 同一个落点')
+    d.click_after_transition('回到上次记录')
+    d.expect('2 / 10 · 一处，两份记录')
     d.click('设置')
     d.expect('音乐  50%')
     d.expect('反馈音  25%')
@@ -115,12 +133,15 @@ def offline_course(d):
     assert d.saved()['settings']['levels'][0]==0
     d.click('调高音乐')
     expect_players(d,pid,1)
-    d.click('声音开关',role=None)
+    d.click('自动讲解开关',role=None,scroll='设置正文')
+    assert d.saved()['settings']['autoNarrate']
+    d.click('声音开关',role=None,scroll='设置正文')
     assert d.saved()['settings']['audioEnabled'] is False
     expect_players(d,pid,0)
     d.click('关闭设置')
     d.click('讲解与目录')
-    d.expect('沿垂直于平面的方向投影')
+    d.expect('讲解静音')
+    d.expect('每个样本都沿着垂直于平面的方向投过去')
     d.picture('silent-explanation')
     d.click('关闭讲解')
     d.click('设置')
@@ -134,11 +155,17 @@ def offline_course(d):
     d.cli('app','launch',PACKAGE)
     pid=d.shell('pidof',PACKAGE).stdout.strip()
     expect_players(d,pid,1)
-    if any('返回中枢' in name for name in d.names()): d.click('返回中枢',scroll='投影与PCA')
-    d.expect('从这里开始')
-    d.click_after_transition('显式非线性特征映射  ·  开始探索')
-    d.click('讲解与目录'); d.click('3. 寻找分隔平面',scroll='讲解正文')
-    d.expect('3 / 7 · 寻找分隔平面')
+    if any('返回中枢' in name for name in d.names()): d.click('返回中枢',scroll='投影与 PCA')
+    d.expect('交班笔记')
+    d.click_after_transition('特征映射  ·  接班核对')
+    expect_players(d,pid,2)
+    d.expect('暂停讲解')
+    d.click('讲解与目录')
+    d.click('3. 让两圈错开',scroll='讲解正文')
+    d.expect('3 / 7 · 让两圈错开')
+    expect_players(d,pid,2)
+    d.click('暂停讲解')
+    expect_players(d,pid,1)
     d.click('实验控制')
     d.click('对照',role=None)
     d.click('t=1.000',scroll='实验控制正文')
@@ -149,8 +176,8 @@ def offline_course(d):
     d.expect('预测正类 4 / 负类 4 · 符合目标 8/8')
     d.click('关闭控制')
     d.picture('mapping')
-    d.click('返回中枢',scroll='显式非线性特征映射')
-    d.expect('继续上次探索')
+    d.click('返回中枢',scroll='特征映射')
+    d.expect('回到上次记录')
     d.picture('returning-hub')
     d.click('设置与进度')
     d.expect('关闭设置')
@@ -159,9 +186,53 @@ def offline_course(d):
     expect_players(d,pid,0)
 
 
+def check_narration(d):
+    """Exercise each real step transition. A stopped music track or stale speech fails the sweep."""
+    lessons=json.loads(Path('app/src/main/assets/content/lessons.json').read_text())['lessons']
+    pid=d.shell('pidof',PACKAGE).stdout.strip()
+    d.click_after_transition('设置与进度')
+    d.click('自动讲解开关',role=None,scroll='设置正文')
+    assert d.saved()['settings']['autoNarrate']
+    d.click('关闭设置')
+    for lesson in lessons:
+        d.click_after_transition(lesson['title']+'  ·  接班核对')
+        for i,step in enumerate(lesson['steps']):
+            if i:
+                d.click_after_transition('下一步')
+            d.expect(step['title'])
+            d.expect('暂停讲解')
+            expect_players(d,pid,2)
+            log=d.shell('logcat','-d','--pid',pid,'-s','P10Audio:I').stdout
+            voices=re.findall(r'playing ([a-z]+[.][a-z_]+) gain=0.75',log)
+            assert voices[-1:]==[step['id']],(step['id'],voices)
+            d.records.append({'nowPlaying':step['id']})
+            if step['id']=='projection.entry':
+                # Let one take finish naturally. Music should remain up without restarting.
+                for _ in range(40):
+                    if '播放讲解' in d.names():
+                        break
+                    time.sleep(.5)
+                d.expect('播放讲解')
+                expect_players(d,pid,1)
+                finished=d.shell('logcat','-d','--pid',pid,'-s','P10Audio:I').stdout
+                assert 'music target=0.25' in finished and finished.count('playing station ')==1
+        d.click_after_transition('返回中枢')
+        d.expect('交班笔记')
+        expect_players(d,pid,1)
+    log=d.shell('logcat','-d','--pid',pid,'-s','P10Audio:I').stdout
+    (d.out/'voices.txt').write_text(log)
+    assert 'Cannot play' not in log and 'Cannot open' not in log
+    assert log.count('playing station ')==1, 'Music restarted between lessons'
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--device',required=True)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--all-steps',action='store_true',help='Check every automatic voice clip on a debug build')
     args=parser.parse_args()
-    run_emulator_course(SpatialDriver(args.device,args.out),'p10-observatory-audio',walkthrough)
+    driver=SpatialDriver(args.device,args.out)
+    if args.all_steps:
+        run_emulator_course(driver,'p14-narration',check_narration)
+    else:
+        run_emulator_course(driver,'p10-observatory-audio',walkthrough)

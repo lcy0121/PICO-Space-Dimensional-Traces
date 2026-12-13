@@ -53,7 +53,13 @@ internal class CoordinateCursor(private val mount: Entity) {
         bottomIndex=mark(mount,index,0f,ruleEdge,.009f,.031f)
     }
 
+    private var lastX = Float.NaN
+    private var lastY = Float.NaN
+
     fun place(x: Float,y: Float) {
+        if (x == lastX && y == lastY) return
+        lastX = x
+        lastY = y
         // End each guide just before the selected marker so its centre remains visible.
         target.transform().setPosition(Vector3(x,y,.050f))
         val width=x-ruleEdge-.070f

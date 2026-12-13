@@ -4,6 +4,13 @@ import com.lcy.spatiallearning.content.*
 import com.lcy.spatiallearning.core.lesson.*
 import com.lcy.spatiallearning.core.math.*
 
+internal val ExerciseKind.requiredNeighbors: KnnSettings?
+    get() = when (this) {
+        ExerciseKind.KNN_VOTE -> KnnSettings(3, 1.0)
+        ExerciseKind.KNN_SCALE -> KnnSettings(3, .5)
+        else -> null
+    }
+
 /** One domain state for all future views. Observation never enters experiment parameters or grading. */
 class LearningReducer(val catalog: ContentCatalog) {
     fun initial(): LearningState = LearningState(lessons=immutable(catalog.lessons.filterValues { it.available }.mapValues { (_,l)->
@@ -130,8 +137,8 @@ class LearningReducer(val catalog: ContentCatalog) {
             val result = classifyNeighbors(d.beacons(),step.query!!,p.knn)
             val matches = when(e.kind) {
                 ExerciseKind.KNN_PREDICTION -> answer == result.prediction
-                ExerciseKind.KNN_VOTE -> p.knn == KnnSettings(3,1.0) && result.votesB == 2 && answer == e.correctChoice
-                ExerciseKind.KNN_SCALE -> p.knn == KnnSettings(3,.5) && result.votesA == 3 && answer == e.correctChoice
+                ExerciseKind.KNN_VOTE -> p.knn == e.kind.requiredNeighbors && result.votesB == 2 && answer == e.correctChoice
+                ExerciseKind.KNN_SCALE -> p.knn == e.kind.requiredNeighbors && result.votesA == 3 && answer == e.correctChoice
                 else -> false
             }
             return if(matches) AssessmentResult.Correct else AssessmentResult.TryAgain(Feedback.PREDICTION_MISMATCH)

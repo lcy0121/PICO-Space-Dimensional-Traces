@@ -1,9 +1,13 @@
-维迹 / Dimensional Traces · 离线资源与许可（2026-12-12）
+维迹 / Dimensional Traces · 离线资源与许可（2026-12-13）
 
 原创内容按项目 MIT 分发，全文见 project-license.txt。
 content/：四份原创 JSON，含三课讲解、七组枚举数据、练习、档案与结尾。
 models/：十一份原创 GLB，几何、材质和嵌入贴图取自项目 art/p10/ 的 Blender 5.3.0 源。
 audio/：station.m4a 为原创器乐曲《静轨》，由项目离线合成，FFmpeg 编码 AAC。
+三课 23 段讲解为 AI 合成男声，使用原创课文与 Qwen3-TTS 的 Dylan 预设，按步骤 ID 保存。
+开发机使用 MLX Audio 与 Qwen3-TTS-12Hz-1.7B-CustomVoice 的 4 位量化版（Apache-2.0）。应用仅含 AAC 成品。
+https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
+https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit
 signal、signal_confirm、signal_review 为 Earshot 1.0.0 在开发机渲染的提示音（tick/key、success/rise、error/knock；seed 7）。
 https://github.com/Leonxlnx/earshot/tree/7a7f7c5c70d4a763a1eca4b3666af7c77e313f97
 工具 MIT，作者允许渲染者自由使用成品。

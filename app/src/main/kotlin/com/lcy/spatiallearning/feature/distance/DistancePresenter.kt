@@ -24,10 +24,15 @@ data class DistanceFrame(val beacons: List<Beacon>, val query: Vec2, val setting
     fun boardPoint(p: Vec2) = Vec2(p.x * .30, p.y * .30)
 }
 
-fun distanceFrame(data: Dataset, step: Step, parameters: Parameters, inspection: DistanceInspection,
-                  blindPrediction: Boolean): DistanceFrame {
-    val beacons = data.beacons()
-    val query = requireNotNull(step.query)
-    return DistanceFrame(beacons,query,parameters.knn,classifyNeighbors(beacons,query,parameters.knn),
-        inspection.sample.coerceIn(beacons.indices),!blindPrediction || inspection.revealed)
+internal data class Contour(val center: Vec2, val radius: Double, val xScale: Double)
+internal val DistanceFrame.contour: Contour?
+    get() = if (revealed && result.radius > 0) Contour(query, result.radius, settings.xScale) else null
+
+internal class DistanceRanking(val data: Dataset, val query: Vec2, val settings: KnnSettings) {
+    private val beacons = data.beacons()
+    val result = classifyNeighbors(beacons, query, settings)
+
+    fun frame(inspection: DistanceInspection, blindPrediction: Boolean) =
+        DistanceFrame(beacons, query, settings, result, inspection.sample.coerceIn(beacons.indices),
+            !blindPrediction || inspection.revealed)
 }

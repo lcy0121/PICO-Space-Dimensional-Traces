@@ -44,15 +44,18 @@ private fun HubPanel(view: LearningView) {
     val nav=LocalSpatialNavigator.current
     val scope=rememberCoroutineScope()
     var confirmExit by remember { mutableStateOf(false) }
-    val prompt=exitPrompt(view.storage,view.inputStatus.pending)
     if(confirmExit) {
+        val notice = view.rememberSaveNotice()
+        val prompt = exitPrompt(view.storage, notice.saving)
         Panel(Modifier.width(700.dp).height(600.dp)) {
             Heading("离开学习空间？")
             Body(prompt.message)
-            StorageNotice(view)
+            StorageNotice(view, notice)
             Action("继续留在这里") { confirmExit=false }
             Action("离开学习空间",prompt.enabled) {
                 scope.launch {
+                    // A newly queued write may precede the next Compose update.
+                    if (view.input.status.value.pending != 0) return@launch
                     nav.closeWindowContainer(LearningWindows.ARCHIVE,LearningWindows.TAG)
                     nav.closeWindowContainer(LearningWindows.SETTINGS,LearningWindows.TAG)
                     nav.closeStage()
@@ -62,20 +65,28 @@ private fun HubPanel(view: LearningView) {
         return
     }
     Panel(Modifier.width(700.dp).height(680.dp),footer={
-        Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            Action("中枢档案",view.enabled,icon=R.drawable.ic_archive) {
-                view.act(com.lcy.spatiallearning.state.LearningAction.OpenArchiveClue())
-                LearningWindows.open(nav,LearningWindows.ARCHIVE)
+        // Keep the archive hint beside its controls, outside the three equal course keys.
+        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(20.dp),
+            verticalAlignment=androidx.compose.ui.Alignment.CenterVertically) {
+            Column(verticalArrangement=Arrangement.spacedBy(10.dp)) {
+                Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                    Action("中枢档案",view.enabled,icon=R.drawable.ic_archive) {
+                        view.act(com.lcy.spatiallearning.state.LearningAction.OpenArchiveClue())
+                        LearningWindows.open(nav,LearningWindows.ARCHIVE)
+                    }
+                    if(view.state.lastLesson!=null) {
+                        Action("回到上次记录",view.enabled) { view.send(InputIntent.Resume) }
+                    }
+                }
+                Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+                    Action("设置与进度") { LearningWindows.open(nav,LearningWindows.SETTINGS) }
+                    Action("退出应用") { confirmExit=true }
+                }
             }
-            if(view.state.lastLesson!=null) {
-                Action("继续上次探索",view.enabled) { view.send(InputIntent.Resume) }
+            Column(Modifier.weight(1f)) {
+                if (view.rememberSaveNotice().saving) Caption("正在保存…")
+                else if (view.state.clues.isEmpty()) Caption("前一班的两处批注，等你核对。")
             }
-        }
-        Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
-            Action("设置与进度") { LearningWindows.open(nav,LearningWindows.SETTINGS) }
-            Action("退出应用") { confirmExit=true }
-            // Saving must not push the third course to another page.
-            if (view.inputStatus.pending > 0) Caption("正在保存…")
         }
     }) {
         HubMasthead()
@@ -83,15 +94,15 @@ private fun HubPanel(view: LearningView) {
         for(id in LessonId.entries) {
             val lesson=view.service.reducer.catalog.lessons.getValue(id)
             val progress=view.state.lessons.getValue(id)
-            val (question,icon)=when(id) {
-                LessonId.PROJECTION -> "压成二维时，保留了什么，又丢失了什么？" to R.drawable.ic_projection
-                LessonId.MAPPING -> "换一种表示，为什么更容易分开？" to R.drawable.ic_mapping
-                LessonId.DISTANCE -> "同一个信标，为什么会得到两种预测？" to R.drawable.ic_distance
+            val icon=when(id) {
+                LessonId.PROJECTION -> R.drawable.ic_projection
+                LessonId.MAPPING -> R.drawable.ic_mapping
+                LessonId.DISTANCE -> R.drawable.ic_distance
             }
             CourseKey(
                 lesson=id, visited=progress.visited.size, steps=lesson.steps.size,
-                title=lesson.title, action=if (progress.visited.isEmpty()) "开始探索" else "继续探索",
-                question=question, icon=icon,
+                title=lesson.title, action=if (progress.visited.isEmpty()) "接班核对" else "继续核对",
+                question=lesson.question, icon=icon,
                 enabled=view.enabled
             ) { view.send(InputIntent.Open(id)) }
         }
