@@ -153,7 +153,7 @@ HubScene 承载中枢与摘要，PanelPages 据实测行高分页，滚动停稳
 
 SDK 6.2.8 按宿主根 x/y 线性换算边界。正式场景用公开 scale3D(20)×0.05，保持世界坐标、内容尺寸和相机。[早期10×0.1原图、CLI 限制与修正](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/e0ba7fba65dc3c8f797204c837ebb0673418be55/technology_stack.md#L224-L232)
 
-`tools/spatial_contract.py` 用官方 inventory、contract init 刷新并补两个计算 ID 家族。静态9项（7直接＋2契约）、0排除。`verify_a00_t05.py` 逐实例验投影8→4→8、映射8、KNN五信标和临时原型32→128→32的公开属性与动作。query 上限100，大池用有界公开 snapshot。P13 各档保留原始 ROM 树、规范化树与实查数，结束恢复正式包。头显与屏幕阅读器归 P14。
+`tools/spatial_contract.py` 用官方 inventory、contract init 刷新并补两个计算 ID 家族。静态9项（7直接＋2契约）、0排除。`verify_a00_t05.py` 逐实例验投影8→4→8、映射8、KNN五信标和临时原型32→128→32的公开属性与动作。query 上限100，大池用有界公开 snapshot。P13 各档保留原始 ROM 树、规范化树与实查数，结束恢复正式包。公开节点检查不覆盖头显屏幕阅读器的实际体验。
 
 ### 6.10 P12 距离与 KNN
 
@@ -171,11 +171,11 @@ SDK 6.2.8 按宿主根 x/y 线性换算边界。正式场景用公开 scale3D(20
 
 ## 7. 原生能力与验证边界
 
-模拟器已验证Stage／Full Space、原生几何和材质、透明面、暖点光、SpatialUI、Tap／Drag、精确控件及公共无障碍动作。团队已在 PICO Space Pro（B3110／swan，PICO OS 6.4.0，Android 16 API 36）初试。输入细项、坐姿佩戴、深度／暗部／字号与 GPU 帧时间仍待 P14 复核。体积光、雾散射、反射未验证。匹配6.2的知识目录见第4节，手势为 `documentation/spatial-sdk_interaction_spatial-gesture.md`，灯光为 `api-reference/com.pico.spatial.core.ecs.md`。[Welcome Space参考](https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-WelcomeSpace) · [Emulator指南](https://developer.picoxr.com/document/pico-cli/emulator-guide/)
+模拟器已验证Stage／Full Space、原生几何和材质、透明面、暖点光、SpatialUI、Tap／Drag、精确控件及公共无障碍动作。团队已在 PICO Space Pro（B3110／swan，PICO OS 6.4.0，Android 16 API 36）初试。初试反馈核心逻辑正常、机身发热，现场 APK 与提交未确认。90 Hz 为系统报告的显示刷新率，未测得应用帧时间。体积光、雾散射、反射未验证。匹配6.2的知识目录见第4节，手势为 `documentation/spatial-sdk_interaction_spatial-gesture.md`，灯光为 `api-reference/com.pico.spatial.core.ecs.md`。[Welcome Space参考](https://github.com/Pico-Developer/PICO-Spatial-SDK-Sample-WelcomeSpace) · [Emulator指南](https://developer.picoxr.com/document/pico-cli/emulator-guide/)
 
 解绑材质复用前以toGlobal持有，owner销毁后close。P07的2→1→8→1高亮曾触发closed UnlitMaterial，修复后复验。P08用InitializationCleanup清理未绑定资源，协议测试与原生内存测量分列。池与静态网格均分批构造。
 
-上海真机初试已完成。再次调试时记录所用 APK、安装与日志权限及采样条件，单独验证改版。[初试与新版验证](history.md#p14-真机初试与视听改版) · [现场执行单](history.md#p14-真机现场执行单)
+用户已认可 P14 协作版在模拟器中的文案、男声和配乐。本轮不再安排头显复测。新版在头显上的听感、输入、坐姿佩戴、深度／暗部／字号、屏幕阅读器及性能均无复测结论。[范围调整](history.md#p14-真机工作收尾与第二轮试用) · [初试与新版验证](history.md#p14-真机初试与视听改版) · [现场执行单](history.md#p14-真机现场执行单)
 
 ## 8. 可复现验证与交付
 
@@ -183,7 +183,7 @@ RC3 和同伴稿 `a623185` 写 schema 4，配乐初版写 5，协作版 `142be30
 
 按 core／app／Python 计，P14 协作版通过 61／157／53 项，RC3 为 60／137／48（app 为每变体数量），P11 当时为 57／133／46。Python 含备份失败恢复与原型三组点池。P05 存储、P07／P08 层级探针及产品回归见[入口](README.md)和[历史](history.md)。
 
-P09 起开发包回归按用例备份、还原进度、Wi-Fi 与正常启动，备份失败保原件。P15／P16 用空白 AVD 验签名包首装、续学、升级保档与网络还原。同 PID 长测 P13 为58轮／1,808.39秒，RC3 为70轮／1,808.392秒。头显和屏幕阅读器归 P14。
+P09 起开发包回归按用例备份、还原进度、Wi-Fi 与正常启动，备份失败保原件。P15／P16 用空白 AVD 验签名包首装、续学、升级保档与网络还原。同 PID 长测 P13 为58轮／1,808.39秒，RC3 为70轮／1,808.392秒。头显验证范围见第7节。
 
 发布留 APK 与 Commit ID，核权限、依赖、原生库和素材许可。Python 仅留仓库。告知见 THIRD_PARTY_NOTICES，Git 授权见 AGENTS。
 
@@ -210,7 +210,7 @@ shasum -a 256 "$RC"
 - **版本与投稿。** 12 月 6 日核实中国区 Vibe Lab 上架 `0.1.1-rc3`，构建提交见上节。平台从锁定源码构建并签名，本地试用包由团队另行签名。[上架核验](history.md#12-06--rc3-上架与赛事官网确认) · [本地 RC3 验证](history.md#p16-t01-jdk-17-与-rc3) · [Y 系列 7 图](art/p16/selected/Y_station/) · [投稿文案](art/p16/submission_copy_draft.md)
 - **定位与复验。** [课程数据](app/src/main/assets/content/)存步骤、样本和选项，[core](core/src/main/kotlin/com/lcy/spatiallearning/core/)管数学／判题，[app](app/src/main/kotlin/com/lcy/spatiallearning/)管窗口／渲染／输入。修订后从中枢复验对应课、截图与入选图。
 - **存档。** [ProgressRepository](app/src/main/kotlin/com/lcy/spatiallearning/data/ProgressRepository.kt) 管读写，[ProgressCodec](app/src/main/kotlin/com/lcy/spatiallearning/data/ProgressCodec.kt) 管编码与 v1–v5 到 schema 6 的迁移。保原档重试、未知版退出。RC2→RC3 已验同包名同证书覆盖、题目进度、KNN 参数和最近一步。
-- **交付。** 构建与单测见 [README](README.md#开发版构建与运行)，签名与验包见上节。P14 初试后待复验新音频、佩戴、阅读、输入、性能与二轮反馈。P16 锁版时核对最终包、构建提交、展示素材及两处提交记录。[计划](plan.md) · [许可](THIRD_PARTY_NOTICES.md)
+- **交付。** 构建与单测见 [README](README.md#开发版构建与运行)，签名与验包见上节。P14 真机工作已结束，第二轮试用正在进行，反馈按实际版本和环境单列。P16 锁版时核对最终包、构建提交、展示素材及两处提交记录。[计划](plan.md) · [许可](THIRD_PARTY_NOTICES.md)
 
 **复跑签名 RC3。** 在 `88959b8` 的完整源码副本中运行以下命令。该版脚本匹配「开始探索」，P14 已改为「接班核对」，RC3 产品提交尚无此脚本。准备同摘要 APK 和空白专用模拟器，替换路径、设备 ID 和 AVD 名，每轮用新报告目录。脚本核 AVD、未安装状态与 base.apk 摘要，经公开界面操作，结束恢复网络并卸载。
 
@@ -224,4 +224,4 @@ python3 tools/verify_p16_device.py --device "$DEVICE_ID" --avd "$AVD_NAME" --apk
 python3 tools/verify_p16_device.py --device "$DEVICE_ID" --avd "$AVD_NAME" --apk "$RC" --sha256 "$RC_SHA" --case soak --out app/build/reports/p16-repeat/soak
 ```
 
-`flow` 核三课、13题、正常退出与冷启恢复。`soak` 同进程往返三课至少30分钟，每轮切步、开数据窗、记 PSS，最后冷启核进度。各留 `verification.json`、产品 PID 日志与 ANR 基线，长测另留 `samples.jsonl`。模拟器与 P14 头显帧时间分记。
+`flow` 核三课、13题、正常退出与冷启恢复。`soak` 同进程往返三课至少30分钟，每轮切步、开数据窗、记 PSS，最后冷启核进度。各留 `verification.json`、产品 PID 日志与 ANR 基线，长测另留 `samples.jsonl`。这些模拟器数据不能用于推算头显帧时间。

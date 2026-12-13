@@ -53,7 +53,9 @@ RC1–RC3 同用本地试用证书。已有 RC2 时用 `pico-cli app install "$R
 
 投影、映射已完成首轮试用。RC3 在断网模拟器同档走完 23 步、通过 13 题，正常退出再冷启可读回成绩、续到 KNN 回顾。独立长测 30 分 8 秒、70 轮，未见崩溃或无响应。[实测](history.md#p16-t01-rc3-全流程与长测)
 
-PCA 分类反例延期。团队反馈头显初试核心逻辑正常，所测包待确认。P14 已在模拟器[逐步验播](history.md#p14-三课离线男声讲解)，听感、视距、舒适度、屏幕阅读器和帧时间待真机复核。[正文原像素局部](media/a07-projection-reading.png) · [早期中枢](media/p12-three-topics.png) · [早期 KNN](media/p12-knn-scale.png) · [美术与仪器](media/)
+PCA 分类反例延期。团队在 PICO Space Pro 初试时未发现核心逻辑问题，现场版本未留完整记录。改版后的 23 段讲解已在模拟器[逐步验播](history.md#p14-三课离线男声讲解)。新版未在头显复测，实际听感、视距、佩戴舒适度、输入、屏幕阅读器和帧时间缺少实测结论。[第二轮试用进行中](history.md#p14-真机工作收尾与第二轮试用)。
+
+[正文原像素局部](media/a07-projection-reading.png) · [早期中枢](media/p12-three-topics.png) · [早期 KNN](media/p12-knn-scale.png) · [美术与仪器](media/)
 
 ## 开发版构建与运行
 
