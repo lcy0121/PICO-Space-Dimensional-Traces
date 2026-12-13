@@ -1,6 +1,6 @@
 # 技术栈与开发工具
 
-2026-12-06。namespace／applicationId 均为 `com.lcy.spatiallearning`。 [设计](design.md) · [计划](plan.md) · [验收](history.md)
+2026-12-13。namespace／applicationId 均为 `com.lcy.spatiallearning`。 [设计](design.md) · [计划](plan.md) · [验收](history.md)
 
 ## 1. 总体路线与边界
 
@@ -58,7 +58,7 @@ CLI 0.7 长任务可选；Three.js 迁移需已有 WebGL 源，SGS 用于在线�
 | `gradle/`、`core/src/` | 版本目录与Wrapper；core的 `math/` 实现几何、投影、PCA、映射与KNN，`lesson/` 判定练习及档案关系。测试含独立参考TSV。 |
 | `app/src/main/kotlin/com/lcy/spatiallearning/` | `platform/` 启动，`content/` 载入并校验目录（含旧HomeStage），`state/` 集中归约，`data/` 编解码与原子存储，`spatial/` 管场景、输入、生命周期并保留P03原型。 |
 | 同包 `feature/`、`ui/`、`audio/` | hub／projection／mapping／distance／archive 分别呈现中枢、三课及档案。ui含窗口、主题、设置、退出与旧验证控件，audio管理播放与前后台释放。 |
-| `app/src/main/assets/` | content四份schema 1 JSON，legal许可清单与全文，models十一件GLB，audio共27段M4A（23旁白、1环境、3反馈）。 |
+| `app/src/main/assets/` | content 四份 JSON，legal许可清单与全文，models十一件GLB，audio共27段M4A（23旁白、1环境、3反馈）。 |
 | `art/p10/`、`art/p16/`、`media/`、`app/src/main/res/` | 11份 Blender 源；Y 入选与七套归档分开。media 的24图含20张模拟器原图、2张原图局部、2张 Blender 图。res 含启动图标、6个P10操作图标、P12近邻图标、字符串与主题。 |
 | `app/src/test/`、`app/src/androidTest/` | 内容／状态／存储／输入及呈现测试；设备探针P05StorageProbe、P07HierarchyProbe。 |
 | `tools/` | 数学参考、模型／音频生成，P03、P05–P10、P12–P13、窗口布局及 A00 空间契约／同名控件回归。P15 核许可、首装及升级，P16 核签名包全程与长测。 |
@@ -67,7 +67,7 @@ LaunchActivity 启动，SpatialApplication.onCreate 调用 `launch(::mainApp)`�
 
 SceneArt 异步加载11个GLB。站体16图元／4张嵌图，控制台、黑石、底座各1／2，观察腔与坐标仪各2／3，三件中枢标记及两块铭牌各1／2。入课隐藏黑石、底座和中枢标记，站体在实验区后。石体及观察衬板待模型就绪切换，数据和点选用原生实体。双导轨主格0.2m、边尺0.05m。CoordinateCursor 分批建两条虚线和两个指针跟随样本。LessonStageLayout 统一锚点，左右铭牌480×108、640×108dp。
 
-AudioController 按步骤 ID 播放23段旁白，支持重播。切步、静音、前后台及退出时更新或释放旁白、环境与反馈播放器。[生成及许可](THIRD_PARTY_NOTICES.md)
+`tools/generate_station_audio.py` 从步骤正文生成普通话旁白，先将公式、负号、小数和缩写转换为读法。AudioController 按步骤 ID 播放 23 段旁白，支持重播。切步、静音、前后台及退出时更新或释放旁白、环境与反馈播放器。[生成及许可](THIRD_PARTY_NOTICES.md)
 
 ## 6. 数学与状态约定
 
@@ -101,7 +101,7 @@ FeatureMapping 的 `lift`、`classify`、`boundary` 共用 t(x²+y²)。t∈[0,1
 
 ### 6.4 P05内容、学习状态与存档
 
-ContentRepository 校验四份 schema 1 JSON 的 ID、引用、维度、参数、题型、数据和答案，失败抛 ContentException。三课7组数据、23步、13题，各两级提示；两条可选线索对应 archive.json（6.8）。
+ContentRepository 校验四份 JSON 的 ID、引用、维度、参数、题型、数据和答案，失败抛 ContentException。课程与练习采用内容 schema 2。`lessons.json` 提供课程引语 question 和每步 title，摘要、目录、回顾和无障碍描述共用步骤标题。`exercises.json` 提供逐题 success／retry，由 AssessmentMessage 结合判题结果与实验读数显示。数据集和档案仍用内容 schema 1。三课7组数据、23步、13题，各两级提示；两条可选线索对应 archive.json（6.8）。
 
 LearningReducer 调用 core，仅 Check 判题，重叠题按零基索引选四对中的一对。Retry 清选择并保留帮助与成绩。ResetExperiment 还原本步参数、清反馈与临时查看，ClearAll 清进度。Observe／ResetObservation 仅改视图，revision 不变。
 
@@ -176,6 +176,8 @@ SDK 6.2.8 按宿主根 x/y 线性换算边界。正式场景用公开 scale3D(20
 上海真机预约已获批。到场核机型、OS／SDK、安装与日志权限及费用；记录条件后再测。[官方预约说明](https://spaceprogram-cn.picoxr.com/#faq) · [现场执行单](history.md#p14-真机现场执行单)
 
 ## 8. 可复现验证与交付
+
+交班笔记版沿用存档 schema 4，旧档续学保留已有参数，重置实验或重新进入步骤采用新初值。[回归记录](history.md#p14-t03-下一班观察者)
 
 RC3 的 core 60 项、app 两变体各137项、Python 48项。P11 当时为57／133／46。Python 覆盖备份失败恢复与原型三组点池。P05 存储、P07／P08 层级探针和产品回归见[验证入口](README.md)及[历史](history.md)。
 
