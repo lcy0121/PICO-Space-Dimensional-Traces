@@ -1,10 +1,10 @@
 # Third-Party Notices
 
-2026-12-13 按 P14 开发包与未签名 release 复核。已上架的 RC3 仍对应 12 月 6 日版本。源码 [MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方各依其许可。
+2026-12-13 复核 P14 `0.1.3-dev` 与未签名 `0.1.3-p14`。RC3 见[12 月 6 日记录](history.md#12-06--rc3-上架与赛事官网确认)。源码 [MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方各依其许可。
 
 ## 1. 当前范围与原文
 
-Stage 模板 6.1.0，Spatial SDK 6.2.8。debug、release 各95个外部制品；A00-T04 更新11项 PICO 制品，其余84项坐标及摘要沿用。[核对记录](history.md)
+Stage 模板 6.1.0，Spatial SDK 6.2.8。两变体各95个外部制品，A00-T04仅更新11项 PICO 制品，其余84项坐标与摘要不变。[核对记录](history.md)
 
 [随包清单](app/src/main/assets/legal/dependencies.json)列坐标、变体、摘要、POM许可与声明来源。66条内嵌声明共用[两份全文](app/src/main/assets/legal/notices/)，另附[项目MIT](app/src/main/assets/legal/project-license.txt)与[PICO工具许可](app/src/main/assets/legal/pico-spatial-tools-license.txt)。
 
@@ -54,27 +54,27 @@ CN APS 0.1.7、Auth 0.1.21、Release 0.1.10、SGS 0.1.13 已验，位于 `~/.pic
 
 ## 6. 资源与候选
 
-[四份原创课程JSON](app/src/main/assets/content/)含确定性数据、中文讲解、双档案配对及结尾，按MIT分发。
+[原创课程JSON](app/src/main/assets/content/)含三课、7组枚举数据、13题、双档案配对与结尾，按MIT分发。
 
 同伴用Python、NumPy、Pillow、CairoSVG制作 `Dimensional-Traces-P10-Art` 首稿。保留矢量启动图标、六个SVG转制操作图标；P12另绘近邻图标 `ic_distance.xml`。[来源包、首稿摘要及虚线转换](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/THIRD_PARTY_NOTICES.md#L64-L70)
 
-[十一份Blender源](art/p10/)对应[十一件GLB](app/src/main/assets/models/)：站体、黑石、底座、控制台、观察腔、坐标仪、三件中枢标记、光圈短牌、双轴读数牌。P14 用 Blender 重做黑石切面和材质，细化控制台、观察腔、坐标仪，将原档案摆件改作近邻仪。站体替换首稿megastructure。原创几何、星野、刻尺与内嵌底色／金属粗糙度贴图按MIT分发。Blender 5.3.0及glTF导出器的版权许可在应用包 `Contents/Resources/text/`。[导出脚本](tools/export_p10_blender.py)
+[十一份Blender源](art/p10/)导出[11件GLB](app/src/main/assets/models/)，含站体、黑石、底座、控制台、观察腔、坐标仪、三件中枢标记、光圈短牌、双轴读数牌。站体替换首稿megastructure，档案摆件改为近邻仪。P14 重做黑石切面、材质并细化控制台、观察腔和坐标仪。原创几何、星野、刻尺与内嵌底色／金属粗糙度贴图按MIT分发。Blender 5.3.0及glTF导出器的版权许可在应用包 `Contents/Resources/text/`。[导出脚本](tools/export_p10_blender.py)
 
-界面用PICO OS系统字体，APK不带字体。
+APK 用 PICO OS 系统字体，不带字体文件。
 
 [Y 系列入选7图](art/p16/selected/Y_station/)，[A–F、X 归档31图](art/p16/archive/)。A–F 使用原创插画、课程数据与 RC1 原图，D 沿用 P10 启动矢量。X、Y 取 C 的海报构图、F 的图标，四幅详情取自 RC2 中枢及三课；Y 海报沿用 C 原件。A–C 用 Noto Sans/Serif CJK，D–F、X、Y 新排文字用简中思源黑体／宋体，均为 SIL OFL 1.1。字体仅用于开发排版，栅格图独立于 APK。[来源](art/p16/README.md) · [Noto CJK](https://github.com/notofonts/noto-cjk) · [思源黑体](https://github.com/adobe-fonts/source-han-sans) · [思源宋体](https://github.com/adobe-fonts/source-han-serif)
 
-原创器乐曲《静轨》由[项目脚本](tools/generate_station_audio.py)逐样本合成，不使用外部录音或采样，按 MIT 分发。NumPy 2.5.3 和 FFmpeg 9.1 仅用于开发机渲染和编码。APK 携带 `station.m4a` 和三枚短音。
+[包内资源表](app/src/main/assets/legal/resources.txt)列 27 段 AAC。《静轨》由[项目脚本](tools/generate_station_audio.py)逐样本合成，无外部采样，按 MIT 分发。NumPy 2.5.3 与 FFmpeg 9.1 仅供开发机渲染、编码。
 
-P14 三课 23 段离线讲解由团队原创文字经 [Qwen3-TTS-12Hz-1.7B-CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) 的 Dylan 预设合成，未克隆个人声音。开发机使用 [MLX 社区量化权重](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit/tree/f35faf19b0cc2160865af64ecf0f22f83d335135)（Apache-2.0）、[MLX Audio](https://github.com/Blaizzy/mlx-audio) 0.6.10 和 FFmpeg。见[生成脚本](tools/generate_narration.py)及[文本与成品摘要](tools/narration_manifest.json)。仅按步骤 ID 分发 AAC 成品，不分发模型或合成引擎。
+三课 23 段原创课文用 [Qwen3-TTS-12Hz-1.7B-CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) 的 Dylan 预设合成，未克隆个人声音。开发机用 [MLX 社区量化权重](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit/tree/f35faf19b0cc2160865af64ecf0f22f83d335135)（Apache-2.0）、[MLX Audio](https://github.com/Blaizzy/mlx-audio) 0.6.10 和 FFmpeg。见[生成脚本](tools/generate_narration.py)及[文本与成品摘要](tools/narration_manifest.json)。本机 Qwen3-ASR-0.6B 辅助校听。按步骤 ID 仅分发音频，模型与引擎不入包。
 
-RC3 及更早版本的环境音 station 由项目合成。23段普通话讲解按步骤ID命名，由旧版脚本使用 [eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/) 朗读原创课文，FFmpeg编码AAC；引擎适用其GPL，项目文本及输出按MIT分发。[输出权利说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)
+RC1–RC3 用原创环境音 station。旧脚本按步骤 ID 用 [eSpeak NG](https://github.com/espeak-ng/espeak-ng)、[espeakng-loader 0.2.4](https://pypi.org/project/espeakng-loader/0.2.4/) 朗读23段原创课文，FFmpeg 编码 AAC。引擎适用其 GPL，文本和输出按 MIT 分发。[输出权利说明](https://sourceforge.net/p/espeak/discussion/538920/thread/c6944a60/)
 
-A00-T08 用 Leon Lin 的 Earshot 1.0.0（2026-11-29取用）在开发机渲染三段反馈音。[脚本](tools/generate_feedback_audio.py)保留配方、种子、响度和编码。代码 MIT，成品可商用、免署名。APK 只含 AAC，资源表记来源。RC1 的单一反馈音由项目合成。[固定源码与条款](https://github.com/Leonxlnx/earshot/tree/7a7f7c5c70d4a763a1eca4b3666af7c77e313f97#licence)
+A00-T08 用 Leon Lin 的 Earshot 1.0.0（2026-11-29取用）本地渲染3段反馈音。[脚本](tools/generate_feedback_audio.py)保留配方、种子、响度和编码。代码 MIT，成品可商用、免署名。仅音频入包，来源见资源表。RC1 的单一反馈音由项目合成。[固定源码与条款](https://github.com/Leonxlnx/earshot/tree/7a7f7c5c70d4a763a1eca4b3666af7c77e313f97#licence)
 
-三课聚焦框与一次性轨迹由项目用PICO原生几何编写。参考 [PixelFX Scanner](https://github.com/patch-gg/pixelfx/blob/main/src/fx/scifi/scanner.js) 的开角取景框与 [Elemental Sandbox](https://github.com/achrefelouafi/LinearAbiltyCastingThreeJS) 的路径、边界及时序表现。两库代码、字体、角色、环境图与精灵表均未入包。
+三课聚焦框与单次轨迹由项目用 PICO 原生几何实现，参考 [PixelFX Scanner](https://github.com/patch-gg/pixelfx/blob/main/src/fx/scifi/scanner.js) 的开角取景框与 [Elemental Sandbox](https://github.com/achrefelouafi/LinearAbiltyCastingThreeJS) 的路径、边界及时序表现。两库代码、字体、角色、环境图与精灵表均未入包。
 
-Tripo赛事公告与SGS是候选资源通路。2026-11-09转录的“每队5000积分／约200模型”及[教程](https://my.feishu.cn/docx/A6mPdVeUeo7VR2xCCs9c9SS6nPb?from=from_copylink)未形成到账、使用或分发记录。二者的额度和条件分别核实。
+Tripo、SGS 均为候选，额度与条件分别核实。2026-11-09转录的“每队5000积分／约200模型”及[教程](https://my.feishu.cn/docx/A6mPdVeUeo7VR2xCCs9c9SS6nPb?from=from_copylink)无到账、使用或分发记录。
 
 ## 7. 登记与发布核对
 
