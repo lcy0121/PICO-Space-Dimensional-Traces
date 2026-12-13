@@ -1,6 +1,6 @@
 # 项目开发规则
 
-用户分工，AI在原分支续作同伴P10首稿。P／A／T永久保号，压缩七文档前须提交原稿。
+用户分工，AI 在原分支接续 Horizon20182201 的 P10 首稿。P／A／T永久保号，压缩七文档前须提交原稿。
 
 ## 1. 阅读与文档职责
 先读本文件、design、technology_stack和plan第2节，再读相关任务与history。七文档置根目录，禁建 `docs/superpowers/`、`.superpowers/` 和草图目录。

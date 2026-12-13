@@ -66,6 +66,6 @@ pico-cli app launch com.lcy.spatiallearning --device "$DEVICE_ID"
 
 ## 开发资料
 
-团队与 AI 协作开发。同伴完成 P10 美术初稿、P14 文案与性能优化，以及 P16 [参赛素材](art/p16/selected/Y_station/)。
+团队与 AI 协作开发。Horizon20182201 完成 P10 美术初稿、P14 文案与性能优化，以及 P16 [参赛素材](art/p16/selected/Y_station/)。
 
 [设计](design.md) · [技术栈](technology_stack.md) · [计划](plan.md) · [历史与原稿](history.md) · [规则](AGENTS.md) · [模拟器原图](media/) · [Y 系列入选图与来源](art/p16/README.md)

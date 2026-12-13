@@ -50,7 +50,7 @@ RC1 至 RC3 及 P14 的唯一原生库 `libandroidx.graphics.path.so` 与 Androi
 ## 6. 资源与候选
 [课程 JSON](app/src/main/assets/content/)含三课、7组数据、13题及双档案，原创 MIT。APK 用系统字体，不带字体文件。
 
-同伴用 Python、NumPy、Pillow、CairoSVG 制作 Dimensional-Traces-P10-Art 首稿。保留矢量启动图标、六个 SVG 转制操作图标，P12 自绘 `ic_distance.xml`。[来源包、首稿摘要及虚线转换](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/THIRD_PARTY_NOTICES.md#L64-L70)
+Horizon20182201 用 Python、NumPy、Pillow、CairoSVG 制作 Dimensional-Traces-P10-Art 首稿。保留矢量启动图标、六个 SVG 转制操作图标，P12 自绘 `ic_distance.xml`。[来源包、首稿摘要及虚线转换](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/THIRD_PARTY_NOTICES.md#L64-L70)
 
 [Blender 源](art/p10/)导出[11件 GLB](app/src/main/assets/models/)，含站体、黑石、底座、控制台、观察腔、坐标仪、三件标记和双铭牌。站体重制，档案改近邻仪，P14 细化黑石及仪器。原创几何、星野、刻尺和嵌图按 MIT 分发。Blender 5.3.0 与 glTF 导出器许可见应用包 Contents/Resources/text/。
 
