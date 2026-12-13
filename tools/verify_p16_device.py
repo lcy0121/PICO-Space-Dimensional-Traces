@@ -16,23 +16,24 @@ from verify_p15_device import installed_digest
 from verify_panel_layout import last_page, page_number, turn, window_nodes
 
 # The display titles, expected steps and correct answers are independent test expectations.
-PROJECTION = '投影与PCA'
-MAPPING = '显式非线性特征映射'
+PROJECTION = '投影与 PCA'
+MAPPING = '特征映射'
 STEPS = {
-    PROJECTION: ('开始观察', '同一个落点', '中心与平面', '记录与重构', '保留与丢失',
-                 '寻找方向', '换一组数据', '回顾与自由探索', '没有变化的样本', '可选记录附注'),
-    MAPPING: ('开始观察', '改变特征表示', '寻找分隔平面', '边界上的样本', '换一组数据',
-              '回顾与自由探索', '可选记录附注'),
-    TITLE: ('开始观察', '读懂距离排序', '改变邻居数', '改变度量尺度', '换一组数据', '回顾与自由探索'),
+    PROJECTION: ('清点来访的样本', '一处，两份记录', '先对准原点', '能补回那一格吗', '差的一格要入账',
+                 '上一班选了哪一面', '沿用昨天的星号', '给星号补个条件', '空白还是满分', '翻到投影的背面'),
+    MAPPING: ('一把直尺的极限', '第三个数从哪来', '让两圈错开', '压在线上那一点', '旧刻度失效了',
+              '留下一条选法', '翻到映射的背面'),
+    TITLE: ('先查最近的一颗', '把近写成数字', '多了两张票', '谁换了尺子', '空着的预测栏', '补上那句省略的话'),
 }
 ANSWERS = {
-    PROJECTION: {2: '法向分量没有保留', 4: '平面上的重构点', 6: '保留相对中心的分散程度',
-                 7: '本组y固定为2，保留x与z', 9: '不适用'},
-    MAPPING: {2: '新特征x²+y²', 3: '不同半径产生不同高度', 4: '正类（含边界）', 5: '按当前映射高度分隔'},
-    TITLE: {1: 'A1，预测 A 类', 3: 'B1 和 B2 加入，B 类占两票', 4: 'A2、A3 的加权距离变短，进入前三',
-            5: 'B2、A1、A3 入选，预测 A 类'},
+    PROJECTION: {2: '它们只在垂直于平面的方向上不同，投影后这项差别消失了', 4: '平面上的重构点是 (−1, −3, 3)', 6: '让投影后的点尽可能保留原来的分散程度',
+                 7: '这批样本的 y 都是 2，保留 x 和 z 就够了', 9: '填「不适用」，这次的分母为零'},
+    MAPPING: {2: 'z = t(x² + y²)', 3: '两圈半径不同，抬起来后能在高度上分开', 4: '补正类，边界也算在正类里', 5: '从新数据算出两圈高度，再选高于内圈且不超过外圈的 h'},
+    TITLE: {1: 'A1，给 A 类一票', 3: '改判 B，B1 和 B2 一起拿了两票', 4: 'A2 和 A3 按新尺度排进前三，替下了 B1 和 B2',
+            5: 'B2、A1、A3 入选，A 类两票'},
 }
 PRESETS = {(PROJECTION, 6): 'XY平面', (PROJECTION, 7): 'XZ平面',
+           (MAPPING, 3): 't=1.000', (MAPPING, 5): 'h=1.000',
            (TITLE, 3): 'K=3', (TITLE, 4): '尺度 ×0.50'}
 
 
@@ -69,12 +70,12 @@ def read_review(d, index):
 
 def walkthrough(d):
     for topic in STEPS:
-        d.click_after_transition(topic + '  ·  开始探索')
+        d.click_after_transition(topic + '  ·  接班核对')
         for index, title in enumerate(STEPS[topic], 1):
             if index > 1:
                 d.click_after_transition('下一步')
             d.expect(heading(topic, index))
-            if title == '回顾与自由探索':
+            if (topic, index) in {(PROJECTION, 8), (MAPPING, 6), (TITLE, 6)}:
                 read_review(d, index)
                 d.picture({PROJECTION: 'review-projection', MAPPING: 'review-mapping', TITLE: 'review-knn'}[topic])
             if index not in ANSWERS[topic]:
@@ -84,7 +85,7 @@ def walkthrough(d):
                 for sample in ('样本1', '样本2'):
                     d.click(sample, scroll=CONTROLS)
             if (topic, index) in PRESETS:
-                d.click('参数', role=None)
+                d.click('对照' if topic == MAPPING else '参数', role=None)
                 d.click(PRESETS[topic, index], scroll=CONTROLS)
                 d.click('自检', role=None)
             choose(d, ANSWERS[topic][index])
@@ -113,7 +114,7 @@ def walkthrough(d):
     d.stop()
     d.launch()
     check_totals(d, True)
-    d.click_after_transition('继续上次探索')
+    d.click_after_transition('回到上次记录')
     d.expect(heading(TITLE, 6))
     read_review(d, 6)
     return {'steps': 23, 'coreChecks': 12, 'optionalChecks': 1, 'normalExitConfirmed': True,
@@ -131,7 +132,7 @@ def soak(d):
         while True:
             topic = topics[count % len(topics)]
             previous = positions.get(topic, 1)
-            label = '继续探索' if topic in positions else '开始探索'
+            label = '继续核对' if topic in positions else '接班核对'
             d.click_after_transition(f'{topic}  ·  {label}')
             d.expect(heading(topic, previous))
             current = 3 - previous
@@ -142,7 +143,7 @@ def soak(d):
             d.expect('关闭' + panel)
             d.click('关闭' + panel)
             d.click('返回中枢')
-            d.expect('继续上次探索')
+            d.expect('回到上次记录')
             assert d.shell('pidof', PACKAGE).stdout.strip() == pid, 'Product process restarted'
             elapsed = time.monotonic() - started
             mem = d.shell('dumpsys', 'meminfo', pid).stdout
@@ -162,7 +163,7 @@ def soak(d):
     d.stop()
     d.launch()
     check_totals(d, False)
-    d.click_after_transition('继续上次探索')
+    d.click_after_transition('回到上次记录')
     d.expect(heading(topic, current))
     return {'seconds': round(elapsed, 3), 'cycles': count, 'pid': pid,
             'lastSteps': positions, 'progressAfterColdLaunch': True}

@@ -17,9 +17,9 @@ object ContentValidator {
         val steps=c.lessons.values.flatMap { it.steps }
         requireAt(steps.map { it.id }.distinct().size==steps.size,"steps","Duplicate ID")
         for(l in c.lessons.values) {
-            requireAt(l.title.isNotBlank() && (if(l.available) l.steps.isNotEmpty() else l.steps.isEmpty()),l.id.name,"Invalid lesson availability")
+            requireAt(l.title.isNotBlank() && l.question.isNotBlank() && (if(l.available) l.steps.isNotEmpty() else l.steps.isEmpty()),l.id.name,"Invalid lesson availability")
             for(s in l.steps) {
-                requireAt(id.matches(s.id) && s.id.startsWith(l.id.name.lowercase()+".") && s.text.isNotBlank(),s.id,"Invalid step ID or text")
+                requireAt(id.matches(s.id) && s.id.startsWith(l.id.name.lowercase()+".") && s.title.isNotBlank() && s.text.isNotBlank(),s.id,"Invalid step ID or text")
                 val d=c.datasets[s.datasetId] ?: throw ContentException(s.id,"Missing dataset ${s.datasetId}")
                 requireAt(d.dimension==if(l.id==LessonId.PROJECTION) 3 else 2,s.id,"Dataset dimension does not match topic")
                 requireAt(s.initial.amount in 0.0..1.0 && s.initial.height in -1.0..12.0,s.id,"Initial parameter outside limits")
@@ -38,7 +38,7 @@ object ContentValidator {
             }
         }
         for(e in c.exercises.values) {
-            requireAt(id.matches(e.id) && e.prompt.isNotBlank() && e.explanation.isNotBlank(),e.id,"Missing exercise text")
+            requireAt(id.matches(e.id) && listOf(e.prompt,e.explanation,e.success,e.retry).all { it.isNotBlank() },e.id,"Missing exercise text")
             requireAt(e.choices.size>=2 && e.choices.map { it.id }.distinct().size==e.choices.size && e.choices.all { id.matches(it.id) && it.text.isNotBlank() },e.id,"Invalid choices")
             requireAt(e.correctChoice in e.choices.map { it.id } && e.hints.size in 1..2 && e.hints.all { it.isNotBlank() },e.id,"Invalid answer or hints")
             val d=c.datasets[e.datasetId] ?: throw ContentException(e.id,"Missing dataset")

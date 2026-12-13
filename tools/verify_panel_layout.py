@@ -95,16 +95,16 @@ def walkthrough(d):
     d.click('取消清空')
     d.click('关闭设置')
     d.click('中枢档案')
-    d.fragment('留下空白')
-    d.click('提示关系'); d.click('提示关系')
+    d.fragment('原样本能省掉吗')
+    d.click('配对提示'); d.click('配对提示')
     d.expect('提示 2/2')
     d.picture('archive-hints')
     d.click('直接查看')
     d.expect('来源：曾直接查看')
     d.click('关闭档案')
 
-    for topic, title in [('投影','投影与PCA'), ('映射','显式非线性特征映射')]:
-        d.click(title+'  ·  开始探索')
+    for topic, title in [('投影','投影与 PCA'), ('映射','特征映射')]:
+        d.click(title+'  ·  接班核对')
         d.expect('1 / ')
         if topic == '投影':
             d.expect('投影与重构')
@@ -135,7 +135,7 @@ def walkthrough(d):
         has_pages = any(n['name']=='正文下页' for n in window_nodes(d,'关闭讲解'))
         if has_pages:
             last_page(d,'关闭讲解')
-        tail = '10. 可选记录附注（可选）' if topic=='投影' else '7. 可选记录附注（可选）'
+        tail = '10. 翻到投影的背面（可选）' if topic=='投影' else '7. 翻到映射的背面（可选）'
         d.expect(tail)
         d.picture(topic+'-directory-last')
         d.click(tail)
@@ -146,14 +146,14 @@ def walkthrough(d):
         nodes = window_nodes(d, '关闭讲解')
         if any(n['name'] == '正文下页' for n in nodes):
             assert page_number(nodes)[0] == 1, 'New step should open at the start of its explanation'
-        second_step = '2. 同一个落点' if topic == '投影' else '2. 改变特征表示'
+        second_step = '2. 一处，两份记录' if topic == '投影' else '2. 第三个数从哪来'
         d.click(second_step, scroll='讲解正文')
         d.expect(lessons[lesson_key]['steps'][1]['text'])
         d.picture(topic+'-step-two-reading')
         d.click('实验控制')
         d.expect('关闭控制')
-        d.click('查看解释',scroll='实验控制正文')
-        d.click('检查',scroll='实验控制正文')
+        d.click('查看依据',scroll='实验控制正文')
+        d.click('核对判断',scroll='实验控制正文')
         exercises = d.saved()['lessons'][lesson_key]['exercises'].values()
         assert any(e['attempts'] > 0 and e['explanationViewed'] for e in exercises)
         d.picture(topic+'-exercise-feedback')
@@ -169,9 +169,9 @@ def walkthrough(d):
         d.absent('关闭控制')
         d.click('关闭设置')
         d.click('返回中枢')
-    d.expect('继续上次探索')
+    d.expect('回到上次记录')
     distance = lessons['DISTANCE']
-    d.click_after_transition(distance['title']+'  ·  开始探索')
+    d.click_after_transition(distance['title']+'  ·  接班核对')
     for index, step in enumerate(distance['steps']):
         if index:
             d.click_after_transition('下一步')
@@ -185,7 +185,7 @@ def walkthrough(d):
             d.picture('knn-ranking-window')
             d.click('关闭距离排序')
     d.click('返回中枢')
-    d.expect('继续上次探索')
+    d.expect('回到上次记录')
 
 
 if __name__ == '__main__':

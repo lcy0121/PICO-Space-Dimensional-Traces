@@ -70,10 +70,11 @@ import com.pico.spatial.ui.platform.containers.LocalSpatialNavigator
 @Composable internal fun DistanceReview(view: LearningView) {
     val lesson=view.service.reducer.catalog.lessons.getValue(LessonId.DISTANCE)
     val results=view.state.lessons.getValue(lesson.id).exercises
-    lesson.steps.filter { it.exerciseId!=null }.forEach { step ->
-        val p=results[step.exerciseId]
-        val label=when { p?.independentCorrect==true -> "曾独立正确"; p?.afterExplanationCorrect==true -> "参考解释后正确"
-            p?.solved==true -> "提示后正确"; else -> "尚未通过" }
-        Caption("${stepTitle(step.id)} · $label")
+    val checks = lesson.steps.filter { !it.optional && it.exerciseId != null }
+    val completed = checks.isNotEmpty() && checks.all { results[it.exerciseId]?.solved == true }
+    Body(if (completed) "本专题自检完成" else "本专题自检记录")
+    checks.forEach { step ->
+        val progress = results[step.exerciseId] ?: ExerciseProgress()
+        Caption("${step.title} · ${progress.reviewStatus()}")
     }
 }

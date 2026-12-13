@@ -43,8 +43,12 @@ class LessonDriver(SpatialDriver):
 
 def choose(d, answer):
     d.click(answer, scroll=CONTROLS)
-    d.click('检查', scroll=CONTROLS)
-    d.expect('本次检查正确')
+    d.click('核对判断', scroll=CONTROLS)
+    # The caller supplies an independent answer. Verify the matching per-question receipt.
+    catalog = Path(__file__).resolve().parents[1] / 'app/src/main/assets/content/exercises.json'
+    exercises = json.loads(catalog.read_text())['exercises']
+    success, = [e['success'] for e in exercises if any(c['text'] == answer for c in e['choices'])]
+    d.expect(success)
 
 
 def next_step(d, title):
@@ -53,43 +57,43 @@ def next_step(d, title):
 
 
 def walkthrough(d):
-    d.expect('投影与PCA  ·  开始探索')
-    d.expect('显式非线性特征映射  ·  开始探索')
-    d.expect(TITLE+'  ·  开始探索')
+    d.expect('投影与 PCA  ·  接班核对')
+    d.expect('特征映射  ·  接班核对')
+    d.expect(TITLE+'  ·  接班核对')
     d.picture('hub-three-topics')
-    d.click_after_transition(TITLE+'  ·  开始探索')
-    d.expect('1 / 6 · 开始观察')
+    d.click_after_transition(TITLE+'  ·  接班核对')
+    d.expect('1 / 6 · 先查最近的一颗')
     d.expect('先到「实验控制')
     d.click('讲解与目录')
     d.click_after_transition('朗读／重播本步讲解')
     expect_players(d,d.shell('pidof',PACKAGE).stdout.strip(),2)
     d.click('关闭讲解')
     d.click_after_transition('实验控制')
-    choose(d,'A1，预测 A 类')
+    choose(d,'A1，给 A 类一票')
     d.click('关闭控制')
     d.expect('A 类 1 票 · B 类 0 票 · 预测 A')
-    next_step(d,'2 / 6 · 读懂距离排序')
+    next_step(d,'2 / 6 · 把近写成数字')
     d.click('距离排序')
     d.expect('1  A1  距离 0.75  入选')
     d.click('2  B1  距离 1.00  候选',scroll='距离排序正文')
     d.expect('查看 B1')
     d.click('关闭距离排序')
-    next_step(d,'3 / 6 · 改变邻居数')
+    next_step(d,'3 / 6 · 多了两张票')
     d.click('实验控制')
     d.click('参数',role=None)
     d.click('K=3',scroll=CONTROLS)
     d.expect('A 类 1 票 · B 类 2 票 · 预测 B')
     d.click('自检',role=None)
-    choose(d,'B1 和 B2 加入，B 类占两票')
+    choose(d,'改判 B，B1 和 B2 一起拿了两票')
     d.click('关闭控制')
     d.picture('neighbors-vote')
-    next_step(d,'4 / 6 · 改变度量尺度')
+    next_step(d,'4 / 6 · 谁换了尺子')
     d.click('实验控制')
     d.click('参数',role=None)
     d.click('尺度 ×0.50',scroll=CONTROLS)
     d.expect('A 类 3 票 · B 类 0 票 · 预测 A')
     d.click('自检',role=None)
-    choose(d,'A2、A3 的加权距离变短，进入前三')
+    choose(d,'A2 和 A3 按新尺度排进前三，替下了 B1 和 B2')
     d.click('关闭控制')
     action(d,'learning.sample.3','click')
     d.expect('当前查看 A3')
@@ -98,21 +102,21 @@ def walkthrough(d):
     assert before['parameters']['k']==3 and before['parameters']['xScale']==.5
     d.stop()
     d.launch()
-    d.click_after_transition('继续上次探索')
-    d.expect('4 / 6 · 改变度量尺度')
+    d.click_after_transition('回到上次记录')
+    d.expect('4 / 6 · 谁换了尺子')
     assert d.saved()['lessons']['DISTANCE']==before
-    next_step(d,'5 / 6 · 换一组数据')
+    next_step(d,'5 / 6 · 空着的预测栏')
     d.expect('先到「实验控制')
     d.click('距离排序')
     d.expect('提交前按编号查看训练信标')
     assert not any('入选信标' in name for name in d.names())
     d.click('关闭距离排序')
     d.click('实验控制')
-    choose(d,'B2、A1、A3 入选，预测 A 类')
+    choose(d,'B2、A1、A3 入选，A 类两票')
     d.click('关闭控制')
     d.expect('A 类 2 票 · B 类 1 票 · 预测 A')
     d.picture('neighbors-transfer')
-    next_step(d,'6 / 6 · 回顾与自由探索')
+    next_step(d,'6 / 6 · 补上那句省略的话')
     progress=d.saved()['lessons']['DISTANCE']
     assert len(progress['visited'])==6 and len(progress['exercises'])==4
     assert all(p['solved'] and p['independentCorrect'] for p in progress['exercises'].values())

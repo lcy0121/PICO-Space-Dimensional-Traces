@@ -62,7 +62,7 @@ def launch_app():
             if args.all_panels:
                 started=time.monotonic()
                 while time.monotonic()-started<30:
-                    if any('从这里开始' in n.get('text','') for n in nodes()):
+                    if any('交班笔记' in n.get('text','') for n in nodes()):
                         records.append({'nativeHubReadySeconds':round(time.monotonic()-started,3)})
                         return
                     time.sleep(.4)
@@ -260,36 +260,36 @@ try:
         from verify_p07 import run_course
         run_course(SimpleNamespace(**globals()),args.course_smoke)
     elif args.layout_only:
-        expect('从这里开始');capture('hub')
-        click('投影与PCA  ·  开始探索');expect('1 / 10 · 开始观察')
+        expect('交班笔记');capture('hub')
+        click('投影与 PCA  ·  接班核对');expect('1 / 10 · 清点来访的样本')
         click('讲解与目录');info=wait_find('关闭讲解')[0].get('layer-id')
-        choose('6. 寻找方向',info);expect('6 / 10 · 寻找方向')
+        choose('6. 上一班选了哪一面',info);expect('6 / 10 · 上一班选了哪一面')
         click('实验控制');layer=wait_find('关闭控制')[0].get('layer-id')
-        for tab,visible,name in [('观察','观察角度 0.00° / 0.00°','observe'),('参数','平面偏航','parameters'),('自检','检查','self-check')]:
+        for tab,visible,name in [('观察','观察角度 0.00° / 0.00°','observe'),('参数','平面偏航','parameters'),('自检','核对判断','self-check')]:
             click(tab,layer);expect(visible)
             time.sleep(1.0);capture(name)
-        choose('关闭控制',layer);click('返回中枢');expect('从这里开始')
+        choose('关闭控制',layer);click('返回中枢');expect('交班笔记')
     elif not args.protected_exit_only:
-        expect('从这里开始');capture('hub')
-        click('显式非线性特征映射  ·  开始探索')
-        expect('1 / 7 · 开始观察')
+        expect('交班笔记');capture('hub')
+        click('特征映射  ·  接班核对')
+        expect('1 / 7 · 一把直尺的极限')
         primary_button=wait_find('实验控制')[0]
         primary_layer=click('实验控制');expect('观察角度 0.00° / 0.00°')
         layer=wait_find('关闭控制')[0].get('layer-id')
         assert len(find('关闭控制'))==1,'Duplicate control window'
         before=saved();click('向右看',layer);expect('观察角度 15.00° / 0.00°')
         assert saved()==before,'Observation must not write experiment progress'
-        click('关闭控制',layer);click('下一步');expect('2 / 7 · 改变特征表示')
+        click('关闭控制',layer);click('下一步');expect('2 / 7 · 第三个数从哪来')
         click('实验控制');layer=wait_find('关闭控制')[0].get('layer-id')
         click('参数',layer)
         choose('抬升 t +',layer)
         assert abs(saved()['lessons']['MAPPING']['parameters']['amount']-.1)<1e-8
         choose('关闭控制',layer);click('返回中枢')
         assert not find('关闭控制'),'Context window leaked on return to hub'
-        click('投影与PCA  ·  开始探索');expect('1 / 10 · 开始观察')
+        click('投影与 PCA  ·  接班核对');expect('1 / 10 · 清点来访的样本')
         click('讲解与目录');expect('讲解与目录')
         info=wait_find('关闭讲解')[0].get('layer-id')
-        choose('6. 寻找方向',info);expect('6 / 10 · 寻找方向')
+        choose('6. 上一班选了哪一面',info);expect('6 / 10 · 上一班选了哪一面')
         assert not find('关闭讲解'),'Old explanation window was not closed'
         click('实验控制');layer=wait_find('关闭控制')[0].get('layer-id')
         click('参数',layer)
@@ -315,21 +315,21 @@ try:
         assert abs(saved()['lessons']['PROJECTION']['parameters']['v'][2]-1.0)<1e-10
         choose('关闭控制',layer)
         click('讲解与目录');info=wait_find('关闭讲解')[0].get('layer-id')
-        choose('2. 同一个落点',info);expect('2 / 10 · 同一个落点')
+        choose('2. 一处，两份记录',info);expect('2 / 10 · 一处，两份记录')
         click('实验控制');layer=wait_find('关闭控制')[0].get('layer-id')
-        choose('样本1',layer);choose('样本2',layer);choose('法向分量没有保留',layer)
+        choose('样本1',layer);choose('样本2',layer);choose('它们只在垂直于平面的方向上不同，投影后这项差别消失了',layer)
         selected=saved()['lessons']['PROJECTION']['exercises']['projection.overlap_pair']
         assert selected['selectedSamples']==[0,1] and selected['attempts']==0
         assert selected['answer']=='lost','The native tap must select the intended answer before Check'
-        choose('检查',layer);expect('本次检查正确')
+        choose('核对判断',layer);expect('清点表补齐了。以后记得把样本数和落点数分两栏写。')
         assert saved()['lessons']['PROJECTION']['exercises']['projection.overlap_pair']['independentCorrect']
         choose('关闭控制',layer);click('返回中枢')
-        click('显式非线性特征映射  ·  继续探索');expect('2 / 7 · 改变特征表示')
+        click('特征映射  ·  继续核对');expect('2 / 7 · 第三个数从哪来')
         assert abs(saved()['lessons']['MAPPING']['parameters']['amount']-.1)<1e-8
         for _ in range(2): click('下一步')
-        expect('4 / 7 · 边界上的样本');capture('mapping')
+        expect('4 / 7 · 压在线上那一点');capture('mapping')
         click('实验控制');layer=wait_find('关闭控制')[0].get('layer-id')
-        choose('正类（含边界）',layer);choose('检查',layer);expect('本次检查正确')
+        choose('补正类，边界也算在正类里',layer);choose('核对判断',layer);expect('这张标签补好了。等号让边界也有明确归属。')
         choose('关闭控制',layer);click('设置')
         settings=wait_find('关闭设置')[0].get('layer-id')
         switches=[n for n in nodes() if n.get('content-desc') in ('减少动态开关','声音开关') and n.get('layer-id')==settings]
@@ -340,7 +340,7 @@ try:
         assert saved()['lessons']['MAPPING']['stepId']=='mapping.boundary'
         choose('关闭设置',settings)
         snapshot=saved();stop_app();launch_app()
-        expect('从这里开始');click('继续上次探索');expect('4 / 7 · 边界上的样本')
+        expect('交班笔记');click('回到上次记录');expect('4 / 7 · 压在线上那一点')
         assert saved()['lessons']==snapshot['lessons']
         click('实验控制');click('观察');expect('观察角度 0.00° / 0.00°');click('关闭控制')
         click('返回中枢');click('设置与进度');settings=wait_find('关闭设置')[0].get('layer-id')
@@ -348,9 +348,9 @@ try:
         assert saved()['lastLesson'] is None and not saved()['clues']
         for p in saved()['lessons'].values(): assert not p['exercises'] and not p['visited']
         capture('settings-cleared');choose('关闭设置',settings)
-        click('退出应用');expect('离开学习空间');click('继续留在这里');expect('从这里开始')
+        click('退出应用');expect('离开学习空间');click('继续留在这里');expect('交班笔记')
         click('退出应用');click('离开学习空间');time.sleep(.5)
-        launch_app();expect('从这里开始')
+        launch_app();expect('交班笔记')
     if not args.layout_only and not args.course_smoke:
         stop_app()
         future=b'{"schemaVersion":99,"sentinel":"p06-exit-probe"}'

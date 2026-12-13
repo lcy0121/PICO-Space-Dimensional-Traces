@@ -17,7 +17,7 @@ from verify_p09 import PACKAGE
 from verify_p10 import expect_players
 from verify_p12 import LessonDriver, TITLE, choose, CONTROLS
 
-TOPICS = {'MAPPING':'显式非线性特征映射', 'PROJECTION':'投影与PCA', 'DISTANCE':TITLE}
+TOPICS = {'MAPPING':'特征映射', 'PROJECTION':'投影与 PCA', 'DISTANCE':TITLE}
 APK = Path('app/build/outputs/apk/debug/app-debug.apk')
 
 
@@ -82,7 +82,7 @@ def fresh_install(d):
         d.cli('app','install',str(APK))
         d.launch()
         for title in TOPICS.values():
-            d.expect(title+'  ·  开始探索')
+            d.expect(title+'  ·  接班核对')
         assert d.read('progress.json') is None
         result['threeTopicsReady']=True
     except BaseException as error:
@@ -104,7 +104,7 @@ def fresh_install(d):
 
 def functional(d):
     # Start with mapping, bypass all clues, use explanation, extrema, interrupted input and resume.
-    d.click_after_transition(TOPICS['MAPPING']+'  ·  开始探索')
+    d.click_after_transition(TOPICS['MAPPING']+'  ·  接班核对')
     d.click('设置')
     d.click('声音开关',role=None)
     assert d.saved()['settings']['reducedMotion']
@@ -116,7 +116,7 @@ def functional(d):
     pid=d.shell('pidof',PACKAGE).stdout.strip()
     expect_players(d,pid,0)
     d.click('讲解与目录')
-    d.click('3. 寻找分隔平面',scroll='讲解正文')
+    d.click('3. 让两圈错开',scroll='讲解正文')
     d.click('实验控制')
     d.click('对照',role=None)
     d.click('t=1.000',scroll='实验控制正文')
@@ -133,37 +133,37 @@ def functional(d):
     d.click('重置实验',scroll='实验控制正文')
     assert d.saved()['lessons']['MAPPING']['parameters']['height']==4
     d.click('自检',role=None)
-    d.click('查看解释',scroll='实验控制正文')
+    d.click('查看依据',scroll='实验控制正文')
     d.click('关闭控制')
     d.click('返回中枢')
     for topic in ('PROJECTION','DISTANCE'):
-        d.click_after_transition(TOPICS[topic]+'  ·  开始探索')
+        d.click_after_transition(TOPICS[topic]+'  ·  接班核对')
         d.click('下一步')
         assert d.saved()['lessons'][topic]['stepId'].startswith(topic.lower()+'.')
         d.click('返回中枢')
-    d.click_after_transition(TOPICS['MAPPING']+'  ·  继续探索')
-    d.expect('3 / 7 · 寻找分隔平面')
+    d.click_after_transition(TOPICS['MAPPING']+'  ·  继续核对')
+    d.expect('3 / 7 · 让两圈错开')
     expected=d.saved()
     assert not expected['clues'] and expected['settings']['audioEnabled'] is False
     assert any(e['explanationViewed'] for e in expected['lessons']['MAPPING']['exercises'].values())
     d.stop()
     d.launch()
-    d.click_after_transition('继续上次探索')
+    d.click_after_transition('回到上次记录')
     assert d.saved()['lessons']==expected['lessons'] and d.saved()['settings']==expected['settings']
     d.click('返回中枢')
     # Re-enter the two original mainlines and complete each of their four core self-checks.
     for topic,checks in (
         ('MAPPING', [
-            ('2. 改变特征表示','新特征x²+y²',None),
-            ('3. 寻找分隔平面','不同半径产生不同高度',None),
-            ('4. 边界上的样本','正类（含边界）',None),
-            ('5. 换一组数据','按当前映射高度分隔',None)]),
+            ('2. 第三个数从哪来','z = t(x² + y²)',None),
+            ('3. 让两圈错开','两圈半径不同，抬起来后能在高度上分开','t=1.000'),
+            ('4. 压在线上那一点','补正类，边界也算在正类里',None),
+            ('5. 旧刻度失效了','从新数据算出两圈高度，再选高于内圈且不超过外圈的 h','h=1.000')]),
         ('PROJECTION',[
-            ('2. 同一个落点','法向分量没有保留','pair'),
-            ('4. 记录与重构','平面上的重构点',None),
-            ('6. 寻找方向','保留相对中心的分散程度','XY平面'),
-            ('7. 换一组数据','本组y固定为2，保留x与z','XZ平面')])):
-        d.click_after_transition(TOPICS[topic]+'  ·  继续探索')
+            ('2. 一处，两份记录','它们只在垂直于平面的方向上不同，投影后这项差别消失了','pair'),
+            ('4. 能补回那一格吗','平面上的重构点是 (−1, −3, 3)',None),
+            ('6. 上一班选了哪一面','让投影后的点尽可能保留原来的分散程度','XY平面'),
+            ('7. 沿用昨天的星号','这批样本的 y 都是 2，保留 x 和 z 就够了','XZ平面')])):
+        d.click_after_transition(TOPICS[topic]+'  ·  继续核对')
         for entry,answer,setup in checks:
             d.click('讲解与目录')
             d.click(entry,scroll='讲解正文')
@@ -172,28 +172,28 @@ def functional(d):
                 d.click('样本1',scroll=CONTROLS)
                 d.click('样本2',scroll=CONTROLS)
             elif setup:
-                d.click('参数',role=None)
+                d.click('对照' if topic=='MAPPING' else '参数',role=None)
                 d.click(setup,scroll=CONTROLS)
                 d.click('自检',role=None)
             choose(d,answer)
             d.click('关闭控制')
             if topic=='PROJECTION' and entry.startswith(('2.', '4.')):
                 d.click('下一步')
-                d.expect('3 / 10 · 中心与平面' if entry.startswith('2.') else '5 / 10 · 保留与丢失')
+                d.expect('3 / 10 · 先对准原点' if entry.startswith('2.') else '5 / 10 · 差的一格要入账')
         d.click('下一步')
         assert sum(e['solved'] for e in d.saved()['lessons'][topic]['exercises'].values())==4
         d.picture('flow-review-'+topic.lower())
         d.click('下一步')
         if topic=='PROJECTION':
-            d.expect('9 / 10 · 没有变化的样本')
+            d.expect('9 / 10 · 空白还是满分')
             d.click('实验控制')
-            choose(d,'不适用')
+            choose(d,'填「不适用」，这次的分母为零')
             d.click('关闭控制')
             d.click('下一步')
-        d.expect('可选记录附注')
+        d.expect('翻到投影的背面' if topic=='PROJECTION' else '翻到映射的背面')
         d.click('返回中枢')
     assert not d.saved()['clues']
-    d.click_after_transition(TITLE+'  ·  继续探索')
+    d.click_after_transition(TITLE+'  ·  继续核对')
     d.click('设置')
     d.click('声音开关',role=None)
     d.click('关闭设置')
@@ -202,10 +202,10 @@ def functional(d):
     expect_players(d,d.shell('pidof',PACKAGE).stdout.strip(),2)
     d.click('关闭讲解')
     for entry,answer,preset in [
-            ('1. 开始观察','A1，预测 A 类',None),
-            ('3. 改变邻居数','B1 和 B2 加入，B 类占两票','K=3'),
-            ('4. 改变度量尺度','A2、A3 的加权距离变短，进入前三','尺度 ×0.50'),
-            ('5. 换一组数据','B2、A1、A3 入选，预测 A 类',None)]:
+            ('1. 先查最近的一颗','A1，给 A 类一票',None),
+            ('3. 多了两张票','改判 B，B1 和 B2 一起拿了两票','K=3'),
+            ('4. 谁换了尺子','A2 和 A3 按新尺度排进前三，替下了 B1 和 B2','尺度 ×0.50'),
+            ('5. 空着的预测栏','B2、A1、A3 入选，A 类两票',None)]:
         d.click('讲解与目录')
         d.click(entry,scroll='讲解正文')
         d.click('实验控制')
@@ -224,8 +224,8 @@ def functional(d):
     assert finished['clues']=={}
     d.stop()
     d.launch()
-    d.click_after_transition('继续上次探索')
-    d.expect('6 / 6 · 回顾与自由探索')
+    d.click_after_transition('回到上次记录')
+    d.expect('6 / 6 · 补上那句省略的话')
     assert d.saved()['lessons']==finished['lessons']
     d.picture('flow-review-distance')
     d.records.append({'coreChecksInOneSave':12,'optionalChecks':1,'visitedSteps':23,
@@ -262,7 +262,7 @@ def soak(d):
             topic=list(TOPICS)[iteration%len(TOPICS)]
             lesson=d.saved()['lessons'][topic] if visited or d.read('progress.json') is not None else {}
             previous=lesson.get('visited',[])
-            d.click_after_transition(TOPICS[topic]+('  ·  继续探索' if previous else '  ·  开始探索'))
+            d.click_after_transition(TOPICS[topic]+('  ·  继续核对' if previous else '  ·  接班核对'))
             d.expect('返回中枢')
             ledger=d.saved()['lessons']
             step=ledger[topic]['stepId']
@@ -284,7 +284,7 @@ def soak(d):
             else:
                 d.click('讲解与目录');d.expect('关闭讲解');d.click('关闭讲解')
             d.click('返回中枢')
-            d.expect('继续上次探索')
+            d.expect('回到上次记录')
             tree=d.query()
             assert not any(n.get('semanticId','').startswith('learning.sample.') for n in tree['controls'])
             assert not any(n.get('name','') in ('关闭讲解','关闭档案','关闭控制') for n in tree['controls'])

@@ -23,7 +23,7 @@ def run_course(d,smoke=False):
     def primary(): return d.wait_find('返回中枢')[0].get('layer-id')
     def control(tab):
         d.choose('实验控制',primary());layer=d.wait_find('关闭控制')[0].get('layer-id')
-        already=(tab=='自检' and d.find('检查',layer)) or (tab=='对照' and d.find('表示与边界',layer))
+        already=(tab=='自检' and d.find('核对判断',layer)) or (tab=='对照' and d.find('表示与边界',layer))
         if not already:d.choose(tab,layer)
         return layer
     def close(layer): close_panel(d,'关闭控制',layer)
@@ -31,12 +31,12 @@ def run_course(d,smoke=False):
     def progress(key):return d.saved()['lessons']['MAPPING']['exercises'].get(key,{})
     def set_value(layer,label,expected):
         d.choose(label,layer);d.expect(expected);evidence.capture(label)
-    d.expect('从这里开始')
+    d.expect('交班笔记')
     d.click('设置与进度');settings=d.wait_find('关闭设置')[0].get('layer-id')
     audio=[n for n in d.nodes() if n.get('content-desc')=='声音开关' and n.get('layer-id')==settings]
     assert len(audio)==1;d.tap_node(audio[0]);assert not d.saved()['settings']['audioEnabled']
     d.choose('关闭设置',settings)
-    d.click('显式非线性特征映射  ·  开始探索');d.expect('1 / 7 · 开始观察')
+    d.click('特征映射  ·  接班核对');d.expect('1 / 7 · 一把直尺的极限')
     d.expect('预测正类 0 / 负类 8 · 符合目标 4/8');d.expect('没有等值边界；所有位置均判为负类。')
     assert d.saved()['lessons']['PROJECTION']['visited']==[],'Mapping must work before PCA'
     picture('mapping-entry-original-space')
@@ -45,51 +45,51 @@ def run_course(d,smoke=False):
     d.expect('映射坐标 (0.000, -3.000, 0.000)');assert d.saved()==snapshot
     d.choose('查看1',data);d.expect('样本1 · 原坐标 (1.000, 0.000)');assert d.saved()==snapshot
     close_panel(d,'关闭映射数据',data)
-    next_step('2 / 7 · 改变特征表示')
+    next_step('2 / 7 · 第三个数从哪来')
     layer=control('对照')
     set_value(layer,'t=0.500','显式映射 t = 0.500');d.expect('原空间边界 r = 2.828')
     close(layer);picture('mapping-intermediate')
     layer=control('对照');set_value(layer,'t=1.000','显式映射 t = 1.000');d.expect('原空间边界 r = 2.000')
-    d.choose('自检',layer);d.choose('训练完成度',layer);d.choose('检查',layer);d.expect('高度来自新特征')
-    d.choose('重试',layer);d.choose('提示',layer);d.choose('新特征x²+y²',layer);d.choose('检查',layer);d.expect('本次检查正确')
+    d.choose('自检',layer);d.choose('z = t(x + y)²',layer);d.choose('核对判断',layer);d.expect('在轴上的样本可能碰巧算对。用 (1, 1) 试一试两条公式。')
+    d.choose('重新选择',layer);d.choose('提示',layer);d.choose('z = t(x² + y²)',layer);d.choose('核对判断',layer);d.expect('第三列有了来历。要把 x 和 y 分别平方。')
     assert progress('mapping.representation')['solved'] and progress('mapping.representation')['hintsUsed']==1 and not progress('mapping.representation')['independentCorrect']
     close(layer)
     if smoke:
-        d.choose('返回中枢',primary());d.expect('从这里开始');return
-    next_step('3 / 7 · 寻找分隔平面')
+        d.choose('返回中枢',primary());d.expect('交班笔记');return
+    next_step('3 / 7 · 让两圈错开')
     layer=control('对照');set_value(layer,'t=0.000','显式映射 t = 0.000')
-    d.choose('自检',layer);d.choose('不同半径产生不同高度',layer);d.choose('检查',layer);d.expect('当前仍有4个样本与目标不同')
+    d.choose('自检',layer);d.choose('两圈半径不同，抬起来后能在高度上分开',layer);d.choose('核对判断',layer);d.expect('当前仍有4个样本与目标不同')
     assert not progress('mapping.separate')['solved']
     d.choose('对照',layer);set_value(layer,'h=0.000','等值集合为整个原空间')
     set_value(layer,'t=1.000','等值边界退化为原点')
     set_value(layer,'h=-1.000','没有等值边界；所有位置均判为正类。')
     set_value(layer,'h=4.000','预测正类 4 / 负类 4 · 符合目标 8/8')
     before=d.saved();d.choose('观察',layer);d.choose('向右看',layer);d.expect('观察角度 15.00° / 0.00°');assert d.saved()==before
-    d.choose('重置观察',layer);d.choose('自检',layer);d.choose('查看解释',layer);d.choose('检查',layer);d.expect('本次检查正确')
+    d.choose('重置观察',layer);d.choose('自检',layer);d.choose('查看依据',layer);d.choose('核对判断',layer);d.expect('前半句成立，后半句被你用这张平面推翻了。')
     assert progress('mapping.separate')['afterExplanationCorrect'] and not progress('mapping.separate')['independentCorrect']
     close(layer);picture('mapping-separated-circle')
     layer=control('对照');set_value(layer,'t=0.500','原空间边界 r = 2.828')
-    d.choose('参数',layer);d.choose('重置实验',layer);d.expect('显式映射 t = 1.000 · 平面 h = 4.000');close(layer)
-    next_step('4 / 7 · 边界上的样本')
+    d.choose('参数',layer);d.choose('重置实验',layer);d.expect('显式映射 t = 0.000 · 平面 h = 4.000');close(layer)
+    next_step('4 / 7 · 压在线上那一点')
     d.expect('探针（原空间十字、映射空间亮球）');d.expect('高度 2.000，预测正类')
-    layer=control('自检');d.choose('负类',layer);d.choose('检查',layer);d.expect('探针高度等于平面时')
-    d.choose('正类（含边界）',layer);d.choose('检查',layer);d.expect('本次检查正确');close(layer);picture('mapping-boundary-probe')
-    next_step('5 / 7 · 换一组数据')
-    d.expect('预测正类 2 / 负类 2 · 符合目标 4/4')
-    layer=control('对照');set_value(layer,'h=4.000','预测正类 0 / 负类 4 · 符合目标 2/4')
-    d.choose('自检',layer);d.choose('按当前映射高度分隔',layer);d.choose('检查',layer);d.expect('当前仍有2个样本与目标不同')
+    layer=control('自检');d.choose('补负类，刚好相等还不算越过平面',layer);d.choose('核对判断',layer);d.expect('规则里写的是「达到」，再看一次等号。')
+    d.choose('补正类，边界也算在正类里',layer);d.choose('核对判断',layer);d.expect('这张标签补好了。等号让边界也有明确归属。');close(layer);picture('mapping-boundary-probe')
+    next_step('5 / 7 · 旧刻度失效了')
+    d.expect('预测正类 0 / 负类 4 · 符合目标 2/4')
+    layer=control('对照')
+    d.choose('自检',layer);d.choose('从新数据算出两圈高度，再选高于内圈且不超过外圈的 h',layer);d.choose('核对判断',layer);d.expect('当前仍有2个样本与目标不同')
     d.choose('对照',layer);set_value(layer,'h=1.000','预测正类 2 / 负类 2 · 符合目标 4/4')
-    d.choose('自检',layer);d.choose('检查',layer);d.expect('本次检查正确');assert progress('mapping.transfer')['independentCorrect'];close(layer)
+    d.choose('自检',layer);d.choose('核对判断',layer);d.expect('这条选法经得住换一批数据再试。');assert progress('mapping.transfer')['independentCorrect'];close(layer)
     picture('mapping-transfer')
-    next_step('6 / 7 · 回顾与自由探索')
+    next_step('6 / 7 · 留下一条选法')
     d.reveal('本专题自检完成',primary());d.expect('本专题自检完成');picture('mapping-completion')
     assert all(progress(k)['solved'] for k in ['mapping.representation','mapping.separate','mapping.boundary','mapping.transfer'])
     assert not d.saved()['clues']
-    snapshot=d.saved();d.stop_app();d.launch_app();d.click('继续上次探索');d.expect('6 / 7 · 回顾与自由探索')
+    snapshot=d.saved();d.stop_app();d.launch_app();d.click('回到上次记录');d.expect('6 / 7 · 留下一条选法')
     assert d.saved()['lessons']==snapshot['lessons']
-    d.choose('返回中枢',primary());d.click('投影与PCA  ·  开始探索');d.expect('8个原始样本 / 4个不同投影位置')
+    d.choose('返回中枢',primary());d.click('投影与 PCA  ·  接班核对');d.expect('8个原始样本 / 4个不同投影位置')
     assert not d.find('映射数据'),'Mapping attachment leaked into projection';picture('projection-regression')
-    d.choose('返回中枢',primary());d.click('显式非线性特征映射  ·  继续探索');d.expect('6 / 7 · 回顾与自由探索')
+    d.choose('返回中枢',primary());d.click('特征映射  ·  继续核对');d.expect('6 / 7 · 留下一条选法')
     assert d.saved()['lessons']['MAPPING']==snapshot['lessons']['MAPPING']
     log=evidence.capture('course-end')
     for text in ['t=0.0','t=0.5','t=1.0','WholePlane','Circle(radius=0.0)','None(positiveEverywhere=true)','points=4']:

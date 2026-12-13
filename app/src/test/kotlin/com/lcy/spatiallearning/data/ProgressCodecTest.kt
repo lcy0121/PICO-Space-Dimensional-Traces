@@ -21,6 +21,27 @@ class ProgressCodecTest {
         assertEquals(saved,read.progress);assertTrue(read.notices.isEmpty());assertNull(read.progress.state.currentLesson)
         assertEquals(ObservationState(),read.progress.state.observation)
     }
+    @Test fun savedMappingExperimentsKeepTheirOldSettingsUntilExplicitReset() {
+        for ((stepId, previous) in mapOf(
+            "mapping.separate" to Parameters(amount=1.0, height=4.0),
+            "mapping.transfer" to Parameters(amount=1.0, height=1.0)
+        )) {
+            val lesson = LessonId.MAPPING
+            val completed = listOf(LearningAction.Enter(lesson, stepId), LearningAction.SetParameters(previous),
+                LearningAction.SelectAnswer("feature"), LearningAction.Check).fold(reducer.initial(), reducer::reduce)
+            val decoded = codec.decode(codec.encode(SavedProgress.from(completed))) as DecodedProgress.Ready
+            assertTrue(decoded.notices.isEmpty())
+            val resumed = reducer.reduce(decoded.progress.state, LearningAction.Continue())
+            val saved = resumed.lessons.getValue(lesson)
+            assertEquals(previous, saved.parameters)
+            assertTrue(saved.exercises.getValue(stepId).independentCorrect)
+            val reset = reducer.reduce(resumed, LearningAction.ResetExperiment).lessons.getValue(lesson)
+            assertEquals(reducer.step(resumed)!!.initial, reset.parameters)
+            assertNotEquals(previous, reset.parameters)
+            assertEquals(saved.exercises, reset.exercises)
+        }
+    }
+
     @Test fun oldV2MutedSaveGainsIndependentMixWithoutChangingProgress() {
         val current=String(codec.encode(sample()))
         val legacy=current.replace("\"schemaVersion\":4","\"schemaVersion\":2")

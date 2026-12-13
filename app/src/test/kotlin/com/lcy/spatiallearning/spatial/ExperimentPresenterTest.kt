@@ -88,6 +88,7 @@ class ExperimentPresenterTest {
 
     @Test fun mappingHeightIsActuallyLinkedToTheFeature() {
         var s=r.reduce(r.initial(),LearningAction.Enter(LessonId.MAPPING,"mapping.separate"))
+        s=r.reduce(s,LearningAction.SetParameters(Parameters(amount=1.0,height=4.0)))
         val lifted=ExperimentPresenter.present(c,s)
         s=r.reduce(s,LearningAction.SetParameters(Parameters(amount=0.0,height=12.0)))
         val flat=ExperimentPresenter.present(c,s)

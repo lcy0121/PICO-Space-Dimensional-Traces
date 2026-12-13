@@ -13,7 +13,8 @@ class CurveUpdateTest {
     private fun frame(state: LearningState) = ExperimentPresenter.present(reducer.catalog, state)
 
     @Test fun mappingSeparatesFocusFromRadiusAndHandlesZeroAndClipping() {
-        val start = reducer.reduce(reducer.initial(), LearningAction.Enter(LessonId.MAPPING, "mapping.separate"))
+        val entered = reducer.reduce(reducer.initial(), LearningAction.Enter(LessonId.MAPPING, "mapping.separate"))
+        val start = reducer.reduce(entered, LearningAction.SetParameters(Parameters(amount=1.0, height=4.0)))
         fun radius(t: Double, h: Double) = frame(reducer.reduce(start,
             LearningAction.SetParameters(Parameters(amount=t, height=h)))).mapping!!.drawnRadius
         assertEquals(2.0, frame(reducer.reduce(start, LearningAction.InspectSample(3))).mapping!!.drawnRadius)

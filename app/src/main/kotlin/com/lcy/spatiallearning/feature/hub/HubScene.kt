@@ -71,7 +71,7 @@ private fun HubPanel(view: LearningView) {
                 LearningWindows.open(nav,LearningWindows.ARCHIVE)
             }
             if(view.state.lastLesson!=null) {
-                Action("继续上次探索",view.enabled) { view.send(InputIntent.Resume) }
+                Action("回到上次记录",view.enabled) { view.send(InputIntent.Resume) }
             }
         }
         Row(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
@@ -84,16 +84,17 @@ private fun HubPanel(view: LearningView) {
         for(id in LessonId.entries) {
             val lesson=view.service.reducer.catalog.lessons.getValue(id)
             val progress=view.state.lessons.getValue(id)
-            val (question,icon)=when(id) {
-                LessonId.PROJECTION -> "压成二维时，保留了什么，又丢失了什么？" to R.drawable.ic_projection
-                LessonId.MAPPING -> "换一种表示，为什么更容易分开？" to R.drawable.ic_mapping
-                LessonId.DISTANCE -> "同一个信标，为什么会得到两种预测？" to R.drawable.ic_distance
+            val icon=when(id) {
+                LessonId.PROJECTION -> R.drawable.ic_projection
+                LessonId.MAPPING -> R.drawable.ic_mapping
+                LessonId.DISTANCE -> R.drawable.ic_distance
             }
             CourseKey(
-                title=lesson.title, action=if (progress.visited.isEmpty()) "开始探索" else "继续探索",
-                question=question, icon=icon,
+                title=lesson.title, action=if (progress.visited.isEmpty()) "接班核对" else "继续核对",
+                question=lesson.question, icon=icon,
                 enabled=view.enabled
             ) { view.send(InputIntent.Open(id)) }
         }
+        if(view.state.clues.isEmpty()) Caption("前一班的两处批注，等你核对。")
     }
 }

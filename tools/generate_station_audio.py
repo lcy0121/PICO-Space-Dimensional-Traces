@@ -31,6 +31,20 @@ def ambient():
     encode("station",rate,pcm)
 
 
+def spoken_text(text):
+    """Expand notation for the Mandarin voice without changing the on-screen lesson."""
+    for symbol, words in (
+        ("z = t(x² + y²)", "z 等于 t 乘以 x 的平方与 y 的平方之和"),
+        ("（PCA）", ""), ("PCA", "主成分分析"), ("（KNN）", "，简称 K N N，"),
+        ("重构均方误差 MSE", "重构均方误差，简称 M S E"), ("MSE", "均方误差"),
+        ("XY", "X Y"), ("XZ", "X Z"), ("≥", "大于等于"), ("=", "等于"),
+        ("×", "乘以"), ("−", "负"), ("0.85", "零点八五"), ("0.5", "零点五"),
+        ("(", "，"), (")", ""), (", ", "，"), ("「", ""), ("」", ""),
+    ):
+        text = text.replace(symbol, words)
+    return text
+
+
 def narration(topic=None):
     lib=C.CDLL(engine.get_library_path())
     rate=lib.espeak_Initialize(2,0,str(Path(engine.get_data_path()).parent).encode(),0)
@@ -47,7 +61,7 @@ def narration(topic=None):
         if topic is not None and lesson["id"] != topic:
             continue
         for step in lesson["steps"]:
-            text=step["text"].replace("PCA","主成分分析").replace("≥","大于等于").replace("φ","特征映射")
+            text=spoken_text(step["text"])
             pcm.clear()
             data=text.encode()+b"\0"
             if lib.espeak_Synth(data,len(data),0,1,0,1,None,None)!=0 or not pcm:

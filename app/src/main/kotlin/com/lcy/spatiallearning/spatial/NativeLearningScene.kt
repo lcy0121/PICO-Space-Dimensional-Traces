@@ -13,7 +13,6 @@ import com.lcy.spatiallearning.ui.LearningView
 import com.lcy.spatiallearning.ui.rememberExperiment
 import com.lcy.spatiallearning.state.ObservationState
 import com.lcy.spatiallearning.ui.number
-import com.lcy.spatiallearning.ui.stepTitle
 import com.lcy.spatiallearning.feature.projection.*
 import com.lcy.spatiallearning.feature.mapping.*
 import com.lcy.spatiallearning.feature.distance.*
@@ -430,7 +429,7 @@ private class LearningSceneObjects(private val capacity: Int, private val scope:
             val data = step?.let { reducer.catalog.datasets.getValue(it.datasetId) }
             val sample = frame.samples.getOrNull(index)
             point.components.set(AccessibilityComponent(label="学习样本${index+1}",value=
-                "${frame.distance?.beacons?.getOrNull(index)?.id.orEmpty()} $topic · ${step?.id?.let(::stepTitle).orEmpty()}；${if(sample?.selected==true) "已查看或选中" else "未选中"}；原始坐标${data?.points?.getOrNull(index)?.joinToString { number(it) }}")
+                "${frame.distance?.beacons?.getOrNull(index)?.id.orEmpty()} $topic · ${step?.title.orEmpty()}；${if(sample?.selected==true) "已查看或选中" else "未选中"}；原始坐标${data?.points?.getOrNull(index)?.joinToString { number(it) }}")
                 .apply { isAccessibilityElement=sample!=null && key!=null })
             content.setAccessibilityActions(point,"learning.sample.${index+1}") {
                 if(sample!=null && key!=null && next.enabled) onClick(label="查看或选择样本") {

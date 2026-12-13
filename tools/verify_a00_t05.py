@@ -65,39 +65,39 @@ def nodes(d,name,count):
 
 def course(d):
     audit(d,'hub',['learning.panel.primary'])
-    d.click('投影与PCA  ·  开始探索');d.expect('1 / 10 · 开始观察')
+    d.click('投影与 PCA  ·  接班核对');d.expect('1 / 10 · 清点来访的样本')
     all_ids=['learning.panel.primary','learning.panel.original','learning.panel.representation','learning.panel.readout','learning.plane','learning.sample.1']
     audit(d,'projection',all_ids);nodes(d,'projection-eight',8)
     action(d,'learning.sample.8','click');q=nodes(d,'projection-selected-eight',8)
     point=next(n for n in q['controls'] if n.get('semanticId')=='learning.sample.8');assert '已查看或选中' in point['value']
-    d.click('讲解与目录');d.click('2. 同一个落点',scroll='讲解正文')
+    d.click('讲解与目录');d.click('2. 一处，两份记录',scroll='讲解正文')
     action(d,'learning.sample.1','click');action(d,'learning.sample.2','click')
     assert d.saved()['lessons']['PROJECTION']['exercises']['projection.overlap_pair']['selectedSamples']==[0,1]
     d.expect('样本 2')
     d.click('投影数据');d.click('查看1');d.expect('样本 1')
     assert d.saved()['lessons']['PROJECTION']['exercises']['projection.overlap_pair']['selectedSamples']==[0,1]
     d.click('关闭投影数据')
-    d.click('讲解与目录');d.click('3. 中心与平面',scroll='讲解正文')
+    d.click('讲解与目录');d.click('3. 先对准原点',scroll='讲解正文')
     nodes(d,'projection-four',4);audit(d,'projection-four',all_ids)
-    d.click('讲解与目录');d.click('6. 寻找方向',scroll='讲解正文')
+    d.click('讲解与目录');d.click('6. 上一班选了哪一面',scroll='讲解正文')
     audit(d,'projection-adjustable',all_ids);q=nodes(d,'projection-eight-again',8)
     before=d.saved()['lessons'];action(d,'learning.plane','观察向右5度');assert d.saved()['lessons']==before
     action(d,'learning.plane','重置观察');action(d,'learning.plane','增加平面参数')
     assert d.saved()['lessons']['PROJECTION']['parameters']!=before['PROJECTION']['parameters']
     d.click('实验控制');d.click('参数',role=None)
     nodes(d,'projection-with-controls',8)
-    d.click('查看PCA结果',scroll='实验控制正文')
+    d.click('查看 PCA 结果',scroll='实验控制正文')
     q=d.query();plane=next(n for g in ['controls','content'] for n in q.get(g,[]) if n.get('semanticId')=='learning.plane')
     assert '正在显示PCA参考' in plane['value'],plane
-    d.expect('PCA 参考 · 8个原始样本');d.expect('返回手动结果后再检查')
+    d.expect('PCA 参考 · 8个原始样本');d.expect('返回手动结果后再核对')
     action(d,'learning.sample.8','click') # A post-preview generation must use refreshed callbacks.
     action(d,'learning.plane','增加平面参数')
     q=d.query();plane=next(n for g in ['controls','content'] for n in q.get(g,[]) if n.get('semanticId')=='learning.plane')
     assert '显示手动平面' in plane['value'] and '正在显示PCA参考' not in plane['value'],plane
     d.click('重置实验',scroll='实验控制正文');d.click('关闭控制')
-    d.click('返回中枢',scroll='投影与PCA');audit(d,'hub-again',['learning.panel.primary'])
+    d.click('返回中枢',scroll='投影与 PCA');audit(d,'hub-again',['learning.panel.primary'])
     assert not [n for group in ['controls','content'] for n in d.query().get(group,[]) if n.get('semanticId','').startswith('learning.sample.')]
-    d.click('显式非线性特征映射  ·  开始探索');d.click('讲解与目录');d.click('3. 寻找分隔平面',scroll='讲解正文')
+    d.click('特征映射  ·  接班核对');d.click('讲解与目录');d.click('3. 让两圈错开',scroll='讲解正文')
     nodes(d,'mapping',8);audit(d,'mapping',all_ids)
     before=d.saved()['lessons'];action(d,'learning.plane','增加平面参数')
     after=d.saved()['lessons'];assert after['MAPPING']['parameters']['height']==before['MAPPING']['parameters']['height']+.25
@@ -106,10 +106,10 @@ def course(d):
     d.click('中枢档案');d.expect('已收集 0/2')
     nodes(d,'mapping-with-archive',8);action(d,'learning.sample.1','click')
     d.click('关闭档案')
-    d.click('返回中枢',scroll='显式非线性特征映射')
-    d.click_after_transition('距离与 KNN  ·  开始探索')
+    d.click('返回中枢',scroll='特征映射')
+    d.click_after_transition('距离与 KNN  ·  接班核对')
     d.click_after_transition('讲解与目录')
-    d.click('4. 改变度量尺度',scroll='讲解正文')
+    d.click('4. 谁换了尺子',scroll='讲解正文')
     audit(d,'distance',all_ids)
     tree=nodes(d,'distance-five',5)
     for index,beacon in enumerate(('A1','A2','A3','B1','B2'),1):

@@ -6,7 +6,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.lcy.spatiallearning.content.*
 import com.lcy.spatiallearning.core.math.*
-import com.lcy.spatiallearning.core.lesson.*
 import com.lcy.spatiallearning.feature.projection.metric
 import com.lcy.spatiallearning.state.*
 import com.lcy.spatiallearning.ui.*
@@ -74,21 +73,6 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
 
     }
 }
-@Composable fun MappingFeedback(view: LearningView,f: MappingFrame) {
-    val result=view.state.feedback ?: return
-    val e=view.service.reducer.step(view.state)?.exerciseId?.let { view.service.reducer.catalog.exercises.getValue(it) }
-    Body(when(result) {
-        AssessmentResult.Correct -> "本次检查正确。表示、判别与当前题设一致。"
-        is AssessmentResult.TryAgain -> when(e?.kind) {
-            ExerciseKind.MAPPING_SEPARATION -> if(f.correct<f.samples.size) "当前仍有${f.samples.size-f.correct}个样本与目标不同；请依据本组映射高度调整t与h，再解释原因。" else "两圈已经分开。看看内外圈到圆心的距离怎样影响高度。"
-            ExerciseKind.MAPPING_PREDICTION -> "探针高度等于平面时，≥规则将边界计入正类；请核对实际高度。"
-            else -> "高度来自新特征t(x²+y²)。固定t，比较内外圈的平方半径。"
-        }
-        is AssessmentResult.InvalidInput -> "请先选择本题依据，再主动检查。"
-        is AssessmentResult.AcceptedApproximation -> "达到本题要求。"
-        AssessmentResult.NotApplicable -> "当前规则不适用，请核对题设。"
-    })
-}
 @Composable fun MappingComparisonControls(view: LearningView,f: MappingFrame) {
     Body("表示与边界")
     Caption("调节t改变样本高度，调节h移动分隔平面。重置实验可恢复题设。")
@@ -108,7 +92,9 @@ fun MappingFrame.boundaryText(): String=when(val b=boundary) {
 @Composable fun MappingCompletionPanel(view: LearningView) {
     val summary=mappingCompletion(view.service.reducer.catalog,view.state)
     Body(if(summary.completed) "本专题自检完成" else "本专题自检记录")
-    summary.checks.forEach { check->val p=check.progress
-        Caption("${view.service.reducer.catalog.exercises.getValue(check.id).prompt}：${when { p.independentCorrect->"曾独立正确";p.afterExplanationCorrect->"参考解释后正确";p.solved->"提示后正确";else->"尚未正确作答" }}") }
-
+    val steps = view.service.reducer.catalog.lessons.getValue(LessonId.MAPPING).steps
+    summary.checks.forEach { check ->
+        val step = steps.single { it.exerciseId == check.id }
+        Caption("${step.title} · ${check.progress.reviewStatus()}")
+    }
 }

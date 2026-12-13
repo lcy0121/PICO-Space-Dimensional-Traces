@@ -121,8 +121,8 @@ fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnSc
         horizontalArrangement=Arrangement.spacedBy(26.dp)) {
         Text("维迹", style=StationType.wordmark, color=LearningPalette.heading)
         Column {
-            Text("环轨观测站 · 从这里开始", style=StationType.control, color=LearningPalette.heading)
-            Text("机器学习的几何之旅", style=StationType.body, color=PicoTheme.colorScheme.labelPrimaryLight)
+            Text("环轨观测站 · 交班笔记", style=StationType.control, color=LearningPalette.heading)
+            Text("下一班观察者", style=StationType.body, color=PicoTheme.colorScheme.labelPrimaryLight)
         }
     }
 }
