@@ -61,6 +61,7 @@
 - 课程／影视仅参考，正式内容、数据、美术须原创或获授权。README的功能、下载链接、截图、成绩须可验证。
 
 ## 7. 经验与SDK入口
+- 核验先分清源码提交、包摘要与实测环境。调试包、未签名包、本地签名候选和平台构建分别记证据，文档提交不替代投稿源码提交。
 - CLI编排，SDK提供能力，人工另验。新登录shell核JDK、CLI内置工具和Gradle的路径、架构与版本。系统java可能占位，`/usr/bin/pico`是编辑器。CLI 0.6.1 Primer需Java 21。
 - setup／project create下载知识和模板，setup传许可接受参数。核package.xml与官方澄清，自动接受不算独立签约，条款未明不计交付。见history A00-T03。
 - npm跳过生命周期时核二进制，仅按需运行已审脚本。更新超时查原错和入口，用已验同版官方包恢复持久安装。代理只对已证实的网络问题按命令设置。
@@ -70,7 +71,7 @@
 - 空间输入走镜像已验定向入口，操作后核业务。WindowContainer顶部可能命中系统标题，关闭键放可命中区。UIAutomator清旧XML，缺layer-id按真实窗口唯一匹配，滚动后核可见边界。
 - 切窗限时等角色和名称精确唯一，以新快照node和公开action执行一次。歧义未消则失败，performed不重放，不猜FOV坐标。分记静态解析、编译、2D控件与3D契约。
 - 按设备留合成图或空间FOV原件，核像素与控件。长测清旧快照，按产品PID分段记日志，分验UI、几何、磁盘与恢复。确认系统离开后再验后台音频。
-- runtime-audit核visibleToUser、真实边界、公开动作与业务变化。CLI 0.7仅查动态声明代表，池须逐实例验。query上限100，大池用有界ROM公开snapshot，保留可见性与全部必查项。SDK 6.2.8 Full Stage按宿主根x/y线性换算边界。公开scale3D与内容逆变换须验乘积恒等、原图和实际动作，禁私有根或空几何代理。
+- runtime-audit核visibleToUser、真实边界、公开动作与业务变化。静态契约通过后仍需另验运行时。CLI 0.7仅查动态声明代表，池须逐实例验。query上限100，大池用有界ROM公开snapshot，保留可见性与全部必查项。SDK 6.2.8 Full Stage按宿主根x/y线性换算边界。公开scale3D与内容逆变换须验乘积恒等、原图和实际动作，禁私有根或空几何代理。
 - Blender合并贴图件与纯色件前统一活动渲染UV层。导出后逐图元核纹理坐标集编号非负。大型顶点色GLB各图元独立属性访问器、局部16位索引。用目标SDK、本轮产品PID日志及原生视场验收。
 
 General入口 `~/.codex/plugins/cache/pico-xr/pico-general-agentic-tools/0.2.0/AGENTS.md`。项目Spatial 0.7.0在 `.agents/skills/`，迁移读 `spatial-sdk-update/SKILL.md`，API读 `spatial-sdk-guideline/SKILL.md` 和 `~/Library/PICO/sdk/6.2/agent-vault/spatial/`（SDK 6.2.8）。按knowledge-query协议独验活跃MCP，查后恢复。configure后按第2节整合根指南，升级同步technology_stack。

@@ -1,6 +1,6 @@
 # 技术栈与开发工具
 
-2026-12-13 · `main` 为 P14。完整环境、旧版参数与来源见 `git show 48ca4f9:technology_stack.md`。
+2026-12-14 · `main` 为 P14，产品代码与 `142be30` 一致。完整环境、旧版参数与来源见 `git show 48ca4f9:technology_stack.md`。
 
 ## 1. 总体路线与边界
 `com.lcy.spatiallearning` 面向 PICO OS 6.2 起。CLI 编排、Gradle 构建，JVM core 计算，Kotlin／Compose 原生呈现。离线免账号，禁备份，无 INTERNET、后端或任意导入。仅申请同包名下内部 signature 权限 `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`。
@@ -19,7 +19,7 @@ CLI setup／configure 前查 help，按 [AGENTS](AGENTS.md) 保全根指南。[S
 ## 4. 已验证版本与持久路径
 | 环境 | 已验配置 |
 | --- | --- |
-| 宿主 | arm64 Apple M5，24 GiB，macOS 26.6 (25G72)。Node 26.13.1、npm 11.20.0、Git 2.56.1、PICO CLI public 0.7.0，入口 `/opt/homebrew/bin` |
+| 宿主 | arm64 Apple M5，24 GiB，macOS 26.6 (25G72)。Node 26.15.0、npm 11.21.3、Git 2.56.1、PICO CLI public 0.7.0，入口 `/opt/homebrew/bin` |
 | Java／Android | Homebrew OpenJDK 17.0.21.1，`~/Library/Android/sdk`，cmdtools 23.0、platform-tools 37.0.1、API 35 r2、Sources 35 r1、Build Tools 35.0.0 |
 | 工程 | Stage 6.1.0、Spatial BOM 6.2.8、AGP 8.13.2、Kotlin 2.1.20、Gradle 8.13，Java／Kotlin 目标11，compile／target／min 35，arm64-v8a |
 | PICO | `~/.pico/config.json` 指向 `~/Library/PICO/sdk`。6.2 下 Editor 6.2.7、Emulator 6.2.1、agent-vault 6.2.1。AVD `Dimensional_Traces_6_2` 客体 OS 6.2.0／API 36，运行前查设备 ID |
@@ -57,7 +57,7 @@ CLI setup／configure 前查 help，按 [AGENTS](AGENTS.md) 保全根指南。[S
 
 `tools/generate_math_reference.py` 用 NumPy 2.5.3、PCG64 种子20261110和 eigh 生成36组多尺度旋转平移参考。[测试](core/src/test/)核协方差、谱、残差、正交性、子空间与目标。
 ### 6.3 P04-T03：特征映射、边界与判定
-lift、classify、boundary 共用 z=t(x²+y²)，t∈[0,1]。仅 lift 可接收空样本，缩放计算高度和半径，z≥h 判正。t>0 且 h≥0 时等值集为半径 √(h/t) 的圆，圆上及圆外为正，h=0 时圆退化为原点。t=h=0 全平面等值，t=0 且 h>0 全负，h<0 全正。
+lift、classify、boundary 共用 z=t(x²+y²)，t∈[0,1]。lift 允许空列表，classify 逐点判定。缩放计算高度和半径，z≥h 判正。t>0 且 h≥0 时等值集为半径 √(h/t) 的圆，圆上及圆外为正，h=0 时圆退化为原点。t=h=0 全平面等值，t=0 且 h>0 全负，h<0 全正。
 
 判定分正确、近似、重试、输入无效和不适用。通用投影默认相对最优损失0.02，计算余量1e−10。[各题门槛](design.md#4-专题)
 ### 6.4 P05内容、学习状态与存档
@@ -67,7 +67,7 @@ LearningService 以 Mutex 串行动作，写入延迟取消。ProgressRepository
 
 ProgressCodec 读 v1–5 和当前 v6。按课存步骤、参数、浏览、作答与帮助，全局存线索和设置。Continue 恢复参数与默认视角，Enter 用步骤初值。v1 迁平铺设置，v1–2 补音量，v3 保两课并初始化第三课，v3–4 保三轨音量含零，环境音量转音乐。v5 保 musicEnabled、音乐与反馈音量，补讲解75%。v6 加 autoNarrate，旧档默认关，levels 顺序为音乐、反馈、讲解。
 ### 6.5 P06中枢、输入队列与原生工作区
-InputAdapter 串行收动作，Set 按控件与上下文合并，Drag 累计，Nudge 读最新参数，检查／重置／导航保序。按课、步和 generation 淘汰过期动作。观察 yaw±60°／pitch±35°，实验平面 yaw±180°／pitch±90°，h∈[−1,12]。HubScene 分页，SpatialNavigator 用 id 与 single 复用窗口。退出时查 pending 和保存状态。
+InputAdapter 串行收动作，Set 按控件与上下文合并，Drag 累计，Nudge 读最新参数，检查／重置／导航保序。按课、步和 generation 淘汰过期动作。观察 yaw±60°／pitch±35°，实验平面 yaw±180°／pitch±90°，h∈[−1,12]。HubScene 同屏列三课，课内长正文分页，SpatialNavigator 用 id 与 single 复用窗口。退出时查 pending 和保存状态。
 
 NativeLearningScene 单 owner，最多8点，共用网格、材质与碰撞体，分批建池。ScenePublication 就绪前保最新快照，销毁后拒绝发布。解绑材质用 toGlobal 持有，owner 销毁后 close。InitializationCleanup 清未绑定资源。
 ### 6.6 P07投影、PCA参考与自检
@@ -77,9 +77,9 @@ MappingPresenter 同源计算预测、混淆计数、边界与独立探针。左
 ### 6.8 P09原生档案与可选关系匹配
 ArchiveRules 校验两条 clueId 和唯一答案，集齐开放结尾。首次匹配写 `clues[id]=false`，直读或查看依据置 true，重做保留标记。收集幂等，落盘才发布。ArchiveInspection 随上下文清理，成绩独立。
 ### 6.9 A00-T05 Spatial语义、可见性与动态实例
-正式6个声明、原型3个，7直接＋2契约，零排除。公开 label、value 与动作，禁用槽位消失。样本槽 `learning.sample.1..8`、`prototype.sample.1..128`。SDK 6.2.8 用宿主根 x/y 换算边界，scale3D(20)×0.05 保持恒等。query 上限100，大池用有界公开 snapshot 逐实例核对，另验可见性、动作、业务状态与落盘。
+正式6个声明、原型3个，静态核查7个直接匹配、2个由契约补全，零排除。动态实例须另验。公开 label、value 与动作，禁用槽位消失。样本槽 `learning.sample.1..8`、`prototype.sample.1..128`。SDK 6.2.8 用宿主根 x/y 换算边界，scale3D(20)×0.05 保持恒等。query 上限100，大池用有界公开 snapshot 逐实例核对，另验可见性、动作、业务状态与落盘。
 ### 6.10 P12 距离与 KNN
-classifyNeighbors 按加权欧氏距离、稳定 ID 排序，前 K 等权投票。DistanceFrame 同步图与排序表，左图加权0.43m／单位，右图原坐标0.30m／单位。等距线半轴为第 K 距离除以横轴尺度、该距离。首题和迁移题先猜后揭示，重做保留帮助记录。
+classifyNeighbors 按加权欧氏距离、稳定 ID 排序，前 K 等权投票。DistanceFrame 同步图与排序表，左图加权0.43m／单位，右图原坐标0.30m／单位。等距线半轴为第 K 距离除以横轴尺度、该距离。首题和迁移题在提交选择或查看依据后揭示。重选隐藏结果，保留帮助记录。可调步骤提供 K 和尺度两项控件。票数题须 (3,1)，尺度题须 (3,0.5)，均另核选项及票数。
 ### 6.11 A00-T08 选样与反馈
 CoordinateCursor 标开角，无碰撞亮点沿残差、抬升或 K 条近邻线移动一次。换路径、减少动态或销毁时取消。切步、答对、复查共用反馈音量。
 ### 6.12 P14-T02 RC3 本地优化
@@ -89,7 +89,7 @@ ExperimentFrames 跨窗共享当前帧，只缓存一份 PCA 参考与一份 KNN
 模拟器已验 Full Space、原生几何和材质、透明面、暖点光、SpatialUI、Tap／Drag、精确控件及公开无障碍动作。体积光、雾散射、反射和屏幕阅读器体验未验证。上海 PICO Space Pro（B3110／swan，OS 6.4.0，Android 16 API 36）初试核心逻辑正常，有发热反馈。现场包未确认，90 Hz 仅为显示刷新率。新版无头显复测，[第二轮试用中](history.md#p14-真机工作收尾与第二轮试用)。
 
 ## 8. 可复现验证与交付
-[构建与单测](README.md#开发版构建与运行)在项目根目录执行。P14 通过 core 61、app debug／release 各157、Python 53项。[两份干净源码的构建摘要](history.md#12-13--协作版七文档与全仓复核)与模拟器实测包分列。
+[构建与单测](README.md#开发版构建与运行)在项目根目录执行。P14 通过 core 61、app debug／release 各157、Python 53项。[干净源码构建摘要](history.md#12-13--协作版七文档与全仓复核)与模拟器实测包分列。完整复验在 README 命令中加 `:app:testReleaseUnitTest :app:assembleRelease :app:releaseNoticeInputs`。
 
 下表脚本名为 `tools/verify_后缀.py`。模拟器用例传 `--device 设备ID --out 独立报告目录`，先核目标、备份与网络恢复条件。
 
@@ -99,7 +99,7 @@ ExperimentFrames 跨窗共享当前帧，只缓存一份 PCA 参考与一份 KNN
 | p06、p09、panel_layout | 窗口与退出、档案、三课布局。p09 另支持 `--learning-only`、`--visual-only`、`--protected-only` |
 | p10、p12 | 语音与音乐（`--all-steps` 验23步）、KNN六步四题与两次翻转 |
 | p13 | `--case fresh-install` 用空白 AVD，flow 验三课、soak 测30分钟。`./gradlew --offline :app:assembleDebug :app:assembleRelease` 后传 `--case package --out 新目录` 核资源和权限 |
-| a00_t05、a00_t08 | 动态节点和真实操作、三课轨迹与声音。契约刷新用 `python3 tools/spatial_contract.py`，静态检查用 `pico-cli accessibility project-audit --project . --format json` |
+| a00_t05、a00_t08 | 动态节点和真实操作、三课轨迹与声音。`python3 tools/spatial_contract.py` 会重建本地契约，先保留已有修改，静态检查用 `pico-cli accessibility project-audit --project . --format json` |
 
 ### P15 候选构建与核对
 RC3 产品提交 `cecf52a9dc4ed25af7d5e9437f8ae5c4c984ebec`，RC2 为 `22b0fa6f74355b18a8357ec386a830cd84e13e58`，RC1 为 `d63bb1e`。以下构建和验包命令在 RC3 产品提交的干净副本运行。RC1、RC2 的 core 固定 JDK 21。release 默认未签名，签名库与限持有人读取的密码文件均在仓库外。同包名、同证书可覆盖升级。
@@ -116,10 +116,10 @@ python3 tools/verify_p15.py --apk "$RC"
 shasum -a 256 "$RC"
 ```
 
-`releaseNoticeInputs` 输出锁定路径。RC3 同期脚本在空白 AVD 运行 `python3 tools/verify_p15_device.py --device 设备ID --avd 专用AVD名 --apk 候选APK --out 新目录`。RC2 起加 `--check-instrument-feedback` 核读数，另用空白 AVD 加 `--upgrade-from 上一候选APK` 验保档及 KNN 参数。两轮均断网并还原。
+`releaseNoticeInputs` 输出锁定路径。核 RC3 用 `88959b8` 的脚本，在空白 AVD 运行 `python3 tools/verify_p15_device.py --device 设备ID --avd 专用AVD名 --apk 候选APK --out 新目录`。RC2 起加 `--check-instrument-feedback` 核读数，另用空白 AVD 加 `--upgrade-from 上一候选APK` 验保档及 KNN 参数。两轮均断网并还原。
 
 ### P16 维护交接
-12 月 6 日核实中国区 Vibe Lab [上架 RC3](history.md#12-06--rc3-上架与赛事官网确认)，平台按锁定源码构建签名，本地候选另签。若采用 P14，按 P15 重签并复验相应流程，锁版核包、构建提交、画面与两处回执。[Y 系列](art/p16/selected/Y_station/) · [投稿记录](art/p16/submission_copy_draft.md) · [计划](plan.md)
+12 月 6 日核实中国区 Vibe Lab [上架 RC3](history.md#12-06--rc3-上架与赛事官网确认)，平台按送审源码构建签名，本地候选另签。文档更新不改变 RC3 的构建提交。若采用 P14，按 P15 重签并复验相应流程，锁版核包、构建提交、画面与两处回执。[Y 系列](art/p16/selected/Y_station/) · [投稿记录](art/p16/submission_copy_draft.md) · [计划](plan.md)
 
 **复跑签名 RC3。** 在 `88959b8` 的完整源码副本中运行以下命令。该版脚本匹配「开始探索」，P14 已改为「接班核对」，RC3 产品提交尚无此脚本。准备同摘要 APK 和空白专用模拟器，替换路径、设备 ID 和 AVD 名，每轮用新报告目录。脚本核 AVD、未安装状态与 base.apk 摘要，经公开界面操作，结束恢复网络并卸载。
 
