@@ -1,9 +1,9 @@
 # 技术栈与开发工具
 
-2026-12-14 · `main` 为 P14，产品代码与 `142be30` 一致。完整环境、旧版参数与来源见 `git show 48ca4f9:technology_stack.md`。
+2026-12-14 · `main` 产品基线 P14 `2f63764`。完整环境、旧参数与来源见 `git show 48ca4f9:technology_stack.md`。
 
 ## 1. 总体路线与边界
-`com.lcy.spatiallearning` 面向 PICO OS 6.2 起。CLI 编排、Gradle 构建，JVM core 计算，Kotlin／Compose 原生呈现。离线免账号，禁备份，无 INTERNET、后端或任意导入。仅申请同包名下内部 signature 权限 `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`。
+`com.lcy.spatiallearning` 面向 PICO OS 6.2 起。CLI 编排，Gradle 构建，JVM core 计算，Kotlin／Compose 原生呈现。离线免账号，禁备份，无 INTERNET、后端或任意导入。仅有同包内部 signature 权限 `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`。
 
 ## 2. 安装与验证入口
 CLI setup／configure 前查 help，按 [AGENTS](AGENTS.md) 保全根指南。[Spatial原生路线](https://developer.picoxr.com/document/pico-cli/quickstart-spatial/)
@@ -25,13 +25,13 @@ CLI setup／configure 前查 help，按 [AGENTS](AGENTS.md) 保全根指南。[S
 | PICO | `~/.pico/config.json` 指向 `~/Library/PICO/sdk`。6.2 下 Editor 6.2.7、Emulator 6.2.1、agent-vault 6.2.1。AVD `Dimensional_Traces_6_2` 客体 OS 6.2.0／API 36，运行前查设备 ID |
 | 知识与插件 | 项目 `.pico-env.json` 选择 Spatial／knowledge 6.2，pull 下载、use 固定。Graphify 0.6.2 与 MCP 查询恢复已验。用户 General 0.2.0 注册7条 hook，项目 Spatial 0.7.0 无独立注册。路径见 AGENTS |
 
-版本与校验锁在 [版本目录](gradle/libs.versions.toml)、[Wrapper](gradle/wrapper/gradle-wrapper.properties) 和 [release 锁](app/gradle.lockfile)。每变体含 core 97条，外部96条、95个唯一制品。RC3 移除 core 的 `jvmToolchain(21)`，沿用启动 Gradle 的 JDK，即可在纯 JDK 17 环境构建。[官方要求](https://developer-cn.picoxr.com/document/distribute/pico-vibelab-requirements/)
+锁定 [版本目录](gradle/libs.versions.toml)、[Wrapper](gradle/wrapper/gradle-wrapper.properties)、[release 锁](app/gradle.lockfile)。每变体含 core 97条，外部96条、95个唯一制品。RC3 移除 core 的 `jvmToolchain(21)`，沿用 Gradle 启动 JDK，纯 JDK 17 可构建。[官方要求](https://developer-cn.picoxr.com/document/distribute/pico-vibelab-requirements/)
 
 | versionCode | 用途 |
 | --- | --- |
 | 6 | 当前 `0.1.3-dev`／未签名 `0.1.3-p14`，schema 6 |
 | 5 | 配乐初版 `0.1.2-dev`／未签名 `0.1.2-p14`，schema 5 |
-| 4 | `0.1.1-dev`／`0.1.1-rc3`，schema 4。Horizon20182201 的 P14 稿沿用版本字段，须按提交和包摘要辨别 |
+| 4 | `0.1.1-dev`／`0.1.1-rc3`，schema 4。Horizon20182201 的早期 P14 稿沿用此版本，按提交与包摘要辨别 |
 | 3／2／1 | A00-T08、0.1.1-preview 与 RC2／0.1.0-dev 与 RC1／A00-T07 及以前 |
 
 ### 4.1 历史实验台及工具选择
@@ -42,10 +42,10 @@ CLI setup／configure 前查 help，按 [AGENTS](AGENTS.md) 保全根指南。[S
 
 ## 5. 当前代码结构与入口
 - [core](core/src/main/kotlin/com/lcy/spatiallearning/core/) 管数学与判题。[app](app/src/main/kotlin/com/lcy/spatiallearning/) 分 platform、content、state、data、spatial、feature、ui 与 audio。
-- [assets](app/src/main/assets/) 共48份源资源，含4份课程 JSON、6份许可、11件 GLB 和27段 M4A。36幅 [media](media/) 和38幅[参赛图](art/p16/README.md)均不入包。
+- [assets](app/src/main/assets/) 48份（课程 JSON 4、许可6、GLB 11、M4A 27）。[media](media/)和[参赛图](art/p16/README.md)各38幅，均不入包。
 - LaunchActivity、SpatialApplication → `launch(::mainApp)` → DefaultStage → LearningAccess。Stage 主内容、两标题与结果栏共4个附件。七窗为讲解、控制、设置、三课数据和档案。
 - SceneArt 异步加载模型，入课隐藏黑石、底座与入口标记。LessonStageLayout 统一锚点，CoordinateCursor 连接双指针，主格0.2m、边尺0.05m。[布局](design.md#7-空间交互与舒适度)
-- AudioController 跨窗共享三轨 MediaPlayer。音乐／反馈／讲解默认25%／50%／75%，讲解按步 ID 点播，自动模式仅进入步骤时触发。准备与播放时音乐160 ms 降至所选增益的28%，暂停或停止后550 ms 恢复。总静音、无前台 Activity 或关闭 Stage 时释放，忽略过期回调。
+- AudioController 跨窗共享三轨 MediaPlayer。音乐／反馈／讲解默认25%／50%／75%。讲解按课程 stepId 点播，自动模式仅进入步骤时触发。讲解准备与播放时音乐160 ms 降至所选增益的28%，暂停或停止后550 ms 恢复。总静音、无前台 Activity 或关闭 Stage 时释放，忽略过期回调。
 - NumPy、FFmpeg 运行 `python3 tools/generate_station_audio.py` 重制48 kHz 立体声《静轨》。Python 3.12、MLX Audio 0.6.10 和本地 Qwen3-TTS 运行 `python3 tools/generate_narration.py --model 权重目录 --out 试听目录`。核听24 kHz 单声道 AAC 后同步成品和 [口播与文件 SHA-256](tools/narration_manifest.json)。
 
 ## 6. 数学与状态约定
@@ -75,9 +75,9 @@ ProjectionPresenter 缩放 `0.72/max(1,max‖x−μ‖)`，按二维距离≤1e�
 ### 6.7 P08显式映射与解析边界
 MappingPresenter 同源计算预测、混淆计数、边界与独立探针。左图 `(0.13x,0.13z−0.65,−0.13y)`，右板每单位0.18m。MappingObjects 预建点、标记与72段圆，半径超过4隐藏全圆。仅三维组响应观察。
 ### 6.8 P09原生档案与可选关系匹配
-ArchiveRules 校验两条 clueId 和唯一答案，集齐开放结尾。首次匹配写 `clues[id]=false`，直读或查看依据置 true，重做保留标记。收集幂等，落盘才发布。ArchiveInspection 随上下文清理，成绩独立。
+HubPanel 开场与 ArchivePanel 读取的 `archive.json` 字段 `introduction` 只显示文字。ArchiveRules 校验两个 clueId 与唯一答案，集齐开放结尾。首次匹配存 `clues[id]=false`，直读或查依据置 true，重做保留。收集幂等，落盘才发布。ArchiveInspection 随上下文清理，成绩独立。
 ### 6.9 A00-T05 Spatial语义、可见性与动态实例
-正式6个声明、原型3个，静态核查7个直接匹配、2个由契约补全，零排除。动态实例须另验。公开 label、value 与动作，禁用槽位消失。样本槽 `learning.sample.1..8`、`prototype.sample.1..128`。SDK 6.2.8 用宿主根 x/y 换算边界，scale3D(20)×0.05 保持恒等。query 上限100，大池用有界公开 snapshot 逐实例核对，另验可见性、动作、业务状态与落盘。
+正式6、原型3个声明，静态直配7、契约补2，零排除。动态实例另验。公开 label、value 与动作，禁用槽位消失。样本槽 `learning.sample.1..8`、`prototype.sample.1..128`。SDK 6.2.8 用宿主根 x/y 换算边界，scale3D(20)×0.05 保持恒等。query 上限100，大池用有界公开 snapshot 逐实例核对，另验可见性、动作、业务状态与落盘。
 ### 6.10 P12 距离与 KNN
 classifyNeighbors 按加权欧氏距离、稳定 ID 排序，前 K 等权投票。DistanceFrame 同步图与排序表，左图加权0.43m／单位，右图原坐标0.30m／单位。等距线半轴为第 K 距离除以横轴尺度、该距离。首题和迁移题在提交选择或查看依据后揭示。重选隐藏结果，保留帮助记录。可调步骤提供 K 和尺度两项控件。票数题须 (3,1)，尺度题须 (3,0.5)，均另核选项及票数。
 ### 6.11 A00-T08 选样与反馈
@@ -86,12 +86,12 @@ CoordinateCursor 标开角，无碰撞亮点沿残差、抬升或 K 条近邻线
 ExperimentFrames 跨窗共享当前帧，只缓存一份 PCA 参考与一份 KNN 排序。数据、查询点、K、尺度变化才重排，转视角、调音、选样与揭晓均复用排序。按差更新实体、语义与混音，换代重绑动作，保存和退出局部订阅。P06–08 高频明细限调试包，A08Trace 按日志级别开启。[七项优化与测量范围](history.md#p14-t02-rc3-保守优化)
 
 ## 7. 原生能力与验证边界
-模拟器已验 Full Space、原生几何和材质、透明面、暖点光、SpatialUI、Tap／Drag、精确控件及公开无障碍动作。体积光、雾散射、反射和屏幕阅读器体验未验证。上海 PICO Space Pro（B3110／swan，OS 6.4.0，Android 16 API 36）初试核心逻辑正常，有发热反馈。现场包未确认，90 Hz 仅为显示刷新率。新版无头显复测，[第二轮试用中](history.md#p14-真机工作收尾与第二轮试用)。
+模拟器已验 Full Space、原生几何、材质、透明面、暖点光、SpatialUI、Tap／Drag、精确控件及公开无障碍动作。体积光、雾散射、反射、屏幕阅读器未验。上海 Space Pro（B3110／swan，OS 6.4.0，Android 16 API 36）初试逻辑正常，有发热反馈。现场包未确认，90 Hz 仅指显示刷新率。新版无[头显复测](history.md#p14-真机工作收尾与第二轮试用)。
 
 ## 8. 可复现验证与交付
-[构建与单测](README.md#开发版构建与运行)在项目根目录执行。P14 通过 core 61、app debug／release 各157、Python 53项。[干净源码构建摘要](history.md#12-13--协作版七文档与全仓复核)与模拟器实测包分列。完整复验在 README 命令中加 `:app:testReleaseUnitTest :app:assembleRelease :app:releaseNoticeInputs`。
+在[构建与单测](README.md#开发版构建与运行)的 Gradle 命令追加 `:app:testReleaseUnitTest :app:assembleRelease :app:releaseNoticeInputs`。core 61、app debug／release 各157、Python 53项通过。[二轮结论与构建摘要](history.md#p14-t03-交班规矩的来历) · [原协作版 `142be30`](history.md#12-13--协作版七文档与全仓复核)
 
-下表脚本名为 `tools/verify_后缀.py`。模拟器用例传 `--device 设备ID --out 独立报告目录`，先核目标、备份与网络恢复条件。
+下表为 `tools/verify_后缀.py`。模拟器传 `--device 设备ID --out 独立报告目录`，先核目标、备份与网络恢复条件。
 
 | 脚本后缀 | 范围与参数 |
 | --- | --- |
@@ -102,7 +102,7 @@ ExperimentFrames 跨窗共享当前帧，只缓存一份 PCA 参考与一份 KNN
 | a00_t05、a00_t08 | 动态节点和真实操作、三课轨迹与声音。`python3 tools/spatial_contract.py` 会重建本地契约，先保留已有修改，静态检查用 `pico-cli accessibility project-audit --project . --format json` |
 
 ### P15 候选构建与核对
-RC3 产品提交 `cecf52a9dc4ed25af7d5e9437f8ae5c4c984ebec`，RC2 为 `22b0fa6f74355b18a8357ec386a830cd84e13e58`，RC1 为 `d63bb1e`。以下构建和验包命令在 RC3 产品提交的干净副本运行。RC1、RC2 的 core 固定 JDK 21。release 默认未签名，签名库与限持有人读取的密码文件均在仓库外。同包名、同证书可覆盖升级。
+RC3 `cecf52a9dc4ed25af7d5e9437f8ae5c4c984ebec`，RC2 `22b0fa6f74355b18a8357ec386a830cd84e13e58`，RC1 `d63bb1e`。RC1、RC2 的 core 固定 JDK 21。下列命令用 RC3 干净源码。release 默认未签名。签名库与仅持有人可读的密码文件放仓外。同包名同证书可覆盖升级。
 
 ```sh
 JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ./gradlew --offline --no-build-cache assembleRelease :app:releaseNoticeInputs
@@ -119,9 +119,9 @@ shasum -a 256 "$RC"
 `releaseNoticeInputs` 输出锁定路径。核 RC3 用 `88959b8` 的脚本，在空白 AVD 运行 `python3 tools/verify_p15_device.py --device 设备ID --avd 专用AVD名 --apk 候选APK --out 新目录`。RC2 起加 `--check-instrument-feedback` 核读数，另用空白 AVD 加 `--upgrade-from 上一候选APK` 验保档及 KNN 参数。两轮均断网并还原。
 
 ### P16 维护交接
-12 月 6 日核实中国区 Vibe Lab [上架 RC3](history.md#12-06--rc3-上架与赛事官网确认)，平台按送审源码构建签名，本地候选另签。文档更新不改变 RC3 的构建提交。若采用 P14，按 P15 重签并复验相应流程，锁版核包、构建提交、画面与两处回执。[Y 系列](art/p16/selected/Y_station/) · [投稿记录](art/p16/submission_copy_draft.md) · [计划](plan.md)
+12-06 核实中国区 Vibe Lab [上架 RC3](history.md#12-06--rc3-上架与赛事官网确认)。平台按送审源码构建签名，本地另签。文档更新不改绑定提交。改用 P14 须按 P15 重签复验，锁版核包、提交、画面和两处回执。[Y 系列](art/p16/selected/Y_station/) · [投稿记录](art/p16/submission_copy_draft.md) · [计划](plan.md)
 
-**复跑签名 RC3。** 在 `88959b8` 的完整源码副本中运行以下命令。该版脚本匹配「开始探索」，P14 已改为「接班核对」，RC3 产品提交尚无此脚本。准备同摘要 APK 和空白专用模拟器，替换路径、设备 ID 和 AVD 名，每轮用新报告目录。脚本核 AVD、未安装状态与 base.apk 摘要，经公开界面操作，结束恢复网络并卸载。
+**复跑签名 RC3**　用 `88959b8` 源码副本匹配「开始探索」。RC3 提交尚无此脚本，P14 已改「接班核对」。备同摘要 APK 和空白专用模拟器，替换路径、设备 ID 与 AVD 名，每轮用新目录。脚本核 AVD、未安装状态与 base.apk 摘要，经公开界面操作，恢复网络并卸载。
 
 ```sh
 RC=app/build/outputs/p15/Dimensional-Traces-0.1.1-rc3.apk
