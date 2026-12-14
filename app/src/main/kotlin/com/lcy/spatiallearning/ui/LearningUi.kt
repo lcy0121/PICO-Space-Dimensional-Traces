@@ -135,7 +135,7 @@ fun Panel(modifier: Modifier=Modifier.fillMaxSize(),header: @Composable ColumnSc
         Text("维迹", style=StationType.wordmark, color=LearningPalette.heading)
         Column(Modifier.weight(1f)) {
             Text("环轨观测站 · 交班笔记", style=StationType.control, color=LearningPalette.heading)
-            Text("下一班观察者", style=StationType.body, color=PicoTheme.colorScheme.labelPrimaryLight)
+            Text("观察者，轮到你接班了。", style=StationType.body, color=PicoTheme.colorScheme.labelPrimaryLight)
         }
         // The engraved orbital sight belongs to the console.
         Spacer(Modifier.size(112.dp,72.dp).drawWithCache {

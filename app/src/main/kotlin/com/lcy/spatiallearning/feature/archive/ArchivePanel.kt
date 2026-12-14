@@ -49,7 +49,7 @@ import com.lcy.spatiallearning.ui.*
                     Caption(if(f.clueId !in view.state.clues) "尚未收集" else if(view.state.clues[f.clueId]==true) "已收集 · 曾直接查看" else "已收集 · 匹配收集")
                 }
                 if(complete) Action("阅读短结尾",view.enabled) { view.act(LearningAction.ReadArchiveEnding) }
-                else Caption("短结尾随两份附注展开；可任意顺序收集，也可直接查看。")
+                else Caption("任选一页核对，或直接查看勘误。收齐两页，就能读到短结尾。")
             }
             fragment.clueId in view.state.clues && !view.state.archive.review -> {
                 Column(verticalArrangement=Arrangement.spacedBy(10.dp)) {

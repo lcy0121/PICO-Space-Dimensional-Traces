@@ -85,11 +85,14 @@ private fun HubPanel(view: LearningView) {
             }
             Column(Modifier.weight(1f)) {
                 if (view.rememberSaveNotice().saving) Caption("正在保存…")
-                else if (view.state.clues.isEmpty()) Caption("前一班的两处批注，等你核对。")
+                else if (view.state.clues.isEmpty()) Caption("档案里还夹着两页批注。")
             }
         }
     }) {
-        HubMasthead()
+        Column {
+            HubMasthead()
+            Caption("上一班在黑石里留下三条判断。你想先核对哪一条？")
+        }
         StorageNotice(view,showPending=false)
         for(id in LessonId.entries) {
             val lesson=view.service.reducer.catalog.lessons.getValue(id)
