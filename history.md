@@ -96,7 +96,7 @@ RC2 仅 `:app` 为 Android 应用，`:core` 为 Kotlin/JVM。结构、依赖、W
 12-02 X／Y 用 C 构图、F 图标、B 四主题。X 紫绿，Y 同 C 海报。14张 JPEG，详情保 RC2 原像素。[并排对照](art/p16/previews/overview_XY.png)
 
 ### P16-T01 Y 系列定稿
-12-02 授权 P16 `7efc563` 快进到 Horizon20182201 的 `fd373eb`。用户选 Y「黑金观测站」7图，归档 A–F、X 31图。38图名、字节、尺寸、SHA-256 不变。`5ba48b5` 定稿。[入选清单](art/p16/selected/MANIFEST.txt) · [归档清单](art/p16/archive/MANIFEST.txt)
+12-02 授权 P16 `7efc563` 快进到 Horizon20182201 的 `fd373eb`。用户选 Y「黑金观测站」7图，归档 A–F、X 31图。38图名、字节、尺寸、SHA-256 不变。`5ba48b5` 定稿。[现行清单](art/p16/selected/MANIFEST.txt) · [归档清单](art/p16/archive/MANIFEST.txt)
 
 RC2 四张 PNG 对照签名 RC3 `fresh/{hub,projection,mapping,knn}.png`，仅投影64像素 RGB 有异，均为8样本4落点。首发详情标 RC2。 [RC3 验证](#p16-t01-jdk-17-与-rc3)
 
@@ -216,5 +216,7 @@ JDK 17、Gradle 8.13 双归档离线。首份144项含 androidTest，61／157／
 | 未签名 | `127d648f7eaad4679cafc48b7e729b441ec1bc280ca684620171e45c39add903` |
 | 本地签名 | `965cae4a76754cf8aa2657c6577e3810c0017570d870b2f4062dd11763a6091d` |
 
+`b4f5401` 归档复建同摘要。Y 保留图标，改双海报，四详情取 `fresh` 实景。核38图、16源件。
+
 ## 下一步
-[复核 Y 图文、更新原作品并交接](plan.md#--2-下一批待办)。
+[更新原作品并交接](plan.md#--2-下一批待办)。

@@ -54,7 +54,7 @@ Horizon20182201 用 Python、NumPy、Pillow、CairoSVG 制作 Dimensional-Traces
 
 [Blender 源](art/p10/)导出[11件 GLB](app/src/main/assets/models/)，含重制站体、黑石、底座、控制台、观察腔、坐标仪、三件标记（档案改近邻仪）与双铭牌。P14 细化黑石及仪器。原创几何、星野、刻尺和嵌图用 MIT。Blender 5.3.0 与 glTF 导出器许可见应用包 Contents/Resources/text/。
 
-[Y 系列入选7图](art/p16/selected/Y_station/)，[A–F、X 归档31图](art/p16/archive/)。A–F 用原创插画、课程数据与 RC1 画面，D 用 P10 矢量。X、Y 原稿用 C 构图、F 图标与 RC2 四图，Y 原海报同 C。A–C 用 Noto Sans/Serif CJK，其余新排文字用简中思源黑体／宋体，均为 SIL OFL 1.1，仅排版。栅格图不入包。[来源](art/p16/README.md) · [Noto CJK](https://github.com/notofonts/noto-cjk) · [思源黑体](https://github.com/adobe-fonts/source-han-sans) · [思源宋体](https://github.com/adobe-fonts/source-han-serif)
+[Y 系列入选7图](art/p16/selected/Y_station/)，[A–F、X 归档31图](art/p16/archive/)。A–F 用原创插画、课程数据与 RC1 画面，D 用 P10 矢量。X、Y 原稿用 C 构图、F 图标与 RC2 四图，Y 原海报同 C。A–C、1.0.0 实景版用 Noto Sans/Serif CJK，其余用简中思源黑体／宋体。SIL OFL 1.1，仅排版，图不入包。[来源](art/p16/README.md) · [Noto CJK](https://github.com/notofonts/noto-cjk) · [思源黑体](https://github.com/adobe-fonts/source-han-sans) · [思源宋体](https://github.com/adobe-fonts/source-han-serif)
 
 - [包内资源表](app/src/main/assets/legal/resources.txt)列27段 AAC（配乐1、讲解23、反馈3）。原创《静轨》由[项目脚本](tools/generate_station_audio.py)合成，无外部采样，MIT。NumPy 2.5.3、FFmpeg 9.1 仅供开发。
 - 三课原创讲解用 [Qwen3-TTS-12Hz-1.7B-CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) 的 Dylan 预设合成，无个人声音克隆。[MLX 社区量化权重](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit/tree/f35faf19b0cc2160865af64ecf0f22f83d335135)（Apache-2.0）、[MLX Audio](https://github.com/Blaizzy/mlx-audio) 0.6.10、FFmpeg 及辅助校听的 Qwen3-ASR-0.6B 仅供开发，只分发 AAC。[生成脚本](tools/generate_narration.py) · [文本与成品摘要](tools/narration_manifest.json)

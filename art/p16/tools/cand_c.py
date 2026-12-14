@@ -50,35 +50,40 @@ def c_icon():
     return img
 
 
-def c_wide(palette=POSTER):
+def c_wide(palette=POSTER, *, lessons=LESSONS, accents=None):
     img = base(2560, 1440, 41, palette)
     glow(img, 2000, 120, 700, palette['warm'], .10)
     text(img, (150, 70), '维迹', font(SERIF_B, 190), palette['masthead'], 'l', 20, 3)
     text(img, (640, 112), 'DIMENSIONAL TRACES', font(SANS_B, 52), palette['imprint'], 'l', 10)
     fit(img, (640, 190), '机器学习的几何之旅', SERIF_B, 84, 900, palette['subtitle'], 'l', 8)
+    if accents:
+        text(img, (2400, 113), '环轨观测站   /   交班笔记', font(SANS_B, 38), palette['imprint'], 'r', 4)
+        text(img, (2400, 190), '下一班观察者', font(SERIF_B, 76), palette['subtitle'], 'r', 7)
     ImageDraw.Draw(img).line((150, 320, 2410, 320), fill=palette['imprint'], width=3)
-    for i, (n, t, q, a, fn) in enumerate(LESSONS):
+    for i, (n, t, q, a, fn) in enumerate(lessons):
         x = 70 + i * 820
+        accent = accents[i] if accents else palette['gold']
         panel(img, (x, 360, x + 780, 1340), palette=palette)
         fn(img, (x + 30, 400, x + 750, 1090), palette)
-        text(img, (x + 40, 1120), n, font(SERIF_B, 70), palette['gold'])
-        fit(img, (x + 170, 1128), t, SANS_B, 56, 570, palette['textWarm'])
+        text(img, (x + 40, 1120), n, font(SERIF_B, 70), accent)
+        fit(img, (x + 170, 1128), t, SANS_B, 56, 570, accent if accents else palette['textWarm'])
         fit(img, (x + 40, 1230), q, SANS_R, 38, 700, palette['textSec'])
         fit(img, (x + 40, 1280), a, SANS_R, 30, 700, palette['muted'])
     return img
 
 
-def c_square(palette=POSTER):
+def c_square(palette=POSTER, *, lessons=LESSONS, accents=None):
     img = base(1024, 1024, 43, palette)
     text(img, (512, 36), '维迹', font(SERIF_B, 130), palette['masthead'], 'm', 14, 3)
     text(img, (512, 182), 'DIMENSIONAL TRACES', font(SANS_B, 26), palette['imprint'], 'm', 8)
     fit(img, (512, 228), '机器学习的几何之旅', SERIF_B, 42, 860, palette['subtitle'], 'm', 6)
-    for i, (n, t, q, a, fn) in enumerate(LESSONS):
+    for i, (n, t, q, a, fn) in enumerate(lessons):
         y = 330 + i * 226
+        accent = accents[i] if accents else palette['gold']
         panel(img, (42, y, 982, y + 202), 22, palette)
         fn(img, (54, y + 8, 254, y + 194), palette)
-        text(img, (290, y + 26), n, font(SERIF_B, 46), palette['gold'])
-        fit(img, (370, y + 30), t, SANS_B, 40, 590, palette['textWarm'])
+        text(img, (290, y + 26), n, font(SERIF_B, 46), accent)
+        fit(img, (370, y + 30), t, SANS_B, 40, 590, accent if accents else palette['textWarm'])
         fit(img, (290, y + 100), q, SANS_R, 27, 670, palette['textSec'])
     return img
 

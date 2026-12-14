@@ -121,7 +121,7 @@ shasum -a 256 "$RC"
 `releaseNoticeInputs` 导出依赖路径。空白专用 AVD 运行 `python3 tools/verify_p15_device.py --device 设备ID --avd AVD名 --apk 签名APK --out 新目录 --check-instrument-feedback`。另用空白 AVD 加 `--upgrade-from 上一签名APK` 核进度及 KNN 参数。RC1 省略反馈选项，旧版见 `88959b8`。
 
 ### P16 维护交接
-[RC3 已上架](history.md#12-06--rc3-上架与赛事官网确认)。[1.0.0](history.md#p16-t01-100-定版) 用新40位提交号更新同一作品。平台按源码构建签名，本地另签。文档改动不换绑。[Y 系列](art/p16/selected/Y_station/) · [投稿记录](art/p16/submission_copy_draft.md) · [计划](plan.md)
+[RC3 已上架](history.md#12-06--rc3-上架与赛事官网确认)。[1.0.0](history.md#p16-t01-100-定版) 以 `b4f5401c3cb468ff39dea27d1e258fce065115fb` 更新原作品。平台按源码构建签名，本地另签。文档改动不换绑。[Y 系列](art/p16/selected/Y_station/) · [首发](art/p16/submission_copy_draft.md) · [更新稿](art/p16/submission_1.0.0.md) · [计划](plan.md)
 
 **复跑**　核空白专用 AVD 和 base.apk，断网操作后恢复网络并卸载，每轮换新目录。RC3 用 `88959b8` 脚本（`cecf52a` 未含），RC 改用 `app/build/outputs/p15/Dimensional-Traces-0.1.1-rc3.apk`，摘要取[RC3 记录](history.md#p16-t01-jdk-17-与-rc3)。
 

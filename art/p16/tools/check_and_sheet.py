@@ -8,7 +8,9 @@ from PIL import Image, ImageDraw
 from assets import ARCHIVED, SELECTED, ROOT, SPEC, NAMES, series_dir
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--check', action='store_true', help='verify the two saved manifests without writing files')
+mode = parser.add_mutually_exclusive_group()
+mode.add_argument('--check', action='store_true', help='verify the two saved manifests without writing files')
+mode.add_argument('--manifests-only', action='store_true', help='refresh manifests and preserve historical previews')
 args = parser.parse_args()
 pair = {'X_neon': 'X   电光紫与荧光青柠', 'Y_station': 'Y   黑金观测站'}
 CANDS = [*ARCHIVED, SELECTED]
@@ -52,10 +54,13 @@ if args.check:
             sys.exit(f'Manifest mismatch: {manifest}')
     sys.exit(0)
 
-from common import C, font, SANS_B, text
-
 for manifest, contents in manifests.items():
     manifest.write_text(contents)
+if args.manifests_only:
+    sys.exit(0)
+
+from common import C, font, SANS_B, text
+
 PRE = ROOT / 'previews'
 PRE.mkdir(exist_ok=True)
 

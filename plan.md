@@ -49,10 +49,10 @@ P／A／T 永久保号。12-13 整合后转 `main`，12-14 用户指定在 `phas
 | 暗部、低精度输入、头显 | 黑石、文字、数据可辨，精确控件可用，按实测勾选 | P03-T03、P10-T01、P14-T02 |
 
 ## [ ] 2. 下一批待办
-**2026-12-14 · 51／54 项已结。** P01–P15、A00 已结，余 P16 三项。[前次全仓复核](history.md#12-14--全仓复核) · [二轮结项](history.md#p14-t03-交班规矩的来历)
+**2026-12-14 · 52／54 项已结。** 余 P16-T02、T03。[前次全仓复核](history.md#12-14--全仓复核) · [二轮结项](history.md#p14-t03-交班规矩的来历)
 
 - [x] **P14-T03** 二轮唯一建议「补充世界观」已落实。[不再安排头显复测](history.md#p14-真机工作收尾与第二轮试用)
-- [ ] **P16-T01／T02／T03** 在 P16 更新 Y 图文，按[1.0.0 定版](history.md#p16-t01-100-定版)的完整提交号更新 Vibe Lab 原作品，核回执并交接。
+- [ ] **P16-T02／T03** 在 P16 按[1.0.0 定版](history.md#p16-t01-100-定版)的完整提交号更新 Vibe Lab 原作品，核回执并交接。
 
 ## [x] 3. P01 — 文档和本地版本基线
 
@@ -265,7 +265,7 @@ RC1、RC2 从 `d63bb1e`、`22b0fa6` 干净构建，同证书签名并验首装�
 ## [ ] 18. P16 — 参赛材料、交付与维护基线
 承接 P15，外部操作逐项授权。入围赴京差旅不限。
 
-### [ ] P16-T01 — 源码仓库与提交清单
+### [x] P16-T01 — 源码仓库与提交清单
 配置、授权与实测限制见 README、notices、history。产物归构建输出，核材料可读且对应。
 
 - [x] 核赛程、报名表、仓库与素材规格。[11月27日记录](history.md#p16-作品提交说明核对)
@@ -273,8 +273,8 @@ RC1、RC2 从 `d63bb1e`、`22b0fa6` 干净构建，同证书签名并验首装�
 - [x] 修复 core 工具链。JDK 17 从两份 `cecf52a` 归档各得唯一同摘要 release，已验[签名 RC3](history.md#p16-t01-jdk-17-与-rc3)。
 - [x] [RC3 稿](art/p16/submission_copy_draft.md)含操作、团队、仓库与40位提交。赛期从零原创，首投前无上架、收录或获奖。名称各≤50字、短介≤80字、含前缀简介和版本说明各≤1000字。
 - [x] RC3 报 Android Spatial／应用、教育学习、Codex、GPT-6.2 Astra、特性 none。简介含多窗口，组长填联系人。
-- [x] [Y 系列](art/p16/selected/Y_station/)7张 JPEG 已核尺寸、解码与摘要。图标1024²≤4 MB，方海报1024²、宽海报和4张详情2560×1440，各≤5 MB。详情取 RC2，对照 RC3。另归档31图。
-- [ ] 核 1.0.0 图文与签名包。[平台](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)图标选填、宽海报、详情图1–7张 JPG／JPEG／PNG，视频选填。[赛事](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf)另需图标和方海报。
+- [x] [Y 系列](art/p16/selected/Y_station/)7张 JPEG 已核尺寸、解码与摘要。图标1024²≤4 MB，方海报1024²、宽海报和4张详情2560×1440，各≤5 MB。首发详情取 RC2，对照 RC3。另归档31图。
+- [x] 已核 [1.0.0 图文](art/p16/submission_1.0.0.md)与签名包。[平台](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)图标选填、宽海报、详情图1–7张 JPG／JPEG／PNG，视频选填。[赛事](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf)另需图标和方海报。
 - [x] RC3、1.0.0 断网验23步13题、回顾、正常退出、冷启成绩及续学。RC3 [长测70轮](history.md#p16-t01-rc3-全流程与长测)通过。
 - [x] 授权公开后 GitHub 返回 PUBLIC，RC3 构建提交可匿名读。
 
