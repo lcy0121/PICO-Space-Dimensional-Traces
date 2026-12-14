@@ -1,8 +1,8 @@
 # 开发历史
 
-**2026-12-14 · `main`**　[P14 二轮试用结项](#p14-t03-交班规矩的来历)。仅余 [P16](plan.md#--2-下一批待办) 定版交付。[RC3 上架](#12-06--rc3-上架与赛事官网确认)
+**2026-12-14 · `main`**　[P14 二轮结项与复核](#p14-t03-交班规矩的来历)，余 [P16](plan.md#--2-下一批待办) 定版交付。[RC3 上架](#12-06--rc3-上架与赛事官网确认)
 
-七文档原稿用 `git show 2f63764:文件名` 恢复。独立行号 L 指 `48ca4f96c08a6662de3d24272eb5c6257ab3025c` 的 history.md（命令、回执及历次原稿）。11-10 许可澄清见 [A00-T03](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/history.md#L57-L58)。[此前整合稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/a4df0fded2b54fccda77630c510fed5a910c8487/history.md)。回执相对 `app/build/reports/`。测试按 core／app（双变体各计）／Python，lint 按错误／警告／提示列。
+七文档原稿见 `git show 4b929c3:文件名`，上版 `2f63764`。独立行号 L 指 `48ca4f96c08a6662de3d24272eb5c6257ab3025c` 的 history.md（命令、回执与原稿）。11-10 许可澄清见 [A00-T03](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/history.md#L57-L58)。[此前整合稿](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/a4df0fded2b54fccda77630c510fed5a910c8487/history.md)。回执相对 `app/build/reports/`。测试按 core／app（双变体各计）／Python，lint 按错误／警告／提示列。
 
 | 2026年 | 立项至 P10（原稿 L5–12） |
 | --- | --- |
@@ -12,11 +12,11 @@
 | 11-26 | 补光圈和双轴牌，各1图元2贴图。九视点、选样及六窗通过。`0432673` 压缩七文档，`ebb6fbe` 保留11模型断言与按钮唯一匹配，回归后还原存档、网络和启动。 |
 
 ## P11 试用结项
-11-26 用户确认投影与映射首轮结束。先前裁切遮挡、图例与场景已修，无新增意见。未单列人数、设备、时长、提示次数与前后测。沿用 `ebb6fbe`。[反馈、修订提交与原图](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/96012419623c97d6bffa776939f92cc10e9dc1a3/history.md#L16-L24)
+11-26 用户确认投影与映射首轮结束。裁切遮挡、图例和场景已修，无新意见。未单列人数、设备、时长、提示次数和前后测。沿用 `ebb6fbe`。[反馈、修订提交与原图](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/96012419623c97d6bffa776939f92cc10e9dc1a3/history.md#L16-L24)
 ## 11-26 · P11七文档复核
 212文件，52项中36已验。两课6组数据、17步9题、双档案，DISTANCE 占位。核计划、探针、11模型重导、19段音频、包与许可。57／133／46通过。原始回执见 L20。
 ## P12 近邻观测台
-11-26至27 `d73d61b`→`fd094e8`。KNN 成为并列第三课，六步四题、六段旁白、双图投票、独立续学。schema 4 保留两课旧档，PCA 分类反例延期。保档修复 AVD、排序按钮及铭牌后，79.536秒验 A→B→A、新点 B2／A1／A3 投 A、四题独立通过与强停续学。`p12-knn-final/verification.json`。[中枢](media/p12-three-topics.png) · [尺度翻转](media/p12-knn-scale.png)
+11-26至27 `d73d61b`→`fd094e8`。KNN 并列第三课，六步四题六段旁白、双图投票、独立续学。schema 4 保两课旧档，PCA 分类反例延期。保档修 AVD、排序按钮与铭牌。79.536秒验 A→B→A、新点 B2／A1／A3 投 A、四题独立通过及强停续学。`p12-knn-final/verification.json`。[中枢](media/p12-three-topics.png) · [尺度翻转](media/p12-knn-scale.png)
 ## P13 离线与稳定性回归
 `fd094e8` 在独立 OS 6.2 AVD 断网首装。debug 同 P12，两变体各45份源资源、23段旁白，禁备份、无 INTERNET，仅内部签名权限。[两包摘要](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/142be30b439849f85461736f4c3bd3f5facfbbba/history.md#L24-L28)
 
@@ -33,15 +33,15 @@
 ## 11-27 · 七文档与全仓核对
 原稿 `7b782a5`，审230文件、53项（43已验）。订正字号、控件页、KNN 续学、资源与图标归属。三包、单测、lint、空间静态、11模型重导及依赖通过。main 与 A00-T07 同步至 `e39a01b`。
 ## P14 真机现场执行单
-11-27 从 `e39a01b` 建 P14，预约未开。京沪穗原排12月4–18日周五至周日，每天3场，每场2小时、至多3组。群答复先投稿再预约，带回执。12-04 上海获批。[赛事 FAQ](https://spaceprogram-cn.picoxr.com/#faq)
+11-27 从 `e39a01b` 建 P14，预约未开。京沪穗原排12月4–18日周五至周日，日3场，每场2小时至多3组。群答复先投稿再预约，带回执。12-04 上海获批。[赛事 FAQ](https://spaceprogram-cn.picoxr.com/#faq)
 
 原方案（结果见[初试](#p14-真机初试与视听改版)与[范围调整](#p14-真机工作收尾与第二轮试用)）
 
-- 首选[签名 RC3](README.md#安装本地试用版-rc3)，备用 `e39a01b` 开发包。`pico-cli device list --format json` 核设备，记包、证书、提交、OS／SDK、连接、刷新率、输入及授权指标。仅用获准空白环境，保异签名应用和存档。
+- [签名 RC3](README.md#安装本地试用版-rc3)，备用 `e39a01b` 开发包。`pico-cli device list --format json` 核设备，记包、证书、提交、OS／SDK、连接、刷新率、输入及授权指标。限获准空白环境，保异签名应用与存档。
 - 坐姿入场读字3分钟。三课各4分钟，找共享落点、抬升分隔、改 K 和尺度解释翻转。设置恢复3分钟验静音、减少动态与续学。余时测性能、收尾，记环境、开销、问题及未测原因。
 - 二轮先独立再提示，不适即停。按版本匿名记任务、独立程度、卡点、帮助和复验，分理解与视觉／操作，查裁切、遮挡、图例及 KNN。原表见 L47–64。
 ## P15 本地发布候选 RC1
-11-27 从 P14 `e52129f` 建 P15。用户选独立试用证书，`git archive` 导出 `d63bb1ea09722879ffa3b82cdb31a590219c8dbf`，空目录离线禁缓存执行52项后签名。后续仅改脚本、文档和图。
+11-27 从 P14 `e52129f` 建 P15。用户选独立试用证书。`git archive` 导出 `d63bb1ea09722879ffa3b82cdb31a590219c8dbf`，空目录离线禁缓存52项后签名。其后仅改脚本、文档及图。
 
 | RC1 产物 | 已核对的值 |
 | --- | --- |
@@ -54,7 +54,7 @@
 ## P16 作品提交说明核对
 11-27 从 `b0c3fa7` 建 P16。核11-26推送、空表、规则、赛程与预约接口。RC1 当时仅本地签名。[推送](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A) · [官网](https://spaceprogram-cn.picoxr.com/) · [规则](https://spaceprogram-cn.picoxr.com/docs/pico-space-program-rules.pdf)
 
-推送图星期有误，规则与官网为北京时间12月19日（周六）09:00截止。每队1–4人，组长报名。先交 Vibe Lab，简介加赛事前缀，再填官网四项。鼓励赛期原创，旧作说明空间升级，其他赛事获奖同版不参评。开源可加分。表单与素材条件见 L79–83。
+推送图星期有误，规则与官网均为北京时间12月19日（周六）09:00截止。每队1–4人，组长报名。先交 Vibe Lab，简介加赛事前缀，再填官网四项。鼓励赛期原创，旧作说明空间升级，其他赛事获奖同版不参评。开源可加分。表单与素材见 L79–83。
 ## A00-T02 线下参赛决定
 11-27 从 `21f4d3e` 建 `issue/a00-t02`。用户确认入围赴京，差旅不限，开发资源零新增预算。P01-T03 所提 A00-T02 关闭并同步 P16。当时首选上海，时段、二轮人选未定。
 ## 11-27 · RC1 后七文档审计
@@ -64,9 +64,9 @@
 
 两包48份源资源、23段旁白，95制品、66声明、1原生库。60／137／48、lint 0/13/1、空间静态9项零错警。[两包摘要与回执](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/142be30b439849f85461736f4c3bd3f5facfbbba/history.md#L97-L99)
 
-断网验视听78.873秒、KNN 80.328秒、同档23步13题及续学207.643秒。映射 t＝1 高度1.000、8/8。K＝3 横轴1→0.5，A2／A3 换 B1／B2，B两票变A三票。三轮均恢复进度、网络和启动，无新增 ANR 或崩溃。[原图](media/)
+断网验视听78.873秒、KNN 80.328秒、同档23步13题及续学207.643秒。映射 t＝1 高度1.000、8/8。K＝3 横轴1→0.5，A2／A3 换 B1／B2，B两票变A三票。三轮还原进度、网络与启动，无新增 ANR 或崩溃。[原图](media/)
 
-11-29以 `c2db537` 固定原稿，核247文件、54个T项（48已验／6待办）、模拟器回执、两变体及签名。审计提交 `7733964`。
+11-29 原稿 `c2db537`，核247文件、54项（48已验／6待办）、模拟器回执、两变体及签名。审计 `7733964`。
 ## P15 本地发布候选 RC2
 11-29 按授权 `git merge --ff-only issue/a00-t08` 将 P15 从 `b0c3fa7` 快进至 `7733964`。`22b0fa6f74355b18a8357ec386a830cd84e13e58` 干净归档离线禁缓存52项，三课视听版 `0.1.1-rc2`（versionCode 3）。包名、API、ABI、证书同 RC1。
 
@@ -74,11 +74,11 @@
 
 模拟器6.2.1 两轮核 base.apk、断网与还原。首装验落点、映射高度1.000和8/8、KNN 替换、强停续学。RC1→RC2 保留三课2／2／4步、0／0／1题，KNN 第4步 K＝3、尺度0.5。[全部命令、摘要与回执索引](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/0115a47c74c8f6761395329b8c69a7908c44bd5b/history.md#L105-L113)
 
-RC2 第二轮审计从 `b703215` 核251文件、54项及6个待办全文、两套安装摘要、升级回执与四张原图；`5e700f5` 按授权合入 main 并原子推送各分支。
+RC2 复核 `b703215` 的251文件、54项及6项待办全文、两套安装摘要、升级回执和4图。`5e700f5` 按授权合入 main 并原子推送各分支。
 ## P16-T01 云打包自查
 12-01 获授权在 P16 执行 `git merge --ff-only main`，`21f4d3e`→`5e700f5`。本作走 Android Spatial（Kotlin）。Unity 6 要求限 Unity 路线。[技术栈要求](https://developer-cn.picoxr.com/document/distribute/pico-vibelab-requirements/) · [大陆发布指南](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)
 
-RC2 仅 `:app` 为 Android 应用，`:core` 为 Kotlin/JVM。结构、依赖、Wrapper、启动与版本通过。JDK 21.0.13.1 干净离线51项复现唯一未签名包，但 core 固定21阻断云打包。原核查与当时所缺素材见 L113–119。
+RC2 仅 `:app` 为 Android 应用，`:core` 为 Kotlin/JVM。结构、依赖、Wrapper、启动与版本通过。JDK 21.0.13.1 干净离线51项复现唯一未签名包。core 固定21阻断云打包。原核查与缺图见 L113–119。
 ## P16-T01 JDK 17 与 RC3
 12-01 JDK 17.0.21.1 禁自动检测和下载，复现 `:core:compileKotlin` 缺 JDK 21。移除固定21，保留两模块 Java／Kotlin 目标11。产品提交 `cecf52a9dc4ed25af7d5e9437f8ae5c4c984ebec` 升 `0.1.1-rc3`（versionCode 4）。[构建配置](core/build.gradle.kts) · [安装方法](README.md#安装本地试用版-rc3)
 
@@ -91,10 +91,10 @@ RC2 仅 `:app` 为 Android 应用，`:core` 为 Kotlin/JVM。结构、依赖、W
 
 `p16-rc3/` 留包、构建、签名、Manifest、首装和升级回执。PICO 云端另行签名，见 P16-T02。
 ## 12-01 · RC3 后七文档审计
-`7316895` 保全原稿。核251文件、七文档引用、54个T项及6个待办。JDK 17 干净构建、两变体依赖、三代候选签名与安装、三课、11模型重导及测试通过。现场单换RC3，当日预约未开放。`7efc563` 已合入 main 并推送 origin。
+原稿 `7316895`。核251文件、七文档引用、54项及6项待办。JDK 17 干净构建、两变体依赖、三代签名与安装、三课、11模型重导和测试通过。现场单换 RC3，预约未开。`7efc563` 已合入 main 并推送 origin。
 
 ### P16-T01 六套参赛美术候选
-12-01 收 A–F 各4张 JPEG（图标、双海报、详情），最大1,099,091字节。B／D／E／F 用 RC1 原图，D 用同版启动矢量。用脚本和源图复验24图、清单及3预览，D–F 12图逐字节复现，A–C 留 Noto CJK 原件。美术 `3263d2e`，整合 `7efc563`。[来源摘要](art/p16/source/SOURCES.sha256)
+12-01 收 A–F 各4张 JPEG（图标、双海报、详情），最大1,099,091字节。B／D／E／F 用 RC1 原图，D 加同版启动矢量。脚本复核24图、清单与3预览，D–F 12图字节复现，A–C 留 Noto CJK 原件。美术 `3263d2e`，整合 `7efc563`。[来源摘要](art/p16/source/SOURCES.sha256)
 
 ### P16-T01 配色候选 X、Y
 12-02 X、Y 沿用 C 海报构图、F 图标、B 四主题。X 紫绿，Y 沿用 C 双海报。14张 JPEG 的详情保留 RC2 原像素。[并排对照](art/p16/previews/overview_XY.png)
@@ -116,29 +116,29 @@ RC2 四张 PNG 对照签名 RC3 `fresh/{hub,projection,mapping,knn}.png`，中�
 
 团队确认赛期从零原创，首投前无上架、收录或其他赛事获奖史。12-02 验多窗口，模型与特性见12-04实填。[投稿文案](art/p16/submission_copy_draft.md)
 ## 12-02 · Y 定稿与签名 RC3 全仓复核
-原稿 `a00b103`。核314文件、两变体、11模型、三代候选签名与安装、RC3 全程及70轮样本、两份素材清单与12份来源。54项中48已验、6待办。当时预约 `open=false`，规则 PDF 与前次相同。按授权将 `f270feb` 合入 main 并推送 origin。
+原稿 `a00b103`。核314文件、两变体、11模型、三代签名与安装、RC3 全程及70轮样本、两份素材清单与12份来源。48／54已验。预约 `open=false`，规则 PDF 未变。授权合入 `f270feb` 至 main 并推送 origin。
 ## 12-04 · P16-T01 源码仓库公开
-用户授权执行 `gh repo edit lcy0121/PICO-Space-Dimensional-Traces --visibility public --accept-visibility-change-consequences`。[仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)读回 PUBLIC，匿名取 main `f270feb` 的 LICENSE、RC3 `cecf52a` 的 app 构建配置均与 Git 对象一致。投稿选公开仓库，见 `158d430`。
+授权 `gh repo edit lcy0121/PICO-Space-Dimensional-Traces --visibility public --accept-visibility-change-consequences`。[仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)读回 PUBLIC。匿名取 `f270feb` 的 LICENSE 与 RC3 `cecf52a` 的 app 构建配置，均同 Git 对象。选公开仓库投稿，见 `158d430`。
 ## 12-04 · 全仓复核与上海预约
 314文件、七文档、许可、三包签名、11模型重导、模拟器回执、70轮样本与美术均核。RC3 干净源码 JDK 17 离线140项，60／137（每变体）／48通过。
 
 官网开放京沪穗预约，团队获上海批准，时段及签到信息另存。群内答复先投稿再预约，当日回执仅证明预约。[赛事 FAQ](https://spaceprogram-cn.picoxr.com/#faq)
 ## 12-04 · P16-T02 公开历史路径清理与 RC3 投稿准备
-授权清旧文档本机用户名路径。98版非 Markdown 内容逐提交相同。RC3 构建提交改为 `cecf52a9dc4ed25af7d5e9437f8ae5c4c984ebec`。带租约原子更新远端25分支并读回。留恢复包与映射，另获授权对齐本地25分支。按旧 SHA 匿名抽查仍可读一份脱离分支的旧路径文档。
+授权清理文档中的本机用户名路径，逐提交核98版非 Markdown 内容相同。RC3 构建提交改为 `cecf52a9dc4ed25af7d5e9437f8ae5c4c984ebec`。带租约原子更新远端25分支并读回。留恢复包及映射，另获授权对齐本地25分支。按旧 SHA 匿名抽查仍可读一份脱离分支的旧路径文档。
 
 RC3 干净源码离线复现。Maven Central 首次空缓存 TLS 中断。全新 Gradle／Maven 缓存经代理匿名解析，JDK 17 单跑 `:app:assembleRelease`，6分17秒51项，同首建摘要。
 
 用户选 Codex、GPT-6.2 Astra、特性 `none`，无视频。核 Y 系列7图，CLI 用图标、宽海报及4张详情，方海报留赛事。[投稿文案](art/p16/submission_copy_draft.md)
 
-中国区参赛账号获授权登录。Release `add` 验资料建草稿，`state` 核作品与版本，`commit` 保存并返回预览。账号确认协议，按用户指定补录 Horizon20182201 并回读全部字段。北京时间12-04 15:58 授权执行 `pico-release-cli-cn --json push`，作品与版本 ID 同草稿，版本1（草稿）→5（云端打包校验中）。草稿、构建摘要、预览、署名及送审见 `p16-vibelab-rc3/{draft,teammate,submission}-receipt.json`。
+中国区参赛账号授权登录。Release `add` 验资料建草稿，`state` 核作品和版本，`commit` 保存并返回预览。账号确认协议，按用户指定补录 Horizon20182201，回读全部字段。北京时间12-04 15:58 授权 `pico-release-cli-cn --json push`，作品与版本 ID 同草稿，版本1（草稿）→5（云端打包校验中）。草稿、构建摘要、预览、署名及送审见 `p16-vibelab-rc3/{draft,teammate,submission}-receipt.json`。
 ## 12-06 · RC3 上架与赛事官网确认
-北京时间12-06 14:38 中国区 PICO Release CLI `state` 读回《维迹 / Dimensional Traces》4（Online），`0.1.1-rc3` 4（Approved）。两 ID 与12-04送审一致，构建提交据送审记录为 `cecf52a9dc4ed25af7d5e9437f8ae5c4c984ebec`。见 `p16-vibelab-rc3/{submission,online}-receipt.json`。组长同日确认官网提交成功。
+北京时间12-06 14:38 中国区 PICO Release CLI `state` 读回《维迹 / Dimensional Traces》4（Online），`0.1.1-rc3` 4（Approved）。两 ID 同12-04送审，构建提交据送审记录为 `cecf52a`。回执 `p16-vibelab-rc3/{submission,online}-receipt.json`。组长同日确认官网提交成功。
 ## 12-06 · 上架后全仓核对
 `0115a47` 已含25分支。审314文件，订正素材索引。JDK 17 离线140项，60／137／48、lint、空间静态、三代签名、11模型、38图及全程长测回执通过。授权整合推送后 main 与 P16 为 `88959b8`，上架产品仍对应 `cecf52a`。
 ## P14 真机初试与视听改版
 12-12 团队确认上海 PICO Space Pro 初试核心逻辑正常，朗读机械、机身发热。CLI 与 ADB 识别 B3110／swan，OS 6.4.0、Android 16 API 36。90 Hz 仅为显示刷新率。
 
-本地 P14 经授权 `git merge --ff-only main`，`e52129f`→`88959b8`（26个提交）。`896e330` 升版本码5，不改课程和投稿素材。以下改版只在模拟器验证。
+本地 P14 授权 `git merge --ff-only main`，`e52129f`→`88959b8`（26个提交）。`896e330` 升版本码5，课程和投稿素材未改。后续改版仅在模拟器验证。
 
 ### 声音、仪器与状态
 - `896e330` 暂撤23段 eSpeak，保留文字与三音。原创[《静轨》](app/src/main/assets/audio/station.m4a)64秒、48 kHz 立体声，D／A 低音，无外部采样，重制字节一致。首尾跳变0.00155，−22.2 LUFS，真峰值−12.6 dBFS。
@@ -148,9 +148,9 @@ RC3 干净源码离线复现。Maven Central 首次空缓存 TLS 中断。全新
 
 ### 构建与原生回归
 - JDK 17 离线139项，60／141／51，lint 0/13/1，空间静态9项零错警，样式8条提醒。两包各25份源资源、4段音频。开发签名异于 RC3。
-- 6.2.1 模拟器断网。中间包 `493d19fb…` 验23步13题及重启，迁移提示遮住第三课后移至设置。最终包 P05／P10 验16／72条。`cecf52a` 同调试签名生成 v4 档，升 v5 保三课与档案，KNN 第4步 K=3、尺度0.5、三票 A。69秒跨循环点8次采样始终同一播放器。恢复网络，清临时 AVD。
+- 6.2.1 模拟器断网。中间包 `493d19fb…` 验23步13题及重启。迁移提示遮住第三课，移至设置。终包 P05／P10 验16／72条。`cecf52a` 同调试签名 v4→v5 保三课与档案，KNN 第4步 K=3、尺度0.5、三票 A。跨循环69秒8次采样同一播放器。恢复网络，清临时 AVD。
 ## P14 黑石修订
-- 12-12 `14a227f` 按用户反馈用 Blender 去星盘、边框和交叉反光，保留2.26米高度与位置，窄倒角、内收石底。284三角形、1图元2贴图，547,836→68,728字节。重导一致，4项测试通过。
+- 12-12 `14a227f` 按反馈用 Blender 去星盘、边框和交叉反光。保留2.26米高度与位置，收窄倒角、内收石底。284三角形、1图元2贴图，547,836→68,728字节。重导一致，4项通过。
 - 版本码5 仅黑石 GLB 变化。复核签名、对齐、资源与许可。6.2.1 断网载入11件，首屏仅黑石区域变化，v4 三课进度保留。[首次进入](media/p14-hub.png) · [旧档续学](media/p14-upgrade.png) · 摘要见 L218–222。
 ## P14-T02 RC3 保守优化
 - 12-13 Horizon20182201 在 P14 按授权 `git merge --ff-only phase/p16-submission`，`e52129f`→`88959b8`。`608f383` 至 `c952efe` 七次优化沿用 RC3 版本字段，在架包未变。
@@ -158,11 +158,11 @@ RC3 干净源码离线复现。Maven Central 首次空缓存 TLS 中断。全新
 - Central 403 后限定 Lint 坐标，经 Google 镜像补缓存，源与锁未改。离线三包、61／147／48通过。联网 lint 0/19/1，离线与原版均0/13/1。空间静态9项零排除、零错警。
 - 6.2.1 模拟器验 A00-T05／08、P16、23步13题，4张1920×1080原图 RGB 一致。同进程70轮1,809.921秒，中枢 PSS 185.4–209.9 MiB，中位203.5。冷启正常，已还原。系统服务崩溃，未见应用崩溃或 ANR。回执与处置见 L224–238。
 ## P14-T03 下一班观察者
-- 12-13 选文案库 `copy/joint` C 稿 `2d1a255`。原生 `c952efe`→`46ac5a1`→`a623185` 加3句判断、23步13题、双附注及结尾。映射分隔、迁移起点改为 (0,4)、(1,4)，修分段对比度及同名步骤定位。
+- 12-13 选外部文案库 `copy/joint` C 稿 `2d1a255`。原生 `c952efe`→`46ac5a1`→`a623185` 加3句判断、23步13题、双附注与结尾。映射分隔、迁移起点改为 (0,4)、(1,4)，修分段对比度及同名步骤定位。
 - 版本码4、schema 4。espeakng-loader 0.2.4 与 FFmpeg 9.0 制23段约422秒，后由协作版替换。JDK 21 离线三包、61／151／48通过，lint 0/19/1。两包48份源资源一致，无网络权限。
 - 模拟器6.2.1 断网209秒验23步、5／5＋4／4＋4／4自检及冷启续 KNN 第6步。档案162秒验匹配、查错、反序直读、结尾、跨课与未知档保护。还原进度、网络，未见新增应用崩溃或 ANR。原记录见 L240–246。
 ## P14 三课离线男声讲解
-12-13 基于 `88959b8`，用户授权在 P14 的 `6fc1af1` 执行 `git merge --no-ff --no-commit a6231858d24c7675c8ded75ca241bc079afffee8`，解冲突提交 `142be30`。保留 Horizon20182201 的 `a623185` 等9次提交（4份课程 JSON、7项优化）及本地4次提交（纯黑石碑、三色仪器、进度、配乐）。档案提示移位，[新档](media/p14-voice-hub.png)与[升级档](media/p14-voice-upgrade.png)均露出三课。
+12-13 共同基线 `88959b8`。授权在 P14 `6fc1af1` 执行 `git merge --no-ff --no-commit a6231858d24c7675c8ded75ca241bc079afffee8`，解冲突提交 `142be30`。保留 Horizon20182201 的 `a623185` 等9次提交（4份课程 JSON、7项优化）与本地4次提交（纯黑石碑、三色仪器、进度、配乐）。档案提示移位，[新档](media/p14-voice-hub.png)与[升级档](media/p14-voice-upgrade.png)均露出三课。
 
 - **制作。** [脚本](tools/generate_narration.py)处理负号、坐标、术语、公式与边界。MLX Audio 离线合成 Qwen3-TTS Dylan，Qwen3-ASR-0.6B 转写、抽听，重做重复拖音段。投影10、映射7、KNN 6，共437.61秒、5,041,156字节。24 kHz 单声道 AAC，−21.41至−21.00 LUFS，最大真峰值−3.05 dBTP。[口播与音频摘要](tools/narration_manifest.json)逐段核对，模型不入包。
 - **升级。** 版本码6，schema 6 读 v1–5。专用6.2.1模拟器从 `0.1.2-dev` 升级，首写 v6 保三课2／2／4步。[KNN 第4步](media/p14-voice-knn.png)保留 K=3、尺度0.50、A三票和独立答题记录。原音乐50%、反馈25%，补点播75%。冷启遇 TARGET_ROOT_TIMEOUT 只重查，不重放动作。
@@ -181,28 +181,29 @@ JDK 17、Gradle 8.13 双归档离线。首份144项含 androidTest，61／157／
 
 工作区实测包48份源资源相同。debug 两份 DEX 有异，未签名包 DEX、基线配置与版本元数据有异。未重签或改线上作品。
 
-七文档提交 `a4df0fd`。获授权在 main 执行 `git merge --ff-only phase/p14-device-validation`，从 `88959b8` 快进。直连查询超时，经本机代理 `git -c http.proxy=http://127.0.0.1:7897 push --atomic origin --all` 更新 main 和 P14。读回25分支均一致。
+七文档 `a4df0fd`。授权在 main 从 `88959b8` 执行 `git merge --ff-only phase/p14-device-validation`。直连查询超时，用本机代理 `git -c http.proxy=http://127.0.0.1:7897 push --atomic origin --all` 更新 main 与 P14，回读25分支一致。
 ## P14 真机工作收尾与第二轮试用
-12-13 用户指定从 `a4df0fd` 起在 main 续作，旧分支留查。`48ca4f9` 更新六份根文档及 P16 交接稿。合并、推送、投稿另行授权。
+12-13 用户指定从 `a4df0fd` 起在 main 续作，旧分支留查。`48ca4f9` 更新六份根文档与 P16 交接稿。合并、推送、投稿另授权。
 
 - **T01** 上海初试结束，连接方式、APK 与提交未确认，不能认定为 RC3。
 - **T02** 按调整范围结项。用户认可协作版文案、离线男声和《静轨》。无再次上机机会，取消新版头显复测，听感、输入、显示、佩戴、屏幕阅读器、性能及发热未复测。[原检查项](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/a4df0fded2b54fccda77630c510fed5a910c8487/plan.md#L293-L316)
 - **T03** 用户组织二轮试用。当时50／54已结，余 T03 与 P16 三项。[12-14 试用结论](#p14-t03-交班规矩的来历)
 
 ## 12-14 · 全仓复核
-`4120a6f` 压缩七文档，`8930416` 统一 Horizon20182201 署名。遍历337文件，核54项、98步、三课内容、许可、38张参赛图及12份来源。Blender 重导11件一致。
-- `8930416` 按上次 JDK 17 流程干净离线构建144项，61／157／53通过。两包同[上次干净构建](#12-13--协作版七文档与全仓复核)。lint 0/13/1，PCA 类型警告仍在，空间静态9项零错警。
-- 核三代 v3 签名、RC3 上架与长测、P14 验播回执。未重测或改投稿。main 已含全部分支，仅 main 领先。`1f6b56a` 按授权原子推送后回读25分支一致。
+`4120a6f` 压缩七文档，`8930416` 统一 Horizon20182201 署名。遍历337文件，核54项98步、三课、许可、38张参赛图及12份来源。Blender 重导11件一致。
+- `8930416` 干净归档 JDK 17 离线144项，61／157／53通过。两包同[上次干净构建](#12-13--协作版七文档与全仓复核)。lint 0/13/1，PCA 类型警告仍在，空间静态9项零错警。
+- 核三代 v3 签名、RC3 上架与长测、P14 验播回执。未重测或改投稿。main 已含全部分支，仅 main 领先。`1f6b56a` 授权原子推送后25分支一致。
 
 ## P14-T03 交班规矩的来历
-12-14 用户确认第二轮试用结束，唯一建议是补充世界观。Horizon20182201 在[中枢](media/p14-handover-hub.png)点明接班身份与黑石中的三条判断。[档案目录](media/p14-handover-archive.png)讲早晚班对同图判断不同，却因忘记横轴尺度无法复算。两处纯文字，保留 C 稿双附注、结尾和三课23段讲解。
+12-14 用户确认二轮结束，唯一建议是补充世界观。Horizon20182201 在[中枢](media/p14-handover-hub.png)点明接班身份和黑石里的三条判断。[档案目录](media/p14-handover-archive.png)讲早晚班对同图判断不同，却因忘记横轴尺度无法复算。两处纯文字，保留 C 稿双附注、结尾和23段讲解。
 
 - Horizon20182201 离线验61／157／51，缺 FFmpeg、ffprobe 跳过2项。模拟器 `0.1.3-dev` 与其 debug 同摘要 `5fb7885502e0f93cb74b2d2c4f70d29cb9e5289fca697b8422738c72f267cd53`。
 - 6.2.1 模拟器系统界面反复退出，重启实例后用公开控件进档案、读映射附注、返回并关闭。三课同屏，目录无须翻页。旧纯色连通检查漏识渐变底板，另核1920×1080原图、底板及可点击项，两次目录截图字节一致。
-- 按用户要求在 main 执行 `git merge --ff-only 2f63764fc6e485568ce6d8a61f7b58304ab0e968`。复核两张原图、界面与档案差异。讲解脚本、课文及27段音频未变，未重测设备。
-- 本地 JDK 17 干净归档离线144项，61／157（debug、release 各计）／53全过。lint 0/13/1，PCA 类型警告仍在。空间静态9项通过。核95制品、66声明及两包各48份源资源。
+- 按用户要求在 main 执行 `git merge --ff-only 2f63764fc6e485568ce6d8a61f7b58304ab0e968`。复核两张原图、界面与档案，脚本、课文、27段音频未变。未重测设备。
+- `2f63764` 与结项稿 `4b929c3` 各用 JDK 17 干净归档离线构建，执行144／145项（后者加双变体依赖导出），两包分别复现下表摘要。均通过61／157／53、空间静态9项。lint 0/13/1，PCA 类型警告仍在。
+- `4b929c3` 遍历339文件，核54项99步、三课算例、两包各48份资源、两变体各95制品及66声明。重导11件 GLB 一致，核38张参赛图、12份来源、三代签名及既有验播、长测、上架回执。
 
-| `2f63764` 本地包 | SHA-256 |
+| 本地 P14 包 | SHA-256 |
 | --- | --- |
 | `0.1.3-dev` | `5a64db169a2a90b95a75db0d56b02b033edfaa5b2855e45d11ce2ae2be5f3004` |
 | 未签名 `0.1.3-p14` | `a39ab1299c7d8c06805a4043f54309c9a41b019f48c0d5f122136bbe7bff99ad` |
