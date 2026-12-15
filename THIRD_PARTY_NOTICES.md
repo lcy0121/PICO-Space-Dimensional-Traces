@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-2026-12-14 复核 1.0.0 调试、未签名和本地签名包，承 `2f63764`。[MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方许可独立。
+2026-12-15 核对 1.0.0 版本码 8 调试、未签名和本地签名包。[MIT](LICENSE)，Copyright (c) 2026 lcy0121。第三方许可独立。
 
 ## 1. 当前范围与原文
 Stage 6.1.0、Spatial SDK 6.2.8。两变体各95件外部制品。A00-T04 仅更新11件 PICO 制品，余84件坐标、摘要不变。
@@ -50,11 +50,11 @@ RC1–3、P14、1.0.0 仅含原生库 `libandroidx.graphics.path.so`，字节同
 ## 6. 资源与候选
 [课程 JSON](app/src/main/assets/content/)含三课、7组数据、13题与双档案，原创 MIT。Horizon20182201 补交班背景（纯文字）。仅用系统字体。
 
-Horizon20182201 用 Python、NumPy、Pillow、CairoSVG 制作 Dimensional-Traces-P10-Art 首稿。保留启动矢量与六个 SVG 转制操作图标，P12 自绘 `ic_distance.xml`。[来源包、首稿摘要及虚线转换](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/THIRD_PARTY_NOTICES.md#L64-L70)
+Horizon20182201 用 Python、NumPy、Pillow、CairoSVG 制作 Dimensional-Traces-P10-Art 首稿。保留六个 SVG 转制操作图标，P12 自绘 `ic_distance.xml`。[来源包、首稿摘要及虚线转换](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/5b9314422108d567a469c3e1ac20e6f6ea5f3b72/THIRD_PARTY_NOTICES.md#L64-L70)
 
 [Blender 源](art/p10/)导出[11件 GLB](app/src/main/assets/models/)，含重制站体、黑石、底座、控制台、观察腔、坐标仪、三件标记（档案改近邻仪）与双铭牌。P14 细化黑石及仪器。原创几何、星野、刻尺和嵌图用 MIT。Blender 5.3.0 与 glTF 导出器许可见应用包 Contents/Resources/text/。
 
-[Y 系列入选7图](art/p16/selected/Y_station/)，[A–F、X 归档31图](art/p16/archive/)。A–F 用原创画、课程数据与 RC1 实景，D 用 P10 矢量。X、Y 用 C 构图、F 图标、RC2 四图。Y 原海报同 C，1.0.0 留图标、改双海报、换四幅模拟器实景。A–C、1.0.0 新排字用 Noto Sans/Serif CJK，其余新排字用简中思源黑体／宋体。SIL OFL 1.1，图与字体不入包。[来源](art/p16/README.md) · [Noto CJK](https://github.com/notofonts/noto-cjk) · [思源黑体](https://github.com/adobe-fonts/source-han-sans) · [思源宋体](https://github.com/adobe-fonts/source-han-serif)
+[Y 系列入选7图](art/p16/selected/Y_station/)，[A–F、X 归档31图](art/p16/archive/)。A–F 用原创画、课程数据与 RC1 实景，D 用 P10 矢量。X、Y 用 C 构图、F 图标、RC2 四图。Y 原海报同 C，1.0.0 改双海报、换四幅模拟器实景。版本码 8 用团队原创 [Y 图标](art/p16/selected/Y_station/icon_1024.jpg)替换 P10 启动矢量，按项目 MIT 分发。A–C、1.0.0 新排字用 Noto Sans/Serif CJK，其余新排字用简中思源黑体／宋体。SIL OFL 1.1，除 Y 图标外，参赛图与字体均不入包。[来源](art/p16/README.md) · [Noto CJK](https://github.com/notofonts/noto-cjk) · [思源黑体](https://github.com/adobe-fonts/source-han-sans) · [思源宋体](https://github.com/adobe-fonts/source-han-serif)
 
 - [包内资源表](app/src/main/assets/legal/resources.txt)列27段 AAC（配乐1、讲解23、反馈3）。[原创《静轨》](tools/generate_station_audio.py)用 NumPy 2.5.3、FFmpeg 9.1 离线合成，MIT，无外部采样。
 - 原创讲解用 [Qwen3-TTS-12Hz-1.7B-CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) 预设 Dylan，无人声克隆。[MLX 社区量化权重](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit/tree/f35faf19b0cc2160865af64ecf0f22f83d335135)（Apache-2.0）、[MLX Audio](https://github.com/Blaizzy/mlx-audio) 0.6.10、FFmpeg 及校听用 Qwen3-ASR-0.6B 仅供开发，只分发 AAC。[生成脚本](tools/generate_narration.py) · [文本与成品摘要](tools/narration_manifest.json)

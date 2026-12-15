@@ -1,6 +1,6 @@
 # 《维迹》1.0.0 · 下一班观察者
 
-更新[首发作品](submission_copy_draft.md)「维迹 / Dimensional Traces」。[公开源码](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/tree/b4f5401c3cb468ff39dea27d1e258fce065115fb)锁定 `b4f5401c3cb468ff39dea27d1e258fce065115fb`。版本名 `1.0.0`，源码版本码 7，包名 `com.lcy.spatiallearning`。Android Spatial，应用，教育学习。沿用 Codex、GPT-6.2 Astra、队友 Horizon20182201 和特性 `none`。
+更新[首发作品](submission_copy_draft.md)「维迹 / Dimensional Traces」。[原仓库](https://github.com/lcy0121/PICO-Space-Dimensional-Traces)复审用源码 `574860e1cdf636dbe7e35ff2aa2f8d33cf3c640d`，推送后核对可读性。版本名 `1.0.0`，源码版本码 8，包名 `com.lcy.spatiallearning`。Android Spatial，应用，教育学习。沿用 Codex、GPT-6.2 Astra、队友 Horizon20182201 和特性 `none`。
 
 ## 一句话简介
 
@@ -26,10 +26,10 @@
 
 1.0.0 将三课串进「下一班观察者」的交班故事。中枢档案新增「交班规矩的来历」，以文字讲述观测站的背景。三课换用独立配色，更新黑石与观测站细节，加入 23 段离线 AI 男声讲解和原创配乐《静轨》。讲解时音乐自动减弱。设置中可以分别调整讲解、音乐和反馈音。
 
-本地同签名包已在 PICO 模拟器验证从 0.1.1-rc3 保留进度升级，以及离线完成三课后退出、冷启动并续学。
+本次修正了应用启动图标。系统应用列表、退出弹窗与作品页统一使用金底三近邻信标。
 
 ## 交接
 
-- [Y 系列](README.md)沿用线上图标，CLI 更换宽海报与详情 01–04，方海报留作赛事材料，无视频。四张详情来自同一签名版首装实景。见[素材摘要](selected/MANIFEST.txt)与[实测](../../history.md#p16-t01-100-定版)。
-- [PICO 更新说明](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)要求本次变更版本名与构建提交，平台从源码打包签名。仅含展示素材和文档的后续提交不换绑。参赛账号预览、核协议并保存，再送审，核新版本状态。
+- [Y 系列](README.md)沿用线上金底图标和 12-14 更新的宽海报与详情 01–04，方海报留作赛事材料，无视频。四张详情来自同一签名版首装实景。见[素材摘要](selected/MANIFEST.txt)与[实测](../../history.md#p16-t01-100-定版)。
+- [PICO 更新说明](https://developer-cn.picoxr.com/document/distribute/upload-to-vibelab/)允许修正后重新提交。原作 1.0.0 被拒，原提交 `b4f5401` 不再用于复审。此次 APK 资源有变，须换绑上方源码，由平台重新构建签名。勿新建作品或仅修改在架 RC3 的信息。参赛账号预览、核协议并保存，再送审，核新版本状态。
 - [赛事投稿说明](https://mp.weixin.qq.com/s/nd1ZRdwUVR_mZbsrjt6V2A)允许在原作品更新，官网登记信息不变免重交。锁版前核对版本与回执。[计划](../../plan.md#--2-下一批待办)

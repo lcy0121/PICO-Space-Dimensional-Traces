@@ -1,6 +1,6 @@
 # Dimensional Traces · P16 参赛美术定稿
 
-2026-12-02 选定 **Y · 黑金观测站**，12-14 沿用原版式更新至 1.0.0。[入选 7 图](selected/Y_station/) · [清单与摘要](selected/MANIFEST.txt) · [1.0.0 投稿稿](submission_1.0.0.md) · [RC3 首发稿](submission_copy_draft.md)
+2026-12-02 选定 **Y · 黑金观测站**，12-14 沿用原版式更新至 1.0.0，12-15 将启动图标与后台统一。[入选 7 图](selected/Y_station/) · [清单与摘要](selected/MANIFEST.txt) · [1.0.0 投稿稿](submission_1.0.0.md) · [RC3 首发稿](submission_copy_draft.md)
 
 ## 入选素材
 
@@ -13,7 +13,7 @@
 | 详情 03 · 显式特征映射 | [抬高两圈样本，一张平面就够了](selected/Y_station/detail_03_2560x1440.jpg) |
 | 详情 04 · 距离与 KNN | [横轴尺度减半，近邻换了](selected/Y_station/detail_04_2560x1440.jpg) |
 
-三近邻信标图标沿用首发原件。两张海报保留 C 的构图，按课内配色用蓝、绿、金区分投影、映射和 KNN。详情页保留黑金版式，用[签名版 1.0.0 实景](source/1.0.0/)替换 RC2 画面。每页按原尺寸放置一幅 1920×1080 的 PICO 模拟器画面，右侧放大同帧局部。[原图摘要](source/SOURCES.sha256) · [首发 Y 原件](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/tree/b4f5401c3cb468ff39dea27d1e258fce065115fb/art/p16/selected/) · [版本核对](../../history.md#p16-t01-100-定版)
+作品图标沿用首发「三近邻信标」。应用和启动页的普通、圆形图标均指向[同一份 Y 原图](../../app/src/main/res/mipmap-nodpi/ic_launcher.jpg)。两张海报保留 C 的构图，按课内配色用蓝、绿、金区分投影、映射和 KNN。详情页保留黑金版式，用[签名版 1.0.0 实景](source/1.0.0/)替换 RC2 画面。每页按原尺寸放置一幅 1920×1080 的 PICO 模拟器画面，右侧放大同帧局部。[原图摘要](source/SOURCES.sha256) · [首发 Y 原件](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/tree/b4f5401c3cb468ff39dea27d1e258fce065115fb/art/p16/selected/) · [版本核对](../../history.md#p16-t01-100-定版)
 
 ## 落选归档
 
@@ -38,11 +38,11 @@ A–F 每套四张 JPEG，X、Y 每套七张。图标与方形海报为 1024×10
 - B 与 D 的海报取材于 RC1 中枢。D、E、F 的详情图分别裁取 RC1 的中枢、投影和 KNN 原图。A、C 及 E、F 的课程海报使用示意图。
 - B 详情图把 1920×1080 原图缩到 1120×630，窗口小字比原图略小。
 - A–C 和 1.0.0 新排文字用 Noto Serif/Sans CJK，D–F、X 及首发 Y 新排文字用简中思源宋体和思源黑体。成品字均已栅格化。
-- D 的[启动图标 SVG](source/rc1-launcher.svg) 来自 P10 美术首稿。已逐项比对 RC1 源码提交 `d63bb1ea09722879ffa3b82cdb31a590219c8dbf` 中[启动图标](../../app/src/main/res/drawable/ic_launcher.xml)的视口、路径、颜色和透明度。sharp 将 SVG 栅格化为[无损 PNG](source/rc1-launcher-1024.png)，排版脚本再输出 JPEG。
+- D 的[启动图标 SVG](source/rc1-launcher.svg) 来自 P10 美术首稿。已逐项比对 RC1 源码提交 `d63bb1ea09722879ffa3b82cdb31a590219c8dbf` 中[历史启动图标](https://github.com/lcy0121/PICO-Space-Dimensional-Traces/blob/d63bb1ea09722879ffa3b82cdb31a590219c8dbf/app/src/main/res/drawable/ic_launcher.xml)的视口、路径、颜色和透明度。sharp 将 SVG 栅格化为[无损 PNG](source/rc1-launcher-1024.png)，排版脚本再输出 JPEG。
 
 ## 重新生成
 
-在仓库根目录运行以下命令。第一条用 Pillow 解码 38 张 JPEG，核对两个目录的文件列表、尺寸、体积与清单摘要。第二条核对原始素材。
+在仓库根目录运行以下命令。第一条用 Pillow 解码 38 张 JPEG，核对两个目录的文件列表、尺寸、体积与清单摘要，并检查启动入口及应用图标与 Y 原图一致。第二条核对原始素材。
 
 ```sh
 python3 -I -B art/p16/tools/check_and_sheet.py --check

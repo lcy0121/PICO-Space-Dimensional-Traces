@@ -1,6 +1,6 @@
 # 技术栈与开发工具
 
-2026-12-14 · 1.0.0 已送审。承 P14 `2f63764`（`4b929c3` 复建一致）。旧环境、参数与来源见 `git show 48ca4f9:technology_stack.md`。
+2026-12-15 · 1.0.0 图标已修，待复审。承 P14 `2f63764`（`4b929c3` 复建一致）。旧环境、参数与来源见 `git show 48ca4f9:technology_stack.md`。
 
 ## 1. 总体路线与边界
 `com.lcy.spatiallearning` 支持 PICO OS ≥6.2。CLI 编排，Gradle 构建，JVM core 计算，Kotlin／Compose 原生呈现。离线免账号，禁备份，无 INTERNET、后端、任意导入。仅内部 signature 权限 `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`。
@@ -29,7 +29,8 @@ setup／configure 前查 CLI help，按 [AGENTS](AGENTS.md) 保全根指南。[S
 
 | versionCode | 用途 |
 | --- | --- |
-| 7 | `1.0.0`／`1.0.0-dev`，schema 6 |
+| 8 | `1.0.0`／`1.0.0-dev`，金底 Y 图标，schema 6 |
+| 7 | 同版本名与存档格式，首次送审的黑石图标 |
 | 6 | `0.1.3-dev`／未签名 `0.1.3-p14`，schema 6 |
 | 5 | 配乐初版 `0.1.2-dev`／未签名 `0.1.2-p14`，schema 5 |
 | 4 | `0.1.1-dev`／`0.1.1-rc3`，schema 4。Horizon20182201 早期 P14 稿同版号，按提交与包摘要区分 |
@@ -43,7 +44,7 @@ setup／configure 前查 CLI help，按 [AGENTS](AGENTS.md) 保全根指南。[S
 
 ## 5. 当前代码结构与入口
 - [core](core/src/main/kotlin/com/lcy/spatiallearning/core/) 管数学与判题。[app](app/src/main/kotlin/com/lcy/spatiallearning/) 分 platform、content、state、data、spatial、feature、ui 与 audio。
-- [assets](app/src/main/assets/) 48份（JSON 课程4、许可文件6、GLB 11、M4A 27）。[media](media/)全图34、局部4，[参赛图](art/p16/README.md)38，均不入包。
+- [assets](app/src/main/assets/) 48份（JSON 课程4、许可文件6、GLB 11、M4A 27）。[media](media/)全图34、局部4，[参赛图](art/p16/README.md)38，仅 [Y 图标](app/src/main/res/mipmap-nodpi/ic_launcher.jpg)入包。
 - LaunchActivity、SpatialApplication → `launch(::mainApp)` → DefaultStage → LearningAccess。Stage 四附件含主内容、双标题、结果栏。七窗为讲解、控制、设置、三课数据、档案。
 - SceneArt 异步加载模型，入课隐藏黑石、底座与入口标记。LessonStageLayout 统一锚点，CoordinateCursor 连接双指针，主格0.2m、边尺0.05m。[布局](design.md#7-空间交互与舒适度)
 - AudioController 跨窗共享三轨 MediaPlayer，音乐／反馈／讲解默认25%／50%／75%。按 stepId 点播，自动模式仅进新步时播放。讲解准备及播放时音乐160 ms 降至所选增益的28%，暂停或停止后550 ms 恢复。总静音、无前台 Activity、关 Stage 均释放，忽略过期回调。
@@ -121,13 +122,13 @@ shasum -a 256 "$RC"
 `releaseNoticeInputs` 导出依赖路径。空白专用 AVD 跑 `python3 tools/verify_p15_device.py --device 设备ID --avd AVD名 --apk 签名APK --out 新目录 --check-instrument-feedback`。换空白 AVD 加 `--upgrade-from 上一签名APK` 核进度与 KNN 参数。RC1 省略反馈项，旧版见 `88959b8`。
 
 ### P16 维护交接
-[RC3 首发](history.md#12-06--rc3-上架与赛事官网确认)后，[1.0.0](history.md#p16-t01-100-定版) 绑定 `b4f5401c3cb468ff39dea27d1e258fce065115fb` [送审](history.md#p16-t02-100-送审)。平台按源码另签，版本码2、本地7。仅改文档不换绑。[Y](art/p16/selected/Y_station/) · [首发稿](art/p16/submission_copy_draft.md) · [更新稿](art/p16/submission_1.0.0.md) · [计划](plan.md)
+[RC3 首发](history.md#12-06--rc3-上架与赛事官网确认)后，[1.0.0](history.md#p16-t01-100-定版) 绑定 `b4f5401c3cb468ff39dea27d1e258fce065115fb` [送审](history.md#p16-t02-100-送审)。平台按源码另签，当时平台版本码2、本地7。因图标不一致被拒。[图标修正](history.md#p16-t02-金底-y-图标)后复审须改用 `574860e1cdf636dbe7e35ff2aa2f8d33cf3c640d`，保留原作品与 Y 素材。仅改文档不换绑。[Y](art/p16/selected/Y_station/) · [首发稿](art/p16/submission_copy_draft.md) · [更新稿](art/p16/submission_1.0.0.md) · [计划](plan.md)
 
 **复跑**　核空白专用 AVD 与 base.apk，断网后恢复网络、卸载，每轮换新目录。RC3 用 `88959b8` 脚本（`cecf52a` 未含），RC 改为 `app/build/outputs/p15/Dimensional-Traces-0.1.1-rc3.apk`，摘要取[RC3 记录](history.md#p16-t01-jdk-17-与-rc3)。
 
 ```sh
 RC=app/build/outputs/p16/Dimensional-Traces-1.0.0.apk
-RC_SHA=965cae4a76754cf8aa2657c6577e3810c0017570d870b2f4062dd11763a6091d
+RC_SHA=060ebdec8cefd4c775559e05599eb3fc7e5122d7b64f1d7bfa450a468b3c010a
 pico-cli device list --format json
 DEVICE_ID=模拟器设备ID
 AVD_NAME=专用AVD名

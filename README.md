@@ -6,7 +6,7 @@
 
 我们是两名计算机专业大三本科生，以维迹空间团队参加 [PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/)。[源码](https://github.com/lcy0121/PICO-Space-Dimensional-Traces) · [MIT](LICENSE) · [第三方许可](THIRD_PARTY_NOTICES.md)
 
-**[1.0.0《下一班观察者》](history.md#p16-t01-100-定版)** [12 月 14 日进入审核](history.md#p16-t02-100-送审)，沿用 P14 画面、离线 AI 男声与[《静轨》](app/src/main/assets/audio/station.m4a)。[首发 RC3](history.md#12-06--rc3-上架与赛事官网确认)用旧文案、朗读和环境音。
+**[1.0.0《下一班观察者》](history.md#p16-t01-100-定版)** 已在本地完成[图标修正](history.md#p16-t02-金底-y-图标)，待复审。沿用 P14 画面、离线 AI 男声与[《静轨》](app/src/main/assets/audio/station.m4a)。[首发 RC3](history.md#12-06--rc3-上架与赛事官网确认)用旧文案、朗读和环境音。
 
 ![P14 模拟器原图，黑石旁的三条判断与课程进度](media/p14-handover-hub.png)
 
@@ -24,10 +24,10 @@
 5. 中枢点[设置与进度](media/p14-voice-settings.png)，课内点「设置」。默认音乐开启（25%）、反馈音 50%、讲解点播 75%，每档 25%，0% 静音。「声音」管总开关，单关音乐保留反馈与音量。开「自动讲解」进新步即播。讲解时音乐减弱，暂停或结束恢复。关「减少动态」（默认开）可看计算轨迹。
 6. 重启点「回到上次记录」或「继续核对」恢复参数，上下步和目录用初值。保存失败可重试，坏档备份，未知版保档退出。重置实验保档，确认「清空全部进度」重置课程、档案与设置。卸载或清数据可能丢档。
 
-**实测**　首轮试用投影与映射，[二轮](history.md#p14-t03-交班规矩的来历)只建议补世界观，已采纳。RC3、1.0.0 模拟器断网完成 23 步 13 题，退出续学 KNN。RC3 [长测 70 轮](history.md#p16-t01-rc3-全流程与长测)（30 分 8 秒）无崩溃或无响应。[Space Pro 初试](history.md#p14-真机工作收尾与第二轮试用)逻辑正常，有发热反馈，现场版未知。P14 模拟器[逐步验播](history.md#p14-三课离线男声讲解)，头显未复测听感、显示、输入、佩戴与性能。PCA 分类反例延期。
+**实测**　首轮试用投影与映射，[二轮](history.md#p14-t03-交班规矩的来历)只建议补世界观，已采纳。RC3、1.0.0 版本码 7 在模拟器断网完成 23 步 13 题，退出续学 KNN。RC3 [长测 70 轮](history.md#p16-t01-rc3-全流程与长测)（30 分 8 秒）无崩溃或无响应。[Space Pro 初试](history.md#p14-真机工作收尾与第二轮试用)逻辑正常，有发热反馈，现场版未知。P14 模拟器[逐步验播](history.md#p14-三课离线男声讲解)，头显未复测听感、显示、输入、佩戴与性能。PCA 分类反例延期。
 
 ## 安装本地签名版
-向团队获取 1.0.0（版本码 7）。需 PICO OS ≥6.2、API ≥35、arm64-v8a。替换路径和设备 ID，核 SHA-256 `965cae4a76754cf8aa2657c6577e3810c0017570d870b2f4062dd11763a6091d`。
+向团队获取 1.0.0（版本码 8，金底 Y 图标）。需 PICO OS ≥6.2、API ≥35、arm64-v8a。替换路径和设备 ID，核 SHA-256 `060ebdec8cefd4c775559e05599eb3fc7e5122d7b64f1d7bfa450a468b3c010a`。
 
 ```sh
 RC=app/build/outputs/p16/Dimensional-Traces-1.0.0.apk
@@ -38,7 +38,7 @@ pico-cli app install "$RC" --device "$DEVICE_ID"
 pico-cli app launch com.lcy.spatiallearning --device "$DEVICE_ID"
 ```
 
-本地 RC1–RC3 与 1.0.0 同签。RC3 保档升级用 `pico-cli app install "$RC" --replace --device "$DEVICE_ID"`。开发包、平台包另签，请保档并分设备安装。离线告知见 `unzip -p "$RC" assets/legal/resources.txt`。
+本地 RC1–RC3 与 1.0.0 同签。从本地旧签名版保档升级用 `pico-cli app install "$RC" --replace --device "$DEVICE_ID"`。开发包、平台包另签，请保档并分设备安装。离线告知见 `unzip -p "$RC" assets/legal/resources.txt`。
 
 ## 开发版构建与运行
 根目录用 JDK 17、Gradle 8.13、Android SDK 35／Build Tools 35.0.0、Spatial SDK 6.2.8，首次解析联网。PICO CLI 0.7.0 需 Node ≥20，音频全测需 `ffmpeg`、`ffprobe`。Editor、Android Studio、PDC 可选。无 AVD 先执行 `pico-cli emulator create --avd Dimensional_Traces_6_2 --version 6.2.1 --yes`。
