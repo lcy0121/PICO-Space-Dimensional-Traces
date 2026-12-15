@@ -5,15 +5,17 @@
     <application
         android:name=".platform.SpatialApplication"
         android:allowBackup="false"
-        android:icon="@drawable/ic_launcher"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:roundIcon="@drawable/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/Theme.DimensionalTracesTheme">
 
         <activity
             android:name=".platform.LaunchActivity"
             android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher"
             android:theme="@style/Theme.DimensionalTracesTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

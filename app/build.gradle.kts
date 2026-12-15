@@ -15,7 +15,7 @@ android {
         minSdk = 35
         targetSdk = 35
         testInstrumentationRunner = "com.lcy.spatiallearning.P05StorageProbe"
-        versionCode = 7
+        versionCode = 8
         versionName = "1.0.0"
 
         ndk { abiFilters.add("arm64-v8a") }

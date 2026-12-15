@@ -1,4 +1,4 @@
-维迹 / Dimensional Traces · 离线资源与许可（2026-12-13）
+维迹 / Dimensional Traces · 离线资源与许可（2026-12-15）
 
 原创内容按项目 MIT 分发，全文见 project-license.txt。
 content/：四份原创 JSON，含三课讲解、七组枚举数据、练习、档案与结尾。
@@ -11,7 +11,7 @@ https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit
 signal、signal_confirm、signal_review 为 Earshot 1.0.0 在开发机渲染的提示音（tick/key、success/rise、error/knock；seed 7）。
 https://github.com/Leonxlnx/earshot/tree/7a7f7c5c70d4a763a1eca4b3666af7c77e313f97
 工具 MIT，作者允许渲染者自由使用成品。
-应用使用系统字体。矢量启动图标及六个操作图标源自团队 P10 首稿，近邻图标由项目自制。
+应用使用系统字体。启动图标采用团队 P16 原创 Y 系列「三近邻信标」，六个操作图标源自 P10 首稿，近邻课程图标由项目自制。
 
 应用基于 PICO 官方 Stage templates 6.1.0 改编，运行时使用 Spatial SDK 6.2.8。
 PICO Immersive Pte. Ltd. and its affiliates. All rights reserved.

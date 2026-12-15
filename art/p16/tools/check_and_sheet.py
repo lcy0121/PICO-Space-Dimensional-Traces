@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import os
 import sys
+import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw
 from assets import ARCHIVED, SELECTED, ROOT, SPEC, NAMES, series_dir
@@ -52,6 +53,23 @@ if args.check:
     for manifest, contents in manifests.items():
         if not manifest.is_file() or manifest.read_text() != contents:
             sys.exit(f'Manifest mismatch: {manifest}')
+    # The store artwork and the installed launcher must represent the same app.
+    main = ROOT.parents[1] / 'app/src/main'
+    app = ET.parse(main / 'AndroidManifest.xml').find('application')
+    android = '{http://schemas.android.com/apk/res/android}'
+    launchers = [entry for entry in app if entry.find(
+        f"intent-filter/category[@{android}name='android.intent.category.LAUNCHER']") is not None]
+    if len(launchers) != 1 or any(node.get(android + key) != '@mipmap/ic_launcher'
+                                  for node in (app, *launchers) for key in ('icon', 'roundIcon')):
+        sys.exit('Application and launcher must both declare the selected icon and round icon')
+    if any(android + key in item.attrib for item in launchers[0].findall('intent-filter')
+           for key in ('icon', 'roundIcon')):
+        sys.exit('Launcher intent filter must inherit the activity icons')
+    launcher = main / 'res/mipmap-nodpi/ic_launcher.jpg'
+    if list(main.parent.glob('*/res/*/ic_launcher.*')) != [launcher] or (
+            launcher.read_bytes() != path(SELECTED, 'icon').read_bytes()):
+        sys.exit('Launcher must use the selected Vibe Lab icon without overrides')
+    print('Launcher and round icon match the selected artwork')
     sys.exit(0)
 
 for manifest, contents in manifests.items():
