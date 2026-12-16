@@ -6,7 +6,7 @@
 
 我们是两名计算机专业大三本科生，以维迹空间团队参加 [PICO Space Program 2026](https://spaceprogram-cn.picoxr.com/)。[源码](https://github.com/lcy0121/PICO-Space-Dimensional-Traces) · [MIT](LICENSE) · [第三方许可](THIRD_PARTY_NOTICES.md)
 
-**[1.0.0《下一班观察者》](history.md#p16-t01-100-定版)** 已在本地完成[图标修正](history.md#p16-t02-金底-y-图标)，待复审。沿用 P14 画面、离线 AI 男声与[《静轨》](app/src/main/assets/audio/station.m4a)。[首发 RC3](history.md#12-06--rc3-上架与赛事官网确认)用旧文案、朗读和环境音。
+**[1.0.0《下一班观察者》](history.md#p16-t01-100-定版)** 已于 2026 年 12 月 15 日在中国区 Vibe Lab [通过复审并上架](history.md#100-复审与交接)。[图标修正版](history.md#p16-t02-金底-y-图标)使用金底三近邻信标。沿用 P14 画面、离线 AI 男声与[《静轨》](app/src/main/assets/audio/station.m4a)。[首发 RC3](history.md#12-06--rc3-上架与赛事官网确认)用旧文案、朗读和环境音。
 
 ![P14 模拟器原图，黑石旁的三条判断与课程进度](media/p14-handover-hub.png)
 
